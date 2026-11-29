@@ -1,0 +1,20 @@
+{
+  "benchmark": "phase6_webrtc_and_eyes_free_feasibility",
+  "executedAt": "2026-11-29T06:34:58.688Z",
+  "livekitCloudCredentialsConfigured": false,
+  "controlPlaneAndJwtIsolationTests": {
+    "preConsentWorkerBlocked": true,
+    "singlePartyWorkerBlocked": true,
+    "twoPartyWorkerTokenIssued": true,
+    "workerJwtEnforcesSubscribeOnlyNoPublish": true,
+    "consentRefusalTransitionsToCallOnly": true,
+    "consentWithdrawalIncrementsEpochAndClosesIngress": true
+  },
+  "physicalDeviceAndAudioRouteMatrix": {
+    "phoneEarpiece": "UNVALIDATED_REQUIRES_HUMAN_DEVICE_TEST",
+    "speakerphone": "UNVALIDATED_REQUIRES_HUMAN_DEVICE_TEST",
+    "wiredOrBluetoothHeadphones": "UNVALIDATED_REQUIRES_HUMAN_DEVICE_TEST",
+    "screenOutOfViewMobileLock": "UNVALIDATED_REQUIRES_HUMAN_DEVICE_TEST",
+    "iosSafariAutoplayAndVibrateLimitations": "DOCUMENTED_KNOWN_CONSTRAINT (navigator.vibrate unsupported on iOS Safari; WebAudio requires user-gesture unlock on Call Join)"
+  }
+}

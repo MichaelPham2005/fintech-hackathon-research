@@ -1,0 +1,29 @@
+# Environment & secrets (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*service-account*.json
+*credentials*.json
+!datasets/**/*.json
+!prompts/**/*.json
+!reports/**/*.json
+gcloud-key.json
+
+# Node & TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

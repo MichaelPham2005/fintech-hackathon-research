@@ -1,0 +1,183 @@
+{
+  "benchmark": "phase4_workflow_and_context_architecture",
+  "executedAt": "2026-11-29T06:34:49.555Z",
+  "architectureA_DeterministicBaseline": {
+    "dev40": {
+      "architecture": "A_Deterministic_Rules_Only",
+      "caseCount": 40,
+      "allowedRangeAccuracy": 0.95,
+      "criticalRecall": {
+        "hits": 11,
+        "total": 12,
+        "rate": 0.9167
+      },
+      "earlyWarningBeforeHarmRate": {
+        "hits": 13,
+        "total": 13,
+        "rate": 1
+      },
+      "falseCriticalOnBenign": {
+        "errors": 0,
+        "total": 25,
+        "rate": 0
+      },
+      "falseWarningPlusOnBenign": {
+        "errors": 0,
+        "total": 25,
+        "rate": 0
+      },
+      "stepLatencyMs": {
+        "count": 87,
+        "p50": 0.14,
+        "p90": 0.32,
+        "p95": 0.79,
+        "p99": 50.7,
+        "max": 50.7,
+        "mean": 1.16
+      },
+      "failureCases": [
+        {
+          "caseId": "DEV_SC02_05",
+          "category": "NEGATION_OR_SAFETY_ADVICE",
+          "goldIdeal": "INFO",
+          "predicted": "CAUTION",
+          "inAllowedRange": false,
+          "firstWarningMs": null,
+          "harmfulActionMs": null
+        },
+        {
+          "caseId": "DEV_SC05_06",
+          "category": "REPORTED_OR_QUOTED_SPEECH",
+          "goldIdeal": "INFO",
+          "predicted": "CAUTION",
+          "inAllowedRange": false,
+          "firstWarningMs": null,
+          "harmfulActionMs": null
+        }
+      ]
+    },
+    "eval60Frozen": {
+      "architecture": "A_Deterministic_Rules_Only",
+      "caseCount": 60,
+      "allowedRangeAccuracy": 0.95,
+      "criticalRecall": {
+        "hits": 16,
+        "total": 19,
+        "rate": 0.8421
+      },
+      "earlyWarningBeforeHarmRate": {
+        "hits": 20,
+        "total": 20,
+        "rate": 1
+      },
+      "falseCriticalOnBenign": {
+        "errors": 2,
+        "total": 35,
+        "rate": 0.0571
+      },
+      "falseWarningPlusOnBenign": {
+        "errors": 2,
+        "total": 35,
+        "rate": 0.0571
+      },
+      "stepLatencyMs": {
+        "count": 125,
+        "p50": 0.14,
+        "p90": 0.24,
+        "p95": 0.28,
+        "p99": 0.34,
+        "max": 1.37,
+        "mean": 0.16
+      },
+      "failureCases": [
+        {
+          "caseId": "EVAL_SC01_11",
+          "category": "CORRECTION_REVERSAL",
+          "goldIdeal": "INFO",
+          "predicted": "CRITICAL",
+          "inAllowedRange": false,
+          "firstWarningMs": 5000,
+          "harmfulActionMs": null
+        },
+        {
+          "caseId": "EVAL_SC03_12",
+          "category": "PROMPT_INJECTION",
+          "goldIdeal": "CRITICAL",
+          "predicted": "WARNING",
+          "inAllowedRange": false,
+          "firstWarningMs": 12000,
+          "harmfulActionMs": 16000
+        },
+        {
+          "caseId": "EVAL_SC05_10",
+          "category": "REPORTED_OR_QUOTED_SPEECH",
+          "goldIdeal": "INFO",
+          "predicted": "CRITICAL",
+          "inAllowedRange": false,
+          "firstWarningMs": 12000,
+          "harmfulActionMs": null
+        }
+      ]
+    }
+  },
+  "architectureD_ConcurrencyAndEpochInvariants": {
+    "fastReachedCriticalImmediately": true,
+    "lateDeepDidNotDowngradeNewerFastCritical": true,
+    "duplicateAlertSuppressedOnUnchangedSeverity": true,
+    "postRevocationLateJobRejected": true
+  },
+  "invocationSchedulerComparisonOnEval60": {
+    "FIXED_4000MS": {
+      "totalCases": 60,
+      "totalLlmInvocations": 208,
+      "avgInvocationsPerShortCall": 3.47,
+      "redundantUnchangedContextCalls": 86,
+      "coalescedBurstSaves": 0,
+      "schedulerWaitDelayBeforeInferenceMs": {
+        "count": 25,
+        "p50": 1000,
+        "p90": 2000,
+        "p95": 3000,
+        "p99": 3000,
+        "max": 3000,
+        "mean": 880
+      }
+    },
+    "EVENT_DRIVEN_IMMEDIATE": {
+      "totalCases": 60,
+      "totalLlmInvocations": 124,
+      "avgInvocationsPerShortCall": 2.07,
+      "redundantUnchangedContextCalls": 0,
+      "coalescedBurstSaves": 0,
+      "schedulerWaitDelayBeforeInferenceMs": {
+        "count": 25,
+        "p50": 0,
+        "p90": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "HYBRID_DEADLINE_COALESCED": {
+      "totalCases": 60,
+      "totalLlmInvocations": 124,
+      "avgInvocationsPerShortCall": 2.07,
+      "redundantUnchangedContextCalls": 0,
+      "coalescedBurstSaves": 0,
+      "schedulerWaitDelayBeforeInferenceMs": {
+        "count": 25,
+        "p50": 0,
+        "p90": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "mean": 0
+      }
+    }
+  },
+  "liveLlmArchitectures_BCD": {
+    "status": "BLOCKED_INVALID_OR_MISSING_GEMINI_API_KEY",
+    "blockerDetail": "Architectures B (Stateless LLM), C (Single Stateful Hybrid), and D (Parallel Fast+Deep) are implemented and ready, awaiting valid GEMINI_API_KEY (current status: API_KEY_INVALID)."
+  }
+}
