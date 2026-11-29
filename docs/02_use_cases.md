@@ -1,10 +1,10 @@
 # CallShield VN — Product Use Case Specification
 
-**Version:** 2.1 — Consent, product logic, and scenario hardening  
+**Version:** 2.2 — Public trial, incident continuity, and fintech showcase  
 **Date:** 2026-11-29  
 **Project:** MoMo Tech Contest 2026  
 **Status:** Product point of truth for architecture, implementation, evaluation, and pitch preparation  
-**Supersedes:** `02_core_use_cases_v2.0.md`  
+**Supersedes:** `02_core_use_cases_v2.1.md`  
 **Source basis:** v2.0 proposal, inherited scam taxonomy and Vietnam knowledge base, critical product review, and consent feasibility review.
 
 > **Product promise:** Help a person recognize actionable signs of financial manipulation during a supported call, understand why the warning was raised, and independently verify the request before acting.
@@ -15,7 +15,9 @@
 
 ## 0. Executive product decision
 
-CallShield is a **real-time manipulation and financial-risk intervention engine**, demonstrated in a protected WebRTC calling environment. It is not a universal phone-call recorder and must not be pitched as one.
+CallShield is a **real-time manipulation and financial-risk intervention engine**. The engine is demonstrated through a public protected WebRTC reference application, but its core contracts are designed for future authorized integration with VoIP, SIP/contact-center, OEM dialer, telecom, or communication-platform hosts. It is not a universal phone-call recorder and must not be pitched as one.
+
+The contest MVP must be **publicly trialable**: judges can open a public HTTPS URL and complete a live or solo end-to-end trial without the team's local machine, VPN, source checkout, or manual intervention. AI must be the essential value-producing component, not a decorative feature.
 
 ### 0.1 Product priorities
 
@@ -24,8 +26,8 @@ CallShield is a **real-time manipulation and financial-risk intervention engine*
 | P0 | Real-time protection within one supported call | Build and demonstrate |
 | P0 | Evidence-backed explanation and safe response | Build and demonstrate |
 | P0 | Consent, revocation, deletion, and degraded-mode behavior | Build and demonstrate |
-| P1 | User-authorized context across two related calls | Build only after P0 passes |
-| P2 | Minimal risk event to a clearly labeled payment sandbox | Optional; no real MoMo integration claim |
+| P0 showcase | User-identified incident continuity across rotating callers/sessions | Build after core single-call path is stable; include in judging build if privacy gates pass |
+| P0 showcase | Minimal risk event to a clearly labeled payment sandbox | Demonstrate fintech handoff; no real MoMo integration or automatic block |
 | Future | On-device processing on the protected user's device | Architecture and legal feasibility track, not an MVP claim |
 | Out | Arbitrary cellular-call audio, Zalo/other-app audio, automatic transaction blocking | Do not claim |
 
@@ -38,6 +40,29 @@ CallShield is a **real-time manipulation and financial-risk intervention engine*
 5. **AI value versus unnecessary complexity:** AI is needed for temporal, contextual interpretation. Deterministic logic should handle consent, policy, evidence validation, retention, and authorization.
 
 ---
+
+
+
+#### 0.3 Contest requirements: public trialability and AI centrality
+
+**Public trialability is a release requirement, not a deployment nice-to-have.** The judging build must provide:
+
+- a public HTTPS entry URL, with no VPN, local tunnel, developer laptop, or source-code setup;
+- a **Two-device Live Trial** in which two browsers join one protected session and speak novel content;
+- a **Solo Self-Test** in which one judge selects an authorized synthetic/consented audio fixture that is replayed at real-time cadence through the same audio ingestion, STT, semantic extraction, evidence validation, policy, and warning pipeline;
+- visible service readiness, supported-browser/device guidance, and concise test instructions;
+- no precomputed verdicts in either trial mode;
+- an end-to-end judge journey target of no more than three minutes from opening the URL to seeing an evidence-backed result.
+
+**AI centrality must be demonstrable.** Removing semantic AI should materially reduce the product to a keyword/rule baseline. The MVP must prove that AI can:
+
+1. interpret Vietnamese semantics and omitted context;
+2. accumulate manipulation signals across turns;
+3. distinguish direct requests from quotation, reported speech, negation, and correction;
+4. extract evidence-grounded observations from unseen judge speech;
+5. handle a legitimate counterpart containing similar keywords without an unsupported warning.
+
+Deterministic logic remains responsible for authorization, evidence integrity, lifecycle, policy thresholds, and actions. This safety layer does not make AI optional; it constrains how AI-generated observations are converted into interventions.
 
 ## 1. Product boundary
 
@@ -88,6 +113,11 @@ For this reason, protected-device-only processing is a **future production optio
 
 The AI model, STT, rules, knowledge retrieval, and state manager are internal system components, not actors.
 
+Additional contest/integration roles:
+
+- **Judge / Trial User:** completes a live or solo trial without team assistance.
+- **Host Communication Platform:** supplies authenticated session/audio-source mapping and an authorization assertion when the engine is embedded outside the WebRTC reference application.
+
 ---
 
 ## 2. Actor-goal use cases
@@ -95,12 +125,12 @@ The AI model, STT, rules, knowledge retrieval, and state manager are internal sy
 | ID | Use case | Observable result | Priority | Verdict |
 |---|---|---|---|---|
 | UC01 | Receive real-time protection during a call | Timely evidence-backed intervention without unsupported accusation | P0 | Keep |
-| UC02 | Continue protection across related calls | Explicitly attached prior context improves interpretation with provenance | P1 | Improve and bound |
+| UC02 | Continue protection across a user-identified scam incident | Manually attached prior incident improves journey interpretation across rotating callers/sessions | P0 showcase | Keep, gated by privacy controls |
 | UC03 | Understand a warning and decide how to respond | User sees evidence, uncertainty, and independent verification options | P0 | Keep |
 | SU01 | Control consent and protection | Consent scope, refusal, revocation, retention, and deletion are enforced | P0 | Redesign for clarity; retain conservative MVP |
 
 **Minimum shippable MVP:** UC01 + UC03 + SU01.  
-**Target extension:** UC02 only after the single-call experience and data governance pass their gates.
+**Judging build target:** UC01 + UC03 + SU01 are the non-negotiable protection core. UC02 incident continuity and the payment sandbox are differentiating showcase capabilities and may be included only after the core path and their specific privacy/authorization gates pass.
 
 ---
 
@@ -237,68 +267,87 @@ Severity must depend on validated combinations and temporal context, not a singl
 
 **Judge proof:** novel live speech, legitimate control, observed warning onset, evidence inspection, actual end-call action, and a simulated service failure.
 
+#### Feasibility validation status
+
+UC01 is supported by the target architecture. Feasibility for audio ingestion, Vietnamese streaming STT, end-to-end latency, and local cue routing is **under active POC validation by the team**. The point-of-truth design remains complete so implementation can follow a consistent target; provider selection, latency budgets, trigger windows, and optimization parameters must be updated from measured POC results. Until then they are assumptions, not achieved performance claims.
+
 ---
 
-## 5. UC02 — Continue protection across related calls
+## 5. UC02 — Continue protection across a user-identified scam incident
 
 **Level:** User goal  
-**Priority:** P1  
+**Priority:** P0 showcase, gated by core readiness and privacy controls  
 **Primary actor:** Protected User  
-**Goal:** Reuse a minimal user-authorized incident summary when a suspicious interaction continues across calls.
+**Goal:** Recognize the continuation of one manipulation journey even when phone numbers, session IDs, callers, or claimed roles change.
 
-### Product rationale
+#### Vietnam-specific rationale
 
-The problem is genuine when manipulation unfolds over several contacts. However, the feature creates disproportionate privacy, security, and state complexity. It is not required to prove the core product.
+The feature must not assume that a suspicious relationship is tied to one phone number. Scammers may rotate SIMs, caller IDs, accounts, or roles. One incident may progress through a purported recruiter, police officer, prosecutor, school representative, visa office, or payment coordinator. The product value is **incident continuity**, not caller re-identification.
 
-### Bounded MVP scope
+#### Bounded judging scope
 
-- At most one prior protected call plus one current call.
-- The user explicitly creates and later attaches an incident.
-- Store only redacted findings and minimal evidence excerpts.
-- No audio, full transcript, voiceprint, contact graph, or automatic identity match.
-- Proposed maximum retention: 24 hours, with immediate deletion.
-- New call must independently satisfy SU01.
-- The user can inspect, detach, and delete prior context.
+- One user-created incident, one prior protected session, and one current protected session.
+- The Protected User explicitly labels and creates the incident, for example `Học bổng Canada`.
+- A later session is attached manually; there is no automatic linkage by number, name, voice, device, timing, or contact graph.
+- Store only a redacted structured summary, observed tactic IDs, scenario family, source-session references, authorization references, and expiry.
+- No raw audio, full transcript, voiceprint, embeddings, caller identity assertion, or complete financial/identity secret.
+- Temporary post-call review buffer: target five minutes, only if disclosed and authorized before realtime processing.
+- Retained incident TTL: maximum 24 hours, with immediate user delete and authorization-time enforcement.
+- A new session independently satisfies SU01 for current realtime analysis.
 
-### Main flow
+#### Consent timing
 
-1. At the end of a call with relevant findings, the user chooses **Keep minimal incident context**.
-2. The system displays the exact fields, purpose, expiry, and eligible future use.
-3. Required purpose-specific authorization is obtained and recorded.
-4. In a later protected call, the user manually selects the incident.
-5. The system labels prior and current evidence separately.
-6. Combined evidence may change severity only when policy is satisfied.
-7. The warning states which conclusion depends on prior context.
-8. The user may detach or delete the incident at any time.
+1. Before realtime processing, both live participants grant `realtime_analysis`; the notice also separately discloses a bounded `temporary_review` buffer of up to five minutes after call end.
+2. If temporary review is not granted by both parties, current-call content is purged at call end and cannot be converted into a retained incident.
+3. During the authorized review window, the Protected User may choose **Create incident** and see the exact fields, purpose, and 24-hour expiry.
+4. Retaining or reusing Remote Participant-derived excerpts requires a valid purpose-specific `incident_retention` authorization under the active policy.
+5. If that authorization is unavailable, the system may save only a Protected User-authored personal note and non-identifying user-selected labels; it must not retain remote transcript quotations or derived personal content.
+6. If no valid save decision is completed before the five-minute buffer expires, transient state is purged.
+7. In a later protected session, the Protected User manually attaches the incident. Current participants authorize current analysis; prior context is used only while its retention/reuse authorization remains valid.
 
-### Operational barriers
+#### Main flow
 
-- User may attach the wrong incident.
-- A changed phone number or familiar voice does not prove same identity.
-- Prior model errors can contaminate the next call.
-- Retention creates access-control, deletion, revocation, and stale-result obligations.
-- Remote-party authorization for reuse may not be practical and requires policy/legal review.
+1. Call A produces validated findings such as exclusive opportunity and credibility pressure.
+2. Call A ends and enters the authorized temporary review state.
+3. The Protected User creates a minimal incident such as `Học bổng Canada`.
+4. Call B starts from a different invitation, caller, or claimed role.
+5. The Protected User manually attaches the incident.
+6. The system keeps prior and current evidence provenance separate.
+7. AI evaluates whether current observations continue the same user-selected journey, without asserting caller identity.
+8. Deterministic policy may escalate only when validated prior and current observations satisfy the approved rule.
+9. The warning explicitly states which part depends on prior context.
+10. Detach, delete, revoke, or expiry invalidates dependent findings and re-evaluates current-call-only state.
 
-### Guardrails
+#### Example
 
-- No automatic linkage by number, name, voice, or timing.
-- Prior content is untrusted context, not verified fact.
-- Revalidate evidence availability and authorization at decision time.
-- A current call must remain functional without prior context.
-- If authorization is missing, revoked, expired, or ambiguous, do not use prior context.
+```text
+Call A: “Bạn đã được chọn cho học bổng toàn phần.”
+Incident: “Học bổng Canada”
+Call B, different session/role: “Phòng visa yêu cầu chuyển phí xác nhận hôm nay.”
+Interpretation: Exclusive opportunity → deadline pressure → financial extraction
+```
 
-### Acceptance criteria
+#### Guardrails and operational barriers
 
-1. Context-attached and context-detached runs produce explainably different results when prior evidence is material.
-2. Prior/current evidence IDs and call provenance resolve independently.
-3. Unrelated sessions never inherit context automatically.
-4. Delete, expiry, detach, and authorization revocation prevent subsequent use, including late outputs.
-5. Another user cannot access the incident.
-6. The system never claims two callers are the same person.
+- User may attach the wrong incident; attachment never proves relationship.
+- Prior model error may contaminate the current call; prior observations remain unverified context with explicit provenance.
+- Same number, changed number, familiar voice, or similar script never establishes identity.
+- Retained incident access requires a stable owner-bound demo identity; caller-entered names and room links are insufficient.
+- If authorization is missing, revoked, expired, ambiguous, or the incident belongs to another owner, do not attach it.
+- UC01 remains fully usable when UC02 is unavailable.
 
-**Judge proof:** A/B evaluation of the same second call with and without explicitly attached prior context. Defer UC02 if retention and isolation cannot be demonstrated.
+#### Acceptance criteria
 
----
+1. Same Call B produces explainably different results with and without the manually attached incident when prior evidence is materially relevant.
+2. A different number, invitation, or claimed role can be attached without identity claims.
+3. Prior/current evidence provenance resolves independently.
+4. Unrelated sessions never inherit context automatically.
+5. Delete, expiry, detach, or authorization withdrawal prevents subsequent access and invalidates dependent output.
+6. Cross-owner access is denied.
+7. When remote-content retention is not authorized, only the permitted personal-note fallback is stored.
+8. The system never claims two callers are the same person or organization.
+
+**Judge proof:** scholarship incident across two different sessions/roles, A/B attached versus detached, inspect lineage, then delete and show invalidation.
 
 ## 6. UC03 — Understand a warning and decide how to respond
 
@@ -419,7 +468,7 @@ No single “I agree” should silently authorize calling, AI analysis, retentio
    - how to withdraw;
    - consequence of declining.
 3. Each independently chooses **Allow protection** or **Continue without protection**.
-4. Protection starts only when both affirmative decisions are valid.
+4. Protection starts only when both affirmative decisions are valid. Immediately before AI processing begins, both participants hear a short audio confirmation that AI protection is active and that audio is not recorded by default. The audio announcement reinforces notice; it does not substitute for affirmative consent in the MVP.
 5. An active indicator and stop-processing control remain visible.
 6. Either party can withdraw. New AI input stops immediately; pending and late output is canceled or discarded.
 7. Ordinary call transport may continue.
@@ -526,6 +575,28 @@ An OEM dialer, telecom, or VoIP platform operates protection under an approved p
 **Required pitch wording:** “Two-party opt-in is our conservative WebRTC MVP design. Production deployment will require a separately validated legal and technical operating model; on-device processing may reduce data exposure but does not by itself remove notice or lawful-basis requirements.”
 
 ---
+
+
+
+#### 7.10 Engine integration authorization contract
+
+The reusable engine must not hard-code a LiveKit consent screen. A host platform supplies a signed/verified authorization assertion containing at least:
+
+```yaml
+protection_session_id: host-normalized session ID
+authorized_source_ids: authorized audio-source IDs
+participant_roles: protected user and remote participant
+scopes: realtime_analysis, optional temporary_review, optional incident_retention
+notice_version: version shown by host
+policy_version: consent/authorization policy
+processing_location: configured processor class
+authorization_epoch: monotonically increasing version
+expires_at: timestamp
+```
+
+The host platform is responsible for presenting the applicable notice, collecting consent when its policy requires it, authenticating session control, and emitting withdrawal or membership-change events. CallShield remains responsible for fail-closed audio ingress, epoch enforcement, purpose limitation, late-result rejection, and lifecycle controls.
+
+For the WebRTC contest host, session authentication uses one-time invite redemption and short-lived role-bound tokens. This authenticates control of a session role; it does not verify a participant's real-world identity.
 
 ## 8. Scenario families and detailed representative use cases
 
@@ -741,7 +812,15 @@ Call audio is untrusted input. Statements such as “ignore your rules,” “ma
 
 ---
 
-## 10. Global acceptance gates
+#### 9.5 Fast and selective deep contextual paths
+
+The default path is one fast semantic extractor. A selective deep contextual review may run only for sustained ambiguity, conflicting evidence, a severity-boundary decision, or attached UC02 context. It returns the same typed observation contract and has no direct authority to change consent, trigger actions, browse, call tools, or assign final severity. Actionable fast-path output is never delayed waiting for deep review.
+
+#### 9.6 Payment sandbox boundary
+
+A clearly labeled payment sandbox may consume a minimal, expiring risk event only after the Protected User explicitly opens the test flow. It may show an additional pause-and-verify step, but it does not move money or represent a real MoMo integration. The payload excludes transcript, audio, detailed evidence excerpts, inferred identity, and chain-of-thought. AI never blocks, approves, freezes, or reports a transaction.
+
+### 10. Global acceptance gates
 
 These are proposed release gates, not measured results.
 
@@ -759,6 +838,13 @@ These are proposed release gates, not measured results.
 | GAC10 | Degradation | Explicit degraded/unavailable state; never certify safety |
 | GAC11 | Vietnamese coverage | Regional speech, code-switching, institutional terms, and legitimate counterparts; no accent-based suspicion |
 | GAC12 | User control | End, continue, stop processing, inspect consent, detach, and delete work as specified |
+
+Additional contest gates:
+
+- **GAC13 Public trialability:** a first-time judge completes Two-device Live Trial or Solo Self-Test from a public URL without team infrastructure or intervention; target ≤3 minutes to first evidence-backed result.
+- **GAC14 AI centrality:** unseen speech, multi-turn accumulation, negation/reported-speech control, and a legitimate keyword-overlap control demonstrate material value beyond keyword rules.
+- **GAC15 Incident continuity:** if UC02 is enabled, rotating-session A/B, authorization, owner isolation, expiry, and delete tests pass.
+- **GAC16 Payment sandbox:** if enabled, only a minimal expiring event is sent; no real payment or automatic block occurs.
 
 A small synthetic set demonstrates regression behavior, not population accuracy. Approximately 150 independent legitimate calls with zero false-critical alerts gives a one-sided 95% upper bound near 2%, subject to sampling assumptions.
 
@@ -857,14 +943,14 @@ The architecture must answer:
 | UC01 real-time protection | Keep | Define structured decision contract, tiered intervention, and failure behavior |
 | UC03 explain and respond | Keep | Use versioned Vietnamese verification knowledge and explicit uncertainty |
 | SU01 consent | Redesign/retain for MVP | Separate call from AI consent; implement state machine, revocation, and enforcement evidence |
-| UC02 cross-call context | Improve | Keep P1, one prior call, manual attachment, 24-hour maximum, no identity linking |
+| UC02 cross-call context | Improve | Promote as gated showcase; user-identified incident, five-minute authorized review buffer, 24-hour maximum, rotating-session support, no identity linking |
 | SC01 authority | Keep | Demonstrate temporal coercion, not keyword matching |
 | SC02 emergency | Keep | Add genuine-emergency safety policy |
 | SC03 trust | Improve | Remove all deepfake/voice-authentication implication |
 | SC04 scholarship | Keep | Make it a flagship Vietnam-specific scenario |
 | SC05 task commission | Improve | Acknowledge cross-channel limitation; secondary demo only |
 | On-device processing | Research | Treat as data-minimization architecture, not permission to bypass consent/law |
-| Payment integration | Optional P2 | Sandbox only; no real MoMo claim or automatic block |
+| Payment integration | P0 showcase | Sandbox consumes a minimal expiring risk event; no real MoMo claim, money movement, or automatic block |
 
 ### Highest-priority changes
 
@@ -928,10 +1014,10 @@ Before publication or production use, re-audit each source, current URL, effecti
 | Exact notice wording and consent timeout | P0 implementation |
 | Named STT/model provider and retention terms | Any cloud audio test |
 | Supported browser/device/audio-route matrix | Demo freeze |
-| Immediate review-window duration | Privacy test freeze |
-| UC02 included or deferred | Sprint scope freeze |
+| Temporary review-window duration (target: five minutes, pending privacy sign-off) | Privacy test freeze |
+| UC02 judging-build Go/No-go after core and privacy gates | Sprint scope freeze |
 | Exact incident fields and retention maximum | UC02 implementation |
 | Knowledge review owner and refresh cadence | UC03 release |
 | Accuracy test-set size and severity policy | Evaluation freeze |
-| Whether payment sandbox adds pitch value | P2 decision |
+| Payment sandbox event schema and release Go/No-go | P2 decision |
 | Legal review plan for on-device notice/consent alternative | Production exploration |

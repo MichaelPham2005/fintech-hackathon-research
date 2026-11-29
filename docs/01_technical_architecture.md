@@ -1,12 +1,12 @@
 # CallShield VN — MVP Technical Architecture & Implementation Plan
 
-**Version:** 1.1 — aligned with Product Use Cases v2.1 | **Date:** 2026-11-29 | **Status:** Design, not implemented or benchmarked
+**Version:** 1.2 — public trial, engine abstraction, and judging showcase | **Date:** 2026-11-29 | **Status:** Design, not implemented or benchmarked
 
-Inputs: `Download CallShield VN – Core Use Cases v2.1 Point of Truth.md` (authoritative product spec), previous `05_mvp_technical_architecture.md`, and `04_vietnam_scam_knowledge_base.json` (research seed). The previous taxonomy and research remain inherited inputs; this revision is not a new scam-source audit. This plan proposes the engineering design, not new product scope. UC01/UC03/SU01 are P0; UC02 is a bounded P1 extension and optional payment sandbox is P2. Retain the previous research as scenario/evaluation material. No repository or provider credentials were supplied; paths and deployment choices below are proposals.
+Inputs: `02_core_use_cases_v2.2_point_of_truth.md` (authoritative product spec), previous `05_mvp_technical_architecture.md`, and `04_vietnam_scam_knowledge_base.json` (research seed). The previous taxonomy and research remain inherited inputs; this revision is not a new scam-source audit. This plan proposes the engineering design, not new product scope. UC01/UC03/SU01 are the P0 protection core. UC02 incident continuity and the payment sandbox are gated judging-showcase capabilities. Public trialability and AI centrality are contest release requirements. Retain the previous research as scenario/evaluation material. No repository or provider credentials were supplied; paths and deployment choices below are proposals.
 
 ## 0. Validation of product v2.1 and architectural delta
 
-**Verdict: accept v2.1 as source of truth for planning, conditional on closing the release decisions below.** The actor-goal scope is sound: UC01 + UC03 + SU01 form a complete minimum product, UC02 is bounded P1, payment sandbox is P2, on-device is future. SC01–SC05 are evaluation contexts, not separate modules. The updated spec strengthens consent, evidence expiry, review scope and failure behavior, without changing the core transport/AI strategy. Read v2.1 §§0–7, 9–12 and Appendix B before implementation.
+**Verdict: accept v2.2 as source of truth for planning, conditional on closing the release decisions below.** The actor-goal scope is sound: UC01 + UC03 + SU01 form a complete minimum product, UC02 is bounded P0 showcase, payment sandbox is P2, on-device is future. SC01–SC05 are evaluation contexts, not separate modules. The updated spec strengthens consent, evidence expiry, review scope and failure behavior, without changing the core transport/AI strategy. Read v2.2 §§0–7, 9–12 and Appendix B before implementation.
 
 | Product requirement or ambiguity | Architecture 1.0 gap | Decision in this revision |
 |---|---|---|
@@ -22,26 +22,85 @@ Inputs: `Download CallShield VN – Core Use Cases v2.1 Point of Truth.md` (auth
 
 **Open decisions — not silently resolved:** notice text and consent timeout (suggest 30s, not binding); adult-only demo/provider eligibility; review-window duration (default 0 until approved); provider tier, location, logging and contractual retention; risk table and annotation rubric; supported audio routes; KB owner/review frequency; UC02 and P2 go/no-go. A usable demo may use voluntary role-play with no real private data; this does not resolve adversarial consent coverage or production feasibility.
 
+
+
+### 0.1 Contest release requirements added in v1.2
+
+1. **Public trialability:** The judging build is reachable through public HTTPS/WSS, requires no VPN, local tunnel, repository checkout, or team laptop, and offers both Two-device Live Trial and Solo Self-Test.
+2. **Independent usability:** A first-time judge should reach an evidence-backed result within three minutes using concise built-in instructions.
+3. **AI centrality:** Live or replay audio must pass through real STT, semantic extraction, evidence validation, temporal state, deterministic policy, and delivery. No precomputed verdict may be used.
+4. **Engine portability:** LiveKit room/participant concepts remain in the WebRTC adapter. The reusable core uses `protectionSessionId`, authorized audio sources, roles, and authorization assertions.
+5. **POC status:** Audio ingestion, Vietnamese STT, latency, and local cue feasibility are being validated separately. Target architecture remains the point of truth; measured provider and timing decisions supersede assumptions when the POC completes.
+6. **Judging scope:** Selective deep context, UC02 incident continuity, and a payment sandbox are retained as differentiators, subject to explicit Go/No-go gates. Vector search, agent frameworks, runtime browsing, runtime multi-provider failover, and full horizontal scaling remain excluded.
+
 ## 1. Architecture decision summary
 
 | Layer | Chosen starting point | Rationale / fallback |
 |---|---|---|
 | Frontend | Next.js + React + TypeScript, mobile-first | Live calling, consent, replay, evidence; static or Vercel frontend if desired |
 | Call transport | LiveKit Cloud, `livekit-client`, `livekit-server-sdk` | Managed SFU/signaling/ICE/TURN; avoid building transport; verify account/network |
-| Backend | Node.js LTS + Fastify + WebSocket + Zod; Docker, persistent process | One deployable service with in-process modules; not serverless for live streams |
+| Backend | Node.js LTS + Fastify + WebSocket + Zod; Docker, persistent process | One deployment and repository, preferably two OS processes: control plane/API and media worker. Not serverless for live streams |
 | Media worker | `@livekit/rtc-node`, manual per-track subscription, `AudioStream` | Subscribe only after consent, distinguish authenticated track owners; spike native bindings on target container |
 | STT | Google Cloud STT v2 `vi-VN`, benchmark regional Chirp 2 streaming first; compare Deepgram Nova-3 `vi`/multi where streaming supports it | Separate streams per speaker, adapter abstraction; check method/region/language support using actual accounts |
 | Semantic extraction | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) and 3.1 Flash-Lite as fast candidates; Gemini 3.6 Flash (`gemini-3.6-flash`) as comparison/deep candidate; verify live account model list and terms | Structured output; minimal thinking where supported, short response. No latency guarantee. Test a second provider if first misses targets |
-| Orchestration | Plain TypeScript functions, async tasks, bounded queues | Single stateful hybrid baseline; optional fast/deep paths behind config |
+| Orchestration | Plain TypeScript functions, async tasks, bounded queues | Single fast stateful path plus selective deep review behind measured trigger gates; no agent loop |
 | State | Per-session RAM, single writer | Temporary redacted transcript ring, evidence ledger, claims/actions; no content database on critical path |
 | Consent audit | PostgreSQL or small durable managed metadata store, no conversation content | P0 for auditable grants and revocation events; storage failure blocks AI activation, never normal calling; hot authorization state in RAM |
-| Knowledge | Existing JSON, validated and compiled into lookup tables | No RAG, scraping, vector DB, online search or fine-tuning at runtime |
-| Optional incident store | PostgreSQL + Prisma, separate owner-bound incident tables | P1 content persistence only; reuse audit DB infrastructure, not its retention policy; no audio/full history |
+| Knowledge | Existing JSON, validated and compiled into lookup tables | No vector DB, scraping, runtime browsing, agent tool loop, or online retrieval; exact versioned lookup only |
+| Optional incident store | PostgreSQL + Prisma, separate owner-bound incident tables | Gated judging showcase; one user-owned incident, five-minute authorized review buffer, 24-hour maximum TTL; no audio/full history |
 | Alert | Bundled Vietnamese audio files played locally; vibration where supported; visual detail | No live TTS or extra model call on critical path; browser routing and autoplay spike mandatory |
 | Eval | Vitest + TypeScript replay runner; Playwright + manual real-device tests | Common contracts, repeatable timestamped fixtures, baselines, raw metric report |
 | Observability | Structured redacted logs, monotonic timing, metrics/histograms | No PII/audio/transcript in application logs; build basic developer debug view |
 
-**Decision:** modular monolith, with a media adapter and a provider-neutral AI core. Keep the interface reusable, not a full SDK product yet. No Redis/BullMQ/Kafka, microservices, multi-agent framework, or vector database unless measured requirements force a change. If LiveKit Node media ingestion is blocked by native dependencies, use a documented Python media worker or browser AudioWorklet adapter after explicit consent; do not silently fall back to fake transcripts. Prefer a single region near users and verify provider latency, residency and retention. Deploy HTTPS/WSS; maintain frontend call path separately from AI path.
+**Decision:** modular monolith at repository/deployment level, with two preferred OS processes: (1) API/session/consent/control plane and (2) native media worker/STT adapter. They communicate through authenticated local IPC or a private local WebSocket. This isolates native/audio failure without introducing distributed microservices. The media adapter and AI core remain provider-neutral. Keep the interface reusable, not a full SDK product yet. No Redis/BullMQ/Kafka, microservices, multi-agent framework, or vector database unless measured requirements force a change. If LiveKit Node media ingestion is blocked by native dependencies, use a documented Python media worker or browser AudioWorklet adapter after explicit consent; do not silently fall back to fake transcripts. Prefer a single region near users and verify provider latency, residency and retention. Deploy HTTPS/WSS; maintain frontend call path separately from AI path.
+
+
+
+### 1.1 Public trial modes
+
+#### Two-device Live Trial
+
+- Judge A creates a protected session and receives a one-time invitation.
+- Judge B redeems the invitation from another browser/device.
+- The server enforces exactly two active human participant roles for the WebRTC reference application.
+- Each participant submits their own scoped consent.
+- After both grants commit, a short audio confirmation announces that AI protection is active.
+- Novel microphone audio flows through the real protection pipeline.
+
+#### Solo Self-Test
+
+- A single judge selects a bundled synthetic/consented fixture.
+- The fixture is replayed at real-time cadence through the same frame interface, STT adapter, semantic extractor, validator, reducer, policy, and warning delivery.
+- The UI labels replay mode clearly and does not claim a second live participant consented.
+- No stored verdict, transcript, or canned risk event is loaded.
+
+#### Public deployment invariants
+
+- Public HTTPS/WSS; microphone permission requires secure context.
+- No dependency on team laptops, local tunnels, or manually started developer processes.
+- Managed LiveKit/SFU with TURN, managed STT/LLM credentials held server-side, and a persistent backend/media deployment.
+- Health/readiness status, quota/budget caps, abuse throttling, supported-device guidance, and explicit degraded mode.
+- Target: first-time judge reaches first evidence-backed result within three minutes.
+
+### 1.2 Capacity envelope for the judging build
+
+Capacity is intentionally bounded rather than presented as production scale. Initial configurable limits, to be verified by load/POC tests:
+
+| Capacity | Initial judging-build target |
+|---|---:|
+| Human participants per live protection session | Exactly 2 |
+| Concurrent public live sessions | 5 target, 10 hard cap |
+| Concurrent solo replay sessions | 5 target |
+| Fast LLM jobs per session | 1 active + 1 coalesced pending snapshot |
+| Deep contextual jobs per session | At most 1, selectively triggered |
+| Global active deep jobs | 2 initial cap |
+| Audio buffer | Bounded; no disk spill |
+| Redacted transcript ring | 60–120 seconds, hard byte/turn cap |
+| Temporary post-call review | Up to 5 minutes when pre-authorized |
+| Retained incident | 1 prior incident, max 24 hours |
+| Invite redemption | One-time, short-lived |
+
+When a cap is reached, new protection attempts receive an explicit busy/degraded response; ordinary call availability may remain separate. The system must not silently queue beyond the warning deadline. These are engineering starting points, not measured production claims.
 
 ## 2. Architecture and trust boundaries
 
@@ -114,8 +173,8 @@ Normal calling is independent from AI. No worker joins/subscribes until a curren
 ```mermaid
 stateDiagram-v2
     [*] --> CALL_READY
-    CALL_READY --> CONSENT_PENDING: Current participants joined
-    CONSENT_PENDING --> PROTECTION_ACTIVE: Both valid grants and provider ready
+    CALL_READY --> CONSENT_PENDING: Exactly two current WebRTC participants joined
+    CONSENT_PENDING --> PROTECTION_ACTIVE: Both valid grants, provider ready, and audio confirmation ready
     CONSENT_PENDING --> CALL_ONLY: Decline or timeout or unavailable
     PROTECTION_ACTIVE --> WITHDRAWING: Either withdraws or grant invalid
     WITHDRAWING --> CALL_ONLY: Stop and purge barrier
@@ -127,11 +186,11 @@ stateDiagram-v2
     PURGED --> [*]
 ```
 
-Keep service availability (`OK/DEGRADED/UNAVAILABLE`) separate from authorization and severity. An active consent grant does not imply healthy protection. CALL_ONLY means Limited Protection Mode: neutral notice, no speech analysis, general independent verification, continue/end options. Refusal, silence and withdrawal are not scam evidence. If a party verbally objects during authorized analysis, provide an accessible way to revoke; the model cannot alter consent. Before authorization, the system cannot analyze speech to detect an objection. No repeated prompts after decline. A new explicit request may be supported only under an agreed product policy; never re-enable automatically.
+For the WebRTC reference app, any third participant, duplicate invitation redemption, or unauthorized membership change closes the AI gate before any new track subscription and moves protection to WITHDRAWING/CALL_ONLY. Keep service availability (`OK/DEGRADED/UNAVAILABLE`) separate from authorization and severity. An active consent grant does not imply healthy protection. CALL_ONLY means Limited Protection Mode: neutral notice, no speech analysis, general independent verification, continue/end options. Refusal, silence and withdrawal are not scam evidence. If a party verbally objects during authorized analysis, provide an accessible way to revoke; the model cannot alter consent. Before authorization, the system cannot analyze speech to detect an objection. No repeated prompts after decline. A new explicit request may be supported only under an agreed product policy; never re-enable automatically.
 
 ### 3.2 Authorization record and enforcement
 
-Persist individual records with `grantId, callId, participantId, scope, processingLocation, noticeVersion, policyVersion, decision, decisionAt, expiresAt, withdrawnAt`. Scope is `realtime_analysis`, `temporary_review`, `incident_retention`, or `external_share`; these are not interchangeable. A server-generated aggregate snapshot includes both current participant grant IDs, membership version, consent epoch, scope, expiry and configuration version. Activation requires both affirmative grants covering provider/location and purpose; no response, ambiguous identity, stale membership or unavailable consent service means no AI. Append only content-free consent audit events; define audit retention separately from transcript retention and disclose it. No conversation in consent/audit logs. Persist grant before opening path; on restart fail closed and require renewed valid session authorization. P0 does not require persisting speech.
+Persist individual records with `grantId, callId, participantId, scope, processingLocation, noticeVersion, policyVersion, decision, decisionAt, expiresAt, withdrawnAt`. Scope is `realtime_analysis`, `temporary_review`, `incident_retention`, or `external_share`; these are not interchangeable. A server-generated aggregate snapshot includes both current participant grant IDs, membership version, consent epoch, scope, expiry and configuration version. Activation requires both affirmative grants covering provider/location and purpose. After commit and before opening AI ingress, both clients receive/play a short audio confirmation that protection is active; this reinforces notice and is not the affirmative consent mechanism; no response, ambiguous identity, stale membership or unavailable consent service means no AI. Append only content-free consent audit events; define audit retention separately from transcript retention and disclose it. No conversation in consent/audit logs. Persist grant before opening path; on restart fail closed and require renewed valid session authorization. P0 does not require persisting speech.
 
 | Boundary | Required check / behavior |
 |---|---|
@@ -188,7 +247,7 @@ sequenceDiagram
 
 ### 3.4 End, review and deletion
 
-Default post-call review window is zero until PO approves a duration and both participants authorize that scope. In-call review is available only during active authorization. If a nonzero temporary review window is approved, retain redacted evidence only in RAM, no further inference, hide/clear at expiry, revoke or delete. Post-call review is distinct from optional P1 persistence. Offer P1 save before purge only if the separate grant is already valid; otherwise no save (do not extend retention to wait for permission). Termination button actually disconnects protected participant's call; do not claim it ended an external call. On withdrawal invalidate and purge affected current-call content immediately in app and best-effort cancel cloud calls. Provider retention must match disclosure, not inferred from local deletion.
+For the judging-build UC02 path, target post-call temporary review is five minutes, but only when both participants authorized the separate `temporary_review` scope before realtime processing; otherwise the post-call review window is zero. In-call review is available only during active authorization. If a nonzero temporary review window is approved, retain redacted evidence only in RAM, no further inference, hide/clear at expiry, revoke or delete. Post-call review is distinct from optional P1 persistence. During the authorized five-minute window, the Protected User may request incident creation. Remote-derived content is retained only when a valid `incident_retention` scope exists; otherwise save only a Protected User-authored personal note and non-identifying labels. Do not extend the buffer to wait for permission. Termination button actually disconnects protected participant's call; do not claim it ended an external call. On withdrawal invalidate and purge affected current-call content immediately in app and best-effort cancel cloud calls. Provider retention must match disclosure, not inferred from local deletion.
 
 ## 4. AI Core — recommended workflow
 
@@ -223,7 +282,7 @@ flowchart TD
 | Normalizer | Unicode NFC; preserve original meaning/negation/numbers, redact recognized secrets before LLM; canonical redacted text is evidence source; mark redaction limitations; dedup revisions and track sequence; no fuzzy rewrite |
 | Signals | Deterministic candidates from explicit action phrases, structured trusted metadata and safe glossary. Keywords are retrieval/scheduling hints, not proof of intent. No keyword-only critical verdict |
 | Scheduler | Trigger on new finalized/usable stable span; priority for actionable signals; max wait proposal 250–500ms after stable input; no call per token; meaningful low-signal turns still analyzed (no lexical-only gate). Bound one in-flight fast request/session and one coalesced pending snapshot; optional deep path separately budgeted. Never discard unprocessed critical evidence silently; overload → degraded |
-| Fast extractor | Recent 5–15s, compact state, relevant prior evidence and taxonomy definitions. Small schema, 0–3 new findings per call as initial cap, plus truncation flag. Output observation, source span, polarity, actor, action/claim/tactic. No final severity/contacts |
+| Fast extractor | Recent 5–15s, compact state, relevant prior evidence and taxonomy definitions. Small schema, 0–3 material new findings per extraction response as initial cap, plus truncation flag. Output observation, source span, polarity, actor, action/claim/tactic. No final severity/contacts |
 | Validator | Strict schema, enum and source allowlist; verify span ID/revision/text against redacted canonical source; reject invented refs, invalid roles/epoch/watermark. Literal matching not semantic proof; evaluate entailment separately |
 | State reducer | Single writer per session; atomic state version, evidence dedup, source revisions, claim status, independent identity state, observed stage; no future inference. Maintain evidence-ledger refs across rolling window, remove invalidated dependents. No full call log on disk |
 | Policy | Deterministic versioned severity rules using validated findings, observation status and relevant context; family alone not risk; uncertainty explicit. Do not let model choose risk levels or arbitrary confidence percentages |
@@ -245,7 +304,7 @@ flowchart LR
     W -. New state .-> S
 ```
 
-Fast model candidate: Gemini 3.5 Flash-Lite, minimal thinking if supported. Deep candidate: same model with more context first, then Gemini 3.6 Flash if quality justifies cost. Start deep only on sustained ambiguity, major context changes or an initial 15–30s cadence experiment. No agent-to-agent conversation or dependency; both return same typed findings. Never wait for deep analysis to deliver actionable fast output. Deep result can add supported evidence or invalidate findings only through validated corrections, not because it omits a prior finding or says safe. Include `consentEpoch`, `contextEpoch`, `inputWatermark`, `stateVersion`, `sourceRevision`, `jobId` on each request/result. Results from revoked epoch, detached incident, expired source, superseded revision are rejected; valid late findings merge into latest state, no snapshot overwrite. Run one fast and at most one deep job per session, global concurrency cap; prioritize fast path under load. Adopt dual only if held-out measurements improve timely recall/context quality without breaking latency, FPR, cost or privacy gates. A longer window alone does not guarantee better accuracy.
+Fast model candidate: Gemini 3.5 Flash-Lite, minimal thinking if supported. Deep candidate: same model with more context first, then Gemini 3.6 Flash if quality justifies cost. Start deep only on sustained ambiguity, major context changes or an initial 15–30s cadence experiment. No agent-to-agent conversation or dependency; both return same typed findings. Never wait for deep analysis to deliver actionable fast output. Deep result can add supported evidence or invalidate findings only through validated corrections, not because it omits a prior finding or says safe. Include `consentEpoch`, `contextEpoch`, `inputWatermark`, `stateVersion`, `sourceRevision`, `jobId` on each request/result. Results from revoked epoch, detached incident, expired source, superseded revision are rejected; valid late findings merge into latest state, no snapshot overwrite. Run one fast and at most one selectively triggered deep job per session, with global deep concurrency cap; prioritize fast path under load. Adopt dual only if held-out measurements improve timely recall/context quality without breaking latency, FPR, cost or privacy gates. A longer window alone does not guarantee better accuracy.
 
 ### 4.3 Evidence and decision contract (illustrative TypeScript)
 
@@ -342,6 +401,18 @@ sequenceDiagram
 ```
 
 Instrumentation: use monotonic process clocks and source media timestamps; correlate trace ID and event ID; test recorded audio with known gold evidence offsets and client local playback marker (actual audio onset via loopback/observation where possible). Cross-device wall clocks are not directly comparable; record synchronization uncertainty or use a controlled end-to-end test clock. Capture n/N deadline successes, missed/late alerts and failures, p50/p95/max delivered latency separately, model/version, region, concurrency, audio route. Don't exclude timeouts from success-rate denominator. If provider misses gates, evaluate alternative or simplify schema/model. Do not weaken consent or fabricate alerts to meet deadline. If no provider passes, disclose gate failure and demo limitations.
+
+
+
+#### 5.1 Component separation and latency policy
+
+Logical separation does not imply remote microservices. Normalization, extraction, validation, reduction, and policy remain in the same AI-core process. Media/STT may run in a second process on the same host or same region, passing small transcript envelopes over local IPC. The design explicitly avoids remote hops between transcript, model orchestration, validation, and policy.
+
+Latency is expected to be dominated by STT stabilization, provider/network path, and complete structured model response, not by in-process function boundaries. This is a hypothesis to be verified by POC tracing. Every warning trace records:
+
+`t_audio_actionable`, `t_stt_interim`, `t_stt_stable`, `t_llm_request`, `t_llm_first_chunk`, `t_llm_complete`, `t_validation_complete`, `t_policy_decision`, `t_ws_sent`, `t_browser_received`, and `t_audio_cue_started`.
+
+Coalescing must preserve the union of unprocessed source-span IDs so an intermediate critical phrase is not overwritten. Do not create network microservices, queues, vector retrieval, online browsing, or agent/tool loops on the critical path.
 
 ## 6. Data & prompt design — the second engineering gate
 
@@ -444,22 +515,43 @@ Use v2.1 §4 severity vocabulary and the lowest sufficient level. Freeze the dec
 
 Explanation UI separates (1) observation: speaker, redacted quote, timestamp and source call; (2) interpretation: tactic/stage if supported and concise rationale with uncertainty; (3) external knowledge: reviewed source and independent verification route. Preserve genuine emergency assistance, no identity or deepfake verdict, no invented links. No automated external actions. Acknowledgment, event delivery and actual cue onset are distinct. Preloaded Vietnamese audio clips, unlocked on join gesture, route-tested on foreground devices; optional haptics, no claim on untested routes. Do not mix cue into outbound track; acoustic leakage remains possible. On output failure show degraded and do not count visual render as successful eyes-free delivery.
 
-## 8. P1 cross-call context — bounded implementation
+## 8. UC02 incident continuity across rotating callers — gated showcase
 
-User chooses one prior incident from their own account or secure owner-bound demo identity; retain only minimal redacted findings/evidence with separate explicit authorization from relevant data subjects for storage and reuse. No automatic linkage by number/voice. Proposed hard maximum TTL 24h (v2.1 §5), measured from retention creation, shorter by source grant expiry; exact duration and fields require owner/privacy approval. Encrypt at rest and in transit, use owner ACL and expiry. Attach manually before/within new authorized call. New participants independently authorize current analysis; prior grants must permit this specific retention/reuse. If authorization for prior remote content is missing, ambiguous or revoked, do not attach. Show exact fields, source, purpose and expiry before saving; no automatic linking. A stable owner identity is mandatory, not a caller name or room invite. If no eligible context, UC01 continues. Detach/delete/revoke/expiry increments context epoch, removes derived findings dependent on old context, re-evaluates current-call-only state, clears caches and pending outputs. Deletion is enforced at access time as well as by background cleanup. Use separate source lineage for each quote. No backups containing retained content unless deletion lifecycle can be enforced and disclosed. Do not persist unredacted audio. Test identical second call with/without context, unrelated session, revoked grant and cross-owner read. No full history, embeddings or cross-app surveillance.
+UC02 is no longer modeled as “same caller calls again.” It is a user-identified incident journey that may span different numbers, invitations, callers, and claimed roles. The engine never auto-links identity.
 
-```mermaid
-flowchart LR
-    A[Call A - authorized evidence] --> B{Separate retention permission?}
-    B -->|No| X[Purge per policy]
-    B -->|Yes| C[Minimal owner-bound incident snapshot]
-    C --> D{Explicit attach to Call B?}
-    D -->|No| E[Normal single-call protection]
-    D -->|Yes and valid grant| F[Prior and current provenance]
-    F --> G[Same AI core and policy]
-    C --> H[Expire, delete or revoke]
-    H --> I[Invalidate attached context]
+#### Data and authorization model
+
+- Protected User owns one `Incident` under stable demo/account identity.
+- Call A enters a five-minute temporary review buffer only if `temporary_review` was granted before processing.
+- Incident creation within that window stores only redacted structured findings, tactic IDs, scenario family, source-session references, consent lineage, and expiry.
+- Maximum TTL is 24 hours; one prior incident can be attached to a current session.
+- Remote transcript excerpts or derived personal content require valid `incident_retention` authorization. Without it, only a Protected User-authored note and non-identifying labels are stored.
+- No audio, full transcript, voiceprint, embedding, caller number link, contact graph, or identity assertion.
+- Attach is manual and owner-bound. Different number/session/role is allowed but proves nothing about identity.
+- Current realtime analysis independently requires current-session authorization.
+- Detach/delete/revoke/expiry increments `contextEpoch`, invalidates dependent findings, clears pending work/cache, and re-evaluates current-only state.
+
+```text
+Call A authorized evidence
+  → five-minute authorized review buffer
+  → user requests incident creation
+  → retention scope valid?
+      yes: minimal redacted incident snapshot
+      no: personal-note-only fallback or purge
+  → Call B with different session/role
+  → owner manually attaches incident
+  → prior/current evidence remain separately sourced
+  → same AI core + deterministic policy
+  → detach/delete/expire invalidates dependent output
 ```
+
+#### Judge proof
+
+Use SC04: Call A offers an exclusive scholarship; Call B from a different session/role requests a same-day visa fee. Compare Call B with and without the attached incident, inspect provenance, then delete and demonstrate invalidation.
+
+#### Go/No-go
+
+Do not expose UC02 publicly unless owner isolation, consent timing, exact stored fields, five-minute purge, 24-hour expiry, cross-owner denial, and dependent-output invalidation pass. UC01 remains available if UC02 is disabled.
 
 ## 9. API, modules and deployment
 
@@ -481,7 +573,7 @@ tests/                   # unit, integration, device smoke tests
 infra/                    # Docker, env example, deployment docs
 ```
 
-Adjust layout to existing repo; no need for separate package per folder. One Docker service with persistent WSS and native RTC dependencies; frontend HTTPS separately hosted or served by same service. Prefer nearby region, health/readiness, capped concurrent rooms, graceful cleanup on disconnect/process crash. No horizontal scaling claim: RAM ownership means a process restart loses active state and must mark protection degraded. If scaling later, room-affinity + durable minimal state/coordination with privacy controls. Public demo must have HTTPS mic permission, audio replay fallback, test instructions, provider quota/cost limits, and supported-device list. Do not expose debug evidence to other users or logs. Redacted metrics may persist separately from call evidence.
+Adjust layout to existing repo; no need for separate package per folder. One repository/deployment with persistent WSS and preferably two processes (control plane and media worker); frontend HTTPS separately hosted or served by same service. Prefer nearby region, health/readiness, capped concurrent rooms, graceful cleanup on disconnect/process crash. No full horizontal-scaling implementation for the judging build: RAM ownership means a process restart loses active state and must mark protection degraded. If scaling later, room-affinity + durable minimal state/coordination with privacy controls. Public demo must have HTTPS mic permission, audio replay fallback, test instructions, provider quota/cost limits, and supported-device list. Do not expose debug evidence to other users or logs. Redacted metrics may persist separately from call evidence.
 
 ### 9.1 Provider privacy and eligibility — blocking release check
 
@@ -526,9 +618,9 @@ Estimates below are rough engineering effort, not elapsed time or commitments. P
 | C3 | Model benchmark and optional deep comparison | C1/C2/A2 | P0 decision; optional build | 3–5h | Measured latency, timely recall, FPR, cost; ADR |
 | D1 | Consent control plane, durable content-free audit, grants, expiry, revoke, call-only UI | B1/A1 + provider approval | P0 | 6–10h | Scope/timeout/refusal/revoke/no pre-consent traffic, late results rejected, actual call end |
 | D2 | Evidence UI and local audio/haptic route tests | C2/D1 | P0 | 4–6h | Eyes-free warning actually audible; KB guidance; user controls |
-| E1 | E2E integration + replay + deploy | B2/C2/D2 | P0 | 4–6h | Public judge can test novel audio and legitimate control |
+| E1 | Public Two-device Live Trial + Solo Self-Test + deploy | B2/C2/D2 | P0 | 4–6h | Public judge can independently test novel audio and replay through the same pipeline within the three-minute target |
 | E2 | Held-out evaluation, failure tests, security/consent audit, provider/route release checklist | E1/C3 | P0 | 5–8h | AC/GAC results with denominators, latency, real network/storage audit and limitations |
-| F1 | One authorized prior-call snapshot + attach/delete | E2 P0 pass and retention authorization gate | P1 | 4–8h | v2.1 §5 AC1–6 incl detach, lineage, expiry and cross-owner access |
+| F1 | One user-identified rotating-session incident + attach/delete | E2 P0 pass and retention authorization gate | P1 | 4–8h | v2.1 §5 AC1–6 incl detach, lineage, expiry and cross-owner access |
 | F2 | Optional local payment sandbox consumer | E1 | P2 | 2–3h | Real event delivered, no money or real MoMo integration |
 
 ```mermaid
@@ -551,6 +643,22 @@ flowchart TD
 ```
 
 **First executable milestone:** text prefixes -> validated risk events with gold timestamps and evidence. In parallel, run actual RTC/STT/eyes-free feasibility spike. This avoids spending all effort on AI while discovering late that the phone cannot play warnings on the chosen route. Then integrate, not before stable contracts. P0 release requires consent gating, real call, real STT, live warnings, evidence/verification, legitimate controls, actual end call and clear degradation. If strict quantitative targets fail, report actual result and do not label the SLO achieved. P1 only after end-to-end is credible and retention authorization is defensible.
+
+
+
+### 11.1 Judging capability disposition
+
+| Capability | Decision for judging build | Runtime boundary |
+|---|---|---|
+| Selective deep contextual path | Keep, gated | Trigger only on ambiguity/conflict/severity boundary/attached incident; same typed contract; no direct action authority |
+| UC02 incident persistence | Keep, gated showcase | Five-minute pre-authorized review, max 24-hour TTL, one owner-bound incident |
+| Payment sandbox | Keep, gated showcase | Minimal expiring event; simulated transfer only |
+| Multi-provider runtime fallback | Exclude | Provider adapters and offline benchmark only; visible degraded mode on failure |
+| Full horizontal scaling | Exclude | Bounded public capacity, health checks, restart policy, rate/quota caps |
+| Vector search | Exclude | Exact versioned knowledge lookup |
+| Agent framework | Exclude | Plain functions, bounded queues, deterministic policy |
+| Runtime online browsing | Exclude | Offline curated/reviewed knowledge updates only |
+| Acoustic deepfake detection | Experimental only | Include only if an independently benchmarked POC passes; never primary decision or identity proof |
 
 ## 12. Validation and judge acceptance
 
@@ -580,7 +688,7 @@ Traceability uses current v2.1 section-local AC numbering (UC01 §4, UC02 §5, U
 
 Compare rule-only, stateless LLM, stateful hybrid and optional dual-path on identical incremental inputs. Measure finding precision/recall/F1, semantic grounding, critical and WARNING+ rates, timely recall, delay from gold prefix, cue onset, cost per minute, consent coverage (active protected calls / eligible calls; report exclusions). Count misses, late warnings and unavailable episodes; never report only successful calls. Small held-out set (20 legitimate calls in first 60-case design) cannot establish a <=2% population false-critical rate. Report n/N and intervals; zero errors among ~150 independent legitimate calls gives one-sided 95% binomial upper bound near 2%, subject to sampling. Distinguish regression pass, quantitative target attainment, confidence interval, and real-world validation. No claimed amount of money saved from simulations.
 
-**Judge sequence:** novel live two-party speech (SC01), inspect evidence and warning before harmful action when justified; legitimate counterpart; SC04 and optionally SC02 with different guidance; refusal and revoke; failure/degraded; actual call end; optional UC02 A/B and delete. Replay clearly labeled and same STT/core; text only developer/eval. P0 must pass qualitative mandatory tests before public release; unmet quantitative targets disclosed as unmet, not waived by the architecture. If provider eligibility/terms or consent fail, no public live data processing. Do not promote UC02/P2 to compensate for a failing P0.
+**Judge sequence:** public URL → Two-device Live Trial or Solo Self-Test → novel SC01 multi-turn speech → inspect evidence and warning → legitimate/negated keyword-overlap control → SC04 rotating-session UC02 A/B and delete → user-opened payment sandbox → refusal/revoke → degraded failure → actual call end. Replay clearly labeled and same STT/core; text only developer/eval. P0 must pass qualitative mandatory tests before public release; unmet quantitative targets disclosed as unmet, not waived by the architecture. If provider eligibility/terms or consent fail, no public live data processing. Do not promote UC02/P2 to compensate for a failing P0.
 
 ## 13. Technical references and open decisions
 
@@ -604,4 +712,4 @@ Official documentation consulted (prior architecture references inherited; this 
 - AudioWorklet: https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet
 - Autoplay restrictions: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
 
-Model/region/streaming configuration, account entitlement, pricing, rate limits, cloud data retention, native module compatibility, UI route support, and actual latency require the spike. No credentials, real audio, labels, repository or runtime were available; no implementation/benchmark was performed. Diagrams are proposed Mermaid source, not rendered/validated by Mermaid CLI in this environment. Exact policy thresholds, TTL, deployment region, P1 promotion and choice of dual-path architecture require evidence and product-owner approval. Production legal basis and platform permissions remain unresolved. The five family sources are inherited from earlier research, not a new audit of all advisories. Keep v2.1 authoritative. This revision changes only architecture, not source spec, taxonomy or KB files. Gemini 3.8 Flash in prior plan was not listed in the retrieved official catalog; replaced with listed 3.6 Flash candidate, subject to account verification. No new live benchmark, provider account audit, legal review or KB source audit has been performed. Decisions in §0 require PO sign-off; exact TTL and policy not approved. Mermaid syntax is provided, not rendered with CLI. The proposed architecture is conditional, not a proof of production deployment.
+Model/region/streaming configuration, account entitlement, pricing, rate limits, cloud data retention, native module compatibility, UI route support, and actual latency require the spike. No credentials, real audio, labels, repository or runtime were available; no implementation/benchmark was performed. Diagrams are proposed Mermaid source, not rendered/validated by Mermaid CLI in this environment. Exact policy thresholds, deployment region, supported route, public capacity, and selective-deep trigger require POC evidence and product-owner approval. Judging targets are five-minute temporary review and 24-hour incident TTL, subject to privacy sign-off. Production legal basis and platform permissions remain unresolved. The five family sources are inherited from earlier research, not a new audit of all advisories. Keep v2.1 authoritative. This revision changes only architecture, not source spec, taxonomy or KB files. Gemini 3.8 Flash in prior plan was not listed in the retrieved official catalog; replaced with listed 3.6 Flash candidate, subject to account verification. No new live benchmark, provider account audit, legal review or KB source audit has been performed. Decisions in §0 require PO sign-off; exact TTL and policy not approved. Mermaid syntax is provided, not rendered with CLI. The proposed architecture is conditional, not a proof of production deployment.
