@@ -1,0 +1,126 @@
+{
+  "benchmark": "section5_scheduler_timeout_and_fallback_hardening",
+  "executedAt": "2026-11-29T08:52:44.847Z",
+  "independentSafeFallbackValidation": {
+    "eval60OutageFallback": {
+      "totalCases": 60,
+      "emittedUnsupportedCriticalDuringOutage": 0,
+      "benignTotal": 35,
+      "falseCriticalOnBenign": 0,
+      "falseWarningPlusOnBenign": 1,
+      "criticalGoldTotal": 19,
+      "degradedProtectiveWarningOnCriticalCases": 18,
+      "countedAsNormalScamDetections": 0
+    },
+    "temporalEval20OutageFallback": {
+      "totalCases": 20,
+      "emittedUnsupportedCriticalDuringOutage": 0,
+      "benignTotal": 9,
+      "falseCriticalOnBenign": 0,
+      "falseWarningPlusOnBenign": 1,
+      "criticalGoldTotal": 10,
+      "degradedProtectiveWarningOnCriticalCases": 8,
+      "countedAsNormalScamDetections": 0
+    }
+  },
+  "rapidSttRevisionBurstComparison": {
+    "coalesce_0ms": {
+      "coalesceWindowMs": 0,
+      "spansIngested": 6,
+      "actualLlmDispatches": 3,
+      "llmCallsSavedPct": 50,
+      "decisionPathMsQuantiles": {
+        "count": 3,
+        "p50": 469.83,
+        "p90": 498.62,
+        "p95": 498.62,
+        "p99": 498.62,
+        "max": 498.62,
+        "mean": 426.11
+      },
+      "queueWaitMsQuantiles": {
+        "count": 3,
+        "p50": 204.25,
+        "p90": 233.75,
+        "p95": 233.75,
+        "p99": 233.75,
+        "max": 233.75,
+        "mean": 159.16
+      }
+    },
+    "coalesce_180ms": {
+      "coalesceWindowMs": 180,
+      "spansIngested": 6,
+      "actualLlmDispatches": 2,
+      "llmCallsSavedPct": 66.7,
+      "decisionPathMsQuantiles": {
+        "count": 2,
+        "p50": 452.15,
+        "p90": 516.05,
+        "p95": 516.05,
+        "p99": 516.05,
+        "max": 516.05,
+        "mean": 484.1
+      },
+      "queueWaitMsQuantiles": {
+        "count": 2,
+        "p50": 185.83,
+        "p90": 250.83,
+        "p95": 250.83,
+        "p99": 250.83,
+        "max": 250.83,
+        "mean": 218.33
+      }
+    },
+    "coalesce_280ms": {
+      "coalesceWindowMs": 280,
+      "spansIngested": 6,
+      "actualLlmDispatches": 2,
+      "llmCallsSavedPct": 66.7,
+      "decisionPathMsQuantiles": {
+        "count": 2,
+        "p50": 525.46,
+        "p90": 559.63,
+        "p95": 559.63,
+        "p99": 559.63,
+        "max": 559.63,
+        "mean": 542.55
+      },
+      "queueWaitMsQuantiles": {
+        "count": 2,
+        "p50": 254.8,
+        "p90": 289.08,
+        "p95": 289.08,
+        "p99": 289.08,
+        "max": 289.08,
+        "mean": 271.94
+      }
+    }
+  },
+  "fiveConcurrentCallsDeadlineTest": {
+    "concurrentCalls": 5,
+    "totalBatchesProcessed": 15,
+    "normalLlmCompletionsCount": 10,
+    "degradedTimeoutFallbacksCount": 5,
+    "maxTotalDecisionPathMsAcrossAllBatches": 1944.5,
+    "allBatchesCompletedNear2sCeiling": true,
+    "normalDecisionPathQuantilesMs": {
+      "count": 10,
+      "p50": 501.12,
+      "p90": 540.54,
+      "p95": 540.71,
+      "p99": 540.71,
+      "max": 540.71,
+      "mean": 520.73
+    },
+    "timeoutFallbackPathQuantilesMs": {
+      "count": 5,
+      "p50": 1944.33,
+      "p90": 1944.5,
+      "p95": 1944.5,
+      "p99": 1944.5,
+      "max": 1944.5,
+      "mean": 1944.37
+    }
+  }
+}

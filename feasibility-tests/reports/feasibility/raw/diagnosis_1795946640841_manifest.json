@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-11-29T10:04:00.843Z",
+  "node": "v24.18.0",
+  "sourceSha256": {
+    "benchmarks/common/validator.ts": "dedfa6827c9d6e777098938d9646a85d38b94fc2c4f844556e98f6a9edfe473d",
+    "benchmarks/common/policy_engine.ts": "f811de266f33223ddcdd4eaf7c979bc8678deae0b79a75d0f1ac5c84866ef3d6",
+    "benchmarks/architecture/run_architecture_comparison.ts": "55e81e1d16effa79f5a80a355b0db753e9be75d2fe0f3133b1c9575b74811715",
+    "benchmarks/ai_core/deadline_scheduler.ts": "e609ebc711bf7ee1579cb7a9b6f32870fd83b9cf00e30d0fbf0cca0c873fd8cb",
+    "benchmarks/ai_core/gemini_adapter.ts": "b474c5c3f99b4223843cfacd7e552cf75eb8973f3cd87702b43822eb192c119f",
+    "prompts/feasibility/extractor_v2_1_compact.ts": "89bf8da71fbf1b6c7574a72702d93dc026a5caa9f5b9107fb4cff983be37f0e7",
+    "benchmarks/diagnostics/run_detection_diagnosis.ts": "0d4609a320297947607e624eb9c8f441234d70b9a76b11a39c926923d85a2c24"
+  }
+}

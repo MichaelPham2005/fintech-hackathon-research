@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import dotenv from 'dotenv';
+import { performance } from 'node:perf_hooks';
+import { GeminiCompactExtractorAdapter } from '../ai_core/gemini_adapter.js';
+import { validateExtractionOutput } from '../common/validator.js';
+import { loadAndCompileKnowledgeBase } from '../common/kb_compiler.js';
+import { AuthoritativeSessionStateManager } from '../architecture/run_architecture_comparison.js';
+dotenv.config();
+const sources=['benchmarks/diagnostics/run_live_diagnosis.ts','benchmarks/ai_core/gemini_adapter.ts','benchmarks/ai_core/interfaces.ts','benchmarks/common/validator.ts','benchmarks/common/policy_engine.ts','benchmarks/architecture/run_architecture_comparison.ts','prompts/feasibility/extractor_v2_1_compact.ts'];
+const hashes=()=>Object.fromEntries([...sources,...fs.readdirSync('src/ai-core').filter(f=>f.endsWith('.ts')).map(f=>'src/ai-core/'+f)].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
+const manifest=hashes(),id=Date.now(),out=`reports/feasibility/raw/live_diagnosis_${id}`;
+const clips=JSON.parse(fs.readFileSync('datasets/audio/audio_manifest.json','utf8')).clips.filter((x:any)=>['AUD_01_NORTHERN_AUTHORITY','AUD_04_FAST_SPEECH_OTP','AUD_05_SLOW_SPEECH_LEGIT'].includes(x.audioId));
+if(clips.some((c:any)=>!c.synthetic))throw new Error('Synthetic fixtures required');
+fs.writeFileSync(`${out}_manifest.json`,JSON.stringify({sourceSha256:manifest,node:process.version,model:'gemini-3.1-flash-lite',thinking:'minimal',maxOutputTokens:1536,plan:'6 requests maximum; stop on first 429; relaxed timeout diagnoses semantics only',fixtures:clips},null,2));
+const adapter=new GeminiCompactExtractorAdapter({apiKey:process.env.GEMINI_API_KEY??''});
+const records:any[]=[];
+outer:for(const clip of clips)for(const timeoutMs of [10000,1940]){
+ const sp={spanId:'diagnostic_s1',speaker:'REMOTE_PARTICIPANT' as const,startMs:0,endMs:clip.durationMs,revision:1,textRedacted:clip.referenceText};
+ const kb=loadAndCompileKnowledgeBase('feasibility_seed'),mgr=new AuthoritativeSessionStateManager(clip.audioId,kb),start=performance.now();
+ const res=await adapter.extract({callId:clip.audioId,consentEpoch:1,recentSpans:[sp],priorActiveFindings:[],timeoutMs,syntheticDiagnostics:true});
+ const val=res.canonicalExtractionJson?validateExtractionOutput({rawJsonText:res.canonicalExtractionJson,authorizedSpans:[sp],callId:clip.audioId,observedAtMs:sp.endMs,stateVersion:1,consentEpoch:1,sourcePath:'FAST_LLM'}):null;
+ const before=structuredClone(mgr.findings);
+ const commit=val?mgr.commit({jobId:'diagnostic',sourcePath:'FAST_LLM',jobConsentEpoch:1,inputWatermarkMs:sp.endMs,baseStateVersion:0,validatedFindings:val.validatedFindings,updatedSpans:[sp],analysisDegraded:!val.schemaValid||val.rejectedFindingCount>0}):null;
+ records.push({caseId:clip.audioId,expected:clip.expectedRiskLevel,timeoutMs,referenceTranscript:sp,stateBefore:before,provider:res,validation:val,stateAfter:mgr.findings,decision:commit?.decision??null,totalDecisionMs:performance.now()-start,relaxedDiagnosticOnly:timeoutMs>2000});
+ fs.writeFileSync(`${out}.json`,JSON.stringify({manifest:`${out}_manifest.json`,records,sourceUnchanged:JSON.stringify(hashes())===JSON.stringify(manifest)},null,2));
+ console.log(JSON.stringify({case:clip.audioId,timeoutMs,api:res.ok,error:res.errorCode,tokens:res.outputTokens,risk:commit?.decision?.riskLevel}));
+ if(res.rateLimited)break outer;
+ await new Promise(resolve=>setTimeout(resolve,4500));
+}
+if(JSON.stringify(hashes())!==JSON.stringify(manifest))throw new Error('Source changed during diagnostic experiment');

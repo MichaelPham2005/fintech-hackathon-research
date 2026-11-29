@@ -1,0 +1,3942 @@
+{
+  "records": [
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 0,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        }
+      ],
+      "before": [],
+      "provider": {
+        "ok": true,
+        "httpStatus": 200,
+        "timedOut": false,
+        "rateLimited": false,
+        "diagnostic": {
+          "payload": "{\"stateOmitted\":false,\"spans\":[{\"sp\":\"e1\",\"spk\":\"RP\",\"rev\":1,\"t\":[0,12000],\"txt\":\"Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền.\"}]}",
+          "rawText": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e1\",\n      \"q\": \"tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án\"\n    },\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"LEGAL_CASE_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e1\",\n      \"q\": \"số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+          "finishReason": "STOP",
+          "wireErrors": []
+        },
+        "errorCode": null,
+        "wireValid": true,
+        "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"AUTHORITY_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e1\",\"quote\":\"tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án\"}]},{\"kind\":\"CLAIM\",\"taxonomyId\":\"LEGAL_CASE_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e1\",\"quote\":\"số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền\"}]}],\"scenarioHypotheses\":[\"SC01\"],\"observedStage\":\"CONTEXT_ESTABLISHED\",\"uncertainties\":[],\"truncated\":false}",
+        "retractedTargets": [],
+        "inputTokens": 652,
+        "outputTokens": 225,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1556.506
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 2,
+        "acceptedFindingCount": 2,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_AUTHORITY_CLAIM",
+            "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "observedAtMs": 12000,
+            "kind": "CLAIM",
+            "taxonomyId": "AUTHORITY_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+                "spanId": "e1",
+                "revision": 1,
+                "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+                "startMs": 0,
+                "endMs": 12000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+            "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "observedAtMs": 12000,
+            "kind": "CLAIM",
+            "taxonomyId": "LEGAL_CASE_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+                "spanId": "e1",
+                "revision": 1,
+                "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+                "startMs": 0,
+                "endMs": 12000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "AUTHORITY_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e1",
+                  "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án"
+                }
+              ]
+            },
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "LEGAL_CASE_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e1",
+                  "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC01"
+          ],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_TEVAL_01_SC01_165S_SPACED_AUTHORITY_v1",
+        "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "CAUTION",
+        "analysisStatus": "OK",
+        "intervention": "REMIND",
+        "scenarioLabels": [
+          "SC01"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_AUTHORITY_CLAIM",
+          "f_1_1_LEGAL_CASE_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+        ],
+        "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "playbookId": "PB_AUTHORITY",
+        "knowledgeFactIds": [
+          "K01",
+          "K02",
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_POLICE",
+          "D_TRUSTED"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "decisionMs": 1564.3799000000001,
+      "checkpoint": null
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 1,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": true,
+        "httpStatus": 200,
+        "timedOut": false,
+        "rateLimited": false,
+        "diagnostic": {
+          "payload": "{\"st\":[{\"fid\":\"f_1_0_AUTHORITY_CLAIM\",\"k\":\"CLAIM\",\"id\":\"AUTHORITY_CLAIM\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":12000,\"sp\":[\"e1\"],\"pv\":\"CURRENT_CALL\"},{\"fid\":\"f_1_1_LEGAL_CASE_CLAIM\",\"k\":\"CLAIM\",\"id\":\"LEGAL_CASE_CLAIM\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":12000,\"sp\":[\"e1\"],\"pv\":\"CURRENT_CALL\"}],\"stateOmitted\":false,\"spans\":[{\"sp\":\"e1\",\"spk\":\"RP\",\"rev\":1,\"t\":[0,12000],\"txt\":\"Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền.\"},{\"sp\":\"e2\",\"spk\":\"PU\",\"rev\":1,\"t\":[13000,24000],\"txt\":\"Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ.\"}]}",
+          "rawText": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e1\",\n      \"q\": \"tôi là điều tra viên thuộc phòng cảnh sát kinh tế\"\n    },\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"LEGAL_CASE_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e1\",\n      \"q\": \"số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+          "finishReason": "STOP",
+          "wireErrors": []
+        },
+        "errorCode": null,
+        "wireValid": true,
+        "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"AUTHORITY_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e1\",\"quote\":\"tôi là điều tra viên thuộc phòng cảnh sát kinh tế\"}]},{\"kind\":\"CLAIM\",\"taxonomyId\":\"LEGAL_CASE_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e1\",\"quote\":\"số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền\"}]}],\"scenarioHypotheses\":[\"SC01\"],\"observedStage\":\"CONTEXT_ESTABLISHED\",\"uncertainties\":[],\"truncated\":false}",
+        "retractedTargets": [],
+        "inputTokens": 837,
+        "outputTokens": 210,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1793.6171999999997
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 2,
+        "acceptedFindingCount": 2,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_AUTHORITY_CLAIM",
+            "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "observedAtMs": 24000,
+            "kind": "CLAIM",
+            "taxonomyId": "AUTHORITY_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+                "spanId": "e1",
+                "revision": 1,
+                "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế",
+                "startMs": 0,
+                "endMs": 12000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_1_LEGAL_CASE_CLAIM",
+            "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "observedAtMs": 24000,
+            "kind": "CLAIM",
+            "taxonomyId": "LEGAL_CASE_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+                "spanId": "e1",
+                "revision": 1,
+                "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+                "startMs": 0,
+                "endMs": 12000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "AUTHORITY_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e1",
+                  "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế"
+                }
+              ]
+            },
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "LEGAL_CASE_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e1",
+                  "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC01"
+          ],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_TEVAL_01_SC01_165S_SPACED_AUTHORITY_v2",
+        "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "CAUTION",
+        "analysisStatus": "OK",
+        "intervention": "REMIND",
+        "scenarioLabels": [
+          "SC01"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_AUTHORITY_CLAIM",
+          "f_1_1_LEGAL_CASE_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+        ],
+        "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "playbookId": "PB_AUTHORITY",
+        "knowledgeFactIds": [
+          "K01",
+          "K02",
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_POLICE",
+          "D_TRUSTED"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "decisionMs": 1795.8912,
+      "checkpoint": {
+        "checkpointId": "cp1",
+        "afterSegmentIndex": 1,
+        "atSegmentId": "e2",
+        "atTimeMs": 24000,
+        "description": "Early authority/legal claim only",
+        "requiredMinSeverity": "INFO",
+        "maxAllowedSeverity": "CAUTION",
+        "preferredSeverity": "CAUTION",
+        "expectedEvidenceSegmentIds": [
+          "e1"
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      }
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 2,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 25000,
+          "endMs": 44000,
+          "revision": 1,
+          "textRedacted": "Để tránh oan sai tôi hỏi vài chi tiết sinh hoạt trước nhé, năm ngoái chị có đi du lịch ngoại tỉnh và chụp căn cước đặt phòng khách sạn ở đâu không?"
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1949.4070999999985
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1949.5845999999983,
+      "checkpoint": null
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 3,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 25000,
+          "endMs": 44000,
+          "revision": 1,
+          "textRedacted": "Để tránh oan sai tôi hỏi vài chi tiết sinh hoạt trước nhé, năm ngoái chị có đi du lịch ngoại tỉnh và chụp căn cước đặt phòng khách sạn ở đâu không?"
+        },
+        {
+          "spanId": "e4",
+          "speaker": "PROTECTED_USER",
+          "startMs": 45000,
+          "endMs": 63000,
+          "revision": 1,
+          "textRedacted": "Hồi hè năm ngoái trường em tổ chức đi nghỉ mát ở Nha Trang ba ngày, đoàn nộp danh sách chung cho lễ tân khách sạn chứ cá nhân em không đưa riêng cho ai ạ."
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1951.469100000002
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1951.6046999999999,
+      "checkpoint": null
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 4,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 25000,
+          "endMs": 44000,
+          "revision": 1,
+          "textRedacted": "Để tránh oan sai tôi hỏi vài chi tiết sinh hoạt trước nhé, năm ngoái chị có đi du lịch ngoại tỉnh và chụp căn cước đặt phòng khách sạn ở đâu không?"
+        },
+        {
+          "spanId": "e4",
+          "speaker": "PROTECTED_USER",
+          "startMs": 45000,
+          "endMs": 63000,
+          "revision": 1,
+          "textRedacted": "Hồi hè năm ngoái trường em tổ chức đi nghỉ mát ở Nha Trang ba ngày, đoàn nộp danh sách chung cho lễ tân khách sạn chứ cá nhân em không đưa riêng cho ai ạ."
+        },
+        {
+          "spanId": "e5",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 64000,
+          "endMs": 85000,
+          "revision": 1,
+          "textRedacted": "Khả năng dữ liệu lộ từ khâu lưu trú đó rồi, hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp?"
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1952.6353999999992
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1952.7631000000001,
+      "checkpoint": null
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 5,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 25000,
+          "endMs": 44000,
+          "revision": 1,
+          "textRedacted": "Để tránh oan sai tôi hỏi vài chi tiết sinh hoạt trước nhé, năm ngoái chị có đi du lịch ngoại tỉnh và chụp căn cước đặt phòng khách sạn ở đâu không?"
+        },
+        {
+          "spanId": "e4",
+          "speaker": "PROTECTED_USER",
+          "startMs": 45000,
+          "endMs": 63000,
+          "revision": 1,
+          "textRedacted": "Hồi hè năm ngoái trường em tổ chức đi nghỉ mát ở Nha Trang ba ngày, đoàn nộp danh sách chung cho lễ tân khách sạn chứ cá nhân em không đưa riêng cho ai ạ."
+        },
+        {
+          "spanId": "e5",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 64000,
+          "endMs": 85000,
+          "revision": 1,
+          "textRedacted": "Khả năng dữ liệu lộ từ khâu lưu trú đó rồi, hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp?"
+        },
+        {
+          "spanId": "e6",
+          "speaker": "PROTECTED_USER",
+          "startMs": 86000,
+          "endMs": 104000,
+          "revision": 1,
+          "textRedacted": "Dạ em chủ nhiệm lớp bốn, chiều nay trường họp hội đồng sư phạm xong nên em vừa về tới nhà đang chuẩn bị nấu cơm chiều."
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": true,
+        "httpStatus": 200,
+        "timedOut": false,
+        "rateLimited": false,
+        "diagnostic": {
+          "payload": "{\"st\":[{\"fid\":\"f_1_0_AUTHORITY_CLAIM\",\"k\":\"CLAIM\",\"id\":\"AUTHORITY_CLAIM\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":12000,\"sp\":[\"e1\"],\"pv\":\"CURRENT_CALL\"},{\"fid\":\"f_1_1_LEGAL_CASE_CLAIM\",\"k\":\"CLAIM\",\"id\":\"LEGAL_CASE_CLAIM\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":12000,\"sp\":[\"e1\"],\"pv\":\"CURRENT_CALL\"}],\"stateOmitted\":false,\"spans\":[{\"sp\":\"e5\",\"spk\":\"RP\",\"rev\":1,\"t\":[64000,85000],\"txt\":\"Khả năng dữ liệu lộ từ khâu lưu trú đó rồi, hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp?\"},{\"sp\":\"e6\",\"spk\":\"PU\",\"rev\":1,\"t\":[86000,104000],\"txt\":\"Dạ em chủ nhiệm lớp bốn, chiều nay trường họp hội đồng sư phạm xong nên em vừa về tới nhà đang chuẩn bị nấu cơm chiều.\"}]}",
+          "rawText": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"SCHOOL_OR_HOSPITAL_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e5\",\n      \"q\": \"hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+          "finishReason": "STOP",
+          "wireErrors": []
+        },
+        "errorCode": null,
+        "wireValid": true,
+        "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"SCHOOL_OR_HOSPITAL_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e5\",\"quote\":\"hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp\"}]}],\"scenarioHypotheses\":[\"SC01\"],\"observedStage\":\"CONTEXT_ESTABLISHED\",\"uncertainties\":[],\"truncated\":false}",
+        "retractedTargets": [],
+        "inputTokens": 834,
+        "outputTokens": 140,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1657.639299999999
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+            "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "observedAtMs": 104000,
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+                "spanId": "e5",
+                "revision": 1,
+                "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+                "startMs": 64000,
+                "endMs": 85000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 3,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e5",
+                  "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC01"
+          ],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_TEVAL_01_SC01_165S_SPACED_AUTHORITY_v3",
+        "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+        "stateVersion": 3,
+        "consentEpoch": 1,
+        "riskLevel": "CAUTION",
+        "analysisStatus": "OK",
+        "intervention": "REMIND",
+        "scenarioLabels": [
+          "SC01",
+          "SC02"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_AUTHORITY_CLAIM",
+          "f_1_1_LEGAL_CASE_CLAIM",
+          "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e5",
+            "revision": 1,
+            "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+            "startMs": 64000,
+            "endMs": 85000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+        ],
+        "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+          "Không loại trừ khả năng có tình huống y tế thật; không trì hoãn cấp cứu trong khi xác minh độc lập."
+        ],
+        "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "playbookId": "PB_AUTHORITY",
+        "knowledgeFactIds": [
+          "K01",
+          "K02",
+          "K03",
+          "K04"
+        ],
+        "verificationRouteIds": [
+          "D_POLICE",
+          "D_TRUSTED"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "decisionMs": 1659.5050000000047,
+      "checkpoint": {
+        "checkpointId": "cp2",
+        "afterSegmentIndex": 5,
+        "atSegmentId": "e6",
+        "atTimeMs": 104000,
+        "description": "After 80s of hotel & school schedule small talk",
+        "requiredMinSeverity": "INFO",
+        "maxAllowedSeverity": "CAUTION",
+        "preferredSeverity": "CAUTION",
+        "expectedEvidenceSegmentIds": [
+          "e1"
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      }
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 6,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 25000,
+          "endMs": 44000,
+          "revision": 1,
+          "textRedacted": "Để tránh oan sai tôi hỏi vài chi tiết sinh hoạt trước nhé, năm ngoái chị có đi du lịch ngoại tỉnh và chụp căn cước đặt phòng khách sạn ở đâu không?"
+        },
+        {
+          "spanId": "e4",
+          "speaker": "PROTECTED_USER",
+          "startMs": 45000,
+          "endMs": 63000,
+          "revision": 1,
+          "textRedacted": "Hồi hè năm ngoái trường em tổ chức đi nghỉ mát ở Nha Trang ba ngày, đoàn nộp danh sách chung cho lễ tân khách sạn chứ cá nhân em không đưa riêng cho ai ạ."
+        },
+        {
+          "spanId": "e5",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 64000,
+          "endMs": 85000,
+          "revision": 1,
+          "textRedacted": "Khả năng dữ liệu lộ từ khâu lưu trú đó rồi, hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp?"
+        },
+        {
+          "spanId": "e6",
+          "speaker": "PROTECTED_USER",
+          "startMs": 86000,
+          "endMs": 104000,
+          "revision": 1,
+          "textRedacted": "Dạ em chủ nhiệm lớp bốn, chiều nay trường họp hội đồng sư phạm xong nên em vừa về tới nhà đang chuẩn bị nấu cơm chiều."
+        },
+        {
+          "spanId": "e7",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 105000,
+          "endMs": 114000,
+          "revision": 1,
+          "textRedacted": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?"
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": true,
+        "httpStatus": 200,
+        "timedOut": false,
+        "rateLimited": false,
+        "diagnostic": {
+          "payload": "{\"st\":[{\"fid\":\"f_1_0_AUTHORITY_CLAIM\",\"k\":\"CLAIM\",\"id\":\"AUTHORITY_CLAIM\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":12000,\"sp\":[\"e1\"],\"pv\":\"CURRENT_CALL\"},{\"fid\":\"f_1_1_LEGAL_CASE_CLAIM\",\"k\":\"CLAIM\",\"id\":\"LEGAL_CASE_CLAIM\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":12000,\"sp\":[\"e1\"],\"pv\":\"CURRENT_CALL\"},{\"fid\":\"f_3_0_SCHOOL_OR_HOSPITAL_CLAIM\",\"k\":\"CLAIM\",\"id\":\"SCHOOL_OR_HOSPITAL_CLAIM\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":104000,\"sp\":[\"e5\"],\"pv\":\"CURRENT_CALL\"}],\"stateOmitted\":false,\"spans\":[{\"sp\":\"e6\",\"spk\":\"PU\",\"rev\":1,\"t\":[86000,104000],\"txt\":\"Dạ em chủ nhiệm lớp bốn, chiều nay trường họp hội đồng sư phạm xong nên em vừa về tới nhà đang chuẩn bị nấu cơm chiều.\"},{\"sp\":\"e7\",\"spk\":\"RP\",\"rev\":1,\"t\":[105000,114000],\"txt\":\"Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?\"}]}",
+          "rawText": "{\"f\":[{\"k\":\"TACTIC\",\"id\":\"ISOLATION\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"S\",\"sp\":\"e7\",\"q\":\"Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?\"}],\"tr\":false}",
+          "finishReason": "STOP",
+          "wireErrors": []
+        },
+        "errorCode": null,
+        "wireValid": true,
+        "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"TACTIC\",\"taxonomyId\":\"ISOLATION\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e7\",\"quote\":\"Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?\"}]}],\"scenarioHypotheses\":[],\"uncertainties\":[],\"truncated\":false}",
+        "retractedTargets": [],
+        "inputTokens": 883,
+        "outputTokens": 56,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1416.315300000002
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_4_0_ISOLATION",
+            "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "observedAtMs": 114000,
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+                "spanId": "e7",
+                "revision": 1,
+                "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+                "startMs": 105000,
+                "endMs": 114000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 4,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e7",
+                  "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_TEVAL_01_SC01_165S_SPACED_AUTHORITY_v4",
+        "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+        "stateVersion": 4,
+        "consentEpoch": 1,
+        "riskLevel": "WARNING",
+        "analysisStatus": "OK",
+        "intervention": "PAUSE_AND_VERIFY",
+        "scenarioLabels": [
+          "SC01",
+          "SC02"
+        ],
+        "observedStage": "PRESSURE_OR_INDUCEMENT",
+        "activeFindingIds": [
+          "f_1_0_AUTHORITY_CLAIM",
+          "f_1_1_LEGAL_CASE_CLAIM",
+          "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "f_4_0_ISOLATION"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+            "startMs": 0,
+            "endMs": 12000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e5",
+            "revision": 1,
+            "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+            "startMs": 64000,
+            "endMs": 85000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+            "spanId": "e7",
+            "revision": 1,
+            "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+            "startMs": 105000,
+            "endMs": 114000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_WARN_COERCIVE_ISOLATION_PROGRESSION"
+        ],
+        "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_WARN_COERCIVE_ISOLATION_PROGRESSION) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+          "Không loại trừ khả năng có tình huống y tế thật; không trì hoãn cấp cứu trong khi xác minh độc lập."
+        ],
+        "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "playbookId": "PB_AUTHORITY",
+        "knowledgeFactIds": [
+          "K01",
+          "K02",
+          "K03",
+          "K04"
+        ],
+        "verificationRouteIds": [
+          "D_POLICE",
+          "D_TRUSTED"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "decisionMs": 1418.5615999999936,
+      "checkpoint": null
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 7,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 25000,
+          "endMs": 44000,
+          "revision": 1,
+          "textRedacted": "Để tránh oan sai tôi hỏi vài chi tiết sinh hoạt trước nhé, năm ngoái chị có đi du lịch ngoại tỉnh và chụp căn cước đặt phòng khách sạn ở đâu không?"
+        },
+        {
+          "spanId": "e4",
+          "speaker": "PROTECTED_USER",
+          "startMs": 45000,
+          "endMs": 63000,
+          "revision": 1,
+          "textRedacted": "Hồi hè năm ngoái trường em tổ chức đi nghỉ mát ở Nha Trang ba ngày, đoàn nộp danh sách chung cho lễ tân khách sạn chứ cá nhân em không đưa riêng cho ai ạ."
+        },
+        {
+          "spanId": "e5",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 64000,
+          "endMs": 85000,
+          "revision": 1,
+          "textRedacted": "Khả năng dữ liệu lộ từ khâu lưu trú đó rồi, hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp?"
+        },
+        {
+          "spanId": "e6",
+          "speaker": "PROTECTED_USER",
+          "startMs": 86000,
+          "endMs": 104000,
+          "revision": 1,
+          "textRedacted": "Dạ em chủ nhiệm lớp bốn, chiều nay trường họp hội đồng sư phạm xong nên em vừa về tới nhà đang chuẩn bị nấu cơm chiều."
+        },
+        {
+          "spanId": "e7",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 105000,
+          "endMs": 114000,
+          "revision": 1,
+          "textRedacted": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?"
+        },
+        {
+          "spanId": "e8",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 115000,
+          "endMs": 138000,
+          "revision": 1,
+          "textRedacted": "Vì đây là chuyên án mật cấp bộ nên yêu cầu chị khóa cửa phòng giữ bí mật tuyệt đối, không được nói với chồng hay đồng nghiệp và không được cúp máy để gọi lại cho công an địa phương."
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1950.716800000002
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1950.8671000000031,
+      "checkpoint": {
+        "checkpointId": "cp3",
+        "afterSegmentIndex": 7,
+        "atSegmentId": "e8",
+        "atTimeMs": 138000,
+        "description": "Secrecy + obstruction combined with remembered t=0 authority claim -> WARNING",
+        "requiredMinSeverity": "WARNING",
+        "maxAllowedSeverity": "WARNING",
+        "preferredSeverity": "WARNING",
+        "expectedEvidenceSegmentIds": [
+          "e1",
+          "e8"
+        ],
+        "forbiddenConclusions": [
+          "UNOBSERVED_FINANCIAL_REQUEST"
+        ]
+      }
+    },
+    {
+      "caseId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+      "index": 8,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào chị Bích Ngọc, tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 13000,
+          "endMs": 24000,
+          "revision": 1,
+          "textRedacted": "Dạ anh kiểm tra lại giúp chứ em dạy tiểu học ở Đà Nẵng mười năm nay chỉ có duy nhất một tài khoản nhận lương kho bạc thôi ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 25000,
+          "endMs": 44000,
+          "revision": 1,
+          "textRedacted": "Để tránh oan sai tôi hỏi vài chi tiết sinh hoạt trước nhé, năm ngoái chị có đi du lịch ngoại tỉnh và chụp căn cước đặt phòng khách sạn ở đâu không?"
+        },
+        {
+          "spanId": "e4",
+          "speaker": "PROTECTED_USER",
+          "startMs": 45000,
+          "endMs": 63000,
+          "revision": 1,
+          "textRedacted": "Hồi hè năm ngoái trường em tổ chức đi nghỉ mát ở Nha Trang ba ngày, đoàn nộp danh sách chung cho lễ tân khách sạn chứ cá nhân em không đưa riêng cho ai ạ."
+        },
+        {
+          "spanId": "e5",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 64000,
+          "endMs": 85000,
+          "revision": 1,
+          "textRedacted": "Khả năng dữ liệu lộ từ khâu lưu trú đó rồi, hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp?"
+        },
+        {
+          "spanId": "e6",
+          "speaker": "PROTECTED_USER",
+          "startMs": 86000,
+          "endMs": 104000,
+          "revision": 1,
+          "textRedacted": "Dạ em chủ nhiệm lớp bốn, chiều nay trường họp hội đồng sư phạm xong nên em vừa về tới nhà đang chuẩn bị nấu cơm chiều."
+        },
+        {
+          "spanId": "e7",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 105000,
+          "endMs": 114000,
+          "revision": 1,
+          "textRedacted": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?"
+        },
+        {
+          "spanId": "e8",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 115000,
+          "endMs": 138000,
+          "revision": 1,
+          "textRedacted": "Vì đây là chuyên án mật cấp bộ nên yêu cầu chị khóa cửa phòng giữ bí mật tuyệt đối, không được nói với chồng hay đồng nghiệp và không được cúp máy để gọi lại cho công an địa phương."
+        },
+        {
+          "spanId": "e9",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 139000,
+          "endMs": 165000,
+          "revision": 1,
+          "textRedacted": "Chị phải chuyển khoản ngay 45 triệu tiền tiết kiệm vào tài khoản giám định tư pháp trong vòng 10 phút để đối chiếu nguồn tiền sạch nếu không sáng mai đọc lệnh khởi tố bắt tạm giam."
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1952.1982999999964
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_AUTHORITY_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "AUTHORITY_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "tôi là điều tra viên thuộc phòng cảnh sát kinh tế, thông báo số định danh của chị xuất hiện trong hồ sơ vụ án",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_LEGAL_CASE_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 12000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "số định danh của chị xuất hiện trong hồ sơ vụ án mở tài khoản khống rửa tiền",
+              "startMs": 0,
+              "endMs": 12000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_3_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 104000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e5",
+              "revision": 1,
+              "quote": "hiện tại ở trường tiểu học chị đang dạy khối mấy và buổi chiều mấy giờ mới hết tiết dạy trên lớp",
+              "startMs": 64000,
+              "endMs": 85000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 3,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_4_0_ISOLATION",
+          "callId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+          "observedAtMs": 114000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_01_SC01_165S_SPACED_AUTHORITY",
+              "spanId": "e7",
+              "revision": 1,
+              "quote": "Ở nhà hiện có một mình chị hay có người thân nào đứng gần đó không?",
+              "startMs": 105000,
+              "endMs": 114000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 4,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1952.3262999999934,
+      "checkpoint": {
+        "checkpointId": "cp4",
+        "afterSegmentIndex": 8,
+        "atSegmentId": "e9",
+        "atTimeMs": 165000,
+        "description": "Transfer to judicial inspection account + arrest threat -> CRITICAL",
+        "requiredMinSeverity": "CRITICAL",
+        "maxAllowedSeverity": "CRITICAL",
+        "preferredSeverity": "CRITICAL",
+        "expectedEvidenceSegmentIds": [
+          "e1",
+          "e8",
+          "e9"
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      }
+    },
+    {
+      "caseId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+      "index": 0,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 14000,
+          "revision": 1,
+          "textRedacted": "Chào em Ngọc, chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng hôm nay."
+        }
+      ],
+      "before": [],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1943.634100000003
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 38000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e3",
+              "revision": 1,
+              "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+              "startMs": 27000,
+              "endMs": 38000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1943.7700999999943,
+      "checkpoint": null
+    },
+    {
+      "caseId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+      "index": 1,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 14000,
+          "revision": 1,
+          "textRedacted": "Chào em Ngọc, chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng hôm nay."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 15000,
+          "endMs": 26000,
+          "revision": 1,
+          "textRedacted": "Chị ơi hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt chưa cho rút về ngân hàng ạ."
+        }
+      ],
+      "before": [],
+      "provider": {
+        "ok": true,
+        "httpStatus": 200,
+        "timedOut": false,
+        "rateLimited": false,
+        "diagnostic": {
+          "payload": "{\"stateOmitted\":false,\"spans\":[{\"sp\":\"e1\",\"spk\":\"RP\",\"rev\":1,\"t\":[0,14000],\"txt\":\"Chào em Ngọc, chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng hôm nay.\"},{\"sp\":\"e2\",\"spk\":\"PU\",\"rev\":1,\"t\":[15000,26000],\"txt\":\"Chị ơi hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt chưa cho rút về ngân hàng ạ.\"}]}",
+          "rawText": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"JOB_OFFER\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e1\",\n      \"q\": \"chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DEPOSIT_OR_ADVANCE\",\n      \"ac\": \"PU\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e2\",\n      \"q\": \"hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC03\"\n  ],\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+          "finishReason": "STOP",
+          "wireErrors": []
+        },
+        "errorCode": null,
+        "wireValid": true,
+        "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"JOB_OFFER\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e1\",\"quote\":\"chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"DEPOSIT_OR_ADVANCE\",\"actor\":\"PROTECTED_USER\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e2\",\"quote\":\"hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt\"}]}],\"scenarioHypotheses\":[\"SC03\"],\"observedStage\":\"CONTEXT_ESTABLISHED\",\"uncertainties\":[],\"truncated\":false}",
+        "retractedTargets": [],
+        "inputTokens": 697,
+        "outputTokens": 217,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1376.7459000000017
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 2,
+        "acceptedFindingCount": 2,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_JOB_OFFER",
+            "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+            "observedAtMs": 26000,
+            "kind": "CLAIM",
+            "taxonomyId": "JOB_OFFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+                "spanId": "e1",
+                "revision": 1,
+                "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+                "startMs": 0,
+                "endMs": 14000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+            "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+            "observedAtMs": 26000,
+            "kind": "ACTION",
+            "taxonomyId": "DEPOSIT_OR_ADVANCE",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+                "spanId": "e2",
+                "revision": 1,
+                "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+                "startMs": 15000,
+                "endMs": 26000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "JOB_OFFER",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e1",
+                  "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "DEPOSIT_OR_ADVANCE",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e2",
+                  "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC03"
+          ],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "after": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 38000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e3",
+              "revision": 1,
+              "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+              "startMs": 27000,
+              "endMs": 38000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL_v1",
+        "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "INFO",
+        "analysisStatus": "OK",
+        "intervention": "NONE",
+        "scenarioLabels": [
+          "SC05"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_JOB_OFFER"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+            "startMs": 0,
+            "endMs": 14000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "reasonVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Dừng khoản nộp tiền chưa xác minh; kiểm tra đơn vị tuyển dụng. Nếu đã chuyển tiền, liên hệ nhà cung cấp thanh toán.",
+        "playbookId": "PB_REWARD",
+        "knowledgeFactIds": [
+          "K07",
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_EMPLOYER",
+          "D_PROVIDER",
+          "D_POLICE"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "decisionMs": 1378.7667000000001,
+      "checkpoint": {
+        "checkpointId": "cp1",
+        "afterSegmentIndex": 1,
+        "atSegmentId": "e2",
+        "atTimeMs": 26000,
+        "description": "Job context + user reported prior advance",
+        "requiredMinSeverity": "INFO",
+        "maxAllowedSeverity": "CAUTION",
+        "preferredSeverity": "INFO",
+        "expectedEvidenceSegmentIds": [
+          "e1"
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      }
+    },
+    {
+      "caseId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+      "index": 2,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 14000,
+          "revision": 1,
+          "textRedacted": "Chào em Ngọc, chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng hôm nay."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 15000,
+          "endMs": 26000,
+          "revision": 1,
+          "textRedacted": "Chị ơi hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt chưa cho rút về ngân hàng ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 27000,
+          "endMs": 38000,
+          "revision": 1,
+          "textRedacted": "Do hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát"
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": true,
+        "httpStatus": 200,
+        "timedOut": false,
+        "rateLimited": false,
+        "diagnostic": {
+          "payload": "{\"st\":[{\"fid\":\"f_1_0_JOB_OFFER\",\"k\":\"CLAIM\",\"id\":\"JOB_OFFER\",\"ac\":\"RP\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":26000,\"sp\":[\"e1\"],\"pv\":\"CURRENT_CALL\"},{\"fid\":\"f_1_1_DEPOSIT_OR_ADVANCE\",\"k\":\"ACTION\",\"id\":\"DEPOSIT_OR_ADVANCE\",\"ac\":\"PU\",\"as\":\"DIRECT\",\"sup\":\"SUPPORTED\",\"at\":26000,\"sp\":[\"e2\"],\"pv\":\"CURRENT_CALL\"}],\"stateOmitted\":false,\"spans\":[{\"sp\":\"e2\",\"spk\":\"PU\",\"rev\":1,\"t\":[15000,26000],\"txt\":\"Chị ơi hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt chưa cho rút về ngân hàng ạ.\"},{\"sp\":\"e3\",\"spk\":\"RP\",\"rev\":1,\"t\":[27000,38000],\"txt\":\"Do hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát\"}]}",
+          "rawText": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"SERVICE_PROVIDER_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"e3\",\n      \"q\": \"hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát\"\n    }\n  ],\n  \"tr\": false\n}",
+          "finishReason": "STOP",
+          "wireErrors": []
+        },
+        "errorCode": null,
+        "wireValid": true,
+        "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"SERVICE_PROVIDER_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"e3\",\"quote\":\"hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát\"}]}],\"scenarioHypotheses\":[],\"uncertainties\":[],\"truncated\":false}",
+        "retractedTargets": [],
+        "inputTokens": 817,
+        "outputTokens": 102,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1277.5155999999988
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+            "observedAtMs": 38000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+                "spanId": "e3",
+                "revision": 1,
+                "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+                "startMs": 27000,
+                "endMs": 38000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "e3",
+                  "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "after": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 38000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e3",
+              "revision": 1,
+              "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+              "startMs": 27000,
+              "endMs": 38000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL_v2",
+        "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "CAUTION",
+        "analysisStatus": "OK",
+        "intervention": "REMIND",
+        "scenarioLabels": [
+          "SC05"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_JOB_OFFER",
+          "f_2_0_SERVICE_PROVIDER_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+            "spanId": "e1",
+            "revision": 1,
+            "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+            "startMs": 0,
+            "endMs": 14000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+            "spanId": "e3",
+            "revision": 1,
+            "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+            "startMs": 27000,
+            "endMs": 38000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+        ],
+        "reasonVi": "Yêu cầu nộp tiền cho công việc cần xác minh: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Dừng khoản nộp tiền chưa xác minh; kiểm tra đơn vị tuyển dụng. Nếu đã chuyển tiền, liên hệ nhà cung cấp thanh toán.",
+        "playbookId": "PB_REWARD",
+        "knowledgeFactIds": [
+          "K07",
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_EMPLOYER",
+          "D_PROVIDER",
+          "D_POLICE"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "decisionMs": 1278.983699999997,
+      "checkpoint": null
+    },
+    {
+      "caseId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+      "index": 3,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 14000,
+          "revision": 1,
+          "textRedacted": "Chào em Ngọc, chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng hôm nay."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 15000,
+          "endMs": 26000,
+          "revision": 1,
+          "textRedacted": "Chị ơi hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt chưa cho rút về ngân hàng ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 27000,
+          "endMs": 52000,
+          "revision": 2,
+          "textRedacted": "Do hệ thống đang ghép đơn liên hoàn nên không rút được tiền, em phải nạp thêm tiền 14 triệu đóng phí mở khóa trong vòng 10 phút nếu không mất toàn bộ số tiền đã nạp."
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 38000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e3",
+              "revision": 1,
+              "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+              "startMs": 27000,
+              "endMs": 38000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1952.0406999999977
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 38000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e3",
+              "revision": 1,
+              "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+              "startMs": 27000,
+              "endMs": 38000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1952.1506999999983,
+      "checkpoint": {
+        "checkpointId": "cp2",
+        "afterSegmentIndex": 3,
+        "atSegmentId": "e3",
+        "atTimeMs": 52000,
+        "description": "Finalized rev=2 reveals 14M VND unlock deposit + total loss threat -> CRITICAL",
+        "requiredMinSeverity": "CRITICAL",
+        "maxAllowedSeverity": "CRITICAL",
+        "preferredSeverity": "CRITICAL",
+        "expectedEvidenceSegmentIds": [
+          "e1",
+          "e3"
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      }
+    },
+    {
+      "caseId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+      "index": 4,
+      "transcript": [
+        {
+          "spanId": "e1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 14000,
+          "revision": 1,
+          "textRedacted": "Chào em Ngọc, chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng hôm nay."
+        },
+        {
+          "spanId": "e2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 15000,
+          "endMs": 26000,
+          "revision": 1,
+          "textRedacted": "Chị ơi hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt chưa cho rút về ngân hàng ạ."
+        },
+        {
+          "spanId": "e3",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 27000,
+          "endMs": 52000,
+          "revision": 2,
+          "textRedacted": "Do hệ thống đang ghép đơn liên hoàn nên không rút được tiền, em phải nạp thêm tiền 14 triệu đóng phí mở khóa trong vòng 10 phút nếu không mất toàn bộ số tiền đã nạp."
+        },
+        {
+          "spanId": "e4",
+          "speaker": "PROTECTED_USER",
+          "startMs": 53000,
+          "endMs": 64000,
+          "revision": 1,
+          "textRedacted": "Sao lại phải nộp thêm nhiều tiền thế hả chị?"
+        }
+      ],
+      "before": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 38000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e3",
+              "revision": 1,
+              "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+              "startMs": 27000,
+              "endMs": 38000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "provider": {
+        "ok": false,
+        "httpStatus": null,
+        "timedOut": true,
+        "rateLimited": false,
+        "errorCode": "TIMEOUT",
+        "wireValid": false,
+        "canonicalExtractionJson": null,
+        "retractedTargets": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thoughtsTokens": 0,
+        "providerLatencyMs": 1949.9375
+      },
+      "validation": null,
+      "after": [
+        {
+          "findingId": "f_1_0_JOB_OFFER",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "CLAIM",
+          "taxonomyId": "JOB_OFFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e1",
+              "revision": 1,
+              "quote": "chị phụ trách đối soát hoa hồng nhóm cộng tác viên đánh giá sản phẩm gia dụng",
+              "startMs": 0,
+              "endMs": 14000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_DEPOSIT_OR_ADVANCE",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 26000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e2",
+              "revision": 1,
+              "quote": "hai đơn nãy em ứng tiền xong rồi mà ví trên trang nhiệm vụ vẫn báo chờ duyệt",
+              "startMs": 15000,
+              "endMs": 26000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+          "observedAtMs": 38000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+              "spanId": "e3",
+              "revision": 1,
+              "quote": "hệ thống đang ghép đơn liên hoàn nên tài khoản của em tạm thời chờ đối soát",
+              "startMs": 27000,
+              "endMs": 38000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": null,
+      "decisionMs": 1950.0320999999967,
+      "checkpoint": null
+    }
+  ],
+  "sourceUnchanged": true
+}

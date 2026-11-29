@@ -1,3 +1,6 @@
+import crypto from 'node:crypto';
+import { StatefulHybridSessionCoordinator } from '../ai_core/deadline_scheduler.js';
+import { GeminiCompactExtractorAdapter } from '../ai_core/gemini_adapter.js';
 import dotenv from 'dotenv';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -483,6 +486,10 @@ export async function runAll11FailureAndRobustnessTests(): Promise<FailureRobust
 }
 
 async function main() {
+  const hashSources=()=>Object.fromEntries(fs.readdirSync('src/ai-core').filter(f=>f.endsWith('.ts')).map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync('src/ai-core/'+f)).digest('hex')]));
+  const sourceManifest=hashSources();
+  const experimentId=Date.now();
+  fs.writeFileSync(`reports/feasibility/raw/e2e_${experimentId}_manifest.json`,JSON.stringify({sourceManifest,node:process.version},null,2));
   const outDir = path.join(process.cwd(), 'reports', 'feasibility', 'raw');
   fs.mkdirSync(outDir, { recursive: true });
   const kb = loadAndCompileKnowledgeBase('feasibility_seed');
@@ -502,8 +509,9 @@ async function main() {
 
   const manifestPath = path.join(process.cwd(), 'datasets', 'audio', 'audio_manifest.json');
   const audioManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
-  const clips: AudioClipMeta[] = audioManifest.clips.slice(0, 6); // Stream 6 representative WAV clips in real time
+  const clips: AudioClipMeta[] = audioManifest.clips.filter((c: AudioClipMeta)=>!process.argv.includes('--critical-only')||c.expectedRiskLevel==='CRITICAL').slice(0,6); // Stream 6 representative WAV clips in real time
 
+  if (clips.some((c: any) => !c.synthetic)) throw new Error('Diagnostic trace requires synthetic audio');
   const e2eTraces = [];
   const usedLiveStt = credAudit.googleSttV2.readyForLiveStreaming;
   const usedLiveLlm = credAudit.gemini.valid;
@@ -522,6 +530,7 @@ async function main() {
     let t2PolicyCompleteMono: number | null = null;
     let t3WsDeliveredMono: number | null = null;
     let finalDecision: PolicyDecision | null = null;
+    let diagnosticTrace: Record<string, unknown> | undefined;
 
     if (usedLiveStt) {
       // Use verified low-latency streaming configuration (`global` + `long`) discovered in Phase 3
@@ -544,60 +553,17 @@ async function main() {
         revision: 1,
         textRedacted: norm.textRedacted,
       };
-      let rawExtractionJson: string;
-      if (usedLiveLlm) {
-        const apiKey = (process.env.GEMINI_API_KEY ?? '').trim();
-        const fastModel = process.env.GEMINI_ALT_LITE_MODEL ?? 'gemini-3.1-flash-lite';
-        const resp = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(fastModel)}:generateContent`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: SYSTEM_PROMPT_V2_COMPACT }] },
-              contents: [{ role: 'user', parts: [{ text: buildCompactUserPayload([span]) }] }],
-              generationConfig: {
-                temperature: 0,
-                maxOutputTokens: 256,
-                responseMimeType: 'application/json',
-                responseSchema: COMPACT_WIRE_RESPONSE_SCHEMA,
-                thinkingConfig: { thinkingLevel: 'minimal' },
-              },
-            }),
-          }
-        );
-        const j: any = await resp.json().catch(() => ({}));
-        const compactTxt = j?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
-        if (resp.ok && compactTxt) {
-          try {
-            rawExtractionJson = expandCompactWireJsonToCanonical(compactTxt);
-          } catch {
-            rawExtractionJson = JSON.stringify(runDeterministicExtractor([span]));
-          }
-        } else {
-          rawExtractionJson = JSON.stringify(runDeterministicExtractor([span]));
-        }
-      } else {
-        rawExtractionJson = JSON.stringify(runDeterministicExtractor([span]));
-      }
-      const val = validateExtractionOutput({
-        rawJsonText: rawExtractionJson,
-        authorizedSpans: [span],
-        callId: clip.audioId,
-        observedAtMs: wav.durationMs,
-        stateVersion: 1,
-        consentEpoch: 1,
-        sourcePath: usedLiveLlm ? 'FAST_LLM' : 'DETERMINISTIC',
+      if (!usedLiveLlm) throw new Error('Revised E2E requires live Gemini; no hidden deterministic substitution');
+      const coordinator = new StatefulHybridSessionCoordinator({
+        callId: clip.audioId, kb,
+        extractor: new GeminiCompactExtractorAdapter({apiKey:(process.env.GEMINI_API_KEY ?? '').trim()}),
+        config:{coalesceWindowMs:0,captureSyntheticDiagnostics:true},
       });
-      const com = mgr.commit({
-        jobId: `e2e_${clip.audioId}`,
-        sourcePath: usedLiveLlm ? 'FAST_LLM' : 'DETERMINISTIC',
-        jobConsentEpoch: 1,
-        inputWatermarkMs: wav.durationMs,
-        baseStateVersion: 0,
-        validatedFindings: val.validatedFindings,
-      });
-      finalDecision = com.decision;
+      // Fictional synthetic replay participants explicitly opt in before inference.
+      coordinator.grantConsent('PROTECTED_USER'); coordinator.grantConsent('REMOTE_PARTICIPANT');
+      const scheduled = await coordinator.ingestSpan(span);
+      finalDecision = scheduled.decision;
+      diagnosticTrace = scheduled.diagnosticTrace;
       t2PolicyCompleteMono = performance.now();
     } else {
       // Offline frame-accurate streaming harness: actually streams 40ms PCM frames at 1.0x wall-clock
@@ -652,6 +618,7 @@ async function main() {
     }
 
     e2eTraces.push({
+      diagnosticTrace,
       audioId: clip.audioId,
       measurementMode:
         usedLiveStt && usedLiveLlm
@@ -685,7 +652,9 @@ async function main() {
   const allRobustnessPassed = robustnessResults.every((r) => r.passed && !r.certifiesSafeIncorrectly);
 
   const report = {
-    benchmark: 'phase5_e2e_pipeline_and_robustness',
+    sourceManifest,sourceUnchanged:JSON.stringify(sourceManifest)===JSON.stringify(hashSources()),
+    benchmark: 'phase5_e2e_pipeline_and_robustness_v21',
+    t0Limitation: 'Full utterance replay end is a proxy; earliest sufficient sub-utterance evidence is not annotated. Physical T3b not measured.',
     executedAt: new Date().toISOString(),
     deliveryMeasurementBoundaryLabel:
       'BACKEND_TO_LOCAL_WS_CLIENT (excludes physical mobile speaker/earpiece acoustic transducer latency)',
@@ -706,7 +675,7 @@ async function main() {
     robustnessResults,
   };
 
-  const outPath = path.join(outDir, 'e2e_spike.json');
+  const outPath = path.join(outDir, `e2e_spike_v21_${Date.now()}.json`);
   fs.writeFileSync(outPath, JSON.stringify(report, null, 2), 'utf-8');
   console.log(
     `[Phase 5 E2E & Robustness Spike] Robustness suite: ${report.robustnessSuiteSummary.passedTests}/${report.robustnessSuiteSummary.totalTests} PASSED. Local WS delivery p50=${report.localWsTransportLatencyQuantilesMs.p50}ms.`

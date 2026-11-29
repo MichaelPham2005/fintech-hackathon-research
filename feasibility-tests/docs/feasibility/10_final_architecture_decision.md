@@ -1,3 +1,5 @@
+> Resume review: current evidence and acceptance status are in repository-root docs/feasibility/11_resume_readiness.md. Architecture C is provisional; production readiness is not established.
+
 # 10 — Consolidated Final Feasibility Report & Architecture Decision Record
 
 **Date:** 2026-11-29  
@@ -200,3 +202,8 @@ stateDiagram-v2
 2. **Regional Routing Disclosure (`global` STT) & `18+` Eligibility Gate:** Update `SU01` consent copy to disclose global Google Cloud STT processing (since `vi-VN` `long` runs on `global` rather than `asia-southeast1`), and gate the AI Studio-backed demo to `18+` adult testers (or move to Vertex AI `asia-southeast1` for production).
 3. **Add GCP Speech Adaptation `PhraseSet`:** Boost `VNeID`, `eTax Mobile`, `MoMo`, `OTP`, `CCCD`, and `file APK` in `StreamingRecognitionConfig.adaptation` to fix the acronym splitting observed in `AUD_10`.
 4. **Physical Mobile Audio-Route & Human Regional Accent Validation:** Run the 5-minute two-device check in `08_webrtc_feasibility.md` across Earpiece/Speakerphone/Headphones, and collect consented human Northern/Central/Southern recordings plus `>= 150` legitimate calls before claiming population-level `GAC08` / `GAC11` release sign-off.
+
+
+## Resumed evidence update
+
+See repository-root docs/feasibility/11_resume_readiness.md and PROGRESS.md. Architecture C remains provisional. Revised coordinator enforces two consents, abort propagation, bounded queues and stale snapshot rejection. Final policy gates have not passed: revised six-audio regression produced zero critical outputs out of four critical examples. Physical testing remains blocked. Do not present the architecture as empirically production-ready or dual-path superiority as established.

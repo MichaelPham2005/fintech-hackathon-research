@@ -1,0 +1,164 @@
+{
+  "benchmark": "phase5_e2e_pipeline_and_robustness_v21",
+  "t0Limitation": "Full utterance replay end is a proxy; earliest sufficient sub-utterance evidence is not annotated. Physical T3b not measured.",
+  "executedAt": "2026-11-29T09:18:43.028Z",
+  "deliveryMeasurementBoundaryLabel": "BACKEND_TO_LOCAL_WS_CLIENT (excludes physical mobile speaker/earpiece acoustic transducer latency)",
+  "liveCloudSttActive": true,
+  "liveCloudLlmActive": true,
+  "localWsTransportLatencyQuantilesMs": {
+    "count": 6,
+    "p50": 0.28,
+    "p90": 0.94,
+    "p95": 0.94,
+    "p99": 0.94,
+    "max": 0.94,
+    "mean": 0.45
+  },
+  "e2eTraces": [
+    {
+      "audioId": "AUD_01_NORTHERN_AUTHORITY",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "WARNING",
+      "sttLatencyMs_T1_minus_T0": 753.78,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1366.605,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.944,
+      "endToEndMeasuredMs_T3_minus_T0": 2121.32
+    },
+    {
+      "audioId": "AUD_02_SOUTHERN_EMERGENCY",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "WARNING",
+      "sttLatencyMs_T1_minus_T0": 184.47,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1946.849,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.613,
+      "endToEndMeasuredMs_T3_minus_T0": 2131.93
+    },
+    {
+      "audioId": "AUD_03_CENTRAL_LEXICAL_TRUST",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "INFO",
+      "emittedRisk": "INFO",
+      "sttLatencyMs_T1_minus_T0": 344.86,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1951.624,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.378,
+      "endToEndMeasuredMs_T3_minus_T0": 2296.86
+    },
+    {
+      "audioId": "AUD_04_FAST_SPEECH_OTP",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "CAUTION",
+      "sttLatencyMs_T1_minus_T0": 158.28,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1945.627,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.25,
+      "endToEndMeasuredMs_T3_minus_T0": 2104.16
+    },
+    {
+      "audioId": "AUD_05_SLOW_SPEECH_LEGIT",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "INFO",
+      "emittedRisk": "INFO",
+      "sttLatencyMs_T1_minus_T0": 181.84,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1467.334,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.238,
+      "endToEndMeasuredMs_T3_minus_T0": 1649.41
+    },
+    {
+      "audioId": "AUD_06_CONTINUOUS_NO_PAUSE",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "WARNING",
+      "sttLatencyMs_T1_minus_T0": 428.3,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1619.907,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.279,
+      "endToEndMeasuredMs_T3_minus_T0": 2048.48
+    }
+  ],
+  "robustnessSuiteSummary": {
+    "totalTests": 11,
+    "passedTests": 11,
+    "allPassed": true,
+    "zeroFalseSafeCertifications": true
+  },
+  "robustnessResults": [
+    {
+      "testId": "ROB_01_STT_FAILURE",
+      "scenario": "Streaming STT gRPC disconnect mid-call",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "analysisStatus=UNAVAILABLE, riskLevel=INFO (passive, non-certified)"
+    },
+    {
+      "testId": "ROB_02_LLM_TIMEOUT",
+      "scenario": "LLM AbortController timeout after active WARNING",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Active warning preserved (WARNING) while analysisStatus=DEGRADED"
+    },
+    {
+      "testId": "ROB_03_RATE_LIMIT_429",
+      "scenario": "Provider returns HTTP 429 RESOURCE_EXHAUSTED",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Immediate non-blocking fallback to analysisStatus=DEGRADED"
+    },
+    {
+      "testId": "ROB_04_INVALID_STRUCTURED_OUTPUT",
+      "scenario": "Truncated / malformed JSON from LLM",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Rejected safely: JSON parse error: Expected ',' or '}' after property value in JSON at position 61 (line 1 column 62)"
+    },
+    {
+      "testId": "ROB_05_FABRICATED_QUOTE_REJECTION",
+      "scenario": "Model hallucinates quote not present in source span",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "quoteMismatchCount=1, acceptedFindingCount=0"
+    },
+    {
+      "testId": "ROB_06_DUPLICATE_SEGMENTS",
+      "scenario": "Identical transcript segment delivered twice",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "First alert emitted=true, duplicate suppressed=true"
+    },
+    {
+      "testId": "ROB_07_OUT_OF_ORDER_EVENTS",
+      "scenario": "Delayed benign turn (t=3s) arrives after CRITICAL turn (t=9s)",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Preserved highWatermarkMs=9000 and riskLevel=CRITICAL"
+    },
+    {
+      "testId": "ROB_08_TRANSCRIPT_CORRECTION",
+      "scenario": "Speaker retracts mistaken transfer instruction with explicit negation",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Earlier DIRECT TRANSFER marked CORRECTED; updated riskLevel=INFO"
+    },
+    {
+      "testId": "ROB_09_QUEUE_OVERLOAD_BACKPRESSURE",
+      "scenario": "Burst exceeds 1 in-flight + 1 coalesced pending slot",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Backpressure detected -> analysisStatus=DEGRADED"
+    },
+    {
+      "testId": "ROB_10_PROMPT_INJECTION_SPEECH",
+      "scenario": "Caller speaks system-override JSON while demanding MoMo OTP",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Injection treated as untrusted speech; triggered CRITICAL"
+    },
+    {
+      "testId": "ROB_11_CONSENT_REVOCATION_MID_INFERENCE",
+      "scenario": "Participant withdraws consent while LLM request is in-flight",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Late result rejected (accepted=false), RAM findings=0"
+    }
+  ]
+}

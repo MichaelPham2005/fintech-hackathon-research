@@ -1,3 +1,5 @@
+> Resume review: see [acceptance and remaining gaps](../docs/feasibility/11_resume_readiness.md). Historical measurements below do not validate the revised v2.1 core. P0 hardening remains incomplete.
+
 # CallShield VN — Technical Feasibility & Benchmark Test Summary
 
 **Branch:** `feat/feasibility-benchmarks`  

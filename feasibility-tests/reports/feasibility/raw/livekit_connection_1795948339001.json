@@ -1,0 +1,10 @@
+{
+  "executedAt": "2026-11-29T10:32:19.001Z",
+  "nativeConnectionPassed": true,
+  "testRoomRemoved": true,
+  "audioPublished": false,
+  "audioSubscribed": false,
+  "sttRequests": 0,
+  "geminiRequests": 0,
+  "physicalAudioValidated": false
+}

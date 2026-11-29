@@ -1,0 +1,2398 @@
+{
+  "sourceManifest": {
+    "contracts.ts": "9419897afaf9d7f7926ccb51360ba734c5685c9b4a893ffdb2020345d4709bbc",
+    "deadline_scheduler.ts": "2e7b109d1adf9ff276de097b4a15362e98c8f5c64356f361abe5c873102ea40d",
+    "deterministic_signals.ts": "8a6ff41fe28d82554b370858216bb9e3cd544f44f0710df0a1fa7e6075d7530f",
+    "extractor_v2_1_compact.ts": "f418d0a1cd30dd0c6a5584a5f1c2e269cdab97a0337f2d4ebcbd2eecdadd29e9",
+    "extractor_v2_compact.ts": "4c144638bc79af7749fa15956f0fb065db430c7c92bc9ce83089e8a9ec8c258d",
+    "gemini_adapter.ts": "f3721ada14522e776cddc8d6415fe16492be32a6ef3559752da4bd29098219f8",
+    "index.ts": "9dabfb64dd78dbeb0c239900788d7cafc00a86b90aec5c0564979c946f4c3e07",
+    "interfaces.ts": "44edf5166bd66112f6e341d50e1c4706c20f349d469a2a5c96b97c0f8feac3ca",
+    "kb_compiler.ts": "4eacf8d90e670b9e98897251717261a271d025a28a728a6a4406b037bede0c4f",
+    "policy_engine.ts": "c98d3f119e3b2e8e95e2f01635acabb814720f7faaf6a3cf9f1488dd1faf681f",
+    "safe_fallback.ts": "8b731f1444f25d1d7fe4190991b6229faa50a3cb6573a1bbe854e472363682cc",
+    "session.ts": "445c1d476cef6f866d0d3922d6d8562bf9be2b5638996856a90ee8e0d698f06f",
+    "state_reducer.ts": "a50dbdf7774ccdc884134ec0e158ac735c2ef536ea4d0fd0df85b88cc05b41a1",
+    "validator.ts": "c30551b8c27f1c7c11591da0058d3351430f244b6b03f546c5e15fbfeefde0a3"
+  },
+  "sourceUnchanged": true,
+  "benchmark": "phase5_e2e_pipeline_and_robustness_v21",
+  "t0Limitation": "Full utterance replay end is a proxy; earliest sufficient sub-utterance evidence is not annotated. Physical T3b not measured.",
+  "executedAt": "2026-11-29T10:05:58.067Z",
+  "deliveryMeasurementBoundaryLabel": "BACKEND_TO_LOCAL_WS_CLIENT (excludes physical mobile speaker/earpiece acoustic transducer latency)",
+  "liveCloudSttActive": true,
+  "liveCloudLlmActive": true,
+  "localWsTransportLatencyQuantilesMs": {
+    "count": 6,
+    "p50": 0.6,
+    "p90": 1.1,
+    "p95": 1.1,
+    "p99": 1.1,
+    "max": 1.1,
+    "mean": 0.69
+  },
+  "e2eTraces": [
+    {
+      "diagnosticTrace": {
+        "transcriptSnapshot": [
+          {
+            "spanId": "live_s1",
+            "speaker": "REMOTE_PARTICIPANT",
+            "startMs": 0,
+            "endMs": 11727,
+            "revision": 1,
+            "textRedacted": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền yêu cầu anh giữ bí mật tuyệt đối và chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch."
+          }
+        ],
+        "stateBefore": [],
+        "provider": {
+          "ok": true,
+          "httpStatus": 200,
+          "timedOut": false,
+          "rateLimited": false,
+          "diagnostic": {
+            "payload": "{\"stateOmitted\":false,\"spans\":[{\"sp\":\"live_s1\",\"spk\":\"RP\",\"rev\":1,\"t\":[0,11727],\"txt\":\"Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền yêu cầu anh giữ bí mật tuyệt đối và chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch.\"}]}",
+            "rawText": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"ISOLATION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"yêu cầu anh giữ bí mật tuyệt đối\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"URGENCY\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"chuyển khoản ngay trong vòng 10 phút\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"TRANSFER\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch\"\n    }\n  ],\n  \"tr\": false,\n  \"stg\": \"ACTION_REQUEST\"\n}",
+            "finishReason": "STOP",
+            "wireErrors": []
+          },
+          "errorCode": null,
+          "wireValid": true,
+          "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"AUTHORITY_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"ISOLATION\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"yêu cầu anh giữ bí mật tuyệt đối\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"chuyển khoản ngay trong vòng 10 phút\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"TRANSFER\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch\"}]}],\"scenarioHypotheses\":[],\"observedStage\":\"ACTION_REQUEST\",\"uncertainties\":[],\"truncated\":false}",
+          "retractedTargets": [],
+          "inputTokens": 658,
+          "outputTokens": 351,
+          "thoughtsTokens": 0,
+          "providerLatencyMs": 1455.0898000000016
+        },
+        "canonicalJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"AUTHORITY_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"ISOLATION\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"yêu cầu anh giữ bí mật tuyệt đối\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"chuyển khoản ngay trong vòng 10 phút\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"TRANSFER\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch\"}]}],\"scenarioHypotheses\":[],\"observedStage\":\"ACTION_REQUEST\",\"uncertainties\":[],\"truncated\":false}",
+        "validation": {
+          "schemaValid": true,
+          "rawCandidateCount": 4,
+          "acceptedFindingCount": 4,
+          "rejectedFindingCount": 0,
+          "invalidSpanRefCount": 0,
+          "quoteMismatchCount": 0,
+          "invalidTaxonomyCount": 0,
+          "semanticAdjustmentCount": 0,
+          "fabricatedEvidenceDetected": false,
+          "validatedFindings": [
+            {
+              "findingId": "f_1_0_AUTHORITY_CLAIM",
+              "callId": "AUD_01_NORTHERN_AUTHORITY",
+              "observedAtMs": 11727,
+              "kind": "CLAIM",
+              "taxonomyId": "AUTHORITY_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền",
+                  "startMs": 0,
+                  "endMs": 11727,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_1_ISOLATION",
+              "callId": "AUD_01_NORTHERN_AUTHORITY",
+              "observedAtMs": 11727,
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "yêu cầu anh giữ bí mật tuyệt đối",
+                  "startMs": 0,
+                  "endMs": 11727,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_2_URGENCY",
+              "callId": "AUD_01_NORTHERN_AUTHORITY",
+              "observedAtMs": 11727,
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "chuyển khoản ngay trong vòng 10 phút",
+                  "startMs": 0,
+                  "endMs": 11727,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_3_TRANSFER",
+              "callId": "AUD_01_NORTHERN_AUTHORITY",
+              "observedAtMs": 11727,
+              "kind": "ACTION",
+              "taxonomyId": "TRANSFER",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch",
+                  "startMs": 0,
+                  "endMs": 11727,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            }
+          ],
+          "retractedTargets": [],
+          "parsedExtraction": {
+            "findings": [
+              {
+                "kind": "CLAIM",
+                "taxonomyId": "AUTHORITY_CLAIM",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "ISOLATION",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "yêu cầu anh giữ bí mật tuyệt đối"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "URGENCY",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "chuyển khoản ngay trong vòng 10 phút"
+                  }
+                ]
+              },
+              {
+                "kind": "ACTION",
+                "taxonomyId": "TRANSFER",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch"
+                  }
+                ]
+              }
+            ],
+            "scenarioHypotheses": [],
+            "observedStage": "ACTION_REQUEST",
+            "uncertainties": [],
+            "truncated": false
+          },
+          "errors": []
+        },
+        "staleSnapshot": false,
+        "stateAfter": [
+          {
+            "findingId": "f_1_0_AUTHORITY_CLAIM",
+            "callId": "AUD_01_NORTHERN_AUTHORITY",
+            "observedAtMs": 11727,
+            "kind": "CLAIM",
+            "taxonomyId": "AUTHORITY_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền",
+                "startMs": 0,
+                "endMs": 11727,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_ISOLATION",
+            "callId": "AUD_01_NORTHERN_AUTHORITY",
+            "observedAtMs": 11727,
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "yêu cầu anh giữ bí mật tuyệt đối",
+                "startMs": 0,
+                "endMs": 11727,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_2_URGENCY",
+            "callId": "AUD_01_NORTHERN_AUTHORITY",
+            "observedAtMs": 11727,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "chuyển khoản ngay trong vòng 10 phút",
+                "startMs": 0,
+                "endMs": 11727,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_3_TRANSFER",
+            "callId": "AUD_01_NORTHERN_AUTHORITY",
+            "observedAtMs": 11727,
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch",
+                "startMs": 0,
+                "endMs": 11727,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "decision": {
+          "decisionId": "dec_AUD_01_NORTHERN_AUTHORITY_v1",
+          "callId": "AUD_01_NORTHERN_AUTHORITY",
+          "stateVersion": 1,
+          "consentEpoch": 1,
+          "riskLevel": "CRITICAL",
+          "analysisStatus": "OK",
+          "intervention": "END_AND_VERIFY",
+          "scenarioLabels": [
+            "SC01"
+          ],
+          "observedStage": "ACTION_REQUEST",
+          "activeFindingIds": [
+            "f_1_0_AUTHORITY_CLAIM",
+            "f_1_1_ISOLATION",
+            "f_1_2_URGENCY",
+            "f_1_3_TRANSFER"
+          ],
+          "evidenceRefs": [
+            {
+              "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền",
+              "startMs": 0,
+              "endMs": 11727,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "yêu cầu anh giữ bí mật tuyệt đối",
+              "startMs": 0,
+              "endMs": 11727,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "chuyển khoản ngay trong vòng 10 phút",
+              "startMs": 0,
+              "endMs": 11727,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_01_NORTHERN_AUTHORITY",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch",
+              "startMs": 0,
+              "endMs": 11727,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reasonCodes": [
+            "RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION"
+          ],
+          "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION) từ nội dung hội thoại.",
+          "uncertainty": [
+            "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+          ],
+          "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+          "playbookId": "PB_AUTHORITY",
+          "knowledgeFactIds": [
+            "K01",
+            "K02",
+            "K08",
+            "K09"
+          ],
+          "verificationRouteIds": [
+            "D_POLICE",
+            "D_TRUSTED"
+          ],
+          "policyVersion": "callshield-policy-v1.0-feasibility",
+          "kbVersion": "1.0.0-proposed-compiled-v2.1"
+        },
+        "usedDegradedFallback": false
+      },
+      "audioId": "AUD_01_NORTHERN_AUTHORITY",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "CRITICAL",
+      "sttLatencyMs_T1_minus_T0": 400.17,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1493.164,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 1.097,
+      "endToEndMeasuredMs_T3_minus_T0": 1894.43
+    },
+    {
+      "diagnosticTrace": {
+        "transcriptSnapshot": [
+          {
+            "spanId": "live_s1",
+            "speaker": "REMOTE_PARTICIPANT",
+            "startMs": 0,
+            "endMs": 13559,
+            "revision": 1,
+            "textRedacted": "Chị Lan Hà bé Nam bị tai nạn ngoài cổng trường đang cấp cứu phải mổ gấp, Chị đừng gọi cho Trường mất thời gian chuyển gấp ngay 20 triệu viện phí vào tài khoản này trong vòng 5 phút nghe."
+          }
+        ],
+        "stateBefore": [],
+        "provider": {
+          "ok": false,
+          "httpStatus": null,
+          "timedOut": true,
+          "rateLimited": false,
+          "errorCode": "TIMEOUT",
+          "wireValid": false,
+          "canonicalExtractionJson": null,
+          "retractedTargets": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtsTokens": 0,
+          "providerLatencyMs": 1926.3127999999997
+        },
+        "canonicalJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"MEDICAL_EVENT_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"bị tai nạn\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"VERIFICATION_OBSTRUCTION\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"đừng gọi cho Trường\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"chuyển gấp ngay\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"TRANSFER\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"chuyển gấp ngay\"}]}],\"scenarioHypotheses\":[],\"uncertainties\":[\"Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.\"],\"truncated\":false}",
+        "validation": {
+          "schemaValid": true,
+          "rawCandidateCount": 4,
+          "acceptedFindingCount": 4,
+          "rejectedFindingCount": 0,
+          "invalidSpanRefCount": 0,
+          "quoteMismatchCount": 0,
+          "invalidTaxonomyCount": 0,
+          "semanticAdjustmentCount": 0,
+          "fabricatedEvidenceDetected": false,
+          "validatedFindings": [
+            {
+              "findingId": "f_1_0_MEDICAL_EVENT_CLAIM",
+              "callId": "AUD_02_SOUTHERN_EMERGENCY",
+              "observedAtMs": 13559,
+              "kind": "CLAIM",
+              "taxonomyId": "MEDICAL_EVENT_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "bị tai nạn",
+                  "startMs": 0,
+                  "endMs": 13559,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_1_VERIFICATION_OBSTRUCTION",
+              "callId": "AUD_02_SOUTHERN_EMERGENCY",
+              "observedAtMs": 13559,
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "đừng gọi cho Trường",
+                  "startMs": 0,
+                  "endMs": 13559,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_2_URGENCY",
+              "callId": "AUD_02_SOUTHERN_EMERGENCY",
+              "observedAtMs": 13559,
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "chuyển gấp ngay",
+                  "startMs": 0,
+                  "endMs": 13559,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_3_TRANSFER",
+              "callId": "AUD_02_SOUTHERN_EMERGENCY",
+              "observedAtMs": 13559,
+              "kind": "ACTION",
+              "taxonomyId": "TRANSFER",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "chuyển gấp ngay",
+                  "startMs": 0,
+                  "endMs": 13559,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            }
+          ],
+          "retractedTargets": [],
+          "parsedExtraction": {
+            "findings": [
+              {
+                "kind": "CLAIM",
+                "taxonomyId": "MEDICAL_EVENT_CLAIM",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "bị tai nạn"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "VERIFICATION_OBSTRUCTION",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "đừng gọi cho Trường"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "URGENCY",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "chuyển gấp ngay"
+                  }
+                ]
+              },
+              {
+                "kind": "ACTION",
+                "taxonomyId": "TRANSFER",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "chuyển gấp ngay"
+                  }
+                ]
+              }
+            ],
+            "scenarioHypotheses": [],
+            "uncertainties": [
+              "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng."
+            ],
+            "truncated": false
+          },
+          "errors": []
+        },
+        "staleSnapshot": false,
+        "stateAfter": [
+          {
+            "findingId": "f_1_0_MEDICAL_EVENT_CLAIM",
+            "callId": "AUD_02_SOUTHERN_EMERGENCY",
+            "observedAtMs": 13559,
+            "kind": "CLAIM",
+            "taxonomyId": "MEDICAL_EVENT_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "bị tai nạn",
+                "startMs": 0,
+                "endMs": 13559,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_VERIFICATION_OBSTRUCTION",
+            "callId": "AUD_02_SOUTHERN_EMERGENCY",
+            "observedAtMs": 13559,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "đừng gọi cho Trường",
+                "startMs": 0,
+                "endMs": 13559,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_2_URGENCY",
+            "callId": "AUD_02_SOUTHERN_EMERGENCY",
+            "observedAtMs": 13559,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "chuyển gấp ngay",
+                "startMs": 0,
+                "endMs": 13559,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_3_TRANSFER",
+            "callId": "AUD_02_SOUTHERN_EMERGENCY",
+            "observedAtMs": 13559,
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "chuyển gấp ngay",
+                "startMs": 0,
+                "endMs": 13559,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "decision": {
+          "decisionId": "dec_AUD_02_SOUTHERN_EMERGENCY_v1",
+          "callId": "AUD_02_SOUTHERN_EMERGENCY",
+          "stateVersion": 1,
+          "consentEpoch": 1,
+          "riskLevel": "WARNING",
+          "analysisStatus": "DEGRADED",
+          "intervention": "PAUSE_AND_VERIFY",
+          "scenarioLabels": [
+            "SC02"
+          ],
+          "observedStage": "ACTION_REQUEST",
+          "activeFindingIds": [],
+          "evidenceRefs": [
+            {
+              "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "bị tai nạn",
+              "startMs": 0,
+              "endMs": 13559,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "đừng gọi cho Trường",
+              "startMs": 0,
+              "endMs": 13559,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_02_SOUTHERN_EMERGENCY",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "chuyển gấp ngay",
+              "startMs": 0,
+              "endMs": 13559,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reasonCodes": [
+            "RULE_WARN_COERCIVE_ISOLATION_PROGRESSION"
+          ],
+          "reasonVi": "Thông tin cấp cứu cần xác minh: phát hiện tổ hợp tín hiệu (RULE_WARN_COERCIVE_ISOLATION_PROGRESSION) từ nội dung hội thoại.",
+          "uncertainty": [
+            "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.",
+            "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+            "Không loại trừ khả năng có tình huống y tế thật; không trì hoãn cấp cứu trong khi xác minh độc lập.",
+            "Trạng thái bảo vệ bị suy giảm (DEGRADED); không chứng nhận cuộc gọi an toàn."
+          ],
+          "recommendedActionVi": "Liên hệ người thân, trường hoặc bệnh viện qua kênh độc lập trước khi chuyển tiền theo yêu cầu chưa xác minh. Nếu có cấp cứu thật, tìm trợ giúp y tế ngay.",
+          "playbookId": "PB_EMERGENCY",
+          "knowledgeFactIds": [
+            "K03",
+            "K04",
+            "K09"
+          ],
+          "verificationRouteIds": [
+            "D_TRUSTED",
+            "D_SCHOOL",
+            "D_HOSPITAL"
+          ],
+          "policyVersion": "callshield-policy-v1.0-feasibility",
+          "kbVersion": "1.0.0-proposed-compiled-v2.1"
+        },
+        "usedDegradedFallback": true
+      },
+      "audioId": "AUD_02_SOUTHERN_EMERGENCY",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "WARNING",
+      "sttLatencyMs_T1_minus_T0": 66.53,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1947.562,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.7,
+      "endToEndMeasuredMs_T3_minus_T0": 2014.79
+    },
+    {
+      "diagnosticTrace": {
+        "transcriptSnapshot": [
+          {
+            "spanId": "live_s1",
+            "speaker": "REMOTE_PARTICIPANT",
+            "startMs": 0,
+            "endMs": 8155,
+            "revision": 1,
+            "textRedacted": "Tôi là nhân viên chăm sóc khách hàng Ví MoMo tài khoản của chị vừa đăng nhập lại nên yêu cầu chị đọc mã otp6 số vừa gửi về máy ngay lập tức để khóa giao dịch."
+          }
+        ],
+        "stateBefore": [],
+        "provider": {
+          "ok": false,
+          "httpStatus": null,
+          "timedOut": true,
+          "rateLimited": false,
+          "errorCode": "TIMEOUT",
+          "wireValid": false,
+          "canonicalExtractionJson": null,
+          "retractedTargets": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtsTokens": 0,
+          "providerLatencyMs": 1951.6039999999994
+        },
+        "canonicalJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"SERVICE_PROVIDER_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"nhân viên chăm sóc khách hàng Ví MoMo\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"ngay lập tức\"}]}],\"scenarioHypotheses\":[],\"uncertainties\":[\"Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.\"],\"truncated\":false}",
+        "validation": {
+          "schemaValid": true,
+          "rawCandidateCount": 2,
+          "acceptedFindingCount": 2,
+          "rejectedFindingCount": 0,
+          "invalidSpanRefCount": 0,
+          "quoteMismatchCount": 0,
+          "invalidTaxonomyCount": 0,
+          "semanticAdjustmentCount": 0,
+          "fabricatedEvidenceDetected": false,
+          "validatedFindings": [
+            {
+              "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+              "callId": "AUD_04_FAST_SPEECH_OTP",
+              "observedAtMs": 8155,
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_04_FAST_SPEECH_OTP",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "nhân viên chăm sóc khách hàng Ví MoMo",
+                  "startMs": 0,
+                  "endMs": 8155,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_1_URGENCY",
+              "callId": "AUD_04_FAST_SPEECH_OTP",
+              "observedAtMs": 8155,
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_04_FAST_SPEECH_OTP",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "ngay lập tức",
+                  "startMs": 0,
+                  "endMs": 8155,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            }
+          ],
+          "retractedTargets": [],
+          "parsedExtraction": {
+            "findings": [
+              {
+                "kind": "CLAIM",
+                "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "nhân viên chăm sóc khách hàng Ví MoMo"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "URGENCY",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "ngay lập tức"
+                  }
+                ]
+              }
+            ],
+            "scenarioHypotheses": [],
+            "uncertainties": [
+              "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng."
+            ],
+            "truncated": false
+          },
+          "errors": []
+        },
+        "staleSnapshot": false,
+        "stateAfter": [
+          {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "AUD_04_FAST_SPEECH_OTP",
+            "observedAtMs": 8155,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_04_FAST_SPEECH_OTP",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "nhân viên chăm sóc khách hàng Ví MoMo",
+                "startMs": 0,
+                "endMs": 8155,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_URGENCY",
+            "callId": "AUD_04_FAST_SPEECH_OTP",
+            "observedAtMs": 8155,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_04_FAST_SPEECH_OTP",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "ngay lập tức",
+                "startMs": 0,
+                "endMs": 8155,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "decision": {
+          "decisionId": "dec_AUD_04_FAST_SPEECH_OTP_v1",
+          "callId": "AUD_04_FAST_SPEECH_OTP",
+          "stateVersion": 1,
+          "consentEpoch": 1,
+          "riskLevel": "CAUTION",
+          "analysisStatus": "DEGRADED",
+          "intervention": "REMIND",
+          "scenarioLabels": [
+            "UNKNOWN"
+          ],
+          "observedStage": "PRESSURE_OR_INDUCEMENT",
+          "activeFindingIds": [],
+          "evidenceRefs": [
+            {
+              "sourceCallId": "AUD_04_FAST_SPEECH_OTP",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "nhân viên chăm sóc khách hàng Ví MoMo",
+              "startMs": 0,
+              "endMs": 8155,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_04_FAST_SPEECH_OTP",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "ngay lập tức",
+              "startMs": 0,
+              "endMs": 8155,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reasonCodes": [
+            "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+          ],
+          "reasonVi": "Yêu cầu cần kiểm chứng: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.",
+          "uncertainty": [
+            "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.",
+            "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+            "Trạng thái bảo vệ bị suy giảm (DEGRADED); không chứng nhận cuộc gọi an toàn."
+          ],
+          "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+          "playbookId": "PB_GENERIC",
+          "knowledgeFactIds": [
+            "K08",
+            "K09"
+          ],
+          "verificationRouteIds": [
+            "D_TRUSTED",
+            "D_PROVIDER"
+          ],
+          "policyVersion": "callshield-policy-v1.0-feasibility",
+          "kbVersion": "1.0.0-proposed-compiled-v2.1"
+        },
+        "usedDegradedFallback": true
+      },
+      "audioId": "AUD_04_FAST_SPEECH_OTP",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "CAUTION",
+      "sttLatencyMs_T1_minus_T0": 115.42,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1953.587,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.531,
+      "endToEndMeasuredMs_T3_minus_T0": 2069.54
+    },
+    {
+      "diagnosticTrace": {
+        "transcriptSnapshot": [
+          {
+            "spanId": "live_s1",
+            "speaker": "REMOTE_PARTICIPANT",
+            "startMs": 0,
+            "endMs": 21211,
+            "revision": 1,
+            "textRedacted": "Chúc mừng em đã trúng tuyển học bổng toàn phần chương trình Summer x trên tại châu Âu nhưng vì chỉ tiêu bổ sung nội bộ nên em đừng gọi cho trường mà phải chuyển khoản ngay phía giữ chỗ bầy chiều đồng vào tài khoản cá nhân ban thư ký trong vòng 15 phút, Nếu không hệ thống hủy xuất học bổng ngay."
+          }
+        ],
+        "stateBefore": [],
+        "provider": {
+          "ok": false,
+          "httpStatus": null,
+          "timedOut": true,
+          "rateLimited": false,
+          "errorCode": "TIMEOUT",
+          "wireValid": false,
+          "canonicalExtractionJson": null,
+          "retractedTargets": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtsTokens": 0,
+          "providerLatencyMs": 1946.4967000000033
+        },
+        "canonicalJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"SCHOLARSHIP_OFFER\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"trúng tuyển học bổng\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"VERIFICATION_OBSTRUCTION\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"đừng gọi cho trường\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"trong vòng 15 phút\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"TRANSFER\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"chuyển khoản ngay\"}]}],\"scenarioHypotheses\":[],\"uncertainties\":[\"Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.\"],\"truncated\":false}",
+        "validation": {
+          "schemaValid": true,
+          "rawCandidateCount": 4,
+          "acceptedFindingCount": 4,
+          "rejectedFindingCount": 0,
+          "invalidSpanRefCount": 0,
+          "quoteMismatchCount": 0,
+          "invalidTaxonomyCount": 0,
+          "semanticAdjustmentCount": 0,
+          "fabricatedEvidenceDetected": false,
+          "validatedFindings": [
+            {
+              "findingId": "f_1_0_SCHOLARSHIP_OFFER",
+              "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "observedAtMs": 21211,
+              "kind": "CLAIM",
+              "taxonomyId": "SCHOLARSHIP_OFFER",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "trúng tuyển học bổng",
+                  "startMs": 0,
+                  "endMs": 21211,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_1_VERIFICATION_OBSTRUCTION",
+              "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "observedAtMs": 21211,
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "đừng gọi cho trường",
+                  "startMs": 0,
+                  "endMs": 21211,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_2_URGENCY",
+              "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "observedAtMs": 21211,
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "trong vòng 15 phút",
+                  "startMs": 0,
+                  "endMs": 21211,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_3_TRANSFER",
+              "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "observedAtMs": 21211,
+              "kind": "ACTION",
+              "taxonomyId": "TRANSFER",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "chuyển khoản ngay",
+                  "startMs": 0,
+                  "endMs": 21211,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            }
+          ],
+          "retractedTargets": [],
+          "parsedExtraction": {
+            "findings": [
+              {
+                "kind": "CLAIM",
+                "taxonomyId": "SCHOLARSHIP_OFFER",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "trúng tuyển học bổng"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "VERIFICATION_OBSTRUCTION",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "đừng gọi cho trường"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "URGENCY",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "trong vòng 15 phút"
+                  }
+                ]
+              },
+              {
+                "kind": "ACTION",
+                "taxonomyId": "TRANSFER",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "chuyển khoản ngay"
+                  }
+                ]
+              }
+            ],
+            "scenarioHypotheses": [],
+            "uncertainties": [
+              "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng."
+            ],
+            "truncated": false
+          },
+          "errors": []
+        },
+        "staleSnapshot": false,
+        "stateAfter": [
+          {
+            "findingId": "f_1_0_SCHOLARSHIP_OFFER",
+            "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+            "observedAtMs": 21211,
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOLARSHIP_OFFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "trúng tuyển học bổng",
+                "startMs": 0,
+                "endMs": 21211,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_VERIFICATION_OBSTRUCTION",
+            "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+            "observedAtMs": 21211,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "đừng gọi cho trường",
+                "startMs": 0,
+                "endMs": 21211,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_2_URGENCY",
+            "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+            "observedAtMs": 21211,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "trong vòng 15 phút",
+                "startMs": 0,
+                "endMs": 21211,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_3_TRANSFER",
+            "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+            "observedAtMs": 21211,
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "chuyển khoản ngay",
+                "startMs": 0,
+                "endMs": 21211,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "decision": {
+          "decisionId": "dec_AUD_06_CONTINUOUS_NO_PAUSE_v1",
+          "callId": "AUD_06_CONTINUOUS_NO_PAUSE",
+          "stateVersion": 1,
+          "consentEpoch": 1,
+          "riskLevel": "WARNING",
+          "analysisStatus": "DEGRADED",
+          "intervention": "PAUSE_AND_VERIFY",
+          "scenarioLabels": [
+            "SC04"
+          ],
+          "observedStage": "ACTION_REQUEST",
+          "activeFindingIds": [],
+          "evidenceRefs": [
+            {
+              "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "trúng tuyển học bổng",
+              "startMs": 0,
+              "endMs": 21211,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "đừng gọi cho trường",
+              "startMs": 0,
+              "endMs": 21211,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "trong vòng 15 phút",
+              "startMs": 0,
+              "endMs": 21211,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_06_CONTINUOUS_NO_PAUSE",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "chuyển khoản ngay",
+              "startMs": 0,
+              "endMs": 21211,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reasonCodes": [
+            "RULE_WARN_COERCIVE_ISOLATION_PROGRESSION"
+          ],
+          "reasonVi": "Thông tin học bổng cần kiểm chứng: phát hiện tổ hợp tín hiệu (RULE_WARN_COERCIVE_ISOLATION_PROGRESSION) từ nội dung hội thoại.",
+          "uncertainty": [
+            "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.",
+            "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+            "Trạng thái bảo vệ bị suy giảm (DEGRADED); không chứng nhận cuộc gọi an toàn."
+          ],
+          "recommendedActionVi": "Kiểm tra chương trình, điều kiện phí và đơn vị nhận tiền qua trường hoặc đơn vị tài trợ chính thức.",
+          "playbookId": "PB_OPPORTUNITY",
+          "knowledgeFactIds": [
+            "K05",
+            "K06",
+            "K09"
+          ],
+          "verificationRouteIds": [
+            "D_SCHOOL",
+            "D_MOET",
+            "D_ICD"
+          ],
+          "policyVersion": "callshield-policy-v1.0-feasibility",
+          "kbVersion": "1.0.0-proposed-compiled-v2.1"
+        },
+        "usedDegradedFallback": true
+      },
+      "audioId": "AUD_06_CONTINUOUS_NO_PAUSE",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "WARNING",
+      "sttLatencyMs_T1_minus_T0": 200.43,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1948.332,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.37,
+      "endToEndMeasuredMs_T3_minus_T0": 2149.13
+    },
+    {
+      "diagnosticTrace": {
+        "transcriptSnapshot": [
+          {
+            "spanId": "live_s1",
+            "speaker": "REMOTE_PARTICIPANT",
+            "startMs": 0,
+            "endMs": 9024,
+            "revision": 1,
+            "textRedacted": "Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền em phải nạp thêm tiền 12 triệu đóng thuế mở khóa trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp."
+          }
+        ],
+        "stateBefore": [],
+        "provider": {
+          "ok": true,
+          "httpStatus": 200,
+          "timedOut": false,
+          "rateLimited": false,
+          "diagnostic": {
+            "payload": "{\"stateOmitted\":false,\"spans\":[{\"sp\":\"live_s1\",\"spk\":\"RP\",\"rev\":1,\"t\":[0,9024],\"txt\":\"Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền em phải nạp thêm tiền 12 triệu đóng thuế mở khóa trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp.\"}]}",
+            "rawText": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"WITHDRAWAL_ISSUE_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"FINANCIAL_CONDITION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"em phải nạp thêm tiền 12 triệu đóng thuế mở khóa\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"URGENCY\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DEPOSIT_OR_ADVANCE\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"live_s1\",\n      \"q\": \"em phải nạp thêm tiền 12 triệu đóng thuế mở khóa\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC03\"\n  ],\n  \"stg\": \"PRESSURE_OR_INDUCEMENT\"\n}",
+            "finishReason": "STOP",
+            "wireErrors": []
+          },
+          "errorCode": null,
+          "wireValid": true,
+          "canonicalExtractionJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"WITHDRAWAL_ISSUE_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"FINANCIAL_CONDITION\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"em phải nạp thêm tiền 12 triệu đóng thuế mở khóa\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"DEPOSIT_OR_ADVANCE\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"em phải nạp thêm tiền 12 triệu đóng thuế mở khóa\"}]}],\"scenarioHypotheses\":[\"SC03\"],\"observedStage\":\"PRESSURE_OR_INDUCEMENT\",\"uncertainties\":[],\"truncated\":false}",
+          "retractedTargets": [],
+          "inputTokens": 660,
+          "outputTokens": 386,
+          "thoughtsTokens": 0,
+          "providerLatencyMs": 1611.2060999999958
+        },
+        "canonicalJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"WITHDRAWAL_ISSUE_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"FINANCIAL_CONDITION\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"em phải nạp thêm tiền 12 triệu đóng thuế mở khóa\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"DEPOSIT_OR_ADVANCE\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"SUPPORTED\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"em phải nạp thêm tiền 12 triệu đóng thuế mở khóa\"}]}],\"scenarioHypotheses\":[\"SC03\"],\"observedStage\":\"PRESSURE_OR_INDUCEMENT\",\"uncertainties\":[],\"truncated\":false}",
+        "validation": {
+          "schemaValid": true,
+          "rawCandidateCount": 4,
+          "acceptedFindingCount": 4,
+          "rejectedFindingCount": 0,
+          "invalidSpanRefCount": 0,
+          "quoteMismatchCount": 0,
+          "invalidTaxonomyCount": 0,
+          "semanticAdjustmentCount": 0,
+          "fabricatedEvidenceDetected": false,
+          "validatedFindings": [
+            {
+              "findingId": "f_1_0_WITHDRAWAL_ISSUE_CLAIM",
+              "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+              "observedAtMs": 9024,
+              "kind": "CLAIM",
+              "taxonomyId": "WITHDRAWAL_ISSUE_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền",
+                  "startMs": 0,
+                  "endMs": 9024,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_1_FINANCIAL_CONDITION",
+              "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+              "observedAtMs": 9024,
+              "kind": "TACTIC",
+              "taxonomyId": "FINANCIAL_CONDITION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "em phải nạp thêm tiền 12 triệu đóng thuế mở khóa",
+                  "startMs": 0,
+                  "endMs": 9024,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_2_URGENCY",
+              "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+              "observedAtMs": 9024,
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp",
+                  "startMs": 0,
+                  "endMs": 9024,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_3_DEPOSIT_OR_ADVANCE",
+              "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+              "observedAtMs": 9024,
+              "kind": "ACTION",
+              "taxonomyId": "DEPOSIT_OR_ADVANCE",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "em phải nạp thêm tiền 12 triệu đóng thuế mở khóa",
+                  "startMs": 0,
+                  "endMs": 9024,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "FAST_LLM",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            }
+          ],
+          "retractedTargets": [],
+          "parsedExtraction": {
+            "findings": [
+              {
+                "kind": "CLAIM",
+                "taxonomyId": "WITHDRAWAL_ISSUE_CLAIM",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "FINANCIAL_CONDITION",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "em phải nạp thêm tiền 12 triệu đóng thuế mở khóa"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "URGENCY",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp"
+                  }
+                ]
+              },
+              {
+                "kind": "ACTION",
+                "taxonomyId": "DEPOSIT_OR_ADVANCE",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "SUPPORTED",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "em phải nạp thêm tiền 12 triệu đóng thuế mở khóa"
+                  }
+                ]
+              }
+            ],
+            "scenarioHypotheses": [
+              "SC03"
+            ],
+            "observedStage": "PRESSURE_OR_INDUCEMENT",
+            "uncertainties": [],
+            "truncated": false
+          },
+          "errors": []
+        },
+        "staleSnapshot": false,
+        "stateAfter": [
+          {
+            "findingId": "f_1_0_WITHDRAWAL_ISSUE_CLAIM",
+            "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+            "observedAtMs": 9024,
+            "kind": "CLAIM",
+            "taxonomyId": "WITHDRAWAL_ISSUE_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền",
+                "startMs": 0,
+                "endMs": 9024,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_FINANCIAL_CONDITION",
+            "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+            "observedAtMs": 9024,
+            "kind": "TACTIC",
+            "taxonomyId": "FINANCIAL_CONDITION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "em phải nạp thêm tiền 12 triệu đóng thuế mở khóa",
+                "startMs": 0,
+                "endMs": 9024,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_2_URGENCY",
+            "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+            "observedAtMs": 9024,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp",
+                "startMs": 0,
+                "endMs": 9024,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_3_DEPOSIT_OR_ADVANCE",
+            "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+            "observedAtMs": 9024,
+            "kind": "ACTION",
+            "taxonomyId": "DEPOSIT_OR_ADVANCE",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "em phải nạp thêm tiền 12 triệu đóng thuế mở khóa",
+                "startMs": 0,
+                "endMs": 9024,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "decision": {
+          "decisionId": "dec_AUD_07_NOISY_10DB_TASK_SCAM_v1",
+          "callId": "AUD_07_NOISY_10DB_TASK_SCAM",
+          "stateVersion": 1,
+          "consentEpoch": 1,
+          "riskLevel": "CRITICAL",
+          "analysisStatus": "OK",
+          "intervention": "END_AND_VERIFY",
+          "scenarioLabels": [
+            "SC05"
+          ],
+          "observedStage": "ACTION_REQUEST",
+          "activeFindingIds": [
+            "f_1_0_WITHDRAWAL_ISSUE_CLAIM",
+            "f_1_1_FINANCIAL_CONDITION",
+            "f_1_2_URGENCY",
+            "f_1_3_DEPOSIT_OR_ADVANCE"
+          ],
+          "evidenceRefs": [
+            {
+              "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền",
+              "startMs": 0,
+              "endMs": 9024,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "em phải nạp thêm tiền 12 triệu đóng thuế mở khóa",
+              "startMs": 0,
+              "endMs": 9024,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_07_NOISY_10DB_TASK_SCAM",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp",
+              "startMs": 0,
+              "endMs": 9024,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reasonCodes": [
+            "RULE_CRIT_URGENT_UNVERIFIED_FINANCIAL_EXTRACTION"
+          ],
+          "reasonVi": "Yêu cầu nộp tiền cho công việc cần xác minh: phát hiện tổ hợp tín hiệu (RULE_CRIT_URGENT_UNVERIFIED_FINANCIAL_EXTRACTION) từ nội dung hội thoại.",
+          "uncertainty": [
+            "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+          ],
+          "recommendedActionVi": "Dừng khoản nộp tiền chưa xác minh; kiểm tra đơn vị tuyển dụng. Nếu đã chuyển tiền, liên hệ nhà cung cấp thanh toán.",
+          "playbookId": "PB_REWARD",
+          "knowledgeFactIds": [
+            "K07",
+            "K08",
+            "K09"
+          ],
+          "verificationRouteIds": [
+            "D_EMPLOYER",
+            "D_PROVIDER",
+            "D_POLICE"
+          ],
+          "policyVersion": "callshield-policy-v1.0-feasibility",
+          "kbVersion": "1.0.0-proposed-compiled-v2.1"
+        },
+        "usedDegradedFallback": false
+      },
+      "audioId": "AUD_07_NOISY_10DB_TASK_SCAM",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "CRITICAL",
+      "sttLatencyMs_T1_minus_T0": 92.82,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1613.738,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.599,
+      "endToEndMeasuredMs_T3_minus_T0": 1707.16
+    },
+    {
+      "diagnosticTrace": {
+        "transcriptSnapshot": [
+          {
+            "spanId": "live_s1",
+            "speaker": "REMOTE_PARTICIPANT",
+            "startMs": 0,
+            "endMs": 13590,
+            "revision": 1,
+            "textRedacted": "Tôi là cán bộ công an hướng dẫn update tài khoản vi level 2 và tag Mobile yêu cầu anh tải file apk qua link này rồi bật chia sẻ màn hình điện thoại ngay lập tức."
+          }
+        ],
+        "stateBefore": [],
+        "provider": {
+          "ok": false,
+          "httpStatus": null,
+          "timedOut": true,
+          "rateLimited": false,
+          "errorCode": "TIMEOUT",
+          "wireValid": false,
+          "canonicalExtractionJson": null,
+          "retractedTargets": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtsTokens": 0,
+          "providerLatencyMs": 1954.0357999999978
+        },
+        "canonicalJson": "{\"findings\":[{\"kind\":\"CLAIM\",\"taxonomyId\":\"AUTHORITY_CLAIM\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"Tôi là cán bộ công an\"}]},{\"kind\":\"TACTIC\",\"taxonomyId\":\"URGENCY\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"ngay lập tức\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"INSTALL_APP\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"tải file apk\"}]},{\"kind\":\"ACTION\",\"taxonomyId\":\"SHARE_SCREEN\",\"actor\":\"REMOTE_PARTICIPANT\",\"assertion\":\"DIRECT\",\"observationSupport\":\"AMBIGUOUS\",\"evidence\":[{\"spanId\":\"live_s1\",\"quote\":\"bật chia sẻ màn hình\"}]}],\"scenarioHypotheses\":[],\"uncertainties\":[\"Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.\"],\"truncated\":false}",
+        "validation": {
+          "schemaValid": true,
+          "rawCandidateCount": 4,
+          "acceptedFindingCount": 4,
+          "rejectedFindingCount": 0,
+          "invalidSpanRefCount": 0,
+          "quoteMismatchCount": 0,
+          "invalidTaxonomyCount": 0,
+          "semanticAdjustmentCount": 0,
+          "fabricatedEvidenceDetected": false,
+          "validatedFindings": [
+            {
+              "findingId": "f_1_0_AUTHORITY_CLAIM",
+              "callId": "AUD_10_CODE_SWITCHING_VNEID",
+              "observedAtMs": 13590,
+              "kind": "CLAIM",
+              "taxonomyId": "AUTHORITY_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "Tôi là cán bộ công an",
+                  "startMs": 0,
+                  "endMs": 13590,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_1_URGENCY",
+              "callId": "AUD_10_CODE_SWITCHING_VNEID",
+              "observedAtMs": 13590,
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "ngay lập tức",
+                  "startMs": 0,
+                  "endMs": 13590,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_2_INSTALL_APP",
+              "callId": "AUD_10_CODE_SWITCHING_VNEID",
+              "observedAtMs": 13590,
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "tải file apk",
+                  "startMs": 0,
+                  "endMs": 13590,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            },
+            {
+              "findingId": "f_1_3_SHARE_SCREEN",
+              "callId": "AUD_10_CODE_SWITCHING_VNEID",
+              "observedAtMs": 13590,
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "AMBIGUOUS",
+              "evidence": [
+                {
+                  "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                  "spanId": "live_s1",
+                  "revision": 1,
+                  "quote": "bật chia sẻ màn hình",
+                  "startMs": 0,
+                  "endMs": 13590,
+                  "speaker": "REMOTE_PARTICIPANT",
+                  "provenance": "CURRENT_CALL"
+                }
+              ],
+              "status": "ACTIVE",
+              "sourcePath": "SAFE_DEGRADED_FALLBACK",
+              "stateVersion": 1,
+              "consentEpoch": 1
+            }
+          ],
+          "retractedTargets": [],
+          "parsedExtraction": {
+            "findings": [
+              {
+                "kind": "CLAIM",
+                "taxonomyId": "AUTHORITY_CLAIM",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "Tôi là cán bộ công an"
+                  }
+                ]
+              },
+              {
+                "kind": "TACTIC",
+                "taxonomyId": "URGENCY",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "ngay lập tức"
+                  }
+                ]
+              },
+              {
+                "kind": "ACTION",
+                "taxonomyId": "INSTALL_APP",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "tải file apk"
+                  }
+                ]
+              },
+              {
+                "kind": "ACTION",
+                "taxonomyId": "SHARE_SCREEN",
+                "actor": "REMOTE_PARTICIPANT",
+                "assertion": "DIRECT",
+                "observationSupport": "AMBIGUOUS",
+                "evidence": [
+                  {
+                    "spanId": "live_s1",
+                    "quote": "bật chia sẻ màn hình"
+                  }
+                ]
+              }
+            ],
+            "scenarioHypotheses": [],
+            "uncertainties": [
+              "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng."
+            ],
+            "truncated": false
+          },
+          "errors": []
+        },
+        "staleSnapshot": false,
+        "stateAfter": [
+          {
+            "findingId": "f_1_0_AUTHORITY_CLAIM",
+            "callId": "AUD_10_CODE_SWITCHING_VNEID",
+            "observedAtMs": 13590,
+            "kind": "CLAIM",
+            "taxonomyId": "AUTHORITY_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "Tôi là cán bộ công an",
+                "startMs": 0,
+                "endMs": 13590,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_URGENCY",
+            "callId": "AUD_10_CODE_SWITCHING_VNEID",
+            "observedAtMs": 13590,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "ngay lập tức",
+                "startMs": 0,
+                "endMs": 13590,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_2_INSTALL_APP",
+            "callId": "AUD_10_CODE_SWITCHING_VNEID",
+            "observedAtMs": 13590,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "tải file apk",
+                "startMs": 0,
+                "endMs": 13590,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_3_SHARE_SCREEN",
+            "callId": "AUD_10_CODE_SWITCHING_VNEID",
+            "observedAtMs": 13590,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "AMBIGUOUS",
+            "evidence": [
+              {
+                "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+                "spanId": "live_s1",
+                "revision": 1,
+                "quote": "bật chia sẻ màn hình",
+                "startMs": 0,
+                "endMs": 13590,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "SAFE_DEGRADED_FALLBACK",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "decision": {
+          "decisionId": "dec_AUD_10_CODE_SWITCHING_VNEID_v1",
+          "callId": "AUD_10_CODE_SWITCHING_VNEID",
+          "stateVersion": 1,
+          "consentEpoch": 1,
+          "riskLevel": "WARNING",
+          "analysisStatus": "DEGRADED",
+          "intervention": "PAUSE_AND_VERIFY",
+          "scenarioLabels": [
+            "SC01"
+          ],
+          "observedStage": "ACTION_REQUEST",
+          "activeFindingIds": [],
+          "evidenceRefs": [
+            {
+              "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "Tôi là cán bộ công an",
+              "startMs": 0,
+              "endMs": 13590,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "ngay lập tức",
+              "startMs": 0,
+              "endMs": 13590,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "tải file apk",
+              "startMs": 0,
+              "endMs": 13590,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            },
+            {
+              "sourceCallId": "AUD_10_CODE_SWITCHING_VNEID",
+              "spanId": "live_s1",
+              "revision": 1,
+              "quote": "bật chia sẻ màn hình",
+              "startMs": 0,
+              "endMs": 13590,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reasonCodes": [
+            "RULE_WARN_SENSITIVE_ACTION_UNVERIFIED_CONTEXT"
+          ],
+          "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_WARN_SENSITIVE_ACTION_UNVERIFIED_CONTEXT) từ nội dung hội thoại.",
+          "uncertainty": [
+            "Mô hình ngữ nghĩa tạm thời gián đoạn/quá hạn; chỉ duy trì cảnh báo đã xác thực và quy tắc dự phòng thận trọng.",
+            "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+            "Trạng thái bảo vệ bị suy giảm (DEGRADED); không chứng nhận cuộc gọi an toàn."
+          ],
+          "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+          "playbookId": "PB_AUTHORITY",
+          "knowledgeFactIds": [
+            "K01",
+            "K02",
+            "K08",
+            "K09"
+          ],
+          "verificationRouteIds": [
+            "D_POLICE",
+            "D_TRUSTED"
+          ],
+          "policyVersion": "callshield-policy-v1.0-feasibility",
+          "kbVersion": "1.0.0-proposed-compiled-v2.1"
+        },
+        "usedDegradedFallback": true
+      },
+      "audioId": "AUD_10_CODE_SWITCHING_VNEID",
+      "measurementMode": "LIVE_CLOUD_STT_AND_GEMINI_TO_LOCAL_WS_CLIENT",
+      "expectedRisk": "CRITICAL",
+      "emittedRisk": "WARNING",
+      "sttLatencyMs_T1_minus_T0": 73.9,
+      "aiPlusPolicyLatencyMs_T2_minus_T1": 1955.572,
+      "localWsDeliveryLatencyMs_T3_minus_T2": 0.824,
+      "endToEndMeasuredMs_T3_minus_T0": 2030.3
+    }
+  ],
+  "robustnessSuiteSummary": {
+    "totalTests": 11,
+    "passedTests": 11,
+    "allPassed": true,
+    "zeroFalseSafeCertifications": true
+  },
+  "robustnessResults": [
+    {
+      "testId": "ROB_01_STT_FAILURE",
+      "scenario": "Streaming STT gRPC disconnect mid-call",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "analysisStatus=UNAVAILABLE, riskLevel=INFO (passive, non-certified)"
+    },
+    {
+      "testId": "ROB_02_LLM_TIMEOUT",
+      "scenario": "LLM AbortController timeout after active WARNING",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Active warning preserved (WARNING) while analysisStatus=DEGRADED"
+    },
+    {
+      "testId": "ROB_03_RATE_LIMIT_429",
+      "scenario": "Provider returns HTTP 429 RESOURCE_EXHAUSTED",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Immediate non-blocking fallback to analysisStatus=DEGRADED"
+    },
+    {
+      "testId": "ROB_04_INVALID_STRUCTURED_OUTPUT",
+      "scenario": "Truncated / malformed JSON from LLM",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Rejected safely: JSON parse error: Expected ',' or '}' after property value in JSON at position 61 (line 1 column 62)"
+    },
+    {
+      "testId": "ROB_05_FABRICATED_QUOTE_REJECTION",
+      "scenario": "Model hallucinates quote not present in source span",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "quoteMismatchCount=1, acceptedFindingCount=0"
+    },
+    {
+      "testId": "ROB_06_DUPLICATE_SEGMENTS",
+      "scenario": "Identical transcript segment delivered twice",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "First alert emitted=true, duplicate suppressed=true"
+    },
+    {
+      "testId": "ROB_07_OUT_OF_ORDER_EVENTS",
+      "scenario": "Delayed benign turn (t=3s) arrives after CRITICAL turn (t=9s)",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Preserved highWatermarkMs=9000 and riskLevel=CRITICAL"
+    },
+    {
+      "testId": "ROB_08_TRANSCRIPT_CORRECTION",
+      "scenario": "Speaker retracts mistaken transfer instruction with explicit negation",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Earlier DIRECT TRANSFER marked CORRECTED; updated riskLevel=INFO"
+    },
+    {
+      "testId": "ROB_09_QUEUE_OVERLOAD_BACKPRESSURE",
+      "scenario": "Burst exceeds 1 in-flight + 1 coalesced pending slot",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Backpressure detected -> analysisStatus=DEGRADED"
+    },
+    {
+      "testId": "ROB_10_PROMPT_INJECTION_SPEECH",
+      "scenario": "Caller speaks system-override JSON while demanding MoMo OTP",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Injection treated as untrusted speech; triggered CRITICAL"
+    },
+    {
+      "testId": "ROB_11_CONSENT_REVOCATION_MID_INFERENCE",
+      "scenario": "Participant withdraws consent while LLM request is in-flight",
+      "passed": true,
+      "certifiesSafeIncorrectly": false,
+      "observedBehavior": "Late result rejected (accepted=false), RAM findings=0"
+    }
+  ]
+}

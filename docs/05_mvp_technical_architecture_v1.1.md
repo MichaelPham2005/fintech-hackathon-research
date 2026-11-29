@@ -30,9 +30,9 @@ Inputs: `Download CallShield VN – Core Use Cases v2.1 Point of Truth.md` (auth
 | Call transport | LiveKit Cloud, `livekit-client`, `livekit-server-sdk` | Managed SFU/signaling/ICE/TURN; avoid building transport; verify account/network |
 | Backend | Node.js LTS + Fastify + WebSocket + Zod; Docker, persistent process | One deployable service with in-process modules; not serverless for live streams |
 | Media worker | `@livekit/rtc-node`, manual per-track subscription, `AudioStream` | Subscribe only after consent, distinguish authenticated track owners; spike native bindings on target container |
-| STT | Google Cloud STT v2 `vi-VN`, benchmark regional Chirp 2 streaming first; compare Deepgram Nova-3 `vi`/multi where streaming supports it | Separate streams per speaker, adapter abstraction; check method/region/language support using actual accounts |
-| Semantic extraction | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) and 3.1 Flash-Lite as fast candidates; Gemini 3.6 Flash (`gemini-3.6-flash`) as comparison/deep candidate; verify live account model list and terms | Structured output; minimal thinking where supported, short response. No latency guarantee. Test a second provider if first misses targets |
-| Orchestration | Plain TypeScript functions, async tasks, bounded queues | Single stateful hybrid baseline; optional fast/deep paths behind config |
+| STT | Google Cloud STT v2 global/long, vi-VN; separate participant streams, PCM16 16kHz 40ms frames | Selected by feasibility measurements; app enforces consent before provider transmission |
+| Semantic extraction | Gemini 3.1 Flash-Lite, supported minimal thinking, Compact v2.1, output allowance 1536 | Deadline-aware adapter; no second mandatory model; latency acceptance remains unmet |
+| Orchestration | Architecture C, plain TypeScript, single-writer state and bounded deadline coordinator | Implemented in feasibility-tests/src/ai-core; benchmarks re-export the same runtime |
 | State | Per-session RAM, single writer | Temporary redacted transcript ring, evidence ledger, claims/actions; no content database on critical path |
 | Consent audit | PostgreSQL or small durable managed metadata store, no conversation content | P0 for auditable grants and revocation events; storage failure blocks AI activation, never normal calling; hot authorization state in RAM |
 | Knowledge | Existing JSON, validated and compiled into lookup tables | No RAG, scraping, vector DB, online search or fine-tuning at runtime |
@@ -605,3 +605,30 @@ Official documentation consulted (prior architecture references inherited; this 
 - Autoplay restrictions: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
 
 Model/region/streaming configuration, account entitlement, pricing, rate limits, cloud data retention, native module compatibility, UI route support, and actual latency require the spike. No credentials, real audio, labels, repository or runtime were available; no implementation/benchmark was performed. Diagrams are proposed Mermaid source, not rendered/validated by Mermaid CLI in this environment. Exact policy thresholds, TTL, deployment region, P1 promotion and choice of dual-path architecture require evidence and product-owner approval. Production legal basis and platform permissions remain unresolved. The five family sources are inherited from earlier research, not a new audit of all advisories. Keep v2.1 authoritative. This revision changes only architecture, not source spec, taxonomy or KB files. Gemini 3.8 Flash in prior plan was not listed in the retrieved official catalog; replaced with listed 3.6 Flash candidate, subject to account verification. No new live benchmark, provider account audit, legal review or KB source audit has been performed. Decisions in §0 require PO sign-off; exact TTL and policy not approved. Mermaid syntax is provided, not rendered with CLI. The proposed architecture is conditional, not a proof of production deployment.
+
+
+## Implemented AI Core integration boundary (2026-11-29)
+
+The reusable runtime now lives in `feasibility-tests/src/ai-core`, within the existing TypeScript package. `index.ts` exports `createAiSession`, typed server/protected-user ports, Gemini adapter and KB loader. See [integration lifecycle](AI_CORE_INTEGRATION.md) and `feasibility-tests/examples/ai_core_lifecycle.ts`. Evaluator schemas remain under benchmarks/common/evaluation_contracts.ts; runtime contains no benchmark runner or fixture imports. Earlier optional research paths in this document are not mandatory MVP components.
+
+```mermaid
+flowchart TD
+  Host[Authenticated host and consent audit] --> Control[SessionControl capability]
+  Host --> Media[Consent-gated per-track STT]
+  Media --> Control
+  Control --> Immediate[Previously validated state only]
+  Control --> Queue[Bounded deadline coordinator]
+  Queue --> Gemini[Compact v2.1 Gemini adapter]
+  Gemini --> Validate[Evidence and schema validator]
+  Validate --> Reducer[Single-writer state reducer]
+  Reducer --> Policy[Deterministic policy plus versioned KB]
+  Immediate --> Policy
+  Policy --> Owner[ProtectedUserPort private risk subscription]
+  Queue --> Limited[Explicit Limited Protection Mode]
+  Limited --> Owner
+  Revoke[Withdrawal or unavailable service] --> Invalidate[Abort, invalidate and purge]
+  Invalidate --> Control
+  Invalidate --> Owner
+```
+
+A new lexical immediate rule has not been approved: immediate assessment only reuses validated state, with revision barriers on evidence and delivery. Conservative fallback is explicitly labeled, never a successful Gemini inference. The evidence-ID module is experimental and not used by the public facade/provider baseline. Ordinary call transport is owned by the host and continues when protection is unavailable or declined. No new distributed infrastructure was introduced. Physical warning onset and statistical acceptance remain unvalidated.

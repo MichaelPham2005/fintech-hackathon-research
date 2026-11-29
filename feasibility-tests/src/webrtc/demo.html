@@ -1,0 +1,7 @@
+﻿<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CallShield controlled call</title>
+<style>body{font:16px system-ui;max-width:760px;margin:30px auto;padding:16px;background:#101827;color:#eee}button{padding:12px;margin:6px}input{width:95%;padding:8px}pre{white-space:pre-wrap}#risk{border:2px solid #fa6;padding:15px}audio{width:100%}</style>
+<h1>CallShield VN controlled demo</h1><p>Fictional role-play only. AI protection has not passed reliability targets. Joining enables your microphone for the ordinary call. AI starts only after both participants agree.</p>
+<button id="create">Create a test call</button><p id="identity"></p><label id="inviteBox" hidden>Remote participant invite (share privately):<input id="invite" readonly></label>
+<p><button id="join" disabled>Join call and enable microphone</button><button id="allow" disabled>Allow AI protection</button><button id="decline" disabled>Decline AI</button><button id="withdraw" disabled>Withdraw AI</button><button id="end" disabled>Leave call</button></p>
+<p id="status">Not connected</p><div id="risk" hidden></div><div id="audio"></div><p id="error"></p>
+<script src="/livekit.js"></script><script src="/app.js"></script></html>

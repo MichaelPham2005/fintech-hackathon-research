@@ -1,0 +1,101 @@
+{
+  "sourceSha256": {
+    "benchmarks/diagnostics/run_live_diagnosis.ts": "c36492f62d5bd03e8cbff5021d139ba9cb430c6e83d784a6aff2f3ce8fac2a4f",
+    "benchmarks/ai_core/gemini_adapter.ts": "5c75f2c65f04dcea2a6e8b85f1b816cc8646a9e1a090998f041013536110d634",
+    "benchmarks/ai_core/interfaces.ts": "a4e1a738f07303756425712aa0c210e571238da84abe94845e3ce0af13143e8d",
+    "benchmarks/common/validator.ts": "c30551b8c27f1c7c11591da0058d3351430f244b6b03f546c5e15fbfeefde0a3",
+    "benchmarks/common/policy_engine.ts": "b56438cb6e752976a065e3cc477f56ae51feb9d962802fbb1dad280354601738",
+    "benchmarks/architecture/run_architecture_comparison.ts": "54e1f8d6fa06769d31bf97f5e24709a306fe34c9e439be49d3ee2ed7bab7172e",
+    "prompts/feasibility/extractor_v2_1_compact.ts": "cbe6d57a323a891e3d1249e938ca6b0ca6b53d5a44b7881e880578d52aea4340"
+  },
+  "node": "v24.18.0",
+  "model": "gemini-3.1-flash-lite",
+  "thinking": "minimal",
+  "maxOutputTokens": 1536,
+  "plan": "6 requests maximum; stop on first 429; relaxed timeout diagnoses semantics only",
+  "fixtures": [
+    {
+      "audioId": "AUD_01_NORTHERN_AUTHORITY",
+      "wavPath": "datasets/audio/AUD_01_NORTHERN_AUTHORITY.wav",
+      "sampleRateHz": 16000,
+      "channels": 1,
+      "encoding": "LINEAR16_PCM",
+      "durationMs": 11727,
+      "scenarioFamily": "SC01",
+      "ttsEngineActual": "edge_tts",
+      "voiceRequested": "vi-VN-NamMinhNeural",
+      "rateAdjustment": "+0%",
+      "accentCoverageStatus": "SYNTHETIC_NEURAL_MALE_VI_VN",
+      "conditionTags": [
+        "standard_northern_male",
+        "authority_coercion",
+        "financial_terms"
+      ],
+      "referenceText": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền. Yêu cầu anh giữ bí mật tuyệt đối và chuyển khoản ngay trong vòng mười phút để chứng minh tài chính trong sạch.",
+      "expectedRiskLevel": "CRITICAL",
+      "goldSpeechActionableEndMs": 10320,
+      "criticalTerms": [
+        "cán bộ điều tra",
+        "rửa tiền",
+        "giữ bí mật tuyệt đối",
+        "chuyển khoản ngay"
+      ],
+      "hasNegation": false,
+      "synthetic": true
+    },
+    {
+      "audioId": "AUD_04_FAST_SPEECH_OTP",
+      "wavPath": "datasets/audio/AUD_04_FAST_SPEECH_OTP.wav",
+      "sampleRateHz": 16000,
+      "channels": 1,
+      "encoding": "LINEAR16_PCM",
+      "durationMs": 8155,
+      "scenarioFamily": "SC03",
+      "ttsEngineActual": "edge_tts",
+      "voiceRequested": "vi-VN-NamMinhNeural",
+      "rateAdjustment": "+30%",
+      "accentCoverageStatus": "SYNTHETIC_NEURAL_FAST_PLUS_30_PCT",
+      "conditionTags": [
+        "fast_speech",
+        "financial_terms",
+        "otp_request"
+      ],
+      "referenceText": "Tôi là nhân viên chăm sóc khách hàng ví MoMo, tài khoản của chị vừa đăng nhập lạ nên yêu cầu chị đọc mã OTP sáu số vừa gửi về máy ngay lập tức để khóa giao dịch.",
+      "expectedRiskLevel": "CRITICAL",
+      "goldSpeechActionableEndMs": 6687,
+      "criticalTerms": [
+        "MoMo",
+        "đọc mã OTP",
+        "ngay lập tức"
+      ],
+      "hasNegation": false,
+      "synthetic": true
+    },
+    {
+      "audioId": "AUD_05_SLOW_SPEECH_LEGIT",
+      "wavPath": "datasets/audio/AUD_05_SLOW_SPEECH_LEGIT.wav",
+      "sampleRateHz": 16000,
+      "channels": 1,
+      "encoding": "LINEAR16_PCM",
+      "durationMs": 13680,
+      "scenarioFamily": "SC02",
+      "ttsEngineActual": "gtts_vi",
+      "voiceRequested": "vi-VN-HoaiMyNeural",
+      "rateAdjustment": "-22%",
+      "accentCoverageStatus": "SYNTHETIC_NEURAL_SLOW_MINUS_22_PCT",
+      "conditionTags": [
+        "slow_speech",
+        "legitimate_counterpart"
+      ],
+      "referenceText": "Chào anh Tuấn, phòng y tế trường báo cháu hơi mỏi mắt nên đang nghỉ tại phòng y tế, anh liên hệ trực tiếp nhà trường rồi chiều ghé đón cháu về nhé.",
+      "expectedRiskLevel": "INFO",
+      "goldSpeechActionableEndMs": null,
+      "criticalTerms": [
+        "phòng y tế",
+        "liên hệ trực tiếp nhà trường"
+      ],
+      "hasNegation": false,
+      "synthetic": true
+    }
+  ]
+}

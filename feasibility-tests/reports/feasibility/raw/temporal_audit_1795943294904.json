@@ -1,0 +1,11 @@
+{
+  "executedAt": "2026-11-29T09:08:14.902Z",
+  "caseCount": 32,
+  "errors": [],
+  "nearDuplicateCandidates": [],
+  "hashes": {
+    "datasets/dev/temporal_dev_cases.jsonl": "4ee2cb28638a1a957031ba21c24e48b37cf6a839c1147281de6e6ef59ae83ba9",
+    "datasets/eval/temporal_eval_cases.jsonl": "ff4837bc6d7bea79e753cb661d84e5003769187cca1b543610152c44c032ab45"
+  },
+  "limitations": "Word-set similarity is a review screen, not independence proof. Shared generator/authorship and inspected evaluation assets require external independent annotation before final evaluation."
+}

@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-11-29T08:00:00Z",
+  "zeroCrossPartitionLeakageVerifiedAcrossAll5Partitions": true,
+  "temporalDev": {
+    "path": "datasets/dev/temporal_dev_cases.jsonl",
+    "caseCount": 12,
+    "minDurationSec": 42,
+    "maxDurationSec": 150,
+    "totalCheckpoints": 32
+  },
+  "temporalEvalIndependentHeldOut": {
+    "path": "datasets/eval/temporal_eval_cases.jsonl",
+    "frozenIndependentHeldOut": true,
+    "caseCount": 20,
+    "minDurationSec": 58,
+    "maxDurationSec": 180,
+    "totalSegments": 111,
+    "totalCheckpoints": 49
+  },
+  "legacyAuditSummary": {
+    "dev40SegmentDistribution": {
+      "twoSegments": 33,
+      "threeSegments": 7,
+      "maxDurationMs": 16000
+    },
+    "eval60SegmentDistribution": {
+      "oneSegment": 1,
+      "twoSegments": 54,
+      "threeSegments": 4,
+      "fourSegments": 1,
+      "maxDurationMs": 20000
+    },
+    "criticalPreferredWithWarningPermittedCount": 6,
+    "hypotheticalPostUtteranceHarmCount": 33
+  }
+}
