@@ -1,0 +1,12 @@
+{
+  "sourceSha256": {
+    "research\\ai-engine\\scripts\\build_summaries.py": "a983562d3e813368a709028187ccd809e036b630181b190c8ab62f7ddbf54e33",
+    "research\\ai-engine\\data\\memory_dev_v2.jsonl": "1df8813b3df7be8cffa823e98ce37ca2fcf88b420c0dd0680c481752fa14b0cb"
+  },
+  "plannedRequests": 2,
+  "model": "gemini-3.1-flash-lite",
+  "timeoutMs": 12000,
+  "thinking": "minimal",
+  "maxOutputTokens": 512,
+  "note": "Real LLM progressive-summary prefix pilot; one initial summary per case; no future speech/gold sent."
+}

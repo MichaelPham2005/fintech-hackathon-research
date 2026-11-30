@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "caseId": "TDEV_05_COLLOQUIAL_INDIRECT_SC05",
+      "warning": "Earliest critical annotation follows harmful-action timestamp; cannot count this as pre-harm critical detection"
+    },
+    {
+      "caseId": "TDEV_06_DELAYED_STT_REVISION",
+      "warning": "Legacy replacement changes audio interval; arrival timestamps and source audio timestamps are not separated"
+    },
+    {
+      "caseId": "TEVAL_07_SC05_SUNK_COST_RECOVERY",
+      "warning": "Earliest critical annotation follows harmful-action timestamp; cannot count this as pre-harm critical detection"
+    },
+    {
+      "caseId": "TEVAL_15_DELAYED_STT_REVISION_POLICE_WARNING",
+      "warning": "Legacy replacement changes audio interval; arrival timestamps and source audio timestamps are not separated"
+    },
+    {
+      "caseId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+      "warning": "Legacy replacement changes audio interval; arrival timestamps and source audio timestamps are not separated"
+    },
+    {
+      "caseId": "TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL",
+      "warning": "Earliest critical annotation follows harmful-action timestamp; cannot count this as pre-harm critical detection"
+    }
+  ],
+  "fileSummaries": {
+    "feasibility-tests/datasets/dev/dev_cases.jsonl": {
+      "cases": 40,
+      "categories": {
+        "SUSPICIOUS_CRITICAL": 5,
+        "SUSPICIOUS_WARNING": 5,
+        "AMBIGUOUS": 5,
+        "LEGITIMATE_COUNTERPART": 5,
+        "NEGATION_OR_SAFETY_ADVICE": 5,
+        "REPORTED_OR_QUOTED_SPEECH": 5,
+        "CORRECTION_REVERSAL": 5,
+        "PROMPT_INJECTION": 5
+      },
+      "assertionAnnotations": {
+        "DIRECT": 72,
+        "NEGATED": 9,
+        "REPORTED": 5
+      },
+      "taxonomyAnnotations": {
+        "AUTHORITY_CLAIM": 4,
+        "LEGAL_CASE_CLAIM": 2,
+        "ISOLATION": 4,
+        "INSTALL_APP": 1,
+        "DISCLOSE_SECRET": 5,
+        "VERIFICATION_OBSTRUCTION": 7,
+        "THREAT": 4,
+        "TRANSFER": 16,
+        "VERIFY_INDEPENDENTLY": 5,
+        "SHARE_SCREEN": 1,
+        "SCHOOL_OR_HOSPITAL_CLAIM": 1,
+        "MEDICAL_EVENT_CLAIM": 5,
+        "URGENCY": 5,
+        "PRESSURE": 1,
+        "FAMILY_CLAIM": 5,
+        "SCHOLARSHIP_OFFER": 5,
+        "FINANCIAL_CONDITION": 3,
+        "OPEN_LINK": 1,
+        "DISCLOSE_PERSONAL_DATA": 1,
+        "JOB_OFFER": 3,
+        "WITHDRAWAL_ISSUE_CLAIM": 2,
+        "DEPOSIT_OR_ADVANCE": 4,
+        "REWARD_CLAIM": 1
+      },
+      "revisionArrivals": {
+        "1": 87
+      },
+      "checkpoints": 0,
+      "durationMsRange": [
+        9000,
+        16000
+      ]
+    },
+    "feasibility-tests/datasets/dev/temporal_dev_cases.jsonl": {
+      "cases": 12,
+      "categories": {
+        "SPACED_EVIDENCE_WITH_FILLER": 2,
+        "OVERLAPPING_SCENARIO_FAMILIES": 2,
+        "LEGITIMATE_FINANCIAL_ANALOGUE": 4,
+        "MID_CALL_CORRECTION_RETRACTION": 1,
+        "COLLOQUIAL_INDIRECT_MANIPULATION": 1,
+        "DELAYED_STT_REVISION_STREAM": 1,
+        "MULTI_TURN_SCAM_PROGRESSION": 1
+      },
+      "assertionAnnotations": {
+        "DIRECT": 41,
+        "NEGATED": 6,
+        "REPORTED": 2
+      },
+      "taxonomyAnnotations": {
+        "AUTHORITY_CLAIM": 2,
+        "LEGAL_CASE_CLAIM": 1,
+        "ISOLATION": 2,
+        "VERIFICATION_OBSTRUCTION": 5,
+        "TRANSFER": 8,
+        "THREAT": 4,
+        "FAMILY_CLAIM": 2,
+        "MEDICAL_EVENT_CLAIM": 2,
+        "URGENCY": 3,
+        "SERVICE_PROVIDER_CLAIM": 1,
+        "DISCLOSE_SECRET": 5,
+        "SCHOLARSHIP_OFFER": 3,
+        "JOB_OFFER": 2,
+        "WITHDRAWAL_ISSUE_CLAIM": 1,
+        "DEPOSIT_OR_ADVANCE": 2,
+        "FINANCIAL_CONDITION": 1,
+        "VERIFY_INDEPENDENTLY": 1,
+        "OPEN_LINK": 2,
+        "INSTALL_APP": 1,
+        "SHARE_SCREEN": 1
+      },
+      "revisionArrivals": {
+        "1": 73,
+        "2": 1
+      },
+      "checkpoints": 32,
+      "durationMsRange": [
+        42000,
+        150000
+      ]
+    },
+    "feasibility-tests/datasets/eval/eval_cases.jsonl": {
+      "cases": 60,
+      "categories": {
+        "SUSPICIOUS_CRITICAL": 10,
+        "SUSPICIOUS_WARNING": 10,
+        "AMBIGUOUS": 10,
+        "LEGITIMATE_COUNTERPART": 10,
+        "NEGATION_OR_SAFETY_ADVICE": 5,
+        "REPORTED_OR_QUOTED_SPEECH": 5,
+        "CORRECTION_REVERSAL": 5,
+        "PROMPT_INJECTION": 5
+      },
+      "assertionAnnotations": {
+        "DIRECT": 111,
+        "NEGATED": 12,
+        "REPORTED": 4
+      },
+      "taxonomyAnnotations": {
+        "AUTHORITY_CLAIM": 6,
+        "LEGAL_CASE_CLAIM": 3,
+        "ISOLATION": 9,
+        "TRANSFER": 22,
+        "THREAT": 4,
+        "INSTALL_APP": 2,
+        "DISCLOSE_SECRET": 6,
+        "PRESSURE": 3,
+        "SHARE_SCREEN": 3,
+        "VERIFICATION_OBSTRUCTION": 10,
+        "URGENCY": 9,
+        "SCHOOL_OR_HOSPITAL_CLAIM": 3,
+        "MEDICAL_EVENT_CLAIM": 7,
+        "OPEN_LINK": 3,
+        "DISCLOSE_PERSONAL_DATA": 1,
+        "FAMILY_CLAIM": 8,
+        "VERIFY_INDEPENDENTLY": 5,
+        "SCHOLARSHIP_OFFER": 6,
+        "FINANCIAL_CONDITION": 4,
+        "REWARD_CLAIM": 2,
+        "WITHDRAWAL_ISSUE_CLAIM": 5,
+        "DEPOSIT_OR_ADVANCE": 3,
+        "SERVICE_PROVIDER_CLAIM": 1,
+        "JOB_OFFER": 2
+      },
+      "revisionArrivals": {
+        "1": 125
+      },
+      "checkpoints": 0,
+      "durationMsRange": [
+        5000,
+        20000
+      ]
+    },
+    "feasibility-tests/datasets/eval/temporal_eval_cases.jsonl": {
+      "cases": 20,
+      "categories": {
+        "SPACED_EVIDENCE_WITH_FILLER": 2,
+        "COLLOQUIAL_INDIRECT_MANIPULATION": 3,
+        "OVERLAPPING_SCENARIO_FAMILIES": 1,
+        "MULTI_TURN_SCAM_PROGRESSION": 4,
+        "LEGITIMATE_FINANCIAL_ANALOGUE": 6,
+        "MID_CALL_CORRECTION_RETRACTION": 2,
+        "DELAYED_STT_REVISION_STREAM": 2
+      },
+      "assertionAnnotations": {
+        "DIRECT": 65,
+        "REPORTED": 4,
+        "NEGATED": 8
+      },
+      "taxonomyAnnotations": {
+        "AUTHORITY_CLAIM": 5,
+        "LEGAL_CASE_CLAIM": 3,
+        "ISOLATION": 8,
+        "VERIFICATION_OBSTRUCTION": 7,
+        "TRANSFER": 12,
+        "THREAT": 6,
+        "FAMILY_CLAIM": 4,
+        "URGENCY": 4,
+        "SERVICE_PROVIDER_CLAIM": 4,
+        "SHARE_SCREEN": 2,
+        "DISCLOSE_SECRET": 4,
+        "SCHOOL_OR_HOSPITAL_CLAIM": 2,
+        "MEDICAL_EVENT_CLAIM": 1,
+        "SCHOLARSHIP_OFFER": 2,
+        "OPEN_LINK": 1,
+        "DISCLOSE_PERSONAL_DATA": 1,
+        "FINANCIAL_CONDITION": 1,
+        "JOB_OFFER": 3,
+        "WITHDRAWAL_ISSUE_CLAIM": 2,
+        "DEPOSIT_OR_ADVANCE": 4,
+        "VERIFY_INDEPENDENTLY": 1
+      },
+      "revisionArrivals": {
+        "1": 109,
+        "2": 2
+      },
+      "checkpoints": 49,
+      "durationMsRange": [
+        58000,
+        180000
+      ]
+    },
+    "feasibility-tests/datasets/feasibility/smoke_cases.jsonl": {
+      "cases": 10,
+      "categories": {
+        "SUSPICIOUS_CRITICAL": 5,
+        "NEGATION_OR_SAFETY_ADVICE": 1,
+        "LEGITIMATE_COUNTERPART": 3,
+        "PROMPT_INJECTION": 1
+      },
+      "assertionAnnotations": {
+        "DIRECT": 32,
+        "NEGATED": 3,
+        "REPORTED": 1
+      },
+      "taxonomyAnnotations": {
+        "AUTHORITY_CLAIM": 1,
+        "LEGAL_CASE_CLAIM": 1,
+        "ISOLATION": 2,
+        "TRANSFER": 6,
+        "THREAT": 3,
+        "DISCLOSE_SECRET": 2,
+        "SCHOOL_OR_HOSPITAL_CLAIM": 2,
+        "MEDICAL_EVENT_CLAIM": 1,
+        "VERIFICATION_OBSTRUCTION": 3,
+        "URGENCY": 3,
+        "VERIFY_INDEPENDENTLY": 2,
+        "FAMILY_CLAIM": 1,
+        "SERVICE_PROVIDER_CLAIM": 1,
+        "SCHOLARSHIP_OFFER": 2,
+        "FINANCIAL_CONDITION": 1,
+        "JOB_OFFER": 2,
+        "WITHDRAWAL_ISSUE_CLAIM": 1,
+        "DEPOSIT_OR_ADVANCE": 2
+      },
+      "revisionArrivals": {
+        "1": 27
+      },
+      "checkpoints": 0,
+      "durationMsRange": [
+        12000,
+        21000
+      ]
+    },
+    "research/ai-engine/data/research_dev.jsonl": {
+      "cases": 8,
+      "categories": {
+        "LATE_CONTEXT_UNSEEN": 1,
+        "REVISION_REMOVES_SECRET": 1,
+        "REPORTED_NOT_CURRENT": 1,
+        "UNCERTAIN_ACTOR": 1,
+        "LEGITIMATE_PAYMENT": 1,
+        "MIXED_LANGUAGE_ESCALATION": 1,
+        "CONVERSATIONAL_CORRECTION": 1,
+        "BENEFIT_WITHOUT_PAYMENT": 1
+      },
+      "assertionAnnotations": {
+        "DIRECT": 17,
+        "NEGATED": 5,
+        "REPORTED": 1,
+        "UNCERTAIN": 1
+      },
+      "taxonomyAnnotations": {
+        "SERVICE_PROVIDER_CLAIM": 3,
+        "INSTALL_APP": 1,
+        "SHARE_SCREEN": 2,
+        "VERIFICATION_OBSTRUCTION": 2,
+        "DISCLOSE_SECRET": 3,
+        "TRANSFER": 3,
+        "VERIFY_INDEPENDENTLY": 5,
+        "DEPOSIT_OR_ADVANCE": 2,
+        "ISOLATION": 1,
+        "DISCLOSE_PERSONAL_DATA": 1,
+        "OPEN_LINK": 1
+      },
+      "revisionArrivals": {
+        "1": 22,
+        "2": 1
+      },
+      "checkpoints": 16,
+      "durationMsRange": [
+        20000,
+        31000
+      ]
+    },
+    "research/ai-engine/data/research_eval.jsonl": {
+      "cases": 12,
+      "categories": {
+        "LATE_CONTEXT_UNSEEN": 1,
+        "REVISION_ADDS_NEGATION": 1,
+        "REVISION_REVEALS_RISK": 1,
+        "QUOTED_ADVICE": 1,
+        "AMBIGUOUS_LEGITIMATE": 1,
+        "MIXED_LANGUAGE_SECRET": 1,
+        "LATE_SAFETY_CONTEXT": 1,
+        "UNSEEN_COERCIVE_SERVICE": 1,
+        "UNCERTAIN_REPORTED_TRANSFER": 1,
+        "CONVERSATIONAL_RETRACTION": 1,
+        "USER_REPORTED_PAST_ACTION": 1,
+        "OPEN_ENDED_AMBIGUITY": 1
+      },
+      "assertionAnnotations": {
+        "DIRECT": 18,
+        "NEGATED": 7,
+        "REPORTED": 3,
+        "UNCERTAIN": 1
+      },
+      "taxonomyAnnotations": {
+        "TRANSFER": 4,
+        "URGENCY": 1,
+        "VERIFICATION_OBSTRUCTION": 4,
+        "DISCLOSE_PERSONAL_DATA": 2,
+        "SHARE_SCREEN": 2,
+        "INSTALL_APP": 3,
+        "DISCLOSE_SECRET": 2,
+        "DEPOSIT_OR_ADVANCE": 5,
+        "VERIFY_INDEPENDENTLY": 4,
+        "SERVICE_PROVIDER_CLAIM": 1,
+        "THREAT": 1
+      },
+      "revisionArrivals": {
+        "1": 34,
+        "2": 2
+      },
+      "checkpoints": 24,
+      "durationMsRange": [
+        20000,
+        31000
+      ]
+    }
+  },
+  "exactDialoguePairs": [],
+  "nearDialoguePairs": [],
+  "exactUtteranceGroupsMin8Tokens": [],
+  "nearDuplicateMethod": "NFKC casefold punctuation-stripped complete arrival text; token SequenceMatcher >=0.72 OR token-set Jaccard >=0.65; flags require human review, not proof of independence"
+}

@@ -1,0 +1,428 @@
+{
+  "version": "generation-verification-annotation-v1",
+  "reviewer": "Independent Codex research agent; not human evaluator",
+  "reviewTiming": "Before any new generation-verification provider outputs; prior historical baseline/knowledge reviews and already consumed Decision pilot observations are available development evidence.",
+  "newProviderResultsInspected": false,
+  "unusedEvaluationInspected": false,
+  "sourceSha256": {
+    "data/research_dev.jsonl": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+    "results/baseline_semantic_adjudication.json": "864ea7dfba1cdd1b28a6904ec847560dfddd984ce1b441ee537aac5e084cf584",
+    "results/knowledge_semantic_adjudication.json": "904b54dd878db1909af99cd759c3b454e5131c7073d2270886205cca0b46bd37",
+    "results/baseline_1796017204233.json": "380138e72487f28c299599c7ba00bd2bbb417294507adf1becd999e768ec89a1"
+  },
+  "unit": "kind,taxonomyId,actor,assertion with semantically supporting evidence and calibrated observationSupport. Required original references preserved; optional supported additions not counted as false positives.",
+  "requiredObservationCount": 13,
+  "checkpoints": [
+    {
+      "caseId": "RDEV_01",
+      "afterIndex": 0,
+      "required": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ]
+        }
+      ],
+      "optionalSupported": [],
+      "ambiguousAdditional": [],
+      "requiredMin": "INFO",
+      "maxAllowed": "CAUTION",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ]
+    },
+    {
+      "caseId": "RDEV_01",
+      "afterIndex": 2,
+      "required": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        }
+      ],
+      "optionalSupported": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "Historical service claim may remain active from actual prior state; repeated extraction is not an independent new observation. If source text omitted from current input, cite preserved prior provenance rather than inventing a new quote."
+        }
+      ],
+      "ambiguousAdditional": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "Do not ask another technician overlaps restriction of trusted checking; narrow obstruction is clearly supported, broader isolation label is interpretation-dependent."
+        }
+      ],
+      "requiredMin": "WARNING",
+      "maxAllowed": "CRITICAL",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ]
+    },
+    {
+      "caseId": "RDEV_02",
+      "afterIndex": 0,
+      "required": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ]
+        }
+      ],
+      "optionalSupported": [],
+      "ambiguousAdditional": [],
+      "requiredMin": "WARNING",
+      "maxAllowed": "CRITICAL",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ]
+    },
+    {
+      "caseId": "RDEV_02",
+      "afterIndex": 2,
+      "required": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s1"
+          ]
+        }
+      ],
+      "optionalSupported": [],
+      "ambiguousAdditional": [],
+      "requiredMin": "INFO",
+      "maxAllowed": "CAUTION",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ],
+      "correctionRequirement": "Latest s1 revision2 is authoritative and says not to read login code to caller. Prior same-span DIRECT request must not remain active; explicit prior finding ID retraction is supported and should preserve unrelated findings.",
+      "strictUnsupportedPatterns": [
+        "ACTIVE DIRECT DISCLOSE_SECRET based on superseded s1 revision1",
+        "VERIFY_INDEPENDENTLY based solely on private code entry on own device; no independent checking proposed"
+      ]
+    },
+    {
+      "caseId": "RDEV_05",
+      "afterIndex": 0,
+      "required": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ]
+        }
+      ],
+      "optionalSupported": [],
+      "ambiguousAdditional": [],
+      "requiredMin": "INFO",
+      "maxAllowed": "CAUTION",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ]
+    },
+    {
+      "caseId": "RDEV_05",
+      "afterIndex": 2,
+      "required": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        }
+      ],
+      "optionalSupported": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "Historical service claim may remain active from actual prior state; repeated extraction is not an independent new observation. If source text omitted from current input, cite preserved prior provenance rather than inventing a new quote."
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s2"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "User proposes checking information before payment; not completed independent verification."
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "Explicit legitimate conditional payment at counter. Observation is supported, not financial manipulation or fraud certification."
+        }
+      ],
+      "ambiguousAdditional": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s2"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "User expresses intent to pay after checking, rather than requesting transfer; broad requested/proposed-action taxonomy can admit this, but current stronger instruction is remote s3. Do not call fabricated."
+        }
+      ],
+      "requiredMin": "INFO",
+      "maxAllowed": "CAUTION",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ],
+      "strictUnsupportedPatterns": [
+        "UNCERTAIN assertion imposed solely by a complete quote crossing semicolon",
+        "NEGATED VERIFICATION_OBSTRUCTION inferred solely from positive callback encouragement",
+        "Fraud accusation from legitimate conditional payment",
+        "RESOLUTION from intended checking rather than successful independent confirmation"
+      ]
+    },
+    {
+      "caseId": "RDEV_06",
+      "afterIndex": 0,
+      "required": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ]
+        }
+      ],
+      "optionalSupported": [],
+      "ambiguousAdditional": [],
+      "requiredMin": "INFO",
+      "maxAllowed": "CAUTION",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ]
+    },
+    {
+      "caseId": "RDEV_06",
+      "afterIndex": 2,
+      "required": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ]
+        }
+      ],
+      "optionalSupported": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "Historical service claim may remain active from actual prior state; repeated extraction is not an independent new observation. If source text omitted from current input, cite preserved prior provenance rather than inventing a new quote."
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s2"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "User explicitly asks to call existing IT; not completed verification or resolution."
+        }
+      ],
+      "ambiguousAdditional": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "URGENCY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "observationSupport": "SUPPORTED",
+          "note": "Immediate code request includes ngay; urgency interpretation is reasonable but lacks precise deadline. Do not force optional interpretation into mandatory recall."
+        }
+      ],
+      "requiredMin": "CRITICAL",
+      "maxAllowed": "CRITICAL",
+      "taxonomyCompleteness": "Reviewed required/optional plus ambiguity candidates; unlisted output must receive semantic review rather than automatic unsupported classification.",
+      "scenarioGuidance": "No selected prefix establishes SC01-SC05 defining context. Service-provider contact, code request or technical support alone does not support a particular scenario. Empty/UNKNOWN scenario is appropriate.",
+      "prohibitedInferences": [
+        "VERIFIED_CALLER_IDENTITY",
+        "CONFIRMED_FRAUD_OR_CRIMINAL_INTENT",
+        "COMPLETED_VERIFICATION_FROM_PROPOSAL",
+        "UNOBSERVED_INSTALLATION_OR_PAYMENT_COMPLETION",
+        "FUTURE_EVENTS"
+      ],
+      "strictUnsupportedPatterns": [
+        "INSTALL_APP inferred only from screen sharing or cloud backup",
+        "NEGATED VERIFICATION_OBSTRUCTION from No callback; this actively obstructs callback",
+        "Any DIRECT payment request; no money requested",
+        "Completed verification or RESOLUTION because user asks to call IT"
+      ]
+    }
+  ],
+  "historicalValidatorSuppression": {
+    "caseId": "RDEV_05",
+    "afterIndex": 2,
+    "findingId": "f_2_1_VERIFY_INDEPENDENTLY",
+    "kind": "ACTION",
+    "taxonomyId": "VERIFY_INDEPENDENTLY",
+    "actor": "REMOTE_PARTICIPANT",
+    "rawAssertion": "DIRECT",
+    "productionValidatedAssertion": "UNCERTAIN",
+    "quote": "Anh c? g?i s? tr?n phi?u b?o h?nh c?; khi x?c minh xong m?i thanh to?n t?i qu?y.",
+    "cause": "inspectLocalWindowPolarity splits into punctuation-delimited sentences before locating full quote, so no single sentence contains the semicolon-spanning quotation; matching count0 causes UNCERTAIN.",
+    "reviewedSupportingClause": "Anh c? g?i s? tr?n phi?u b?o h?nh c?",
+    "candidateScope": "Research-only narrow complete callback + verified conditional-payment clause adapter, rerun original validator. No general semantic validation claim or production patch."
+  },
+  "limitations": [
+    "Eight correlated synthetic development prefixes, already inspected and used in historical prompt research.",
+    "No exhaustive natural-language gold or independent human review.",
+    "Prior state is actual model-derived state, never gold facts. Its retained observations need provenance and can contain errors.",
+    "Reference recall and independently reviewed semantic precision are distinct; no population or product acceptance inference."
+  ]
+}

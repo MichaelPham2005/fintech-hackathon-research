@@ -1,0 +1,75 @@
+{
+  "schema_version": "research-playbooks-1",
+  "playbooks": [
+    {
+      "id": "R_AUTHORITY",
+      "family": "AUTHORITY",
+      "knowledge_card_ids": [
+        "KC_AUTH_MONEY",
+        "KC_ISOLATION"
+      ],
+      "defensive_steps": "Pause unverified money/secret actions; keep trusted contact available; independently check the claimed institution.",
+      "limits": "Do not label every official phone call fake.",
+      "action_owner": "USER",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "R_EMERGENCY",
+      "family": "EMERGENCY",
+      "knowledge_card_ids": [
+        "KC_EMERGENCY"
+      ],
+      "defensive_steps": "Seek actual emergency help immediately where needed; separately check the claimed school/hospital before an unverified transfer.",
+      "limits": "Never delay emergency care.",
+      "action_owner": "USER",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "R_TRUST",
+      "family": "TRUST",
+      "knowledge_card_ids": [
+        "KC_FAMILIAR"
+      ],
+      "defensive_steps": "Use an independently held contact to check the relationship and financial request.",
+      "limits": "Do not diagnose synthetic audio from transcript.",
+      "action_owner": "USER",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "R_OPPORTUNITY",
+      "family": "OPPORTUNITY",
+      "knowledge_card_ids": [
+        "KC_SCHOLARSHIP"
+      ],
+      "defensive_steps": "Check current sponsor, program, fee and payee through independent official channels.",
+      "limits": "Private programs need not appear in ministry listings.",
+      "action_owner": "USER",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "R_REWARD",
+      "family": "REWARD",
+      "knowledge_card_ids": [
+        "KC_TASK_ADVANCE",
+        "KC_WITHDRAWAL"
+      ],
+      "defensive_steps": "Pause unverified advance or release payments and check the employer/provider independently.",
+      "limits": "No inference of completed transfer or guaranteed loss.",
+      "action_owner": "USER",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "R_RECOVERY",
+      "family": "UNKNOWN",
+      "knowledge_card_ids": [
+        "KC_AFTER_ACTION",
+        "KC_SECRET",
+        "KC_DEVICE"
+      ],
+      "defensive_steps": "If action already occurred, promptly contact official payment/support channels and police as appropriate; preserve evidence under user control.",
+      "limits": "No automatic calls, financial actions, locks or reimbursement promises.",
+      "action_owner": "USER",
+      "status": "RESEARCH_ONLY"
+    }
+  ]
+}

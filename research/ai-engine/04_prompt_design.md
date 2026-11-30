@@ -1,0 +1,11 @@
+# Prompt design and development-feedback compilation
+
+K0 is the unmodified Compact v2.1 prompt and wire contract imported from base f6a86d1. K1 appends reviewed source-backed semantic cards; K2 appends K1 plus contrastive examples. K3 appends K1 plus a short manually compiled development feedback playbook. K5 selects at most 3 cards with a deterministic local lexical index. No taxonomy ID or production threshold changed. Official verification guidance remains in the production KB, separate from detection instructions.
+
+K3 is ACE/GEPA-inspired offline curation, not an implementation of full ACE roles or GEPA evolutionary search. Its provenance JSON lists only development failures: a complete semicolon-containing verification quote was suppressed by the validator; English 'No callback' was incorrectly emitted as NEGATED obstruction; ISOLATION was omitted despite explicit trusted-IT exclusion; scenario hypotheses SC01 were unsupported for ordinary technical/service claims. The playbook requests governing-clause evidence and distinguishes prohibited verification from negation of a harmful request. No held-out examples were used.
+
+Prompt quality must be assessed before and after the validator. A source-backed card can help with domain semantics but also cause the model to confuse uncertainty about identity with uncertainty about whether an attributed claim was spoken. SUPPORTED is support for the observation, not verified caller identity. This is a development hypothesis to inspect in traces, not a silent production prompt fix.
+
+Versioned assets: knowledge/runtime_compact.json (K1/K2), prompts/K3_development_playbook.txt and K3_provenance.json. Each experiment stores its actual prompts, prompt hash, knowledge hashes, request parameters and raw outputs. Original Compact v2.1 remains unchanged.
+
+Mechanically matched quotes do not establish semantic entailment. Annotation review and output adjudication are required for true precision/F1. Few-shot examples are defensive contrast pairs, not optimized manipulation scripts. Preserve Vietnamese negation, quotation/reporting, actor/requester role and temporal/revision provenance; never optimize output length by discarding them.

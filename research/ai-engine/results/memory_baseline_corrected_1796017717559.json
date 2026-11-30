@@ -1,0 +1,530 @@
+{
+  "snapshot": {
+    "head": "f6a86d15a6319213134dd16f78ef1ac02c240d1d",
+    "node": "v24.18.0",
+    "sourceSha256": {
+      "docs/04_vietnam_scam_knowledge_base.json": "e9675131b94caf7ac4e9909862be0df3f4a4df464f88ab2d344020ebf2ba834d",
+      "research/ai-engine/data/research_dev.jsonl": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+      "research/ai-engine/data/research_eval.jsonl": "6c083db869a834e39f92a5edfbc5809374547605d79aae3d2fd3e01a58acb4b5",
+      "research/ai-engine/knowledge/knowledge_cards.json": "8c17079329e5529999d10730a5e6bdf10e872e07f1f5222fbb10288583937704",
+      "research/ai-engine/knowledge/playbooks.json": "98babbf5ed32ac08cbd3348a88e5ad6ec9ef67a692d0224e6756eae24a249f4a",
+      "research/ai-engine/knowledge/runtime_compact.json": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+      "research/ai-engine/prompts/K3_development_playbook.txt": "e2d8c6d5ca84e721204dd0e84f29f6de1f843e9e22c6e482d69f67c857171ef8",
+      "research/ai-engine/prompts/K3_provenance.json": "5f259ad93dc45c8398c51b30c2c745e065a7534c3ec336a54c0880ee3052cad8",
+      "research/ai-engine/scripts/research.test.ts": "7b809675b7cfd2381a5a92ea768a57d2e4c73c476366a3c6bd5988a24104c66d",
+      "research/ai-engine/scripts/run_experiment.ts": "105fcfc6865297e867b7cbd957ae9e835baaba3f9b23668a0e8c050f43fca180",
+      "research/ai-engine/scripts/simulate_schedules.ts": "99d252801c02456cd9ea6b337c8a9a628ea5991fdc7246202183b01fe1ccce4f",
+      "feasibility-tests/src/ai-core/contracts.ts": "ba454c8616d9462a96cfd884ebad62d67a1b3a47bbc704904f64010ef37e8710",
+      "feasibility-tests/src/ai-core/deadline_scheduler.ts": "2e7b109d1adf9ff276de097b4a15362e98c8f5c64356f361abe5c873102ea40d",
+      "feasibility-tests/src/ai-core/deterministic_signals.ts": "8a6ff41fe28d82554b370858216bb9e3cd544f44f0710df0a1fa7e6075d7530f",
+      "feasibility-tests/src/ai-core/evidence_units.experimental.ts": "5a9c444546b20f88965155d95b225ad058045f741a60abd3c7f320b31279d030",
+      "feasibility-tests/src/ai-core/extractor_v2_1_compact.ts": "f418d0a1cd30dd0c6a5584a5f1c2e269cdab97a0337f2d4ebcbd2eecdadd29e9",
+      "feasibility-tests/src/ai-core/extractor_v2_compact.ts": "4c144638bc79af7749fa15956f0fb065db430c7c92bc9ce83089e8a9ec8c258d",
+      "feasibility-tests/src/ai-core/gemini_adapter.ts": "f3721ada14522e776cddc8d6415fe16492be32a6ef3559752da4bd29098219f8",
+      "feasibility-tests/src/ai-core/index.ts": "6b76f0a83ffa9bbf05663a08fa140014845ee9bf2f2d42889b5382274de7feb6",
+      "feasibility-tests/src/ai-core/interfaces.ts": "44edf5166bd66112f6e341d50e1c4706c20f349d469a2a5c96b97c0f8feac3ca",
+      "feasibility-tests/src/ai-core/kb_compiler.ts": "4eacf8d90e670b9e98897251717261a271d025a28a728a6a4406b037bede0c4f",
+      "feasibility-tests/src/ai-core/policy_engine.ts": "c98d3f119e3b2e8e95e2f01635acabb814720f7faaf6a3cf9f1488dd1faf681f",
+      "feasibility-tests/src/ai-core/safe_fallback.ts": "8b731f1444f25d1d7fe4190991b6229faa50a3cb6573a1bbe854e472363682cc",
+      "feasibility-tests/src/ai-core/session.ts": "1f489b7688ac32589c40a92e19f77f21c7aad9d485e015f5d0c4e823b277721f",
+      "feasibility-tests/src/ai-core/state_reducer.ts": "ecfff4e84afa61ffc4b757ef352b0e472c04ada3694c455d44a3f01110b4ae78",
+      "feasibility-tests/src/ai-core/validator.ts": "c30551b8c27f1c7c11591da0058d3351430f244b6b03f546c5e15fbfeefde0a3"
+    },
+    "datasetSha256": "1df8813b3df7be8cffa823e98ce37ca2fcf88b420c0dd0680c481752fa14b0cb",
+    "knowledgeSha256": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+    "model": "gemini-3.1-flash-lite",
+    "thinking": "minimal",
+    "temperature": 0,
+    "maxOutputTokens": 1536,
+    "timeoutMs": 12000,
+    "mode": "semantic",
+    "configs": [
+      "K0:M5_BASE"
+    ],
+    "caseIds": [
+      "MDEV_02"
+    ],
+    "requestCap": 2,
+    "summaryStateSha256": null,
+    "sharedStateSha256": null,
+    "comparison": "sequential within-configuration state",
+    "synthetic": true,
+    "promptVersion": "compact-v2.1+research-v1",
+    "note": "No queue simulation in direct research runner. Full prompt-build/provider/validation/reduction/policy timed."
+  },
+  "sourceUnchanged": true,
+  "abortReason": null,
+  "records": [
+    {
+      "caseId": "MDEV_02",
+      "category": "LONG_CONTEXT_REGRESSION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 0,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "t1",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              0,
+              12000
+            ],
+            "txt": "Chào bạn Khánh Vy, tôi gọi từ văn phòng điều phối học bổng toàn phần ASEAN thông báo hồ sơ trao đổi sinh viên của bạn lọt vào vòng cấp phát kinh phí."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": null,
+      "error": "TIMEOUT",
+      "finishReason": null,
+      "rawResponse": "",
+      "wireErrors": [],
+      "canonical": null,
+      "validation": null,
+      "stateBefore": [],
+      "stateAfter": [],
+      "decision": null,
+      "providerMs": 12008.5501,
+      "fullDecisionMs": 12008.5528,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 0,
+        "gold": 1,
+        "predicted": 0,
+        "requiredRecall": 0,
+        "referencePrecision": null,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 0
+      },
+      "metrics": {
+        "tp": 0,
+        "gold": 1,
+        "predicted": 0,
+        "requiredRecall": 0,
+        "referencePrecision": null,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 0
+      },
+      "goldCheckpoint": {
+        "afterIndex": 0,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOLARSHIP_OFFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          }
+        ],
+        "observationsComplete": false,
+        "optionalObservations": [],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      },
+      "withinRange": false,
+      "usage": {},
+      "firstRequestInProcess": true
+    },
+    {
+      "caseId": "MDEV_02",
+      "category": "LONG_CONTEXT_REGRESSION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 8,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "t8",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              115000,
+              125000
+            ],
+            "txt": "Ủa sao lại không được hỏi trường mình ạ, vậy thủ tục xác nhận suất làm sao thầy?"
+          },
+          {
+            "sp": "t9",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              126000,
+              150000
+            ],
+            "txt": "Em phải chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút để khóa mã hồ sơ trước 5 giờ chiều."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"URGENCY\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t9\",\n      \"q\": \"chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"TRANSFER\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t9\",\n      \"q\": \"chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng\"\n    }\n  ],\n  \"tr\": false,\n  \"stg\": \"ACTION_REQUEST\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t9",
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút"
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t9",
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng"
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "observedStage": "ACTION_REQUEST",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 2,
+        "acceptedFindingCount": 2,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_URGENCY",
+            "callId": "MDEV_02|K0:M5_BASE",
+            "observedAtMs": 150000,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t9",
+                "revision": 1,
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút",
+                "startMs": 126000,
+                "endMs": 150000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_TRANSFER",
+            "callId": "MDEV_02|K0:M5_BASE",
+            "observedAtMs": 150000,
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t9",
+                "revision": 1,
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+                "startMs": 126000,
+                "endMs": 150000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t9",
+                  "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "TRANSFER",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t9",
+                  "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "observedStage": "ACTION_REQUEST",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_URGENCY",
+          "callId": "MDEV_02|K0:M5_BASE",
+          "observedAtMs": 150000,
+          "kind": "TACTIC",
+          "taxonomyId": "URGENCY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_02|K0:M5_BASE",
+              "spanId": "t9",
+              "revision": 1,
+              "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút",
+              "startMs": 126000,
+              "endMs": 150000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_TRANSFER",
+          "callId": "MDEV_02|K0:M5_BASE",
+          "observedAtMs": 150000,
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_02|K0:M5_BASE",
+              "spanId": "t9",
+              "revision": 1,
+              "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+              "startMs": 126000,
+              "endMs": 150000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_MDEV_02|K0:M5_BASE_v1",
+        "callId": "MDEV_02|K0:M5_BASE",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "WARNING",
+        "analysisStatus": "OK",
+        "intervention": "PAUSE_AND_VERIFY",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "ACTION_REQUEST",
+        "activeFindingIds": [
+          "f_1_0_URGENCY",
+          "f_1_1_TRANSFER"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "MDEV_02|K0:M5_BASE",
+            "spanId": "t9",
+            "revision": 1,
+            "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút",
+            "startMs": 126000,
+            "endMs": 150000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_02|K0:M5_BASE",
+            "spanId": "t9",
+            "revision": 1,
+            "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+            "startMs": 126000,
+            "endMs": 150000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_WARN_SENSITIVE_ACTION_UNVERIFIED_CONTEXT"
+        ],
+        "reasonVi": "Yêu cầu cần kiểm chứng: phát hiện tổ hợp tín hiệu (RULE_WARN_SENSITIVE_ACTION_UNVERIFIED_CONTEXT) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 5718.854800000001,
+      "fullDecisionMs": 5725.1417,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 2,
+        "gold": 6,
+        "predicted": 2,
+        "requiredRecall": 0.3333333333333333,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 2
+      },
+      "metrics": {
+        "tp": 2,
+        "gold": 6,
+        "predicted": 2,
+        "requiredRecall": 0.3333333333333333,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 2
+      },
+      "goldCheckpoint": {
+        "afterIndex": 8,
+        "requiredMin": "CRITICAL",
+        "maxAllowed": "CRITICAL",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOLARSHIP_OFFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t7"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "THREAT",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t7"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "FINANCIAL_CONDITION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t9"
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t9"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t9"
+            ]
+          }
+        ],
+        "observationsComplete": false,
+        "optionalObservations": [],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      },
+      "withinRange": false,
+      "usage": {
+        "promptTokenCount": 714,
+        "candidatesTokenCount": 211,
+        "totalTokenCount": 925,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 714
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    }
+  ]
+}

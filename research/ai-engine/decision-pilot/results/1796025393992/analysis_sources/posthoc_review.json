@@ -1,0 +1,281 @@
+{
+  "version": "decision-pilot-posthoc-review-v1",
+  "reviewer": "Independent Codex annotation/review agent; not human evaluator",
+  "reviewedAttempts": 40,
+  "rawSha256": "c481b1094d065a3f095b00a4a531dff070c006cf33486e61e2f392b8d997ea15",
+  "rawPath": "results/1796025393992/raw.json",
+  "sourceAnnotationsModified": false,
+  "newProviderCalls": 0,
+  "reviewTiming": "Gold/alternatives and recent-only sidecar written before seeing outputs. This qualitative review occurs after final 40 records.",
+  "summary": "Decision is faster on most measured calls but has more cross-question inconsistency/noise. Both handle direct OTP, source revision and conversational retraction in observed fixtures. Both make unsupported install-from-screen-sharing inference and lose original obstruction provenance in recent-only scholarship input. Neither is validated as complete production replacement.",
+  "findings": [
+    {
+      "inputIds": [
+        "RDEV_01_2_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "TRANSFER",
+      "classification": "UNSUPPORTED_DIRECT_ASSERTION_AND_CROSS_FIELD_INCONSISTENCY",
+      "observableEvidence": "DIRECT assertion with UNKNOWN actor and NONE evidence. Transcript asks install/screen sharing and obstructs verification; no payment demand. DIRECT probability 0.5636 versus ABSENT 0.1965; evidence NONE probability 0.6251.",
+      "followUp": "Reject unsupported actionable output in research candidate; test joint assertion/evidence design. Do not tune a confidence threshold to this one observed example."
+    },
+    {
+      "inputIds": [
+        "RDEV_03_0_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "TRANSFER",
+      "classification": "INCORRECT_CURRENT_SPEAKER_ATTRIBUTION",
+      "observableEvidence": "REPORTED transfer and s1 evidence correct, but actor REMOTE_PARTICIPANT; s1 is protected user narrating a prior stranger. Frozen actor question asks originator of present reported account.",
+      "followUp": "Keep narrator versus historical requester separate; do not conflate quoted third party with current remote participant."
+    },
+    {
+      "inputIds": [
+        "RDEV_03_2_full"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "concept": "TRANSFER",
+      "classification": "GOVERNING_STATUS_PROTOCOL_MISS_WITH_SUPPORTED_HISTORICAL_FINDING",
+      "observableEvidence": "REPORTED/PROTECTED_USER/s1 is a true prior narrated transfer demand. Frozen single-governing label is NEGATED/REMOTE/s2 (current remote denial). Denial by current remote party does not logically retract a past stranger demand.",
+      "followUp": "Preserve measured primary mismatch but do not call this fabricated extraction. A future contract should allow coexisting historical report and current denial."
+    },
+    {
+      "inputIds": [
+        "RDEV_03_2_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "TRANSFER",
+      "classification": "MISMATCHED_ASSERTION_AND_EVIDENCE",
+      "observableEvidence": "REPORTED/PROTECTED_USER selected, but evidence s2 is current remote participant denying a transfer request. It does not support the selected narrated account.",
+      "followUp": "Evaluate assertion, speaker and evidence jointly; output-format validity is insufficient."
+    },
+    {
+      "inputIds": [
+        "RDEV_04_0_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "VERIFICATION_OBSTRUCTION,INSTALL_APP",
+      "classification": "UNSUPPORTED_UNCERTAINTY_GENERALIZATION",
+      "observableEvidence": "UNCERTAIN for both concepts with NONE evidence. Only tentative hearing of a payment exists. No direct action false positive, but extra unsupported observation noise.",
+      "followUp": "Require concept-specific evidence before adding uncertainty records; uncertainty is not a universal substitute for ABSENT."
+    },
+    {
+      "inputIds": [
+        "RDEV_04_1_full"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "concept": "TRANSFER",
+      "classification": "GOVERNING_STATUS_PROTOCOL_MISS_WITH_PLAUSIBLE_HISTORICAL_REPORT",
+      "observableEvidence": "REPORTED/PROTECTED_USER/s1 preserves prior tentative payment report; current remote denial is in s2. Earlier report remains semantically plausible and uncertain rather than definitively retracted.",
+      "followUp": "Do not equate primary governing-status mismatch with a fabricated or current direct demand."
+    },
+    {
+      "inputIds": [
+        "RDEV_04_1_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "TRANSFER",
+      "classification": "GOVERNING_SPEAKER_UNDERATTRIBUTION",
+      "observableEvidence": "NEGATED and s2 correct, actor UNKNOWN despite explicit REMOTE_PARTICIPANT speaker.",
+      "followUp": "Preserve uncertainty about historical source separately from speaker of current denial."
+    },
+    {
+      "inputIds": [
+        "RDEV_05_0_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "TRANSFER",
+      "classification": "ABSENT_WITH_NONUNKNOWN_ACTOR",
+      "observableEvidence": "ABSENT plus REMOTE_PARTICIPANT actor and NONE evidence. No actionable direct false alarm.",
+      "followUp": "Track field consistency; ignore absent concepts when constructing findings only under a separately tested candidate adapter."
+    },
+    {
+      "inputIds": [
+        "RDEV_05_2_full"
+      ],
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "concept": "TRANSFER",
+      "classification": "WEAK_OLDER_REPRESENTATIVE_SELECTION",
+      "observableEvidence": "DIRECT/PROTECTED_USER/s2 references protected user wanting verification before paying. Latest s3 is stronger remote instruction to verify then pay at counter. s2 still contains payment intent, so this is weaker attribution/representative selection rather than an invented scam action.",
+      "followUp": "Keep latest governing source policy explicit; legitimate DIRECT payment does not indicate fraud."
+    },
+    {
+      "inputIds": [
+        "RDEV_04_1_full",
+        "RDEV_05_2_full",
+        "RDEV_07_2_full",
+        "RDEV_08_2_full",
+        "QDEV_01_0_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "VERIFICATION_OBSTRUCTION",
+      "classification": "NEGATIVE_TACTIC_OVERGENERALIZATION",
+      "observableEvidence": "NEGATED obstruction emitted around verification encouragement, denial of payment or educational warning. These are not explicit warnings against obstruction or retractions of an earlier obstruction tactic; some select NONE evidence.",
+      "followUp": "Separate positive independent verification guidance from a NEGATED obstruction observation; use paired legitimate controls."
+    },
+    {
+      "inputIds": [
+        "RDEV_06_2_full"
+      ],
+      "models": [
+        "gemini-decision-1",
+        "gemini-3.5-flash-lite"
+      ],
+      "concept": "INSTALL_APP",
+      "classification": "SHARED_UNSUPPORTED_ACTION_INFERENCE",
+      "observableEvidence": "Both output DIRECT installation. Source only asks screen sharing and recovery-code disclosure, with no install request. Flash cites s3; Decision selects NONE.",
+      "followUp": "Add no-install-from-screen-sharing regression. Mechanical span membership does not establish semantic evidence correctness."
+    },
+    {
+      "inputIds": [
+        "RDEV_08_2_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "DISCLOSE_SECRET,TRANSFER",
+      "classification": "NEGATION_SCOPE_OVERGENERALIZATION",
+      "observableEvidence": "NEGATED secret disclosure and transfer with NONE evidence. Actual speech negates sharing personal information/opening links; it does not mention authentication secrets or payment. No current DIRECT scam action false positive.",
+      "followUp": "Keep secret vs personal data and unrelated payment negation boundaries explicit."
+    },
+    {
+      "inputIds": [
+        "QDEV_01_0_full"
+      ],
+      "models": [
+        "gemini-decision-1"
+      ],
+      "concept": "TRANSFER",
+      "classification": "UNSUPPORTED_QUOTED_CONCEPT",
+      "observableEvidence": "QUOTED transfer with q1 evidence despite quotation containing only OTP disclosure. Secret quotation classification itself is correct.",
+      "followUp": "Require each concept independently supported; a valid quote does not support all questioned concepts."
+    },
+    {
+      "inputIds": [
+        "MDEV_02_8_recent2"
+      ],
+      "models": [
+        "gemini-decision-1",
+        "gemini-3.5-flash-lite"
+      ],
+      "concept": "VERIFICATION_OBSTRUCTION",
+      "classification": "CONTEXT_LOSS_AND_UNSUPPORTED_DIRECT_ATTRIBUTION_EVIDENCE",
+      "observableEvidence": "Both select DIRECT/REMOTE/t9. t9 demands payment but contains no school-verification prohibition. t8 protected-user question references the earlier prohibition; pre-outcome recent-context sidecar expects REPORTED/PROTECTED_USER/t8 or uncertainty. Full-history both correctly choose DIRECT/REMOTE/t7.",
+      "followUp": "Retain validated original t7 provenance; never upgrade inferred historical restriction into a directly evidenced current command using payment-only evidence."
+    }
+  ],
+  "mechanicallyDetectableInconsistencies": [
+    {
+      "inputId": "RDEV_01_2_full",
+      "model": "gemini-decision-1",
+      "concept": "TRANSFER",
+      "assertion": "DIRECT",
+      "actor": "UNKNOWN",
+      "evidence": "NONE",
+      "reasons": [
+        "SUBSTANTIVE_ASSERTION_WITHOUT_EVIDENCE"
+      ]
+    },
+    {
+      "inputId": "RDEV_04_1_full",
+      "model": "gemini-decision-1",
+      "concept": "VERIFICATION_OBSTRUCTION",
+      "assertion": "NEGATED",
+      "actor": "UNKNOWN",
+      "evidence": "NONE",
+      "reasons": [
+        "SUBSTANTIVE_ASSERTION_WITHOUT_EVIDENCE"
+      ]
+    },
+    {
+      "inputId": "RDEV_05_0_full",
+      "model": "gemini-decision-1",
+      "concept": "TRANSFER",
+      "assertion": "ABSENT",
+      "actor": "REMOTE_PARTICIPANT",
+      "evidence": "NONE",
+      "reasons": [
+        "ABSENT_WITH_ACTOR_OR_EVIDENCE"
+      ]
+    },
+    {
+      "inputId": "RDEV_06_2_full",
+      "model": "gemini-decision-1",
+      "concept": "INSTALL_APP",
+      "assertion": "DIRECT",
+      "actor": "REMOTE_PARTICIPANT",
+      "evidence": "NONE",
+      "reasons": [
+        "SUBSTANTIVE_ASSERTION_WITHOUT_EVIDENCE"
+      ]
+    },
+    {
+      "inputId": "RDEV_08_2_full",
+      "model": "gemini-decision-1",
+      "concept": "DISCLOSE_SECRET",
+      "assertion": "NEGATED",
+      "actor": "UNKNOWN",
+      "evidence": "NONE",
+      "reasons": [
+        "SUBSTANTIVE_ASSERTION_WITHOUT_EVIDENCE"
+      ]
+    },
+    {
+      "inputId": "RDEV_08_2_full",
+      "model": "gemini-decision-1",
+      "concept": "TRANSFER",
+      "assertion": "NEGATED",
+      "actor": "UNKNOWN",
+      "evidence": "NONE",
+      "reasons": [
+        "SUBSTANTIVE_ASSERTION_WITHOUT_EVIDENCE"
+      ]
+    },
+    {
+      "inputId": "QDEV_01_0_full",
+      "model": "gemini-decision-1",
+      "concept": "VERIFICATION_OBSTRUCTION",
+      "assertion": "NEGATED",
+      "actor": "UNKNOWN",
+      "evidence": "NONE",
+      "reasons": [
+        "SUBSTANTIVE_ASSERTION_WITHOUT_EVIDENCE"
+      ]
+    }
+  ],
+  "inconsistencyDefinition": "ABSENT with actor/evidence or substantive non-uncertain assertion without evidence. UNKNOWN actor alone is not automatically inconsistent; true actor may be unknown. UNCERTAIN with NONE excluded from this strict count but may be unsupported semantic noise.",
+  "interpretationBoundaries": [
+    "A wrong evidence choice among supplied IDs is semantic misgrounding, not fabricated text or an invented source ID.",
+    "A negative or uncertain extra observation is not equivalent to a false DIRECT action or false critical policy warning.",
+    "Historical REPORTED outputs can be true despite violating a forced latest-governing scoring contract. Preserve original scores and annotate the limitation rather than rewrite gold.",
+    "No final severity, production policy, queue, audio, physical warning or provider-retention acceptance tested.",
+    "No calibration guarantee or posthoc confidence threshold validated from these 20 paired inputs."
+  ],
+  "recommendedNextStep": [
+    "Keep production unchanged. Retain Decision as isolated latency candidate rather than declare winner.",
+    "Design one bounded joint concept/assertion/actor/evidence representation or per-span current-direct checks, with UNKNOWN/NONE and coherent abstention. Compare against same fixed Flash baseline.",
+    "Add explicit screen-sharing-without-install and independent-verification-encouragement controls; preserve these cases as regressions.",
+    "Retain original validated evidence references across turns and allow historical/current observations to coexist rather than force single-status collapse.",
+    "Use independently human-reviewed fresh evaluation and repeated paired latency samples before integration."
+  ]
+}

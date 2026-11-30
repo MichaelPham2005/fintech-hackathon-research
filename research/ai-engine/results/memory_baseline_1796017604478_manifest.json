@@ -1,0 +1,53 @@
+{
+  "head": "f6a86d15a6319213134dd16f78ef1ac02c240d1d",
+  "node": "v24.18.0",
+  "sourceSha256": {
+    "docs/04_vietnam_scam_knowledge_base.json": "e9675131b94caf7ac4e9909862be0df3f4a4df464f88ab2d344020ebf2ba834d",
+    "research/ai-engine/data/research_dev.jsonl": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+    "research/ai-engine/data/research_eval.jsonl": "6c083db869a834e39f92a5edfbc5809374547605d79aae3d2fd3e01a58acb4b5",
+    "research/ai-engine/knowledge/knowledge_cards.json": "8c17079329e5529999d10730a5e6bdf10e872e07f1f5222fbb10288583937704",
+    "research/ai-engine/knowledge/playbooks.json": "98babbf5ed32ac08cbd3348a88e5ad6ec9ef67a692d0224e6756eae24a249f4a",
+    "research/ai-engine/knowledge/runtime_compact.json": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+    "research/ai-engine/prompts/K3_development_playbook.txt": "e2d8c6d5ca84e721204dd0e84f29f6de1f843e9e22c6e482d69f67c857171ef8",
+    "research/ai-engine/prompts/K3_provenance.json": "5f259ad93dc45c8398c51b30c2c745e065a7534c3ec336a54c0880ee3052cad8",
+    "research/ai-engine/scripts/research.test.ts": "7b809675b7cfd2381a5a92ea768a57d2e4c73c476366a3c6bd5988a24104c66d",
+    "research/ai-engine/scripts/run_experiment.ts": "d7822f31dc9f020833536c08aedbe98bce43172654f2663cb81ff7f138b2eff7",
+    "research/ai-engine/scripts/simulate_schedules.ts": "99d252801c02456cd9ea6b337c8a9a628ea5991fdc7246202183b01fe1ccce4f",
+    "feasibility-tests/src/ai-core/contracts.ts": "ba454c8616d9462a96cfd884ebad62d67a1b3a47bbc704904f64010ef37e8710",
+    "feasibility-tests/src/ai-core/deadline_scheduler.ts": "2e7b109d1adf9ff276de097b4a15362e98c8f5c64356f361abe5c873102ea40d",
+    "feasibility-tests/src/ai-core/deterministic_signals.ts": "8a6ff41fe28d82554b370858216bb9e3cd544f44f0710df0a1fa7e6075d7530f",
+    "feasibility-tests/src/ai-core/evidence_units.experimental.ts": "5a9c444546b20f88965155d95b225ad058045f741a60abd3c7f320b31279d030",
+    "feasibility-tests/src/ai-core/extractor_v2_1_compact.ts": "f418d0a1cd30dd0c6a5584a5f1c2e269cdab97a0337f2d4ebcbd2eecdadd29e9",
+    "feasibility-tests/src/ai-core/extractor_v2_compact.ts": "4c144638bc79af7749fa15956f0fb065db430c7c92bc9ce83089e8a9ec8c258d",
+    "feasibility-tests/src/ai-core/gemini_adapter.ts": "f3721ada14522e776cddc8d6415fe16492be32a6ef3559752da4bd29098219f8",
+    "feasibility-tests/src/ai-core/index.ts": "6b76f0a83ffa9bbf05663a08fa140014845ee9bf2f2d42889b5382274de7feb6",
+    "feasibility-tests/src/ai-core/interfaces.ts": "44edf5166bd66112f6e341d50e1c4706c20f349d469a2a5c96b97c0f8feac3ca",
+    "feasibility-tests/src/ai-core/kb_compiler.ts": "4eacf8d90e670b9e98897251717261a271d025a28a728a6a4406b037bede0c4f",
+    "feasibility-tests/src/ai-core/policy_engine.ts": "c98d3f119e3b2e8e95e2f01635acabb814720f7faaf6a3cf9f1488dd1faf681f",
+    "feasibility-tests/src/ai-core/safe_fallback.ts": "8b731f1444f25d1d7fe4190991b6229faa50a3cb6573a1bbe854e472363682cc",
+    "feasibility-tests/src/ai-core/session.ts": "1f489b7688ac32589c40a92e19f77f21c7aad9d485e015f5d0c4e823b277721f",
+    "feasibility-tests/src/ai-core/state_reducer.ts": "ecfff4e84afa61ffc4b757ef352b0e472c04ada3694c455d44a3f01110b4ae78",
+    "feasibility-tests/src/ai-core/validator.ts": "c30551b8c27f1c7c11591da0058d3351430f244b6b03f546c5e15fbfeefde0a3"
+  },
+  "datasetSha256": "d2a9d04640b09fc0209ddb9d9dfb6222a6d84c8adb69db8cf6ffad50869772ed",
+  "knowledgeSha256": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+  "model": "gemini-3.1-flash-lite",
+  "thinking": "minimal",
+  "temperature": 0,
+  "maxOutputTokens": 1536,
+  "timeoutMs": 12000,
+  "mode": "semantic",
+  "configs": [
+    "K0:M5_BASE"
+  ],
+  "caseIds": [
+    "MDEV_01",
+    "MDEV_02"
+  ],
+  "requestCap": 4,
+  "sharedStateSha256": null,
+  "comparison": "sequential within-configuration state",
+  "synthetic": true,
+  "promptVersion": "compact-v2.1+research-v1",
+  "note": "No queue simulation in direct research runner. Full prompt-build/provider/validation/reduction/policy timed."
+}

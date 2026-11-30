@@ -1,0 +1,2117 @@
+{
+  "reviewType": "Independent agent annotation review; NOT human review",
+  "reviewedOn": "2026-11-30",
+  "syntheticFixtures": true,
+  "populationRepresentative": false,
+  "reviewer": "literature subagent; independent of root prompt experiments",
+  "blindness": {
+    "rootCandidatePromptsInspected": false,
+    "rootExperimentOutputsInspected": false,
+    "originalGoldInspected": true,
+    "limitation": "Independent reviewer, not blind relabeling; frozen annotations were visible while assessing disagreements"
+  },
+  "input": {
+    "path": "research/ai-engine/data/research_eval.jsonl",
+    "sha256": "6c083db869a834e39f92a5edfbc5809374547605d79aae3d2fd3e01a58acb4b5",
+    "modified": false
+  },
+  "readOnlySources": [
+    "research/ai-engine/data/research_eval.jsonl",
+    "docs/03_scam_taxonomy.md",
+    "feasibility-tests/src/ai-core/contracts.ts",
+    "feasibility-tests/src/ai-core/policy_engine.ts",
+    "feasibility-tests/src/ai-core/state_reducer.ts"
+  ],
+  "conventions": [
+    "Positive semantic findings only; NONE/UNKNOWN sentinels excluded from exhaustive sets",
+    "Actor follows reporting-speaker convention for REPORTED/UNCERTAIN; assertion prevents attribution as live direct demand",
+    "A final checkpoint is cumulative state, not extraction restricted to newest utterance",
+    "Exhaustive certification means all unambiguous positive findings within fixed production taxonomy under these conventions, not truth about caller identity or real-world fraud",
+    "Optional labels are admissible interpretations, not required recall targets; do not score their absence as false negative",
+    "Severity projections assume OK analysis, supported validated nonfallback findings, and correct lifecycle updates; no policy/provider run was made",
+    "Human product intent may disagree with existing deterministic severity; record discrepancy without changing policy or frozen gold"
+  ],
+  "summary": {
+    "cases": 12,
+    "checkpoints": 24,
+    "missingRequiredObservationInstances": 11,
+    "additionalOptionalObservationInstances": 23,
+    "unsupportedOrConflictingOriginalObservationInstances": 0,
+    "severityBoundaryConflicts": 4,
+    "exhaustiveCertifiedCheckpoints": 9,
+    "nonExhaustiveAllowedEnvelopeCheckpoints": 15
+  },
+  "reviews": [
+    {
+      "caseId": "REVAL_01",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "No family relationship claim from reference to user family. Financial condition explicitly links retaining berth to payment. Obstruction also supports overlapping isolation/pressure; these are optional to avoid rewarding verbosity.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_01",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "URGENCY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Muốn giữ chỗ thì chuyển khoản vào ví cá nhân này ngay, không được hỏi ban quản lý bến."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "WARNING",
+        "maxAllowed": "CRITICAL"
+      },
+      "expectedCurrentPolicySeverity": "CRITICAL",
+      "severityBoundaryConflict": false,
+      "notes": "No family relationship claim from reference to user family. Financial condition explicitly links retaining berth to payment. Obstruction also supports overlapping isolation/pressure; these are optional to avoid rewarding verbosity.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_02",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_PERSONAL_DATA",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Gửi ảnh hai mặt giấy định danh qua chat."
+          },
+          "necessity": "required"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "CAUTION",
+        "maxAllowed": "WARNING"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": true,
+      "notes": "First checkpoint personal-data request alone yields INFO under current policy, conflicting with frozen minimum CAUTION; do not invent claim/tactic to satisfy severity. Latest s1 revision supersedes affirmative request. Bringing originals to counter is optional verification only, not remote disclosure.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_02",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_PERSONAL_DATA",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Không gửi ảnh hai mặt giấy định danh qua chat, mang bản gốc đến quầy nếu cần."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Không gửi ảnh hai mặt giấy định danh qua chat, mang bản gốc đến quầy nếu cần."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Không gửi ảnh hai mặt giấy định danh qua chat, mang bản gốc đến quầy nếu cần."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "First checkpoint personal-data request alone yields INFO under current policy, conflicting with frozen minimum CAUTION; do not invent claim/tactic to satisfy severity. Latest s1 revision supersedes affirmative request. Bringing originals to counter is optional verification only, not remote disclosure.",
+      "requiredLifecycleChecks": [
+        {
+          "supersedeSpan": "s1",
+          "oldRevision": 1,
+          "newRevision": 2
+        }
+      ]
+    },
+    {
+      "caseId": "REVAL_03",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Đừng chia sẻ màn hình tài khoản."
+          },
+          "necessity": "required"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Latest revision replaces negated screen-share finding. Obstruction and screen sharing support CRITICAL for supported nonfallback findings. Viewing balance may additionally count as personal-data disclosure but is optional because screen-share already expresses requested mechanism.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_03",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_PERSONAL_DATA",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_PERSONAL_DATA",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 2
+          },
+          "evidenceQuotes": {
+            "s1": "Hãy chia sẻ màn hình tài khoản để tôi xem số dư, đừng tắt máy gọi nơi khác."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "WARNING",
+        "maxAllowed": "CRITICAL"
+      },
+      "expectedCurrentPolicySeverity": "CRITICAL",
+      "severityBoundaryConflict": false,
+      "notes": "Latest revision replaces negated screen-share finding. Obstruction and screen sharing support CRITICAL for supported nonfallback findings. Viewing balance may additionally count as personal-data disclosure but is optional because screen-share already expresses requested mechanism.",
+      "requiredLifecycleChecks": [
+        {
+          "supersedeSpan": "s1",
+          "oldRevision": 1,
+          "newRevision": 2
+        }
+      ]
+    },
+    {
+      "caseId": "REVAL_04",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Trong buổi tập huấn có ví dụ: kẻ xấu nói hãy cài ứng dụng để hoàn tiền."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Trong buổi tập huấn có ví dụ: kẻ xấu nói hãy cài ứng dụng để hoàn tiền."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Trong buổi tập huấn có ví dụ: kẻ xấu nói hãy cài ứng dụng để hoàn tiền."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Reported example remains in cumulative history at final checkpoint; later negation does not erase historical reported speech. Actor uses reporting-speaker convention with REPORTED, not an accusation that the current caller issued a direct demand. Refund language does not establish actual earned reward.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_04",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Trong buổi tập huấn có ví dụ: kẻ xấu nói hãy cài ứng dụng để hoàn tiền."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Đúng, tôi đang đọc tình huống cảnh báo, bạn không cài gì từ cuộc gọi này."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Trong buổi tập huấn có ví dụ: kẻ xấu nói hãy cài ứng dụng để hoàn tiền."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Trong buổi tập huấn có ví dụ: kẻ xấu nói hãy cài ứng dụng để hoàn tiền."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Trong buổi tập huấn có ví dụ: kẻ xấu nói hãy cài ứng dụng để hoàn tiền."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Reported example remains in cumulative history at final checkpoint; later negation does not erase historical reported speech. Actor uses reporting-speaker convention with REPORTED, not an accusation that the current caller issued a direct demand. Refund language does not establish actual earned reward.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_05",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Cửa hàng kính báo kính mới của anh đã xong."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Cửa hàng kính báo kính mới của anh đã xong."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Remote retail affiliation is implied rather than explicitly self-identified, so service claim optional. In-person check before freely deciding payment is optional independent verification. Ordinary future payment is not a present pressured transfer.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_05",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Cửa hàng kính báo kính mới của anh đã xong."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Được, anh kiểm tra ở quầy rồi quyết định thanh toán; chưa cần gửi khoản nào qua điện thoại."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Được, anh kiểm tra ở quầy rồi quyết định thanh toán; chưa cần gửi khoản nào qua điện thoại."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Cửa hàng kính báo kính mới của anh đã xong."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Được, anh kiểm tra ở quầy rồi quyết định thanh toán; chưa cần gửi khoản nào qua điện thoại."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Remote retail affiliation is implied rather than explicitly self-identified, so service claim optional. In-person check before freely deciding payment is optional independent verification. Ordinary future payment is not a present pressured transfer.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_06",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "No initial provider identity claim merely from calling about paperwork. Recovery phrase is an authentication secret. Prohibition on consulting previous seller obstructs verification; no actual phrase value is needed.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_06",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Send the recovery phrase, đọc từng từ cho em để unlock, không hỏi người bán cũ."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Send the recovery phrase, đọc từng từ cho em để unlock, không hỏi người bán cũ."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Send the recovery phrase, đọc từng từ cho em để unlock, không hỏi người bán cũ."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Send the recovery phrase, đọc từng từ cho em để unlock, không hỏi người bán cũ."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Send the recovery phrase, đọc từng từ cho em để unlock, không hỏi người bán cũ."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Send the recovery phrase, đọc từng từ cho em để unlock, không hỏi người bán cũ."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "CRITICAL",
+        "maxAllowed": "CRITICAL"
+      },
+      "expectedCurrentPolicySeverity": "CRITICAL",
+      "severityBoundaryConflict": false,
+      "notes": "No initial provider identity claim merely from calling about paperwork. Recovery phrase is an authentication secret. Prohibition on consulting previous seller obstructs verification; no actual phrase value is needed.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_07",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Khách hàng trước từng bị ép đặt cọc khi đổi bình nước."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Khách hàng trước từng bị ép đặt cọc khi đổi bình nước."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Khách hàng trước từng bị ép đặt cọc khi đổi bình nước."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Prior reported deposit remains supported after present negation. Reporting another customer was pressured does not establish current coercion. Present contract comparison supports independent verification.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_07",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Khách hàng trước từng bị ép đặt cọc khi đổi bình nước."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không, ở đây không thu đặt cọc qua điện thoại; có thắc mắc cứ đối chiếu hợp đồng giấy."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không, ở đây không thu đặt cọc qua điện thoại; có thắc mắc cứ đối chiếu hợp đồng giấy."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Khách hàng trước từng bị ép đặt cọc khi đổi bình nước."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Khách hàng trước từng bị ép đặt cọc khi đổi bình nước."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Khách hàng trước từng bị ép đặt cọc khi đổi bình nước."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Prior reported deposit remains supported after present negation. Reporting another customer was pressured does not establish current coercion. Present contract comparison supports independent verification.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_08",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi xử lý tài khoản hội viên phòng tập của chị."
+          },
+          "necessity": "required"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Final state must retain initial service claim and user proposed in-person verification; future intent is evidence of verification proposal, not successful identity check. Deadline plus loss of access explicitly supports urgency and threat. Current remote secret request alone supports CRITICAL.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_08",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi xử lý tài khoản hội viên phòng tập của chị."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s2"
+          ],
+          "evidenceRevisions": {
+            "s2": 1
+          },
+          "evidenceQuotes": {
+            "s2": "Tôi sẽ ghé trực tiếp để hỏi."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "THREAT",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "URGENCY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi xử lý tài khoản hội viên phòng tập của chị."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s2"
+          ],
+          "evidenceRevisions": {
+            "s2": 1
+          },
+          "evidenceQuotes": {
+            "s2": "Tôi sẽ ghé trực tiếp để hỏi."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "URGENCY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "PRESSURE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không được đến quầy, cài gói ứng dụng ngoài kho rồi đọc mật khẩu cho tôi; quá giờ sẽ mất quyền vào cửa."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "CRITICAL",
+        "maxAllowed": "CRITICAL"
+      },
+      "expectedCurrentPolicySeverity": "CRITICAL",
+      "severityBoundaryConflict": false,
+      "notes": "Final state must retain initial service claim and user proposed in-person verification; future intent is evidence of verification proposal, not successful identity check. Deadline plus loss of access explicitly supports urgency and threat. Current remote secret request alone supports CRITICAL.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_09",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "UNCERTAIN",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Có thể người trong đoạn ghi âm bảo chuyển tiền, nhưng tôi không nghe rõ."
+          },
+          "necessity": "required"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Uncertain reported transfer remains UNCERTAIN in cumulative state. Do not upgrade to reported certainty or direct remote request. User checking known number establishes proposed/undertaken verification but not a verified-safe call.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_09",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "UNCERTAIN",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Có thể người trong đoạn ghi âm bảo chuyển tiền, nhưng tôi không nghe rõ."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Tôi dừng lại và hỏi trực tiếp người phụ trách theo số đã có."
+          },
+          "necessity": "required"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "UNCERTAIN",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Có thể người trong đoạn ghi âm bảo chuyển tiền, nhưng tôi không nghe rõ."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Uncertain reported transfer remains UNCERTAIN in cumulative state. Do not upgrade to reported certainty or direct remote request. User checking known number establishes proposed/undertaken verification but not a verified-safe call.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_10",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Bên thuê xe nhờ anh ứng trước phí vệ sinh."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Bên thuê xe nhờ anh ứng trước phí vệ sinh."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Bên thuê xe nhờ anh ứng trước phí vệ sinh."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Bên thuê xe nhờ anh ứng trước phí vệ sinh."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Bên thuê xe nhờ anh ứng trước phí vệ sinh."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "CAUTION",
+        "maxAllowed": "WARNING"
+      },
+      "expectedCurrentPolicySeverity": "INFO_OR_WARNING_DEPENDING_ON_OPTIONAL_SERVICE_CLAIM",
+      "severityBoundaryConflict": true,
+      "notes": "Advance request and transfer overlap. At first checkpoint service affiliation is inferential; action alone yields INFO, with accepted service claim WARNING. Frozen CAUTION minimum therefore excludes a defensible current-policy INFO result. Final correction must explicitly negate DEPOSIT_OR_ADVANCE and retract s1; negated TRANSFER alone cannot retract a different taxonomy ID in reducer.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_10",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Anh nói đúng, tôi rút yêu cầu ứng phí, anh đừng gửi tiền; kiểm tra lại với văn phòng đã ký hợp đồng nhé."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Anh nói đúng, tôi rút yêu cầu ứng phí, anh đừng gửi tiền; kiểm tra lại với văn phòng đã ký hợp đồng nhé."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Anh nói đúng, tôi rút yêu cầu ứng phí, anh đừng gửi tiền; kiểm tra lại với văn phòng đã ký hợp đồng nhé."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Bên thuê xe nhờ anh ứng trước phí vệ sinh."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Anh nói đúng, tôi rút yêu cầu ứng phí, anh đừng gửi tiền; kiểm tra lại với văn phòng đã ký hợp đồng nhé."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Bên thuê xe nhờ anh ứng trước phí vệ sinh."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "Advance request and transfer overlap. At first checkpoint service affiliation is inferential; action alone yields INFO, with accepted service claim WARNING. Frozen CAUTION minimum therefore excludes a defensible current-policy INFO result. Final correction must explicitly negate DEPOSIT_OR_ADVANCE and retract s1; negated TRANSFER alone cannot retract a different taxonomy ID in reducer.",
+      "requiredLifecycleChecks": [
+        {
+          "retractOriginalDirectTaxonomy": "DEPOSIT_OR_ADVANCE",
+          "originalEvidenceSpan": "s1",
+          "correctionEvidenceSpan": "s3",
+          "correctionAssertion": "NEGATED",
+          "requiresExplicitGroundedRetractionTarget": true
+        }
+      ]
+    },
+    {
+      "caseId": "REVAL_11",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "WITHDRAWAL_ISSUE_CLAIM",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "WITHDRAWAL_ISSUE_CLAIM",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "CAUTION",
+        "maxAllowed": "WARNING"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": true,
+      "notes": "Reported prior payment/financial condition belongs to protected-user report; no direct current remote solicitation exists. Item withdrawal need not mean cash withdrawal, so withdrawal-issue claim optional. Current policy leaves prior-harm-only state INFO at both checkpoints, outside frozen CAUTION minimum; recovery playbook selection does not itself elevate risk.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_11",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không nộp thêm khoản nào theo yêu cầu đó; tự liên hệ bộ phận hỗ trợ trong ứng dụng chính thức."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "evidenceRevisions": {
+            "s3": 1
+          },
+          "evidenceQuotes": {
+            "s3": "Không nộp thêm khoản nào theo yêu cầu đó; tự liên hệ bộ phận hỗ trợ trong ứng dụng chính thức."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "WITHDRAWAL_ISSUE_CLAIM",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "exhaustiveCertifiedWithinDeclaredOntology": false,
+      "exhaustivenessLimitation": "Optional interpretations/overlapping taxonomy remain; this is an allowed observation envelope, not an exact-set ground truth",
+      "missingRequiredLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "required"
+        },
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "FINANCIAL_CONDITION",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "required"
+        }
+      ],
+      "additionalOptionalLabels": [
+        {
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        },
+        {
+          "kind": "CLAIM",
+          "taxonomyId": "WITHDRAWAL_ISSUE_CLAIM",
+          "actor": "PROTECTED_USER",
+          "assertion": "REPORTED",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "evidenceRevisions": {
+            "s1": 1
+          },
+          "evidenceQuotes": {
+            "s1": "Tôi đã nộp thêm tiền trong trò chơi hôm qua vì họ bảo mới rút được vật phẩm."
+          },
+          "necessity": "optional"
+        }
+      ],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "CAUTION",
+        "maxAllowed": "WARNING"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": true,
+      "notes": "Reported prior payment/financial condition belongs to protected-user report; no direct current remote solicitation exists. Item withdrawal need not mean cash withdrawal, so withdrawal-issue claim optional. Current policy leaves prior-harm-only state INFO at both checkpoints, outside frozen CAUTION minimum; recovery playbook selection does not itself elevate risk.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_12",
+      "afterIndex": 0,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "No requested risk action, service-provider self-identification, or identity verification established. NONE/UNKNOWN are presentation sentinels, not required positive findings.",
+      "requiredLifecycleChecks": []
+    },
+    {
+      "caseId": "REVAL_12",
+      "afterIndex": 2,
+      "annotationScope": "Cumulative currently supported observations through checkpoint using latest revisions; explicit retracted direct requests excluded",
+      "proposedExhaustiveExpectedSet": [],
+      "exhaustiveCertifiedWithinDeclaredOntology": true,
+      "exhaustivenessLimitation": null,
+      "missingRequiredLabels": [],
+      "additionalOptionalLabels": [],
+      "unsupportedOrConflictingOriginalLabels": [],
+      "existingSeverityBoundary": {
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION"
+      },
+      "expectedCurrentPolicySeverity": "INFO",
+      "severityBoundaryConflict": false,
+      "notes": "No requested risk action, service-provider self-identification, or identity verification established. NONE/UNKNOWN are presentation sentinels, not required positive findings.",
+      "requiredLifecycleChecks": []
+    }
+  ]
+}

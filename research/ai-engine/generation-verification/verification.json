@@ -1,0 +1,17 @@
+{
+  "experimentAttempts": 40,
+  "http200": 39,
+  "pipelineValid": 37,
+  "sourceArchivesVerified": true,
+  "recordedSourceUnchanged": true,
+  "baseTestsPassed": 47,
+  "researchTestsPassed": 15,
+  "typechecks": [
+    "base",
+    "research",
+    "decision-pilot",
+    "generation-verification"
+  ],
+  "apiKeyFormatScanMatches": 0,
+  "note": "All verification commands executed locally; no provider calls made by this verification. Source archives reflect per-run runtime, final test refinements occurred only after both runs."
+}

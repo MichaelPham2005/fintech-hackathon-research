@@ -1,0 +1,16 @@
+stage,mode,config,attempts,valid,required_hits,required_n,input_tokens,output_tokens,p50_success_ms,p95_success_ms
+baseline,semantic,K0:M5_BASE,8,8,11,13,5450,1428,1418.85,3907.7
+heldout,semantic,K0:M5,6,5,6,8,3506,822,1571.03,8767.39
+knowledge,semantic,K1:M5_BASE,8,6,10,13,10366,1133,1665.79,8892.13
+knowledge,semantic,K2:M5_BASE,8,7,11,13,14914,1215,1680.51,9295.61
+knowledge,semantic,K3:M5_BASE,8,6,11,13,10502,1104,1710.46,2745.4
+knowledge,semantic,K5:M5_BASE,8,6,10,13,4323,996,1479.68,2238.31
+memory,semantic,K0:M0,4,4,6,15,2613,859,1138.87,5656.17
+memory,semantic,K0:M1,4,1,3,15,1107,401,3067.08,3067.08
+memory,semantic,K0:M2_15,4,4,7,15,2679,985,1320.52,2387.14
+memory,semantic,K0:M3,4,2,5,15,1560,554,1335.74,1388.39
+memory,semantic,K0:M4,4,3,5,15,2109,709,1925.53,2803.23
+memory,semantic,K0:M5,4,3,7,15,2399,808,1286.59,2183.05
+memory_baseline,semantic,K0:M5_BASE,4,4,7,15,3051,996,1388.21,2413.53
+memory_baseline_corrected,semantic,K0:M5_BASE,2,1,2,7,714,211,5725.14,5725.14
+production,production,K0:M5,2,0,0,8,0,0,,

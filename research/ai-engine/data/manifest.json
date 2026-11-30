@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "feasibility-tests/datasets/dev/dev_cases.jsonl": "172a7cd8684772db6df9f5f77b8a1fe2a0bc61011bbcc47febec0a5d62a21870",
+    "feasibility-tests/datasets/dev/temporal_dev_cases.jsonl": "b06f2aa9582bb2f0785d80a919f5e59905c7d0798e7b792c3a06e703e33bcb34",
+    "feasibility-tests/datasets/eval/eval_cases.jsonl": "f1f6f4299f242f79fe9f8a49939813cc31de8b2d9b7abb0ddb1c17228fec41cd",
+    "feasibility-tests/datasets/eval/temporal_eval_cases.jsonl": "14fa550574c98aff1761e988fd398e26ffa0282939522c281f22ab94601235fa",
+    "feasibility-tests/datasets/feasibility/smoke_cases.jsonl": "f9a8f078b566b5ba1bac23b7f13be2cada5b19e80cd7e36ab7f51ec2047b328a",
+    "research/ai-engine/data/research_dev.jsonl": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+    "research/ai-engine/data/research_eval.jsonl": "6c083db869a834e39f92a5edfbc5809374547605d79aae3d2fd3e01a58acb4b5"
+  },
+  "contaminationLabels": {
+    "legacyFixtures": "Known synthetic, inspected during research development; existing eval is not a fresh holdout",
+    "research_dev": "Synthetic development, inspected by data author, available for iteration",
+    "research_eval": "Synthetic held-out from root candidate author until declared freeze; same project/model family authorship, no independent human review or population proof"
+  },
+  "independentHumanReview": false,
+  "populationRepresentative": false,
+  "originalFilesModified": false
+}

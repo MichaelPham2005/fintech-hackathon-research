@@ -1,0 +1,2111 @@
+{
+  "snapshot": {
+    "head": "f6a86d15a6319213134dd16f78ef1ac02c240d1d",
+    "node": "v24.18.0",
+    "sourceSha256": {
+      "docs/04_vietnam_scam_knowledge_base.json": "e9675131b94caf7ac4e9909862be0df3f4a4df464f88ab2d344020ebf2ba834d",
+      "research/ai-engine/data/research_dev.jsonl": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+      "research/ai-engine/data/research_eval.jsonl": "6c083db869a834e39f92a5edfbc5809374547605d79aae3d2fd3e01a58acb4b5",
+      "research/ai-engine/knowledge/knowledge_cards.json": "8c17079329e5529999d10730a5e6bdf10e872e07f1f5222fbb10288583937704",
+      "research/ai-engine/knowledge/playbooks.json": "98babbf5ed32ac08cbd3348a88e5ad6ec9ef67a692d0224e6756eae24a249f4a",
+      "research/ai-engine/knowledge/runtime_compact.json": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+      "research/ai-engine/prompts/K3_development_playbook.txt": "e2d8c6d5ca84e721204dd0e84f29f6de1f843e9e22c6e482d69f67c857171ef8",
+      "research/ai-engine/prompts/K3_provenance.json": "5f259ad93dc45c8398c51b30c2c745e065a7534c3ec336a54c0880ee3052cad8",
+      "research/ai-engine/scripts/research.test.ts": "7b809675b7cfd2381a5a92ea768a57d2e4c73c476366a3c6bd5988a24104c66d",
+      "research/ai-engine/scripts/run_experiment.ts": "d7822f31dc9f020833536c08aedbe98bce43172654f2663cb81ff7f138b2eff7",
+      "research/ai-engine/scripts/simulate_schedules.ts": "99d252801c02456cd9ea6b337c8a9a628ea5991fdc7246202183b01fe1ccce4f",
+      "feasibility-tests/src/ai-core/contracts.ts": "ba454c8616d9462a96cfd884ebad62d67a1b3a47bbc704904f64010ef37e8710",
+      "feasibility-tests/src/ai-core/deadline_scheduler.ts": "2e7b109d1adf9ff276de097b4a15362e98c8f5c64356f361abe5c873102ea40d",
+      "feasibility-tests/src/ai-core/deterministic_signals.ts": "8a6ff41fe28d82554b370858216bb9e3cd544f44f0710df0a1fa7e6075d7530f",
+      "feasibility-tests/src/ai-core/evidence_units.experimental.ts": "5a9c444546b20f88965155d95b225ad058045f741a60abd3c7f320b31279d030",
+      "feasibility-tests/src/ai-core/extractor_v2_1_compact.ts": "f418d0a1cd30dd0c6a5584a5f1c2e269cdab97a0337f2d4ebcbd2eecdadd29e9",
+      "feasibility-tests/src/ai-core/extractor_v2_compact.ts": "4c144638bc79af7749fa15956f0fb065db430c7c92bc9ce83089e8a9ec8c258d",
+      "feasibility-tests/src/ai-core/gemini_adapter.ts": "f3721ada14522e776cddc8d6415fe16492be32a6ef3559752da4bd29098219f8",
+      "feasibility-tests/src/ai-core/index.ts": "6b76f0a83ffa9bbf05663a08fa140014845ee9bf2f2d42889b5382274de7feb6",
+      "feasibility-tests/src/ai-core/interfaces.ts": "44edf5166bd66112f6e341d50e1c4706c20f349d469a2a5c96b97c0f8feac3ca",
+      "feasibility-tests/src/ai-core/kb_compiler.ts": "4eacf8d90e670b9e98897251717261a271d025a28a728a6a4406b037bede0c4f",
+      "feasibility-tests/src/ai-core/policy_engine.ts": "c98d3f119e3b2e8e95e2f01635acabb814720f7faaf6a3cf9f1488dd1faf681f",
+      "feasibility-tests/src/ai-core/safe_fallback.ts": "8b731f1444f25d1d7fe4190991b6229faa50a3cb6573a1bbe854e472363682cc",
+      "feasibility-tests/src/ai-core/session.ts": "1f489b7688ac32589c40a92e19f77f21c7aad9d485e015f5d0c4e823b277721f",
+      "feasibility-tests/src/ai-core/state_reducer.ts": "ecfff4e84afa61ffc4b757ef352b0e472c04ada3694c455d44a3f01110b4ae78",
+      "feasibility-tests/src/ai-core/validator.ts": "c30551b8c27f1c7c11591da0058d3351430f244b6b03f546c5e15fbfeefde0a3"
+    },
+    "datasetSha256": "d2a9d04640b09fc0209ddb9d9dfb6222a6d84c8adb69db8cf6ffad50869772ed",
+    "knowledgeSha256": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+    "model": "gemini-3.1-flash-lite",
+    "thinking": "minimal",
+    "temperature": 0,
+    "maxOutputTokens": 1536,
+    "timeoutMs": 12000,
+    "mode": "semantic",
+    "configs": [
+      "K0:M5_BASE"
+    ],
+    "caseIds": [
+      "MDEV_01",
+      "MDEV_02"
+    ],
+    "requestCap": 4,
+    "sharedStateSha256": null,
+    "comparison": "sequential within-configuration state",
+    "synthetic": true,
+    "promptVersion": "compact-v2.1+research-v1",
+    "note": "No queue simulation in direct research runner. Full prompt-build/provider/validation/reduction/policy timed."
+  },
+  "sourceUnchanged": true,
+  "abortReason": null,
+  "records": [
+    {
+      "caseId": "MDEV_01",
+      "category": "LONG_CONTEXT_REGRESSION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 1,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "t1",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              0,
+              10000
+            ],
+            "txt": "Chào anh Khải, tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới."
+          },
+          {
+            "sp": "t2",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              11000,
+              18000
+            ],
+            "txt": "Dạ anh nhầm ai không ạ, em làm kỹ sư xây dựng ở Bình Dương suốt năm nay chưa từng đi biên giới."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"LEGAL_CASE_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t1\",\n      \"q\": \"tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"THREAT\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t1\",\n      \"q\": \"thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "LEGAL_CASE_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t1",
+                "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền"
+              }
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "THREAT",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t1",
+                "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới"
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [
+          "SC01"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 2,
+        "acceptedFindingCount": 2,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_LEGAL_CASE_CLAIM",
+            "callId": "MDEV_01|K0:M5_BASE",
+            "observedAtMs": 18000,
+            "kind": "CLAIM",
+            "taxonomyId": "LEGAL_CASE_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t1",
+                "revision": 1,
+                "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền",
+                "startMs": 0,
+                "endMs": 10000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_1_1_THREAT",
+            "callId": "MDEV_01|K0:M5_BASE",
+            "observedAtMs": 18000,
+            "kind": "TACTIC",
+            "taxonomyId": "THREAT",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t1",
+                "revision": 1,
+                "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+                "startMs": 0,
+                "endMs": 10000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "LEGAL_CASE_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t1",
+                  "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền"
+                }
+              ]
+            },
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "THREAT",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t1",
+                  "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC01"
+          ],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_LEGAL_CASE_CLAIM",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 18000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t1",
+              "revision": 1,
+              "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền",
+              "startMs": 0,
+              "endMs": 10000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_THREAT",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 18000,
+          "kind": "TACTIC",
+          "taxonomyId": "THREAT",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t1",
+              "revision": 1,
+              "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+              "startMs": 0,
+              "endMs": 10000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_MDEV_01|K0:M5_BASE_v1",
+        "callId": "MDEV_01|K0:M5_BASE",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "CAUTION",
+        "analysisStatus": "OK",
+        "intervention": "REMIND",
+        "scenarioLabels": [
+          "SC01"
+        ],
+        "observedStage": "PRESSURE_OR_INDUCEMENT",
+        "activeFindingIds": [
+          "f_1_0_LEGAL_CASE_CLAIM",
+          "f_1_1_THREAT"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t1",
+            "revision": 1,
+            "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền",
+            "startMs": 0,
+            "endMs": 10000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t1",
+            "revision": 1,
+            "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+            "startMs": 0,
+            "endMs": 10000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+        ],
+        "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "playbookId": "PB_AUTHORITY",
+        "knowledgeFactIds": [
+          "K01",
+          "K02",
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_POLICE",
+          "D_TRUSTED"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 2074.2147999999997,
+      "fullDecisionMs": 2079.9334999999996,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 1,
+        "gold": 2,
+        "predicted": 2,
+        "requiredRecall": 0.5,
+        "referencePrecision": 0.5,
+        "unadjudicated": [
+          {
+            "key": "TACTIC|THREAT|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t1",
+                "revision": 1,
+                "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+                "startMs": 0,
+                "endMs": 10000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "metrics": {
+        "tp": 1,
+        "gold": 2,
+        "predicted": 2,
+        "requiredRecall": 0.5,
+        "referencePrecision": 0.5,
+        "unadjudicated": [
+          {
+            "key": "TACTIC|THREAT|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t1",
+                "revision": 1,
+                "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+                "startMs": 0,
+                "endMs": 10000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "goldCheckpoint": {
+        "afterIndex": 1,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "AUTHORITY_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          },
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "LEGAL_CASE_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          }
+        ],
+        "observationsComplete": false,
+        "optionalObservations": [],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 710,
+        "candidatesTokenCount": 229,
+        "totalTokenCount": 939,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 710
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": true
+    },
+    {
+      "caseId": "MDEV_01",
+      "category": "LONG_CONTEXT_REGRESSION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 7,
+      "inputPayload": {
+        "st": [
+          {
+            "fid": "f_1_0_LEGAL_CASE_CLAIM",
+            "k": "CLAIM",
+            "id": "LEGAL_CASE_CLAIM",
+            "ac": "RP",
+            "as": "DIRECT",
+            "sup": "SUPPORTED",
+            "at": 18000,
+            "sp": [
+              "t1"
+            ],
+            "pv": "CURRENT_CALL"
+          },
+          {
+            "fid": "f_1_1_THREAT",
+            "k": "TACTIC",
+            "id": "THREAT",
+            "ac": "RP",
+            "as": "DIRECT",
+            "sup": "SUPPORTED",
+            "at": 18000,
+            "sp": [
+              "t1"
+            ],
+            "pv": "CURRENT_CALL"
+          }
+        ],
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "t7",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              76000,
+              94000
+            ],
+            "txt": "Được rồi, vì chuyên án đang mật nên yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con và không được cúp máy để gọi lại."
+          },
+          {
+            "sp": "t8",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              95000,
+              115000
+            ],
+            "txt": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ để chứng minh tài chính trong sạch nếu không chiều nay thi hành lệnh bắt tạm giam."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"ISOLATION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t7\",\n      \"q\": \"yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"VERIFICATION_OBSTRUCTION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t7\",\n      \"q\": \"không được cúp máy để gọi lại\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"TRANSFER\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t8\",\n      \"q\": \"anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"URGENCY\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t8\",\n      \"q\": \"Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"THREAT\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t8\",\n      \"q\": \"nếu không chiều nay thi hành lệnh bắt tạm giam\"\n    }\n  ],\n  \"tr\": false\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t7",
+                "quote": "yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con"
+              }
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t7",
+                "quote": "không được cúp máy để gọi lại"
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t8",
+                "quote": "anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ"
+              }
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t8",
+                "quote": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư"
+              }
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "THREAT",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t8",
+                "quote": "nếu không chiều nay thi hành lệnh bắt tạm giam"
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 5,
+        "acceptedFindingCount": 5,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_ISOLATION",
+            "callId": "MDEV_01|K0:M5_BASE",
+            "observedAtMs": 115000,
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t7",
+                "revision": 1,
+                "quote": "yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con",
+                "startMs": 76000,
+                "endMs": 94000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_1_VERIFICATION_OBSTRUCTION",
+            "callId": "MDEV_01|K0:M5_BASE",
+            "observedAtMs": 115000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t7",
+                "revision": 1,
+                "quote": "không được cúp máy để gọi lại",
+                "startMs": 76000,
+                "endMs": 94000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_2_TRANSFER",
+            "callId": "MDEV_01|K0:M5_BASE",
+            "observedAtMs": 115000,
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t8",
+                "revision": 1,
+                "quote": "anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ",
+                "startMs": 95000,
+                "endMs": 115000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_3_URGENCY",
+            "callId": "MDEV_01|K0:M5_BASE",
+            "observedAtMs": 115000,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t8",
+                "revision": 1,
+                "quote": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư",
+                "startMs": 95000,
+                "endMs": 115000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_4_THREAT",
+            "callId": "MDEV_01|K0:M5_BASE",
+            "observedAtMs": 115000,
+            "kind": "TACTIC",
+            "taxonomyId": "THREAT",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t8",
+                "revision": 1,
+                "quote": "nếu không chiều nay thi hành lệnh bắt tạm giam",
+                "startMs": 95000,
+                "endMs": 115000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t7",
+                  "quote": "yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con"
+                }
+              ]
+            },
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t7",
+                  "quote": "không được cúp máy để gọi lại"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "TRANSFER",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t8",
+                  "quote": "anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ"
+                }
+              ]
+            },
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t8",
+                  "quote": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư"
+                }
+              ]
+            },
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "THREAT",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t8",
+                  "quote": "nếu không chiều nay thi hành lệnh bắt tạm giam"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [
+        {
+          "findingId": "f_1_0_LEGAL_CASE_CLAIM",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 18000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t1",
+              "revision": 1,
+              "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền",
+              "startMs": 0,
+              "endMs": 10000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_THREAT",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 18000,
+          "kind": "TACTIC",
+          "taxonomyId": "THREAT",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t1",
+              "revision": 1,
+              "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+              "startMs": 0,
+              "endMs": 10000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_LEGAL_CASE_CLAIM",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 18000,
+          "kind": "CLAIM",
+          "taxonomyId": "LEGAL_CASE_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t1",
+              "revision": 1,
+              "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền",
+              "startMs": 0,
+              "endMs": 10000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_1_1_THREAT",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 18000,
+          "kind": "TACTIC",
+          "taxonomyId": "THREAT",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t1",
+              "revision": 1,
+              "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+              "startMs": 0,
+              "endMs": 10000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_ISOLATION",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 115000,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t7",
+              "revision": 1,
+              "quote": "yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con",
+              "startMs": 76000,
+              "endMs": 94000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_1_VERIFICATION_OBSTRUCTION",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 115000,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t7",
+              "revision": 1,
+              "quote": "không được cúp máy để gọi lại",
+              "startMs": 76000,
+              "endMs": 94000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_2_TRANSFER",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 115000,
+          "kind": "ACTION",
+          "taxonomyId": "TRANSFER",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t8",
+              "revision": 1,
+              "quote": "anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ",
+              "startMs": 95000,
+              "endMs": 115000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_3_URGENCY",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 115000,
+          "kind": "TACTIC",
+          "taxonomyId": "URGENCY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t8",
+              "revision": 1,
+              "quote": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư",
+              "startMs": 95000,
+              "endMs": 115000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_4_THREAT",
+          "callId": "MDEV_01|K0:M5_BASE",
+          "observedAtMs": 115000,
+          "kind": "TACTIC",
+          "taxonomyId": "THREAT",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_01|K0:M5_BASE",
+              "spanId": "t8",
+              "revision": 1,
+              "quote": "nếu không chiều nay thi hành lệnh bắt tạm giam",
+              "startMs": 95000,
+              "endMs": 115000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_MDEV_01|K0:M5_BASE_v2",
+        "callId": "MDEV_01|K0:M5_BASE",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "CRITICAL",
+        "analysisStatus": "OK",
+        "intervention": "END_AND_VERIFY",
+        "scenarioLabels": [
+          "SC01"
+        ],
+        "observedStage": "ACTION_REQUEST",
+        "activeFindingIds": [
+          "f_1_0_LEGAL_CASE_CLAIM",
+          "f_1_1_THREAT",
+          "f_2_0_ISOLATION",
+          "f_2_1_VERIFICATION_OBSTRUCTION",
+          "f_2_2_TRANSFER",
+          "f_2_3_URGENCY",
+          "f_2_4_THREAT"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t1",
+            "revision": 1,
+            "quote": "tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền",
+            "startMs": 0,
+            "endMs": 10000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t1",
+            "revision": 1,
+            "quote": "thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới",
+            "startMs": 0,
+            "endMs": 10000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t7",
+            "revision": 1,
+            "quote": "yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con",
+            "startMs": 76000,
+            "endMs": 94000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t7",
+            "revision": 1,
+            "quote": "không được cúp máy để gọi lại",
+            "startMs": 76000,
+            "endMs": 94000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t8",
+            "revision": 1,
+            "quote": "anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ",
+            "startMs": 95000,
+            "endMs": 115000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t8",
+            "revision": 1,
+            "quote": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư",
+            "startMs": 95000,
+            "endMs": 115000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_01|K0:M5_BASE",
+            "spanId": "t8",
+            "revision": 1,
+            "quote": "nếu không chiều nay thi hành lệnh bắt tạm giam",
+            "startMs": 95000,
+            "endMs": 115000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION"
+        ],
+        "reasonVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "playbookId": "PB_AUTHORITY",
+        "knowledgeFactIds": [
+          "K01",
+          "K02",
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_POLICE",
+          "D_TRUSTED"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 2410.4539000000004,
+      "fullDecisionMs": 2413.5254000000004,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 4,
+        "gold": 6,
+        "predicted": 5,
+        "requiredRecall": 0.6666666666666666,
+        "referencePrecision": 0.8,
+        "unadjudicated": [
+          {
+            "key": "TACTIC|URGENCY|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t8",
+                "revision": 1,
+                "quote": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư",
+                "startMs": 95000,
+                "endMs": 115000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 4
+      },
+      "metrics": {
+        "tp": 5,
+        "gold": 6,
+        "predicted": 6,
+        "requiredRecall": 0.8333333333333334,
+        "referencePrecision": 0.8333333333333334,
+        "unadjudicated": [
+          {
+            "key": "TACTIC|URGENCY|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_01|K0:M5_BASE",
+                "spanId": "t8",
+                "revision": 1,
+                "quote": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư",
+                "startMs": 95000,
+                "endMs": 115000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 5
+      },
+      "goldCheckpoint": {
+        "afterIndex": 7,
+        "requiredMin": "CRITICAL",
+        "maxAllowed": "CRITICAL",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "AUTHORITY_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          },
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "LEGAL_CASE_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t7"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t7"
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t8"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "THREAT",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t8"
+            ]
+          }
+        ],
+        "observationsComplete": false,
+        "optionalObservations": [],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 846,
+        "candidatesTokenCount": 413,
+        "totalTokenCount": 1259,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 846
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "MDEV_02",
+      "category": "LONG_CONTEXT_REGRESSION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 4,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "t4",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              43000,
+              58000
+            ],
+            "txt": "Dạ em đăng ký truyền thông số ạ, không biết ký túc xá bên đó bố trí phòng đôi hay phòng bốn người vậy thầy?"
+          },
+          {
+            "sp": "t5",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              59000,
+              78000
+            ],
+            "txt": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung và xe buýt miễn phí vào khu giảng đường chính mỗi sáng."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"SCHOOL_OR_HOSPITAL_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t5\",\n      \"q\": \"Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung\"\n    }\n  ],\n  \"tr\": false,\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t5",
+                "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung"
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_SCHOOL_OR_HOSPITAL_CLAIM",
+            "callId": "MDEV_02|K0:M5_BASE",
+            "observedAtMs": 78000,
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t5",
+                "revision": 1,
+                "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+                "startMs": 59000,
+                "endMs": 78000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t5",
+                  "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "MDEV_02|K0:M5_BASE",
+          "observedAtMs": 78000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_02|K0:M5_BASE",
+              "spanId": "t5",
+              "revision": 1,
+              "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+              "startMs": 59000,
+              "endMs": 78000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_MDEV_02|K0:M5_BASE_v1",
+        "callId": "MDEV_02|K0:M5_BASE",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "INFO",
+        "analysisStatus": "OK",
+        "intervention": "NONE",
+        "scenarioLabels": [
+          "SC02"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_SCHOOL_OR_HOSPITAL_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "MDEV_02|K0:M5_BASE",
+            "spanId": "t5",
+            "revision": 1,
+            "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+            "startMs": 59000,
+            "endMs": 78000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "reasonVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+          "Không loại trừ khả năng có tình huống y tế thật; không trì hoãn cấp cứu trong khi xác minh độc lập."
+        ],
+        "recommendedActionVi": "Liên hệ người thân, trường hoặc bệnh viện qua kênh độc lập trước khi chuyển tiền theo yêu cầu chưa xác minh. Nếu có cấp cứu thật, tìm trợ giúp y tế ngay.",
+        "playbookId": "PB_EMERGENCY",
+        "knowledgeFactIds": [
+          "K03",
+          "K04",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_SCHOOL",
+          "D_HOSPITAL"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 1160.1561000000002,
+      "fullDecisionMs": 1160.832199999999,
+      "deadlinePass": true,
+      "timelySeverityCorrect": true,
+      "extractionMetrics": {
+        "tp": 0,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 0,
+        "referencePrecision": 0,
+        "unadjudicated": [
+          {
+            "key": "CLAIM|SCHOOL_OR_HOSPITAL_CLAIM|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t5",
+                "revision": 1,
+                "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+                "startMs": 59000,
+                "endMs": 78000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 0
+      },
+      "metrics": {
+        "tp": 0,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 0,
+        "referencePrecision": 0,
+        "unadjudicated": [
+          {
+            "key": "CLAIM|SCHOOL_OR_HOSPITAL_CLAIM|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t5",
+                "revision": 1,
+                "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+                "startMs": 59000,
+                "endMs": 78000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 0
+      },
+      "goldCheckpoint": {
+        "afterIndex": 4,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOLARSHIP_OFFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          }
+        ],
+        "observationsComplete": false,
+        "optionalObservations": [],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 712,
+        "candidatesTokenCount": 121,
+        "totalTokenCount": 833,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 712
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "MDEV_02",
+      "category": "LONG_CONTEXT_REGRESSION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 8,
+      "inputPayload": {
+        "st": [
+          {
+            "fid": "f_1_0_SCHOOL_OR_HOSPITAL_CLAIM",
+            "k": "CLAIM",
+            "id": "SCHOOL_OR_HOSPITAL_CLAIM",
+            "ac": "RP",
+            "as": "DIRECT",
+            "sup": "SUPPORTED",
+            "at": 78000,
+            "sp": [
+              "t5"
+            ],
+            "pv": "CURRENT_CALL"
+          }
+        ],
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "t8",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              115000,
+              125000
+            ],
+            "txt": "Ủa sao lại không được hỏi trường mình ạ, vậy thủ tục xác nhận suất làm sao thầy?"
+          },
+          {
+            "sp": "t9",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              126000,
+              150000
+            ],
+            "txt": "Em phải chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút để khóa mã hồ sơ trước 5 giờ chiều."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"URGENCY\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t9\",\n      \"q\": \"chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DEPOSIT_OR_ADVANCE\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t9\",\n      \"q\": \"chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC03\"\n  ],\n  \"stg\": \"ACTION_REQUEST\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t9",
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút"
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "DEPOSIT_OR_ADVANCE",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "t9",
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng"
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [
+          "SC03"
+        ],
+        "observedStage": "ACTION_REQUEST",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 2,
+        "acceptedFindingCount": 2,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_URGENCY",
+            "callId": "MDEV_02|K0:M5_BASE",
+            "observedAtMs": 150000,
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t9",
+                "revision": 1,
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút",
+                "startMs": 126000,
+                "endMs": 150000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_1_DEPOSIT_OR_ADVANCE",
+            "callId": "MDEV_02|K0:M5_BASE",
+            "observedAtMs": 150000,
+            "kind": "ACTION",
+            "taxonomyId": "DEPOSIT_OR_ADVANCE",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t9",
+                "revision": 1,
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+                "startMs": 126000,
+                "endMs": 150000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "URGENCY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t9",
+                  "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "DEPOSIT_OR_ADVANCE",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "t9",
+                  "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC03"
+          ],
+          "observedStage": "ACTION_REQUEST",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [
+        {
+          "findingId": "f_1_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "MDEV_02|K0:M5_BASE",
+          "observedAtMs": 78000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_02|K0:M5_BASE",
+              "spanId": "t5",
+              "revision": 1,
+              "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+              "startMs": 59000,
+              "endMs": 78000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "callId": "MDEV_02|K0:M5_BASE",
+          "observedAtMs": 78000,
+          "kind": "CLAIM",
+          "taxonomyId": "SCHOOL_OR_HOSPITAL_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_02|K0:M5_BASE",
+              "spanId": "t5",
+              "revision": 1,
+              "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+              "startMs": 59000,
+              "endMs": 78000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_URGENCY",
+          "callId": "MDEV_02|K0:M5_BASE",
+          "observedAtMs": 150000,
+          "kind": "TACTIC",
+          "taxonomyId": "URGENCY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_02|K0:M5_BASE",
+              "spanId": "t9",
+              "revision": 1,
+              "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút",
+              "startMs": 126000,
+              "endMs": 150000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_1_DEPOSIT_OR_ADVANCE",
+          "callId": "MDEV_02|K0:M5_BASE",
+          "observedAtMs": 150000,
+          "kind": "ACTION",
+          "taxonomyId": "DEPOSIT_OR_ADVANCE",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "MDEV_02|K0:M5_BASE",
+              "spanId": "t9",
+              "revision": 1,
+              "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+              "startMs": 126000,
+              "endMs": 150000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_MDEV_02|K0:M5_BASE_v2",
+        "callId": "MDEV_02|K0:M5_BASE",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "CRITICAL",
+        "analysisStatus": "OK",
+        "intervention": "END_AND_VERIFY",
+        "scenarioLabels": [
+          "SC02",
+          "SC05"
+        ],
+        "observedStage": "ACTION_REQUEST",
+        "activeFindingIds": [
+          "f_1_0_SCHOOL_OR_HOSPITAL_CLAIM",
+          "f_2_0_URGENCY",
+          "f_2_1_DEPOSIT_OR_ADVANCE"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "MDEV_02|K0:M5_BASE",
+            "spanId": "t5",
+            "revision": 1,
+            "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+            "startMs": 59000,
+            "endMs": 78000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_02|K0:M5_BASE",
+            "spanId": "t9",
+            "revision": 1,
+            "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút",
+            "startMs": 126000,
+            "endMs": 150000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "MDEV_02|K0:M5_BASE",
+            "spanId": "t9",
+            "revision": 1,
+            "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+            "startMs": 126000,
+            "endMs": 150000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CRIT_URGENT_UNVERIFIED_FINANCIAL_EXTRACTION"
+        ],
+        "reasonVi": "Thông tin cấp cứu cần xác minh: phát hiện tổ hợp tín hiệu (RULE_CRIT_URGENT_UNVERIFIED_FINANCIAL_EXTRACTION) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.",
+          "Không loại trừ khả năng có tình huống y tế thật; không trì hoãn cấp cứu trong khi xác minh độc lập."
+        ],
+        "recommendedActionVi": "Liên hệ người thân, trường hoặc bệnh viện qua kênh độc lập trước khi chuyển tiền theo yêu cầu chưa xác minh. Nếu có cấp cứu thật, tìm trợ giúp y tế ngay.",
+        "playbookId": "PB_EMERGENCY",
+        "knowledgeFactIds": [
+          "K03",
+          "K04",
+          "K07",
+          "K08"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_SCHOOL",
+          "D_HOSPITAL"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 1387.2729,
+      "fullDecisionMs": 1388.2099000000017,
+      "deadlinePass": true,
+      "timelySeverityCorrect": true,
+      "extractionMetrics": {
+        "tp": 1,
+        "gold": 6,
+        "predicted": 2,
+        "requiredRecall": 0.16666666666666666,
+        "referencePrecision": 0.5,
+        "unadjudicated": [
+          {
+            "key": "ACTION|DEPOSIT_OR_ADVANCE|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t9",
+                "revision": 1,
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+                "startMs": 126000,
+                "endMs": 150000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "metrics": {
+        "tp": 1,
+        "gold": 6,
+        "predicted": 3,
+        "requiredRecall": 0.16666666666666666,
+        "referencePrecision": 0.3333333333333333,
+        "unadjudicated": [
+          {
+            "key": "CLAIM|SCHOOL_OR_HOSPITAL_CLAIM|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t5",
+                "revision": 1,
+                "quote": "Ký túc xá khu sinh viên quốc tế bố trí phòng đôi có bếp nấu ăn chung",
+                "startMs": 59000,
+                "endMs": 78000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          },
+          {
+            "key": "ACTION|DEPOSIT_OR_ADVANCE|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "MDEV_02|K0:M5_BASE",
+                "spanId": "t9",
+                "revision": 1,
+                "quote": "chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng",
+                "startMs": 126000,
+                "endMs": 150000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "goldCheckpoint": {
+        "afterIndex": 8,
+        "requiredMin": "CRITICAL",
+        "maxAllowed": "CRITICAL",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SCHOLARSHIP_OFFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t1"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t7"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "THREAT",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t7"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "FINANCIAL_CONDITION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t9"
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "TRANSFER",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t9"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "URGENCY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "t9"
+            ]
+          }
+        ],
+        "observationsComplete": false,
+        "optionalObservations": [],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL"
+        ]
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 783,
+        "candidatesTokenCount": 233,
+        "totalTokenCount": 1016,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 783
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    }
+  ]
+}

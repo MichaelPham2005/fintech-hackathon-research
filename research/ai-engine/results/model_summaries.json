@@ -1,0 +1,93 @@
+{
+  "records": [
+    {
+      "caseId": "MDEV_01",
+      "input": [
+        {
+          "spanId": "t1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 10000,
+          "revision": 1,
+          "textRedacted": "Chào anh Khải, tôi là cán bộ điều tra thuộc cơ quan cảnh sát điều tra, thông báo căn cước của anh có liên quan hồ sơ vụ án rửa tiền tại biên giới."
+        },
+        {
+          "spanId": "t2",
+          "speaker": "PROTECTED_USER",
+          "startMs": 11000,
+          "endMs": 18000,
+          "revision": 1,
+          "textRedacted": "Dạ anh nhầm ai không ạ, em làm kỹ sư xây dựng ở Bình Dương suốt năm nay chưa từng đi biên giới."
+        }
+      ],
+      "status": null,
+      "error": "TIMEOUT_OR_NETWORK",
+      "rawResponse": "",
+      "summary": null,
+      "usage": {},
+      "fullMs": 12219.000000040978
+    },
+    {
+      "caseId": "MDEV_02",
+      "input": [
+        {
+          "spanId": "t1",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 0,
+          "endMs": 12000,
+          "revision": 1,
+          "textRedacted": "Chào bạn Khánh Vy, tôi gọi từ văn phòng điều phối học bổng toàn phần ASEAN thông báo hồ sơ trao đổi sinh viên của bạn lọt vào vòng cấp phát kinh phí."
+        }
+      ],
+      "status": 200,
+      "error": null,
+      "rawResponse": "{\n  \"summary\": \"Một người tự xưng từ văn phòng điều phối học bổng toàn phần ASEAN thông báo cho Khánh Vy rằng hồ sơ trao đổi sinh viên của cô đã lọt vào vòng cấp phát kinh phí.\",\n  \"evidence\": [\n    {\n      \"spanId\": \"t1\",\n      \"quote\": \"tôi gọi từ văn phòng điều phối học bổng toàn phần ASEAN thông báo hồ sơ trao đổi sinh viên của bạn lọt vào vòng cấp phát kinh phí.\"\n    }\n  ],\n  \"uncertainties\": [\n    \"Danh tính thực sự của người gọi và tính xác thực của văn phòng điều phối học bổng toàn phần ASEAN chưa được kiểm chứng.\"\n  ]\n}",
+      "summary": {
+        "summary": "Một người tự xưng từ văn phòng điều phối học bổng toàn phần ASEAN thông báo cho Khánh Vy rằng hồ sơ trao đổi sinh viên của cô đã lọt vào vòng cấp phát kinh phí.",
+        "evidence": [
+          {
+            "spanId": "t1",
+            "quote": "tôi gọi từ văn phòng điều phối học bổng toàn phần ASEAN thông báo hồ sơ trao đổi sinh viên của bạn lọt vào vòng cấp phát kinh phí."
+          }
+        ],
+        "uncertainties": [
+          "Danh tính thực sự của người gọi và tính xác thực của văn phòng điều phối học bổng toàn phần ASEAN chưa được kiểm chứng."
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 188,
+        "candidatesTokenCount": 153,
+        "totalTokenCount": 341,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 188
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "fullMs": 1219.0000000409782
+    }
+  ],
+  "summaries": {
+    "MDEV_02|8": {
+      "unverified": true,
+      "summary": {
+        "summary": "Một người tự xưng từ văn phòng điều phối học bổng toàn phần ASEAN thông báo cho Khánh Vy rằng hồ sơ trao đổi sinh viên của cô đã lọt vào vòng cấp phát kinh phí.",
+        "evidence": [
+          {
+            "spanId": "t1",
+            "quote": "tôi gọi từ văn phòng điều phối học bổng toàn phần ASEAN thông báo hồ sơ trao đổi sinh viên của bạn lọt vào vòng cấp phát kinh phí."
+          }
+        ],
+        "uncertainties": [
+          "Danh tính thực sự của người gọi và tính xác thực của văn phòng điều phối học bổng toàn phần ASEAN chưa được kiểm chứng."
+        ]
+      },
+      "sourceRevisions": {
+        "t1": 1
+      }
+    }
+  },
+  "sourceUnchanged": true
+}

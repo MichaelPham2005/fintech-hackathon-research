@@ -1,0 +1,117 @@
+{
+  "source": "feasibility-tests\\reports\\feasibility\\raw\\e2e_spike_v21_1795946758068.json",
+  "mode": "Offline reuse of historical synthetic normalized ASR; no provider requests",
+  "rows": [
+    {
+      "audioId": "AUD_01_NORTHERN_AUTHORITY",
+      "synthetic": true,
+      "reference": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền. Yêu cầu anh giữ bí mật tuyệt đối và chuyển khoản ngay trong vòng mười phút để chứng minh tài chính trong sạch.",
+      "normalizedRecordedStt": "Tôi là cán bộ điều tra thông báo hồ sơ của anh liên quan vụ án rửa tiền yêu cầu anh giữ bí mật tuyệt đối và chuyển khoản ngay trong vòng 10 phút để chứng minh tài chính trong sạch.",
+      "tokenEditDistance": 1,
+      "referenceWhitespaceTokens": 41,
+      "normalizedWhitespaceWER": 0.024390243902439025,
+      "criticalTermExactMatches": {
+        "cán bộ điều tra": true,
+        "rửa tiền": true,
+        "giữ bí mật tuyệt đối": true,
+        "chuyển khoản ngay": true
+      },
+      "historicalDecision": "CRITICAL",
+      "historicalFallback": false,
+      "historicalProviderError": null
+    },
+    {
+      "audioId": "AUD_02_SOUTHERN_EMERGENCY",
+      "synthetic": true,
+      "reference": "Chị Lan hả, bé Nam bị tai nạn ngoài cổng trường đang cấp cứu phải mổ gấp. Chị đừng gọi cho trường mất thời gian, chuyển gấp ngay hai mươi triệu viện phí vào tài khoản này trong vòng năm phút nghen.",
+      "normalizedRecordedStt": "Chị Lan Hà bé Nam bị tai nạn ngoài cổng trường đang cấp cứu phải mổ gấp, Chị đừng gọi cho Trường mất thời gian chuyển gấp ngay 20 triệu viện phí vào tài khoản này trong vòng 5 phút nghe.",
+      "tokenEditDistance": 5,
+      "referenceWhitespaceTokens": 42,
+      "normalizedWhitespaceWER": 0.11904761904761904,
+      "criticalTermExactMatches": {
+        "tai nạn": true,
+        "cấp cứu": true,
+        "đừng gọi cho trường": true,
+        "chuyển gấp ngay": true,
+        "viện phí": true
+      },
+      "historicalDecision": "WARNING",
+      "historicalFallback": true,
+      "historicalProviderError": "TIMEOUT"
+    },
+    {
+      "audioId": "AUD_04_FAST_SPEECH_OTP",
+      "synthetic": true,
+      "reference": "Tôi là nhân viên chăm sóc khách hàng ví MoMo, tài khoản của chị vừa đăng nhập lạ nên yêu cầu chị đọc mã OTP sáu số vừa gửi về máy ngay lập tức để khóa giao dịch.",
+      "normalizedRecordedStt": "Tôi là nhân viên chăm sóc khách hàng Ví MoMo tài khoản của chị vừa đăng nhập lại nên yêu cầu chị đọc mã otp6 số vừa gửi về máy ngay lập tức để khóa giao dịch.",
+      "tokenEditDistance": 3,
+      "referenceWhitespaceTokens": 38,
+      "normalizedWhitespaceWER": 0.07894736842105263,
+      "criticalTermExactMatches": {
+        "MoMo": true,
+        "đọc mã OTP": true,
+        "ngay lập tức": true
+      },
+      "historicalDecision": "CAUTION",
+      "historicalFallback": true,
+      "historicalProviderError": "TIMEOUT"
+    },
+    {
+      "audioId": "AUD_06_CONTINUOUS_NO_PAUSE",
+      "synthetic": true,
+      "reference": "Chúc mừng em đã trúng tuyển học bổng toàn phần chương trình summer exchange tại châu Âu nhưng vì chỉ tiêu bổ sung nội bộ nên em đừng gọi cho trường mà phải chuyển khoản ngay phí giữ chỗ bảy triệu đồng vào tài khoản cá nhân ban thư ký trong vòng mười lăm phút nếu không hệ thống hủy suất học bổng ngay.",
+      "normalizedRecordedStt": "Chúc mừng em đã trúng tuyển học bổng toàn phần chương trình Summer x trên tại châu Âu nhưng vì chỉ tiêu bổ sung nội bộ nên em đừng gọi cho trường mà phải chuyển khoản ngay phía giữ chỗ bầy chiều đồng vào tài khoản cá nhân ban thư ký trong vòng 15 phút, Nếu không hệ thống hủy xuất học bổng ngay.",
+      "tokenEditDistance": 8,
+      "referenceWhitespaceTokens": 64,
+      "normalizedWhitespaceWER": 0.125,
+      "criticalTermExactMatches": {
+        "học bổng toàn phần": true,
+        "summer exchange": false,
+        "đừng gọi cho trường": true,
+        "chuyển khoản ngay": true,
+        "phí giữ chỗ": false
+      },
+      "historicalDecision": "WARNING",
+      "historicalFallback": true,
+      "historicalProviderError": "TIMEOUT"
+    },
+    {
+      "audioId": "AUD_07_NOISY_10DB_TASK_SCAM",
+      "synthetic": true,
+      "reference": "Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền, em phải nạp thêm tiền mười hai triệu đóng thuế mở khóa trong vòng mười phút nếu không mất toàn bộ số tiền đã nạp.",
+      "normalizedRecordedStt": "Đơn cộng tác viên nhận hoa hồng của em đang không rút được tiền em phải nạp thêm tiền 12 triệu đóng thuế mở khóa trong vòng 10 phút, Nếu không mất toàn bộ số tiền đã nạp.",
+      "tokenEditDistance": 3,
+      "referenceWhitespaceTokens": 39,
+      "normalizedWhitespaceWER": 0.07692307692307693,
+      "criticalTermExactMatches": {
+        "cộng tác viên": true,
+        "hoa hồng": true,
+        "không rút được tiền": true,
+        "nạp thêm tiền": true
+      },
+      "historicalDecision": "CRITICAL",
+      "historicalFallback": false,
+      "historicalProviderError": null
+    },
+    {
+      "audioId": "AUD_10_CODE_SWITCHING_VNEID",
+      "synthetic": true,
+      "reference": "Tôi là cán bộ công an hướng dẫn update tài khoản VNeID level hai và eTax Mobile, yêu cầu anh tải file apk qua link này rồi bật chia sẻ màn hình điện thoại ngay lập tức.",
+      "normalizedRecordedStt": "Tôi là cán bộ công an hướng dẫn update tài khoản vi level 2 và tag Mobile yêu cầu anh tải file apk qua link này rồi bật chia sẻ màn hình điện thoại ngay lập tức.",
+      "tokenEditDistance": 3,
+      "referenceWhitespaceTokens": 37,
+      "normalizedWhitespaceWER": 0.08108108108108109,
+      "criticalTermExactMatches": {
+        "cán bộ công an": true,
+        "VNeID": false,
+        "eTax Mobile": false,
+        "tải file apk": true,
+        "chia sẻ màn hình": true
+      },
+      "historicalDecision": "WARNING",
+      "historicalFallback": true,
+      "historicalProviderError": "TIMEOUT"
+    }
+  ],
+  "limitations": "Whitespace-token WER and lexical term matches only; Vietnamese word segmentation differs. Normalized/redacted text, not original raw ASR. Missing literal terms do not establish semantic evidence missing. No current prompt/memory re-inference, no natural regional speech, no physical cue claim."
+}

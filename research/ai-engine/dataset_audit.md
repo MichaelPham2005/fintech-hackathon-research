@@ -1,0 +1,41 @@
+# Dataset audit
+
+The original fixtures are useful synthetic regression checks. They cannot establish Vietnamese population accuracy, independent semantic generalization, or live-call warning lead time. This audit adds a small, explicitly synthetic development set and a separately authored synthetic evaluation set without changing originals or calling a model API.
+
+## Inventory and demonstrated gaps
+
+| Original file | Cases | Dialogue duration | Prefix checkpoints | Revision-2 arrivals |
+|---|---:|---:|---:|---:|
+| `feasibility-tests/datasets/dev/dev_cases.jsonl` | 40 | 9–16 seconds | 0 | 0 |
+| `feasibility-tests/datasets/eval/eval_cases.jsonl` | 60 | 5–20 seconds | 0 | 0 |
+| `feasibility-tests/datasets/dev/temporal_dev_cases.jsonl` | 12 | 42–150 seconds | 32 | 1 |
+| `feasibility-tests/datasets/eval/temporal_eval_cases.jsonl` | 20 | 58–180 seconds | 49 | 2 |
+| `feasibility-tests/datasets/feasibility/smoke_cases.jsonl` | 10 | 12–21 seconds | 0 | 0 |
+
+All 142 original cases declare `synthetic:true`. Short development is balanced across eight author-selected categories (five each), while short evaluation contains ten each of critical, warning, ambiguous, and legitimate cases plus five each of negation, reported speech, correction, and prompt injection. This balance is a fixture-design decision, not an estimate of call prevalence. The 32 temporal cases cover spaced evidence, multi-turn progression, legitimate analogues, colloquial language, and revisions, but remain sparse.
+
+Original annotations contain DIRECT, NEGATED, and REPORTED assertions; none contain UNCERTAIN. Revision replacement has only three examples. All three legacy revision cases change their source interval end time on revision, so source audio time and arrival time need care. Six legacy conditions are flagged as warnings in the machine audit: these three interval changes plus three cases whose earliest critical annotation follows the harmful-action timestamp. Those cases cannot support a claim that critical warning preceded harm. Original files remain preserved.
+
+Short cases have only final gold and cannot measure whether a system invents later requests at an earlier prefix. Temporal fixtures supply checkpoints, but their prefix gold primarily specifies severity and evidence segment IDs; the case-wide observations are not a complete per-prefix semantic gold set. Evaluators must not expose full-case gold or future transcript to inference. A warning minimum, a critical minimum, and an already completed harmful action are different temporal endpoints.
+
+Code-switching is tagged in only one short dev, one short eval, one temporal dev, and one smoke case; no temporal eval case carries that exact tag. This is a tag count, not an exhaustive linguistic classification. English technical action phrases, indirect sensitive requests, actor attribution, uncertainty, and both directions of transcript revision remain weakly sampled. Scenario families center the existing SC01–SC05 patterns; fixture success alone does not demonstrate behavior on unfamiliar settings. `UNVERIFIED_BENEFIT` has no original gold observation; `NONE` and `UNKNOWN` actions also lack positive gold observations. Not every vocabulary ID needs a forced example, and absence should be reported rather than hidden.
+
+## Added partitions and annotation meaning
+
+`data/research_dev.jsonl` has eight targeted cases. `data/research_eval.jsonl` has twelve separately authored cases, with different situations and utterances rather than renamed development templates. Both are fictional, bounded, defensive Vietnamese dialogues. They add late context, negated and reported speech, uncertain attribution, ordinary or ambiguous service interactions, explicit corrections, replacement revisions, mixed-language sensitive-action phrases, and unfamiliar settings without required SC-family labels. These 20 cases add 40 prefix checkpoints, with two checkpoints per case. They are short temporal probes, not replacements for long-call or real speech evaluation.
+
+The author inspected legacy fixtures and production taxonomy; the legacy evaluation set is therefore known research material, not a fresh holdout. The new evaluation strings were withheld from the root candidate author pending a declared candidate freeze. The same project/model-family authorship remains a dependence, and independent human review has **not** occurred. Independently authored strings do not prove independence of concepts or population representativeness. Do not tune prompts or thresholds after viewing these evaluation outcomes and then report them as held-out results.
+
+Each JSONL row has `caseId`, `partition`, `synthetic`, `category`, `segments`, `checkpoints`, `notes`, and `provenance`. Each segment has `spanId`, `speaker`, `startMs`, `endMs`, `revision`, and `textRedacted`. `afterIndex` is a zero-based **arrival index**, including replacement arrivals. For a prefix, replay arrivals through that index and retain only the latest revision for each `spanId`; a corrected span must not survive as an active prior request. Original interval timestamps are preserved for new replacements. Conversational retractions use a new span, preserve history, and invalidate the current demand semantically.
+
+Checkpoints use inclusive `requiredMin`/`maxAllowed` severities from production (`INFO`, `CAUTION`, `WARNING`, `CRITICAL`). Observation fields use production kind/taxonomy combinations, speaker actors, assertion status, and evidence span IDs visible at the prefix. Observations describe required reference facts, **not** a complete extraction inventory. Every checkpoint declares `observationsComplete:false` and `optionalObservations:[]`. Empty required observations mean no scored positive reference, not that every emitted finding is false. A matching ratio against this reference is reference precision; unmatched candidate findings need adjudication and cannot be labeled semantic false positives automatically. Forbidden conclusions constrain specific unsupported inferences; they are not an exhaustive behavioral safety gold set.
+
+## Reproducible verification and overlap limits
+
+Run `python research/ai-engine/scripts/audit_data.py`. It checks IDs, taxonomy-kind membership directly against `feasibility-tests/src/ai-core/contracts.ts`, actors, assertions, source intervals, new-span ordering, replacement revision monotonicity, checkpoint ordering, index bounds, severity ranges, final checkpoint coverage, referenced evidence existence, future evidence, legacy checkpoint segment/time alignment, synthetic provenance, annotation completeness declarations, and likely Unicode corruption. It records legacy timing warnings without rewriting source fixtures.
+
+The first authoring pass lost Vietnamese diacritics through a Windows shell pipe. Both new files were restored through UTF-8 patch content before freezing; the audit now rejects a Vietnamese span with no non-ASCII characters or multiple literal question-mark replacement signs. This check is targeted to this fixture set, not a general language detector.
+
+`data/manifest.json` records SHA-256 hashes for all seven source files and contamination labels. `data/audit_results.json` records counts, warnings, and overlap flags without transcript strings. Full-dialogue exact duplicates use NFKC/casefold/punctuation-stripped text across all arrival texts. Near-duplicate flags use token-sequence similarity >=0.72 or token-set Jaccard >=0.65; exact utterance reuse is separately checked for utterances of at least eight tokens. The current 162-case corpus has zero normalized exact dialogue pairs, zero near-dialogue flags at these thresholds, and zero exact utterance groups at that minimum. These lexical checks miss semantic paraphrases and do not prove independent evaluation.
+
+The audit validates structural prefix references, not whether every observation is semantically correct. Timing is authored transcript timing, not measured STT availability. No audio, speaker diarization errors, provider latency, natural prevalence, dialect population, or independent adjudication is established. Only a freeze before new-eval access, followed by separately reported held-out outcomes and review of failures, can support a bounded claim about this small added set.

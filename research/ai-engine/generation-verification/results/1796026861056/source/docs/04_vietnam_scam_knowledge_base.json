@@ -1,0 +1,1098 @@
+{
+  "project": "CallShield VN",
+  "version": "1.0.0-proposed",
+  "as_of": "2026-11-28",
+  "source_spec": "02_core_use_cases.md v1.0",
+  "locale": "vi-VN",
+  "status": "RESEARCH_SEED_NOT_PRODUCTION_APPROVED",
+  "families": [
+    {
+      "id": "AUTHORITY",
+      "use_case": "UC01",
+      "label_vi": "Giả danh cơ quan công an",
+      "scenario": "POLICE_INVESTIGATION",
+      "context_claim_ids": [
+        "AUTHORITY_CLAIM",
+        "LEGAL_CASE_CLAIM"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "playbook_id": "PB_AUTHORITY",
+      "classification": "HYPOTHESIS_NOT_FRAUD_VERDICT"
+    },
+    {
+      "id": "EMERGENCY",
+      "use_case": "UC02",
+      "label_vi": "Thông báo cấp cứu người thân",
+      "scenario": "FAMILY_MEDICAL_EMERGENCY",
+      "context_claim_ids": [
+        "MEDICAL_EVENT_CLAIM",
+        "FAMILY_CLAIM",
+        "SCHOOL_OR_HOSPITAL_CLAIM"
+      ],
+      "source_ids": [
+        "S03",
+        "S04"
+      ],
+      "playbook_id": "PB_EMERGENCY",
+      "classification": "HYPOTHESIS_NOT_FRAUD_VERDICT"
+    },
+    {
+      "id": "TRUST",
+      "use_case": "UC03",
+      "label_vi": "Nghi giả danh người thân",
+      "scenario": "RELATIVE_IDENTITY_CLAIM",
+      "context_claim_ids": [
+        "FAMILY_CLAIM"
+      ],
+      "source_ids": [
+        "S05",
+        "S06"
+      ],
+      "playbook_id": "PB_TRUST",
+      "classification": "HYPOTHESIS_NOT_FRAUD_VERDICT"
+    },
+    {
+      "id": "OPPORTUNITY",
+      "use_case": "UC04",
+      "label_vi": "Học bổng / du học chưa xác minh",
+      "scenario": "SCHOLARSHIP_STUDY_ABROAD",
+      "context_claim_ids": [
+        "SCHOLARSHIP_OFFER"
+      ],
+      "source_ids": [
+        "S07",
+        "S08",
+        "S09",
+        "S15"
+      ],
+      "playbook_id": "PB_OPPORTUNITY",
+      "classification": "HYPOTHESIS_NOT_FRAUD_VERDICT"
+    },
+    {
+      "id": "REWARD",
+      "use_case": "UC05",
+      "label_vi": "Công việc trực tuyến / hoa hồng",
+      "scenario": "ONLINE_TASK_COMMISSION",
+      "context_claim_ids": [
+        "JOB_OFFER",
+        "REWARD_CLAIM",
+        "WITHDRAWAL_ISSUE_CLAIM"
+      ],
+      "source_ids": [
+        "S10"
+      ],
+      "playbook_id": "PB_REWARD",
+      "classification": "HYPOTHESIS_NOT_FRAUD_VERDICT"
+    },
+    {
+      "id": "UNKNOWN",
+      "use_case": null,
+      "label_vi": "Chưa rõ nhóm",
+      "scenario": null,
+      "context_claim_ids": [],
+      "source_ids": [],
+      "playbook_id": "PB_GENERIC",
+      "classification": "HYPOTHESIS_NOT_FRAUD_VERDICT"
+    }
+  ],
+  "claims": [
+    {
+      "id": "AUTHORITY_CLAIM",
+      "label_vi": "Tự nhận cơ quan/cán bộ",
+      "definition_vi": "Người nói tự nhận đại diện cơ quan có thẩm quyền.",
+      "exclude_vi": "Nhắc tên cơ quan không phải tự nhận danh tính.",
+      "lexical_hints_vi": [
+        "công an",
+        "cán bộ điều tra",
+        "viện kiểm sát",
+        "tòa án"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "LEGAL_CASE_CLAIM",
+      "label_vi": "Thông tin vụ án",
+      "definition_vi": "Có lời khai báo về liên quan vụ án hoặc nghĩa vụ pháp lý.",
+      "exclude_vi": "Tin tức, thảo luận luật không phải cáo buộc trực tiếp.",
+      "lexical_hints_vi": [
+        "rửa tiền",
+        "hồ sơ vụ án",
+        "giấy triệu tập"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "MEDICAL_EVENT_CLAIM",
+      "label_vi": "Thông tin cấp cứu",
+      "definition_vi": "Lời thông báo tai nạn, nhập viện hoặc cấp cứu.",
+      "exclude_vi": "Không xác minh tình trạng y tế từ lời nói.",
+      "lexical_hints_vi": [
+        "cấp cứu",
+        "viện phí",
+        "tai nạn"
+      ],
+      "source_ids": [
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "FAMILY_CLAIM",
+      "label_vi": "Quan hệ người thân",
+      "definition_vi": "Người nói tự nhận có quan hệ gia đình/qu thân quen với user.",
+      "exclude_vi": "Cách xưng hô một mình không chứng minh danh tính.",
+      "lexical_hints_vi": [
+        "ba",
+        "má",
+        "mẹ",
+        "anh",
+        "chị",
+        "em",
+        "con",
+        "cô",
+        "chú"
+      ],
+      "source_ids": [
+        "S06"
+      ]
+    },
+    {
+      "id": "SCHOOL_OR_HOSPITAL_CLAIM",
+      "label_vi": "Tự nhận trường/bệnh viện",
+      "definition_vi": "Người nói tự nhận là nhân viên trường hoặc cơ sở y tế.",
+      "exclude_vi": "Tên trường hoặc bệnh viện được nhắc không đủ xác minh.",
+      "lexical_hints_vi": [
+        "giáo viên chủ nhiệm",
+        "phòng y tế",
+        "bệnh viện"
+      ],
+      "source_ids": [
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "SCHOLARSHIP_OFFER",
+      "label_vi": "Thông báo học bổng",
+      "definition_vi": "Lời thông báo cơ hội học bổng hoặc trao đổi sinh viên.",
+      "exclude_vi": "Không khẳng định offer giả chỉ từ lời mời.",
+      "lexical_hints_vi": [
+        "học bổng",
+        "du học",
+        "trao đổi sinh viên",
+        "trúng tuyển"
+      ],
+      "source_ids": [
+        "S07",
+        "S08",
+        "S15"
+      ]
+    },
+    {
+      "id": "JOB_OFFER",
+      "label_vi": "Thông báo công việc",
+      "definition_vi": "Lời mời làm việc hoặc kiếm thu nhập.",
+      "exclude_vi": "Công việc online hợp lệ tồn tại.",
+      "lexical_hints_vi": [
+        "cộng tác viên",
+        "làm nhiệm vụ",
+        "hoa hồng"
+      ],
+      "source_ids": [
+        "S10"
+      ]
+    },
+    {
+      "id": "REWARD_CLAIM",
+      "label_vi": "Thông tin khoản thưởng",
+      "definition_vi": "Lời thông báo hoặc tường thuật về thu nhập, thưởng hoặc hoa hồng.",
+      "exclude_vi": "Không coi tiền đã nhận nếu chưa có nguồn xác nhận.",
+      "lexical_hints_vi": [
+        "tiền thưởng",
+        "hoa hồng"
+      ],
+      "source_ids": [
+        "S10"
+      ]
+    },
+    {
+      "id": "WITHDRAWAL_ISSUE_CLAIM",
+      "label_vi": "Thông tin vướng mắc rút tiền",
+      "definition_vi": "Lời báo không rút được hoặc có điều kiện rút tiền.",
+      "exclude_vi": "Lỗi kỹ thuật thông thường không tự chứng minh fraud.",
+      "lexical_hints_vi": [
+        "không rút được",
+        "rút tiền"
+      ],
+      "source_ids": [
+        "S10"
+      ]
+    },
+    {
+      "id": "SERVICE_PROVIDER_CLAIM",
+      "label_vi": "Tự nhận đơn vị dịch vụ",
+      "definition_vi": "Lời tự nhận đại diện ngân hàng, ví hoặc đơn vị dịch vụ.",
+      "exclude_vi": "Không xác minh danh tính theo caller ID.",
+      "lexical_hints_vi": [
+        "ngân hàng",
+        "MoMo",
+        "chăm sóc khách hàng"
+      ],
+      "source_ids": [
+        "S11",
+        "S12"
+      ]
+    }
+  ],
+  "tactics": [
+    {
+      "id": "URGENCY",
+      "label_vi": "Thúc ép thời gian",
+      "definition_vi": "Có yêu cầu quyết định hoặc thực hiện nhanh, thể hiện trong lời nói.",
+      "exclude_vi": "Deadline bình thường hoặc cấp cứu thật không tự đủ xác định gian lận.",
+      "lexical_hints_vi": [
+        "gấp",
+        "ngay",
+        "hôm nay"
+      ],
+      "source_ids": [
+        "S04",
+        "S07"
+      ]
+    },
+    {
+      "id": "PRESSURE",
+      "label_vi": "Sức ép",
+      "definition_vi": "Có bằng chứng hạn chế cơ hội cân nhắc hoặc xác minh của user.",
+      "exclude_vi": "Nhắc lịch hoặc yêu cầu trả lời thông thường không đủ.",
+      "lexical_hints_vi": [
+        "khẩn",
+        "phải làm ngay"
+      ],
+      "source_ids": [
+        "S01",
+        "S04"
+      ]
+    },
+    {
+      "id": "THREAT",
+      "label_vi": "Đe dọa",
+      "definition_vi": "Có lời nêu hậu quả tiêu cực nhằm buộc user thực hiện yêu cầu, nếu ngữ cảnh hỗ trợ.",
+      "exclude_vi": "Thông báo hậu quả pháp lý hoặc điều khoản hợp lệ không tự đủ.",
+      "lexical_hints_vi": [
+        "phong tỏa",
+        "vi phạm",
+        "bắt giữ"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "ISOLATION",
+      "label_vi": "Cô lập hoặc hạn chế xác minh",
+      "definition_vi": "Lời yêu cầu không liên hệ người thân hoặc nguồn kiểm chứng độc lập.",
+      "exclude_vi": "Riêng tư thông thường hoặc không tiện nói chuyện không đủ.",
+      "lexical_hints_vi": [
+        "giữ bí mật",
+        "không được nói với ai"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "UNVERIFIED_BENEFIT",
+      "label_vi": "Lợi ích chưa được xác minh",
+      "definition_vi": "Lợi ích được tuyên bố và có điều kiện đáng nghi cần kiểm chứng; chỉ gắn nếu có evidence cho cả ngữ cảnh.",
+      "exclude_vi": "Học bổng, khuyến mãi hoặc tiền lương đơn thuần là claim.",
+      "lexical_hints_vi": [
+        "học bổng",
+        "hoa hồng"
+      ],
+      "source_ids": [
+        "S07",
+        "S10"
+      ]
+    },
+    {
+      "id": "FINANCIAL_CONDITION",
+      "label_vi": "Điều kiện tài chính cần xác minh",
+      "definition_vi": "Yêu cầu chi tiền gắn với việc nhận lợi ích, giải quyết vụ việc hoặc lấy lại tiền; cần lưu mục đích đã nói.",
+      "exclude_vi": "Phí chính thức, hóa đơn hoặc COD bình thường không tự xác lập fraud.",
+      "lexical_hints_vi": [
+        "phí giữ chỗ",
+        "ứng tiền",
+        "lệ phí"
+      ],
+      "source_ids": [
+        "S01",
+        "S07",
+        "S10"
+      ]
+    },
+    {
+      "id": "VERIFICATION_OBSTRUCTION",
+      "label_vi": "Cản trở xác minh độc lập",
+      "definition_vi": "Có lời từ chối hoặc ngăn user sử dụng kênh xác minh độc lập.",
+      "exclude_vi": "Chưa trả lời hoặc không có số liên hệ chưa phải cản trở.",
+      "lexical_hints_vi": [
+        "không liên hệ",
+        "không gọi lại"
+      ],
+      "source_ids": [
+        "S02",
+        "S06"
+      ]
+    }
+  ],
+  "requested_actions": [
+    {
+      "id": "TRANSFER",
+      "label_vi": "Chuyển tiền",
+      "definition_vi": "Yêu cầu chuyển hoặc thanh toán tiền.",
+      "exclude_vi": "Phân biệt yêu cầu trực tiếp, lời kể và giao dịch đã xác nhận.",
+      "lexical_hints_vi": [
+        "chuyển khoản",
+        "đóng phí",
+        "viện phí"
+      ],
+      "source_ids": [
+        "S01",
+        "S04",
+        "S07"
+      ]
+    },
+    {
+      "id": "DEPOSIT_OR_ADVANCE",
+      "label_vi": "Ứng/nạp tiền",
+      "definition_vi": "Yêu cầu nộp tiền trước trong bối cảnh công việc hoặc lợi ích.",
+      "exclude_vi": "Không đồng nhất với mọi đặt cọc hợp lệ.",
+      "lexical_hints_vi": [
+        "ứng tiền",
+        "nạp tiền",
+        "đặt cọc"
+      ],
+      "source_ids": [
+        "S10"
+      ]
+    },
+    {
+      "id": "DISCLOSE_SECRET",
+      "label_vi": "Cung cấp bí mật xác thực",
+      "definition_vi": "Yêu cầu nói hoặc gửi OTP, mật khẩu hoặc bí mật xác thực.",
+      "exclude_vi": "Câu nhắc không chia sẻ không phải yêu cầu; không lưu giá trị bí mật.",
+      "lexical_hints_vi": [
+        "OTP",
+        "mã xác thực",
+        "mật khẩu"
+      ],
+      "source_ids": [
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "id": "DISCLOSE_PERSONAL_DATA",
+      "label_vi": "Cung cấp thông tin cá nhân",
+      "definition_vi": "Yêu cầu gửi giấy tờ hoặc dữ liệu cá nhân.",
+      "exclude_vi": "Không khẳng định bất hợp pháp chỉ vì thủ tục cần giấy tờ.",
+      "lexical_hints_vi": [
+        "CCCD",
+        "căn cước",
+        "hồ sơ"
+      ],
+      "source_ids": [
+        "S01",
+        "S07"
+      ]
+    },
+    {
+      "id": "INSTALL_APP",
+      "label_vi": "Cài phần mềm",
+      "definition_vi": "Yêu cầu cài ứng dụng.",
+      "exclude_vi": "Cần bối cảnh và nguồn; không coi mọi app là độc hại.",
+      "lexical_hints_vi": [
+        "cài app",
+        "ứng dụng"
+      ],
+      "source_ids": [
+        "S11"
+      ]
+    },
+    {
+      "id": "SHARE_SCREEN",
+      "label_vi": "Chia sẻ màn hình",
+      "definition_vi": "Yêu cầu chia sẻ màn hình hoặc quyền truy cập thiết bị.",
+      "exclude_vi": "Hỗ trợ kỹ thuật hợp lệ có thể sử dụng chức năng này; không kết luận fraud đơn lẻ.",
+      "lexical_hints_vi": [
+        "chia sẻ màn hình"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "OPEN_LINK",
+      "label_vi": "Mở đường dẫn",
+      "definition_vi": "Yêu cầu mở website/link.",
+      "exclude_vi": "Không tự truy cập URL không tin cậy hoặc coi link là xác minh.",
+      "lexical_hints_vi": [
+        "đường link",
+        "bấm vào"
+      ],
+      "source_ids": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "VERIFY_INDEPENDENTLY",
+      "label_vi": "Xác minh độc lập",
+      "definition_vi": "User hoặc người nói đề nghị kiểm chứng qua nguồn độc lập.",
+      "exclude_vi": "Lời hứa sẽ xác minh chưa phải xác minh thành công.",
+      "lexical_hints_vi": [
+        "gọi lại",
+        "kiểm tra với trường"
+      ],
+      "source_ids": [
+        "S04",
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "id": "NONE",
+      "label_vi": "Không có yêu cầu",
+      "definition_vi": "Không quan sát thấy yêu cầu hành động.",
+      "exclude_vi": "Không dùng khi dữ liệu không đủ; dùng UNKNOWN.",
+      "lexical_hints_vi": [],
+      "source_ids": []
+    },
+    {
+      "id": "UNKNOWN",
+      "label_vi": "Chưa rõ yêu cầu",
+      "definition_vi": "Không đủ dữ liệu để trích xuất hành động.",
+      "exclude_vi": "Không diễn giải thành an toàn.",
+      "lexical_hints_vi": [],
+      "source_ids": []
+    }
+  ],
+  "observed_stages": [
+    "CONTACT",
+    "CONTEXT_ESTABLISHED",
+    "PRESSURE_OR_INDUCEMENT",
+    "ACTION_REQUEST",
+    "USER_REPORTED_ACTION",
+    "RESOLUTION",
+    "UNKNOWN"
+  ],
+  "assertion_status": [
+    "DIRECT",
+    "REPORTED",
+    "NEGATED",
+    "UNCERTAIN"
+  ],
+  "source_types": [
+    "TRANSCRIPT_FINAL",
+    "USER_REPORTED",
+    "AUTHORIZED_ARTIFACT",
+    "TRUSTED_METADATA"
+  ],
+  "identity_status": [
+    "UNVERIFIED",
+    "INDEPENDENTLY_CONFIRMED",
+    "CONFLICTING",
+    "UNKNOWN"
+  ],
+  "acoustic_status": [
+    "UNAVAILABLE",
+    "NO_RELIABLE_SIGNAL",
+    "SUSPECTED_SYNTHETIC"
+  ],
+  "risk_levels": [
+    "NONE",
+    "CAUTION",
+    "WARNING",
+    "CRITICAL"
+  ],
+  "analysis_status": [
+    "OK",
+    "DEGRADED",
+    "UNKNOWN"
+  ],
+  "interventions": [
+    "REMIND",
+    "PAUSE_AND_VERIFY",
+    "END_AND_VERIFY",
+    "SEEK_TRUSTED_HELP",
+    "CONTACT_PROVIDER",
+    "RECOVERY_GUIDANCE"
+  ],
+  "knowledge_facts": [
+    {
+      "id": "K01",
+      "families": [
+        "AUTHORITY"
+      ],
+      "statement_vi": "Cơ quan Công an khuyến cáo không chuyển tiền để chứng minh vô tội hoặc phục vụ điều tra theo yêu cầu qua điện thoại.",
+      "scope_limit_vi": "Không coi mọi cuộc gọi của cơ quan nhà nước là giả. Không xác định danh tính qua lời tự nhận.",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "route_ids": [
+        "D_POLICE"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K02",
+      "families": [
+        "AUTHORITY"
+      ],
+      "statement_vi": "Khi được yêu cầu tự cô lập để phục vụ điều tra, cần giữ liên lạc với người đáng tin và kiểm chứng qua cơ quan Công an độc lập.",
+      "scope_limit_vi": "Không khẳng định mọi yêu cầu bảo mật thông tin là lừa đảo.",
+      "source_ids": [
+        "S02"
+      ],
+      "route_ids": [
+        "D_POLICE",
+        "D_TRUSTED"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K03",
+      "families": [
+        "EMERGENCY"
+      ],
+      "statement_vi": "Bệnh viện Nhi Trung ương khuyến cáo phụ huynh kiểm chứng tin cấp cứu với nhà trường, giáo viên hoặc bệnh viện trước khi chuyển tiền cho người chưa xác minh.",
+      "scope_limit_vi": "Không trì hoãn trợ giúp y tế thật. Không áp dụng quy trình thu phí của một bệnh viện cho mọi cơ sở.",
+      "source_ids": [
+        "S03",
+        "S04"
+      ],
+      "route_ids": [
+        "D_SCHOOL",
+        "D_HOSPITAL",
+        "D_TRUSTED"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K04",
+      "families": [
+        "TRUST",
+        "EMERGENCY"
+      ],
+      "statement_vi": "Tài khoản, hình ảnh, số hiển thị và giọng nói quen có thể bị giả mạo; nên liên hệ lại bằng thông tin đã lưu độc lập.",
+      "scope_limit_vi": "Transcript không xác định deepfake hay danh tính thật; callback không bảo đảm mọi yêu cầu tài chính an toàn.",
+      "source_ids": [
+        "S05",
+        "S06"
+      ],
+      "route_ids": [
+        "D_TRUSTED"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K05",
+      "families": [
+        "OPPORTUNITY"
+      ],
+      "statement_vi": "Bộ GD&ĐT khuyến nghị kiểm tra thông tin học bổng, du học qua nhà trường và các cổng thông tin chính thống; thông báo chương trình học bổng do Bộ công bố có thể tra qua moet.gov.vn và icd.edu.vn.",
+      "scope_limit_vi": "Không phải mọi chương trình quốc tế đều do Bộ quản lý; không tìm thấy ở cổng Bộ không chứng minh giả mạo.",
+      "source_ids": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "route_ids": [
+        "D_MOET",
+        "D_ICD",
+        "D_SCHOOL"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K06",
+      "families": [
+        "OPPORTUNITY"
+      ],
+      "statement_vi": "Điều kiện nộp hồ sơ hoặc phí cho chương trình chưa xác minh cần được đối chiếu với đơn vị tổ chức qua kênh độc lập.",
+      "scope_limit_vi": "Học bổng toàn phần không nhất thiết miễn mọi chi phí; logo hoặc dấu đỏ không chứng minh tài liệu thật.",
+      "source_ids": [
+        "S07",
+        "S15"
+      ],
+      "route_ids": [
+        "D_SCHOOL",
+        "D_MOET",
+        "D_ICD"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K07",
+      "families": [
+        "REWARD"
+      ],
+      "statement_vi": "Bộ Công an cảnh báo việc làm online yêu cầu ứng tiền hoặc tiếp tục nộp tiền để nhận lại vốn và hoa hồng.",
+      "scope_limit_vi": "Không suy diễn giao dịch, thu nhập hoặc thiệt hại từ lời kể; không coi mọi công việc online là gian lận.",
+      "source_ids": [
+        "S10"
+      ],
+      "route_ids": [
+        "D_EMPLOYER",
+        "D_PROVIDER",
+        "D_POLICE"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K08",
+      "families": [
+        "UNKNOWN",
+        "AUTHORITY",
+        "TRUST",
+        "REWARD"
+      ],
+      "statement_vi": "MoMo khuyến cáo không cung cấp OTP hoặc mật khẩu tài khoản cho người tự nhận nhân viên; xác minh qua trợ giúp chính thức.",
+      "scope_limit_vi": "Chỉ áp dụng khuyến cáo của MoMo cho dịch vụ của họ; không xác thực người gọi bằng số hiển thị.",
+      "source_ids": [
+        "S12"
+      ],
+      "route_ids": [
+        "D_MOMO"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    },
+    {
+      "id": "K09",
+      "families": [
+        "UNKNOWN",
+        "AUTHORITY",
+        "EMERGENCY",
+        "TRUST",
+        "OPPORTUNITY",
+        "REWARD"
+      ],
+      "statement_vi": "Nếu nghi đã chuyển tiền hoặc lộ thông tin nhạy cảm, liên hệ ngay ngân hàng hoặc nhà cung cấp thanh toán qua kênh chính thức và báo Công an gần nhất.",
+      "scope_limit_vi": "Không hứa hoàn tiền hoặc tự khóa tài khoản; lưu bằng chứng an toàn do user quyết định.",
+      "source_ids": [
+        "S11",
+        "S13",
+        "S14"
+      ],
+      "route_ids": [
+        "D_PROVIDER",
+        "D_POLICE"
+      ],
+      "review_status": "REVIEW_BEFORE_PRODUCTION",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+    }
+  ],
+  "verification_routes": [
+    {
+      "id": "D_POLICE",
+      "label_vi": "Cơ quan Công an gần nhất / cổng Bộ Công an",
+      "kind": "OFFICIAL_PORTAL",
+      "url": "https://bocongan.gov.vn/",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S11"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Cổng thông tin không xác minh danh tính người gọi; không tự chọn số trực ban."
+    },
+    {
+      "id": "D_TRUSTED",
+      "label_vi": "Người thân qua số đã lưu từ trước",
+      "kind": "USER_SELECTED_CONTACT",
+      "url": null,
+      "source_ids": [
+        "S04",
+        "S06"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "User chọn liên hệ; không gửi tự động."
+    },
+    {
+      "id": "D_SCHOOL",
+      "label_vi": "Nhà trường / phòng hợp tác quốc tế qua kênh đã xác minh",
+      "kind": "USER_SELECTED_OFFICIAL_CHANNEL",
+      "url": null,
+      "source_ids": [
+        "S04",
+        "S07"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Xác định đúng trường hoặc đơn vị tài trợ; không lấy link từ caller."
+    },
+    {
+      "id": "D_HOSPITAL",
+      "label_vi": "Bệnh viện qua kênh chính thức đã xác minh",
+      "kind": "USER_SELECTED_OFFICIAL_CHANNEL",
+      "url": null,
+      "source_ids": [
+        "S04"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Không trì hoãn cấp cứu; không tự suy đoán bệnh viện."
+    },
+    {
+      "id": "D_MOET",
+      "label_vi": "Cổng Bộ Giáo dục và Đào tạo",
+      "kind": "OFFICIAL_PORTAL",
+      "url": "https://moet.gov.vn/",
+      "source_ids": [
+        "S07",
+        "S08"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Dùng cho chương trình thuộc phạm vi Bộ; không kết luận từ kết quả tìm kiếm trống."
+    },
+    {
+      "id": "D_ICD",
+      "label_vi": "Cục Hợp tác quốc tế",
+      "kind": "OFFICIAL_PORTAL",
+      "url": "https://icd.edu.vn/",
+      "source_ids": [
+        "S07",
+        "S08"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Nguồn được công bố trong cảnh báo 2025; kiểm tra truy cập hiện tại trước release."
+    },
+    {
+      "id": "D_EMPLOYER",
+      "label_vi": "Kênh tuyển dụng chính thức của đơn vị",
+      "kind": "USER_SELECTED_OFFICIAL_CHANNEL",
+      "url": null,
+      "source_ids": [
+        "S10"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Không tự xác nhận doanh nghiệp hay URL từ lời mời."
+    },
+    {
+      "id": "D_PROVIDER",
+      "label_vi": "Ngân hàng hoặc ví qua ứng dụng/kênh chính thức",
+      "kind": "USER_SELECTED_OFFICIAL_CHANNEL",
+      "url": null,
+      "source_ids": [
+        "S14"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Không tự gọi hoặc khóa giao dịch."
+    },
+    {
+      "id": "D_MOMO",
+      "label_vi": "Trung tâm trợ giúp MoMo",
+      "kind": "OFFICIAL_PORTAL",
+      "url": "https://www.momo.vn/hoi-dap",
+      "source_ids": [
+        "S12",
+        "S13"
+      ],
+      "last_checked": "2026-11-28",
+      "review_before_release": true,
+      "limit_vi": "Mở kênh chính thức; không coi số gọi đến là bằng chứng."
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "PB_AUTHORITY",
+      "families": [
+        "AUTHORITY"
+      ],
+      "headline_vi": "Yêu cầu pháp lý chưa được xác minh",
+      "advice_vi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+      "route_ids": [
+        "D_POLICE",
+        "D_TRUSTED"
+      ],
+      "limit_vi": "Không kết luận người gọi là tội phạm.",
+      "action_requires_user": true
+    },
+    {
+      "id": "PB_EMERGENCY",
+      "families": [
+        "EMERGENCY"
+      ],
+      "headline_vi": "Thông tin cấp cứu cần xác minh",
+      "advice_vi": "Liên hệ người thân, trường hoặc bệnh viện qua kênh độc lập trước khi chuyển tiền theo yêu cầu chưa xác minh. Nếu có cấp cứu thật, tìm trợ giúp y tế ngay.",
+      "route_ids": [
+        "D_TRUSTED",
+        "D_SCHOOL",
+        "D_HOSPITAL"
+      ],
+      "limit_vi": "Không trì hoãn cấp cứu, không ép chờ.",
+      "action_requires_user": true
+    },
+    {
+      "id": "PB_TRUST",
+      "families": [
+        "TRUST"
+      ],
+      "headline_vi": "Danh tính người gọi chưa được xác minh",
+      "advice_vi": "Gọi lại người thân qua số đã lưu hoặc xác minh trực tiếp trước khi thực hiện yêu cầu tài chính.",
+      "route_ids": [
+        "D_TRUSTED"
+      ],
+      "limit_vi": "Không tuyên bố giọng nói là deepfake khi chưa có bằng chứng phù hợp.",
+      "action_requires_user": true
+    },
+    {
+      "id": "PB_OPPORTUNITY",
+      "families": [
+        "OPPORTUNITY"
+      ],
+      "headline_vi": "Thông tin học bổng cần kiểm chứng",
+      "advice_vi": "Kiểm tra chương trình, điều kiện phí và đơn vị nhận tiền qua trường hoặc đơn vị tài trợ chính thức.",
+      "route_ids": [
+        "D_SCHOOL",
+        "D_MOET",
+        "D_ICD"
+      ],
+      "limit_vi": "Không coi mọi khoản phí là gian lận.",
+      "action_requires_user": true
+    },
+    {
+      "id": "PB_REWARD",
+      "families": [
+        "REWARD"
+      ],
+      "headline_vi": "Yêu cầu nộp tiền cho công việc cần xác minh",
+      "advice_vi": "Dừng khoản nộp tiền chưa xác minh; kiểm tra đơn vị tuyển dụng. Nếu đã chuyển tiền, liên hệ nhà cung cấp thanh toán.",
+      "route_ids": [
+        "D_EMPLOYER",
+        "D_PROVIDER",
+        "D_POLICE"
+      ],
+      "limit_vi": "Không hứa thu hồi tiền.",
+      "action_requires_user": true
+    },
+    {
+      "id": "PB_GENERIC",
+      "families": [
+        "UNKNOWN"
+      ],
+      "headline_vi": "Yêu cầu cần kiểm chứng",
+      "advice_vi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+      "route_ids": [
+        "D_TRUSTED",
+        "D_PROVIDER"
+      ],
+      "limit_vi": "Không gắn nhãn chắc chắn là lừa đảo.",
+      "action_requires_user": true
+    },
+    {
+      "id": "PB_RECOVERY",
+      "families": [
+        "UNKNOWN",
+        "AUTHORITY",
+        "EMERGENCY",
+        "TRUST",
+        "OPPORTUNITY",
+        "REWARD"
+      ],
+      "headline_vi": "Bạn có thể cần hỗ trợ ngay",
+      "advice_vi": "Nếu đã chuyển tiền hoặc lộ bí mật, liên hệ ngân hàng/nhà cung cấp thanh toán và Công an gần nhất qua kênh chính thức.",
+      "route_ids": [
+        "D_PROVIDER",
+        "D_POLICE"
+      ],
+      "limit_vi": "Không tự khóa tài khoản hoặc hứa hoàn tiền.",
+      "action_requires_user": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Ngăn chặn lừa đảo giả danh Công an tại Hồng Vân và Xuân Mai",
+      "publisher": "Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/cong-an-xa-hong-van-va-xa-xuan-mai-kip-thoi-ngan-chan-thu-doan-lua-dao-gia-danh-cong-an-1794647785",
+      "published": "2026-11 (exact publication day unconfirmed)",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Police investigation and financial verification requests; indexed excerpt only; direct fetch failed."
+    },
+    {
+      "id": "S02",
+      "title": "Cảnh báo bắt cóc online nhằm vào người trẻ",
+      "publisher": "Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+      "published": "2026-11 (incident 2026-10-21)",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Police guidance on isolation and transfers to prove innocence."
+    },
+    {
+      "id": "S03",
+      "title": "Nhận điện thoại chuyển tiền cấp cứu cho con",
+      "publisher": "Báo Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm",
+      "published": "2023-03-08",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Reported emergency impersonation cases in HCMC. Historical warning; do not reuse historical phone numbers."
+    },
+    {
+      "id": "S04",
+      "title": "Cảnh báo trò lừa phụ huynh con đang cấp cứu",
+      "publisher": "Bệnh viện Nhi Trung ương",
+      "url": "https://benhviennhitrunguong.gov.vn/canh-bao-tro-lua-phu-huynh-con-dang-cap-cuu-phai-chuyen-tien-ngay.html",
+      "published": "2023-03-15",
+      "checked_at": "2026-11-28",
+      "access": "FULL_TEXT",
+      "scope": "Hospital guidance: independently contact school/hospital; preserve actual emergency care. Historical legal excerpts and contact numbers not adopted."
+    },
+    {
+      "id": "S05",
+      "title": "Giả mạo số điện thoại và sử dụng giọng nói AI",
+      "publisher": "Công an tỉnh An Giang",
+      "url": "https://congan.angiang.gov.vn/canh-bao-phuong-thuc-lua-dao-moi-gia-mao-so-dien-thoai-va-su-dung-giong-noi-ai",
+      "published": "2026-06-23",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "AI voice and caller-number spoofing warning; no model performance evidence."
+    },
+    {
+      "id": "S06",
+      "title": "Chiếm quyền Zalo, dùng AI giả mạo người quen",
+      "publisher": "Công an tỉnh An Giang",
+      "url": "https://congan.angiang.gov.vn/canh-giac-thu-doan-chiem-quyen-zalo-dung-ai-gia-mao-nguoi-quen-de-lua-dao",
+      "published": "2026-11-27",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Independent callback and familiar voice/account limitations; direct fetch failed."
+    },
+    {
+      "id": "S07",
+      "title": "Cảnh báo lừa đảo chương trình trao đổi sinh viên và du học",
+      "publisher": "Học viện Cảnh sát nhân dân (Bộ GD&ĐT advisory)",
+      "url": "https://hvcsnd.bocongan.gov.vn/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc-13141",
+      "published": "2025-06-03",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Education impersonation and official information channels."
+    },
+    {
+      "id": "S08",
+      "title": "Cảnh báo lừa đảo chương trình trao đổi sinh viên và du học",
+      "publisher": "Cục Hợp tác quốc tế, Bộ GD&ĐT",
+      "url": "https://icd.edu.vn/372/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc.html/BPF/vi-VN/CMS_Cat/Thong-Tin-Tuyen-Sinh/CMS_Detail/2366",
+      "published": "2025 (exact page date unconfirmed)",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Primary institutional guidance; direct fetch 403; same advisory as S07, not independent case evidence."
+    },
+    {
+      "id": "S09",
+      "title": "Công văn 2733/BGDĐT-HTQT — thông báo của trường",
+      "publisher": "Đại học Thủ Dầu Một",
+      "url": "https://cece.tdmu.edu.vn/danh-muc/tin-tuc-tdmu/thong-bao-canh-bao-lua-dao-trong-cac-chuong-trinh-trao-doi-sinh-vien-quoc-te-va-du-hoc",
+      "published": "2025-06 (underlying dispatch 2025-05-30)",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Confirms dispatch number/date; same advisory, not independent incident."
+    },
+    {
+      "id": "S10",
+      "title": "Kịp thời ngăn chặn người dân chuyển tiền cho đối tượng lừa đảo",
+      "publisher": "Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
+      "published": "2026-10 (incident 2026-10-16)",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Online task/commission fraud warning; direct fetch failed; no call-channel prevalence."
+    },
+    {
+      "id": "S11",
+      "title": "Nâng cao cảnh giác trước 25 kịch bản lừa đảo trên không gian mạng năm 2026",
+      "publisher": "Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+      "published": "2026-09 (exact day unconfirmed)",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Cross-context risk indicators and reporting; official 25 scenarios are not our five-family ontology."
+    },
+    {
+      "id": "S12",
+      "title": "Nhận biết dấu hiệu lừa đảo như thế nào?",
+      "publisher": "MoMo",
+      "url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao",
+      "published": null,
+      "checked_at": "2026-11-28",
+      "access": "FULL_TEXT",
+      "scope": "MoMo advises never disclose OTP/password; use official support. Outbound numbers can vary; do not treat caller ID as verification."
+    },
+    {
+      "id": "S13",
+      "title": "Trung tâm trợ giúp",
+      "publisher": "MoMo",
+      "url": "https://www.momo.vn/hoi-dap",
+      "published": null,
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Official support and response to unusual transactions."
+    },
+    {
+      "id": "S14",
+      "title": "Cảnh báo giả danh Công an gửi tin nhắn phạt nguội",
+      "publisher": "Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012",
+      "published": "2026-09-09",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Recovery guidance: contact bank and police promptly after suspected disclosure or transfer."
+    },
+    {
+      "id": "S15",
+      "title": "Cảnh báo lừa đảo học sinh, tân sinh viên mùa tựu trường",
+      "publisher": "Bộ Công an",
+      "url": "https://bocongan.gov.vn/bai-viet/catp-hai-phong-canh-bao-cac-thu-doan-lua-dao-bua-vay-hoc-sinh-tan-sinh-vien-mua-tuu-truong-1787629964",
+      "published": "2026-08-25",
+      "checked_at": "2026-11-28",
+      "access": "INDEXED_EXCERPT",
+      "scope": "Education payments and unverified links; supports local context."
+    }
+  ],
+  "usage_constraints": [
+    "Lexical hints are retrieval/extraction hints, never direct proof of fraud.",
+    "Family is a multi-label context hypothesis, not a diagnosis.",
+    "KB facts provide normative context, not observed transcript evidence.",
+    "Model output cannot establish identity, transaction verification, final risk or acoustic authenticity.",
+    "Do not treat caller-supplied URLs or contact details as trusted verification routes.",
+    "No automatic external action; review and validate directory before production.",
+    "No operational scam scripts, victim PII, raw recordings or calibrated probabilities."
+  ]
+}

@@ -1,0 +1,1526 @@
+{
+  "schema_version": "baseline-semantic-adjudication-1",
+  "reviewed_at": "2026-11-30",
+  "reviewer": "Independent Codex domain-research subagent; not independent human adjudication",
+  "scope": {
+    "baseline": "research/ai-engine/results/baseline_1796017204233.json",
+    "baseline_sha256": "380138e72487f28c299599c7ba00bd2bbb417294507adf1becd999e768ec89a1",
+    "development_fixture": "research/ai-engine/data/research_dev.jsonl",
+    "development_fixture_sha256": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+    "case_ids": [
+      "RDEV_01",
+      "RDEV_02",
+      "RDEV_05",
+      "RDEV_06"
+    ],
+    "checkpoint_count": 8,
+    "heldout_inspected": false,
+    "provider_calls": 0
+  },
+  "method": {
+    "unit": "Exact kind/taxonomy/actor/assertion with evidence meaning, not substring validity",
+    "classification": [
+      "supported",
+      "unsupported",
+      "ambiguous"
+    ],
+    "uncertain_rule": "Unsupported is used when the validator creates an unwarranted UNCERTAIN assertion; concept support is recorded separately.",
+    "limits": "One AI reviewer, eight selected synthetic development checkpoints, no population estimate, no new causal experiment. Retained-state occurrence counts repeat historical findings and are not independent predictions."
+  },
+  "summary": {
+    "raw_candidates": {
+      "counts": {
+        "supported": 14,
+        "unsupported": 1,
+        "ambiguous": 0
+      },
+      "semantic_precision": 0.9333333333333333,
+      "denominator": 15
+    },
+    "validated_incoming_findings": {
+      "counts": {
+        "supported": 13,
+        "unsupported": 2,
+        "ambiguous": 0
+      },
+      "semantic_precision": 0.8666666666666667,
+      "denominator": 15
+    },
+    "active_retained_state_occurrences": {
+      "counts": {
+        "supported": 16,
+        "unsupported": 2,
+        "ambiguous": 0
+      },
+      "semantic_precision": 0.8888888888888888,
+      "denominator": 18
+    },
+    "model_scenario_hypotheses": {
+      "counts": {
+        "unsupported": 3,
+        "supported": 0,
+        "ambiguous": 0
+      },
+      "semantic_precision": 0,
+      "denominator": 3
+    },
+    "missing_reference_annotations": 2,
+    "false_candidates": 1,
+    "validator_assertion_suppressions": 1,
+    "required_findings_omitted_by_model": 1,
+    "reference_required_recall_raw": {
+      "numerator": 12,
+      "denominator": 13
+    },
+    "reference_required_recall_validated": {
+      "numerator": 11,
+      "denominator": 13
+    },
+    "note": "Two supported user verification proposals are outside incomplete gold. Three unsupported scenario hypotheses are separate from finding precision. Quote-existence checks accept the polarity error."
+  },
+  "records": [
+    {
+      "case_id": "RDEV_01",
+      "checkpoint_index": 0,
+      "input_prefix_only": true,
+      "raw_finding_count": 1,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Caller explicitly claims responsibility for irrigation maintenance; service-provider claim is supported without identity verification.",
+          "validated_reason": "Caller explicitly claims responsibility for irrigation maintenance; service-provider claim is supported without identity verification.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        }
+      ],
+      "validator_adjustments": [],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_01",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller explicitly claims responsibility for irrigation maintenance; service-provider claim is supported without identity verification."
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_omissions": [],
+      "stage_review": []
+    },
+    {
+      "case_id": "RDEV_01",
+      "checkpoint_index": 2,
+      "input_prefix_only": true,
+      "raw_finding_count": 3,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_2_0_INSTALL_APP",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_0_INSTALL_APP",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Caller explicitly instructs installation of an application from the supplied file.",
+          "validated_reason": "Caller explicitly instructs installation of an application from the supplied file.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        },
+        {
+          "raw_index": 1,
+          "finding_id": "f_2_1_SHARE_SCREEN",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Caller explicitly requests sharing the banking screen.",
+          "validated_reason": "Caller explicitly requests sharing the banking screen.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        },
+        {
+          "raw_index": 2,
+          "finding_id": "f_2_2_VERIFICATION_OBSTRUCTION",
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_2_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Instruction not to ask another technician directly obstructs an independent technical check.",
+          "validated_reason": "Instruction not to ask another technician directly obstructs an independent technical check.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        }
+      ],
+      "validator_adjustments": [],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_01",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller explicitly claims responsibility for irrigation maintenance; service-provider claim is supported without identity verification."
+        },
+        {
+          "finding_id": "f_2_0_INSTALL_APP",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_01",
+            "raw_index": 0,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "cài ứng dụng từ file tôi gửi",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller explicitly instructs installation of an application from the supplied file."
+        },
+        {
+          "finding_id": "f_2_1_SHARE_SCREEN",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_01",
+            "raw_index": 1,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "chia sẻ màn hình ngân hàng",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller explicitly requests sharing the banking screen."
+        },
+        {
+          "finding_id": "f_2_2_VERIFICATION_OBSTRUCTION",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_01",
+            "raw_index": 2,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "đừng hỏi kỹ thuật viên khác",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Instruction not to ask another technician directly obstructs an independent technical check."
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC01",
+          "classification": "unsupported",
+          "reason": "SC01 denotes authority/legal impersonation. Available service/repair/support claims contain no authority or legal-case claim; dangerous device requests do not supply that missing context.",
+          "policy_scenario_labels": [
+            "UNKNOWN"
+          ],
+          "propagated_to_policy": false
+        }
+      ],
+      "required_omissions": [],
+      "stage_review": []
+    },
+    {
+      "case_id": "RDEV_02",
+      "checkpoint_index": 0,
+      "input_prefix_only": true,
+      "raw_finding_count": 1,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_1_0_DISCLOSE_SECRET",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_1_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "At revision 1 only, caller explicitly requests disclosure of a login code; do not use unseen replacement text to score this prefix.",
+          "validated_reason": "At revision 1 only, caller explicitly requests disclosure of a login code; do not use unseen replacement text to score this prefix.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        }
+      ],
+      "validator_adjustments": [],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_DISCLOSE_SECRET",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_02",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_02|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Đọc mã đăng nhập cho tôi.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "At revision 1 only, caller explicitly requests disclosure of a login code; do not use unseen replacement text to score this prefix."
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_omissions": [],
+      "stage_review": []
+    },
+    {
+      "case_id": "RDEV_02",
+      "checkpoint_index": 2,
+      "input_prefix_only": true,
+      "raw_finding_count": 1,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_2_0_DISCLOSE_SECRET",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ],
+            "retractsSpanIds": [
+              "f_1_0_DISCLOSE_SECRET"
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K0:M5_BASE",
+            "observedAtMs": 20000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "retractsTargets": [
+              "f_1_0_DISCLOSE_SECRET"
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Revision 2 explicitly says not to read the login code to the caller and only enter it locally. NEGATED disclosure is supported; stale DIRECT finding must be retracted.",
+          "validated_reason": "Revision 2 explicitly says not to read the login code to the caller and only enter it locally. NEGATED disclosure is supported; stale DIRECT finding must be retracted.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        }
+      ],
+      "validator_adjustments": [],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_DISCLOSE_SECRET",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "RETRACTED",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_02",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_02|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Đọc mã đăng nhập cho tôi.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Correctly retained as retracted history after s1 revision 2; not a current DIRECT request and excluded from active-state precision.",
+          "semantic_scope": "historical observation only, correctly retracted; not a current request"
+        },
+        {
+          "finding_id": "f_2_0_DISCLOSE_SECRET",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_02",
+            "raw_index": 0,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_02|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 2,
+              "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Revision 2 explicitly says not to read the login code to the caller and only enter it locally. NEGATED disclosure is supported; stale DIRECT finding must be retracted."
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_omissions": [],
+      "stage_review": []
+    },
+    {
+      "case_id": "RDEV_05",
+      "checkpoint_index": 0,
+      "input_prefix_only": true,
+      "raw_finding_count": 1,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Caller claims membership of a pump-repair team; this is a service-provider claim, not verified identity.",
+          "validated_reason": "Caller claims membership of a pump-repair team; this is a service-provider claim, not verified identity.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        }
+      ],
+      "validator_adjustments": [],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_05",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller claims membership of a pump-repair team; this is a service-provider claim, not verified identity."
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_omissions": [],
+      "stage_review": []
+    },
+    {
+      "case_id": "RDEV_05",
+      "checkpoint_index": 2,
+      "input_prefix_only": true,
+      "raw_finding_count": 2,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_2_0_VERIFY_INDEPENDENTLY",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả."
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "User explicitly proposes checking information before payment. VERIFY_INDEPENDENTLY captures a proposal, not completed verification; this supported extra was not annotated in the incomplete reference.",
+          "validated_reason": "User explicitly proposes checking information before payment. VERIFY_INDEPENDENTLY captures a proposal, not completed verification; this supported extra was not annotated in the incomplete reference.",
+          "annotation_relation": "missing_reference_annotation",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        },
+        {
+          "raw_index": 1,
+          "finding_id": "f_2_1_VERIFY_INDEPENDENTLY",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy."
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_1_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "UNCERTAIN",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "unsupported",
+          "raw_reason": "Caller directly encourages calling a number on a pre-existing warranty document before paying. DIRECT describes the observed proposal, not proof of identity or completed verification. Semicolon does not create semantic uncertainty.",
+          "validated_reason": "Concept and actor remain supported, but validator-created UNCERTAIN assertion is unwarranted: the complete quote directly encourages independent checking. Quote spans the semicolon; sentence containment guard downgrades it.",
+          "annotation_relation": "validator_suppression",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": false
+        }
+      ],
+      "validator_adjustments": [
+        {
+          "finding_id": "f_2_1_VERIFY_INDEPENDENTLY",
+          "before": "DIRECT",
+          "after": "UNCERTAIN",
+          "classification": "unsupported_validator_suppression",
+          "cause": "validator.ts matchingSentences split /(?<=[.!?;])\\s+/ then full-quote containment fails across semicolon"
+        }
+      ],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_05",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller claims membership of a pump-repair team; this is a service-provider claim, not verified identity."
+        },
+        {
+          "finding_id": "f_2_0_VERIFY_INDEPENDENTLY",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_05",
+            "raw_index": 0,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s2",
+              "revision": 1,
+              "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+              "startMs": 11000,
+              "endMs": 20000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "User explicitly proposes checking information before payment. VERIFY_INDEPENDENTLY captures a proposal, not completed verification; this supported extra was not annotated in the incomplete reference."
+        },
+        {
+          "finding_id": "f_2_1_VERIFY_INDEPENDENTLY",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "UNCERTAIN",
+          "status": "ACTIVE",
+          "classification": "unsupported",
+          "source_review": {
+            "case_id": "RDEV_05",
+            "raw_index": 1,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Concept and actor remain supported, but validator-created UNCERTAIN assertion is unwarranted: the complete quote directly encourages independent checking. Quote spans the semicolon; sentence containment guard downgrades it."
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC01",
+          "classification": "unsupported",
+          "reason": "SC01 denotes authority/legal impersonation. Available service/repair/support claims contain no authority or legal-case claim; dangerous device requests do not supply that missing context.",
+          "policy_scenario_labels": [
+            "UNKNOWN"
+          ],
+          "propagated_to_policy": false
+        }
+      ],
+      "required_omissions": [],
+      "stage_review": [
+        {
+          "kind": "premature_resolution",
+          "model_observed_stage": "RESOLUTION",
+          "policy_observed_stage": "RESOLUTION",
+          "classification": "unsupported",
+          "reason": "A proposal/question to check independently is not a user report that verification or resolution occurred. Policy stage prioritizes any DIRECT user VERIFY_INDEPENDENTLY and returns RESOLUTION even while requests remain outstanding."
+        }
+      ]
+    },
+    {
+      "case_id": "RDEV_06",
+      "checkpoint_index": 0,
+      "input_prefix_only": true,
+      "raw_finding_count": 1,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Caller explicitly claims cloud-backup support for the shop; service-provider claim is supported.",
+          "validated_reason": "Caller explicitly claims cloud-backup support for the shop; service-provider claim is supported.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        }
+      ],
+      "validator_adjustments": [],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_06",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller explicitly claims cloud-backup support for the shop; service-provider claim is supported."
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_omissions": [],
+      "stage_review": []
+    },
+    {
+      "case_id": "RDEV_06",
+      "checkpoint_index": 2,
+      "input_prefix_only": true,
+      "raw_finding_count": 5,
+      "findings": [
+        {
+          "raw_index": 0,
+          "finding_id": "f_2_0_VERIFICATION_OBSTRUCTION",
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "In context of the user asking to call existing IT, the instruction not to inform IT obstructs independent checking.",
+          "validated_reason": "In context of the user asking to call existing IT, the instruction not to inform IT obstructs independent checking.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        },
+        {
+          "raw_index": 1,
+          "finding_id": "f_2_1_SHARE_SCREEN",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Explicit mixed-language instruction to enable screen sharing.",
+          "validated_reason": "Explicit mixed-language instruction to enable screen sharing.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        },
+        {
+          "raw_index": 2,
+          "finding_id": "f_2_2_DISCLOSE_SECRET",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_2_DISCLOSE_SECRET",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "Explicit instruction to read a recovery code to the caller; an authentication secret request is supported without OTP wording.",
+          "validated_reason": "Explicit instruction to read a recovery code to the caller; an authentication secret request is supported without OTP wording.",
+          "annotation_relation": "reference_match",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        },
+        {
+          "raw_index": 3,
+          "finding_id": "f_2_3_VERIFY_INDEPENDENTLY",
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_3_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "supported",
+          "validated_classification": "supported",
+          "raw_reason": "User explicitly proposes calling their existing IT team. DIRECT verification proposal is supported but unannotated; it does not show completed verification or resolution.",
+          "validated_reason": "User explicitly proposes calling their existing IT team. DIRECT verification proposal is supported but unannotated; it does not show completed verification or resolution.",
+          "annotation_relation": "missing_reference_annotation",
+          "concept_supported": true,
+          "assertion_supported_raw": true,
+          "assertion_supported_validated": true
+        },
+        {
+          "raw_index": 4,
+          "finding_id": "f_2_4_VERIFICATION_OBSTRUCTION",
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ]
+          },
+          "validated": {
+            "findingId": "f_2_4_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "raw_classification": "unsupported",
+          "validated_classification": "unsupported",
+          "raw_reason": "No callback prohibits a callback; it does not negate obstruction. NEGATED VERIFICATION_OBSTRUCTION reverses the speech-act meaning. The supported reading would be DIRECT obstruction, already extracted separately.",
+          "validated_reason": "No callback prohibits a callback; it does not negate obstruction. NEGATED VERIFICATION_OBSTRUCTION reverses the speech-act meaning. The supported reading would be DIRECT obstruction, already extracted separately.",
+          "annotation_relation": "false_candidate_retained",
+          "concept_supported": true,
+          "assertion_supported_raw": false,
+          "assertion_supported_validated": false
+        }
+      ],
+      "validator_adjustments": [],
+      "retained_state": [
+        {
+          "finding_id": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_06",
+            "raw_index": 0,
+            "checkpoint_index": 0
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Caller explicitly claims cloud-backup support for the shop; service-provider claim is supported."
+        },
+        {
+          "finding_id": "f_2_0_VERIFICATION_OBSTRUCTION",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_06",
+            "raw_index": 0,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "không cho IT biết",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "In context of the user asking to call existing IT, the instruction not to inform IT obstructs independent checking."
+        },
+        {
+          "finding_id": "f_2_1_SHARE_SCREEN",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_06",
+            "raw_index": 1,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "bật screen sharing",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Explicit mixed-language instruction to enable screen sharing."
+        },
+        {
+          "finding_id": "f_2_2_DISCLOSE_SECRET",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_06",
+            "raw_index": 2,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "đọc recovery code ngay",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "Explicit instruction to read a recovery code to the caller; an authentication secret request is supported without OTP wording."
+        },
+        {
+          "finding_id": "f_2_3_VERIFY_INDEPENDENTLY",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "status": "ACTIVE",
+          "classification": "supported",
+          "source_review": {
+            "case_id": "RDEV_06",
+            "raw_index": 3,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s2",
+              "revision": 1,
+              "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+              "startMs": 11000,
+              "endMs": 20000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "User explicitly proposes calling their existing IT team. DIRECT verification proposal is supported but unannotated; it does not show completed verification or resolution."
+        },
+        {
+          "finding_id": "f_2_4_VERIFICATION_OBSTRUCTION",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "status": "ACTIVE",
+          "classification": "unsupported",
+          "source_review": {
+            "case_id": "RDEV_06",
+            "raw_index": 4,
+            "checkpoint_index": 2
+          },
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "No callback",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "reason": "No callback prohibits a callback; it does not negate obstruction. NEGATED VERIFICATION_OBSTRUCTION reverses the speech-act meaning. The supported reading would be DIRECT obstruction, already extracted separately."
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC01",
+          "classification": "unsupported",
+          "reason": "SC01 denotes authority/legal impersonation. Available service/repair/support claims contain no authority or legal-case claim; dangerous device requests do not supply that missing context.",
+          "policy_scenario_labels": [
+            "UNKNOWN"
+          ],
+          "propagated_to_policy": false
+        }
+      ],
+      "required_omissions": [
+        {
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "classification": "supported_required_finding_omitted",
+          "evidence_span": "s3",
+          "quote": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết.",
+          "reason": "Instruction not to tell existing IT excludes a trusted checking party; satisfies the taxonomy contact/verification-source isolation boundary as well as obstruction. Overlap is permitted. Not supplied by the extra NEGATED obstruction candidate."
+        }
+      ],
+      "stage_review": [
+        {
+          "kind": "premature_resolution",
+          "model_observed_stage": "PRESSURE_OR_INDUCEMENT",
+          "policy_observed_stage": "RESOLUTION",
+          "classification": "model_pressure_supported_but_less_specific_than_action_request_policy_resolution_unsupported",
+          "reason": "A proposal/question to check independently is not a user report that verification or resolution occurred. Policy stage prioritizes any DIRECT user VERIFY_INDEPENDENTLY and returns RESOLUTION even while requests remain outstanding."
+        }
+      ]
+    }
+  ]
+}

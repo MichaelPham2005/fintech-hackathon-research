@@ -1,0 +1,53 @@
+{
+  "runs": [
+    {
+      "file": "baseline_1796017204233.json",
+      "attempts": 8,
+      "sourceUnchanged": true
+    },
+    {
+      "file": "heldout_1796018156355.json",
+      "attempts": 6,
+      "sourceUnchanged": true
+    },
+    {
+      "file": "knowledge_1796017317433.json",
+      "attempts": 32,
+      "sourceUnchanged": true
+    },
+    {
+      "file": "memory_1796017817059.json",
+      "attempts": 24,
+      "sourceUnchanged": true
+    },
+    {
+      "file": "memory_baseline_1796017604478.json",
+      "attempts": 4,
+      "sourceUnchanged": true
+    },
+    {
+      "file": "memory_baseline_corrected_1796017717559.json",
+      "attempts": 2,
+      "sourceUnchanged": true
+    },
+    {
+      "file": "production_1796018078803.json",
+      "attempts": 2,
+      "sourceUnchanged": true
+    }
+  ],
+  "extractionAttempts": 78,
+  "summaryAttempts": 2,
+  "totalGenerationAttempts": 80,
+  "initialGenerationCeiling": 80,
+  "inputTokensReported": 65481,
+  "outputThinkingTokensReported": 12374,
+  "estimatedPaidListUSD": 0.034931,
+  "rateLimits": 0,
+  "provider503": 5,
+  "timeouts": 11,
+  "costLimitations": "Reported usage only; missing usage from aborted requests may be billable. Explicit caching not created. Summary cost included. Shared baseline setup is research overhead, not deployment inference cost.",
+  "cachedTokensReportedSum": 0,
+  "cacheFieldPresentResponses": 0,
+  "cacheMeasurement": "No cached-token count reported; hit rate and benefit unestablished"
+}

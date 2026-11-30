@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-11-30T05:34:12.900Z",
+  "node": "v24.18.0",
+  "sourceSha256": {
+    "benchmarks/common/validator.ts": "dedfa6827c9d6e777098938d9646a85d38b94fc2c4f844556e98f6a9edfe473d",
+    "benchmarks/common/policy_engine.ts": "f811de266f33223ddcdd4eaf7c979bc8678deae0b79a75d0f1ac5c84866ef3d6",
+    "benchmarks/architecture/run_architecture_comparison.ts": "55e81e1d16effa79f5a80a355b0db753e9be75d2fe0f3133b1c9575b74811715",
+    "benchmarks/ai_core/deadline_scheduler.ts": "e609ebc711bf7ee1579cb7a9b6f32870fd83b9cf00e30d0fbf0cca0c873fd8cb",
+    "benchmarks/ai_core/gemini_adapter.ts": "b474c5c3f99b4223843cfacd7e552cf75eb8973f3cd87702b43822eb192c119f",
+    "prompts/feasibility/extractor_v2_1_compact.ts": "89bf8da71fbf1b6c7574a72702d93dc026a5caa9f5b9107fb4cff983be37f0e7",
+    "benchmarks/diagnostics/run_detection_diagnosis.ts": "f39471a93e52111bebe7f1d61fe5af7eb3703e2a627d05973ee754fe99d90ae8",
+    "src/ai-core/contracts.ts": "ba454c8616d9462a96cfd884ebad62d67a1b3a47bbc704904f64010ef37e8710",
+    "src/ai-core/deadline_scheduler.ts": "2e7b109d1adf9ff276de097b4a15362e98c8f5c64356f361abe5c873102ea40d",
+    "src/ai-core/deterministic_signals.ts": "8a6ff41fe28d82554b370858216bb9e3cd544f44f0710df0a1fa7e6075d7530f",
+    "src/ai-core/evidence_units.experimental.ts": "5a9c444546b20f88965155d95b225ad058045f741a60abd3c7f320b31279d030",
+    "src/ai-core/extractor_v2_1_compact.ts": "f418d0a1cd30dd0c6a5584a5f1c2e269cdab97a0337f2d4ebcbd2eecdadd29e9",
+    "src/ai-core/extractor_v2_compact.ts": "4c144638bc79af7749fa15956f0fb065db430c7c92bc9ce83089e8a9ec8c258d",
+    "src/ai-core/gemini_adapter.ts": "f3721ada14522e776cddc8d6415fe16492be32a6ef3559752da4bd29098219f8",
+    "src/ai-core/index.ts": "6b76f0a83ffa9bbf05663a08fa140014845ee9bf2f2d42889b5382274de7feb6",
+    "src/ai-core/interfaces.ts": "44edf5166bd66112f6e341d50e1c4706c20f349d469a2a5c96b97c0f8feac3ca",
+    "src/ai-core/kb_compiler.ts": "4eacf8d90e670b9e98897251717261a271d025a28a728a6a4406b037bede0c4f",
+    "src/ai-core/policy_engine.ts": "c98d3f119e3b2e8e95e2f01635acabb814720f7faaf6a3cf9f1488dd1faf681f",
+    "src/ai-core/safe_fallback.ts": "8b731f1444f25d1d7fe4190991b6229faa50a3cb6573a1bbe854e472363682cc",
+    "src/ai-core/session.ts": "1f489b7688ac32589c40a92e19f77f21c7aad9d485e015f5d0c4e823b277721f",
+    "src/ai-core/state_reducer.ts": "ecfff4e84afa61ffc4b757ef352b0e472c04ada3694c455d44a3f01110b4ae78",
+    "src/ai-core/validator.ts": "c30551b8c27f1c7c11591da0058d3351430f244b6b03f546c5e15fbfeefde0a3"
+  }
+}

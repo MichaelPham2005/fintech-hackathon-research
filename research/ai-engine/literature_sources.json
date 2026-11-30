@@ -1,0 +1,125 @@
+{
+  "checked_on": "2026-11-30",
+  "scope": "Primary literature and official Gemini Developer API documentation; no provider calls or reproduced paper experiments",
+  "sources": [
+    {
+      "id": "L01_CAG",
+      "title": "Don't Do RAG: When Cache-Augmented Generation is All You Need for Knowledge Tasks",
+      "url": "https://arxiv.org/abs/2412.15605",
+      "full_text_url": "https://arxiv.org/html/2412.15605v2",
+      "first_submitted": "2024-12-20",
+      "version_reviewed": "v2",
+      "version_date": "2025-02-23",
+      "publication_status": "arXiv record states accepted WWW 2025 short paper",
+      "publication_doi": "https://doi.org/10.1145/3701716.3715490",
+      "evidence": "Metadata, methods, Tables 1-3; abstract alone not used for universal superiority"
+    },
+    {
+      "id": "L02_ACE",
+      "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+      "url": "https://arxiv.org/abs/2510.04618",
+      "full_text_url": "https://arxiv.org/html/2510.04618v3",
+      "first_submitted": "2025-10-06",
+      "version_reviewed": "v3",
+      "version_date": "2026-03-29",
+      "publication_status": "arXiv record states ICLR 2026",
+      "evidence": "Abstract, context-collapse case study, offline/online ablations and adaptation cost analysis"
+    },
+    {
+      "id": "L03_GEPA",
+      "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2507.19457",
+      "full_text_url": "https://arxiv.org/html/2507.19457v2",
+      "first_submitted": "2025-07-25",
+      "version_reviewed": "v2",
+      "version_date": "2026-02-14",
+      "publication_status": "arXiv record states accepted ICLR 2026 Oral",
+      "evidence": "Abstract, reflective optimization method and rollout-budget protocol"
+    },
+    {
+      "id": "L04_CORPUS2SKILL",
+      "title": "Corpus2Skill: Distilling Enterprise Knowledge into Navigable Agent Skills for QA and RAG",
+      "url": "https://arxiv.org/abs/2604.14572",
+      "full_text_url": "https://arxiv.org/html/2604.14572v4",
+      "first_submitted": "2026-04-16",
+      "version_reviewed": "v4",
+      "version_date": "2026-08-26",
+      "earlier_title": "Don't Retrieve, Navigate: Distilling Enterprise Knowledge into Navigable Agent Skills for QA and RAG",
+      "earlier_version_url": "https://arxiv.org/abs/2604.14572v1",
+      "publication_status": "arXiv record states accepted EMNLP 2026 Findings",
+      "evidence": "Version history; revised evaluation, serving costs and limitations; v1 claims not substituted for v4"
+    },
+    {
+      "id": "L05_LLMLINGUA2",
+      "title": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+      "url": "https://aclanthology.org/2024.findings-acl.57/",
+      "full_text_url": "https://aclanthology.org/2024.findings-acl.57.pdf",
+      "publication_date": "2024-08",
+      "publication_status": "Published Findings ACL 2024, pages 963-981",
+      "doi": "https://doi.org/10.18653/v1/2024.findings-acl.57",
+      "evidence": "Publisher PDF abstract, implementation details and multilingual appendix"
+    },
+    {
+      "id": "L06_LC_RAG",
+      "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+      "url": "https://aclanthology.org/2024.emnlp-industry.66/",
+      "full_text_url": "https://aclanthology.org/2024.emnlp-industry.66.pdf",
+      "publication_date": "2024-11",
+      "publication_status": "Published EMNLP 2024 Industry Track, pages 881-893",
+      "doi": "https://doi.org/10.18653/v1/2024.emnlp-industry.66",
+      "evidence": "Publisher PDF methods, Table 1, cost claim and synthetic-artifact analysis"
+    },
+    {
+      "id": "L07_LONGMEMEVAL",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "url": "https://arxiv.org/abs/2410.10813",
+      "first_submitted": "2024-10-14",
+      "version_reviewed": "v2 abstract and metadata",
+      "version_date": "2025-03-04",
+      "publication_status": "arXiv record states ICLR 2025",
+      "evidence": "Abstract-level benchmark scope and aggregate result only; not evidence for Vietnamese summarization performance"
+    },
+    {
+      "id": "G01_MODEL",
+      "title": "Gemini 3.1 Flash-Lite model documentation",
+      "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite",
+      "requested_url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite",
+      "publisher": "Google",
+      "evidence": "Model identifier, context-caching supported badge and Standard pricing"
+    },
+    {
+      "id": "G02_CACHING",
+      "title": "Context caching, generateContent API view",
+      "url": "https://aistudio.google.com/docs/caching?generate-content=true",
+      "publisher": "Google",
+      "evidence": "Implicit/default and explicit/beta API distinction, TTL, usage, limitations",
+      "unknown": "Gemini 3.1 Flash-Lite absent from inspected minimum-token table; exact model-specific minimum unverified"
+    },
+    {
+      "id": "G03_PRICING",
+      "title": "Gemini Developer API pricing",
+      "url": "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
+      "requested_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "publisher": "Google",
+      "evidence": "Standard paid/free columns; rates are list prices, not account billing"
+    },
+    {
+      "id": "G04_USAGE",
+      "title": "Generating content API reference",
+      "url": "https://aistudio.google.com/api-reference/generate-content",
+      "requested_url": "https://ai.google.dev/api/generate-content#UsageMetadata",
+      "publisher": "Google",
+      "evidence": "GenerateContentResponse usageMetadata fields and effective prompt-token definition"
+    }
+  ],
+  "local_context": [
+    "docs/03_scam_taxonomy.md",
+    "docs/feasibility/14_detection_root_cause_analysis.md"
+  ],
+  "limitations": [
+    "Paper results are author-reported, not independently reproduced here",
+    "Publication labels for arXiv papers follow their metadata comments; separate venue records were not independently audited",
+    "Official documentation is mutable; read-time checked_on is not a promise of historical availability or account eligibility",
+    "No cited result establishes CallShield Vietnamese manipulation, ASR or production-deadline performance"
+  ]
+}

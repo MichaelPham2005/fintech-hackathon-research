@@ -1,0 +1,266 @@
+{
+  "schema_version": "knowledge-cards-research-1",
+  "reviewed_at": "2026-11-30",
+  "production_approved": false,
+  "source_registry": "../domain_sources.json",
+  "cards": [
+    {
+      "id": "KC_AUTH_MONEY",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "AUTHORITY",
+      "existing_taxonomy_concepts": [
+        "AUTHORITY_CLAIM",
+        "LEGAL_CASE_CLAIM",
+        "TRANSFER"
+      ],
+      "definition": "Money requested to establish innocence or resolve a claimed investigation.",
+      "source_fact": "Police warn against transferring money to prove innocence.",
+      "evidence_requirements": "Attributed authority claim plus explicit transfer request and stated investigation purpose.",
+      "legitimate_counterpart": "Independently verified administrative contact or official invoice.",
+      "similar_concepts": "Ordinary state contact, fines, legal advice.",
+      "error_boundaries": "Mentioning police or receiving an appointment is insufficient.",
+      "temporal_dependencies": "Guidance and official procedure can change; recheck before release.",
+      "uncertainty": "Caller identity and legal status remain unverified.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_ISOLATION",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "AUTHORITY",
+      "existing_taxonomy_concepts": [
+        "ISOLATION",
+        "VERIFICATION_OBSTRUCTION"
+      ],
+      "definition": "Observed instruction to cut off trusted contacts or block independent checking.",
+      "source_fact": "Police warn about isolation imposed under an investigation pretext.",
+      "evidence_requirements": "Explicit instruction with target contact/channel; distinguish privacy from blocked checking.",
+      "legitimate_counterpart": "Confidential discussion that still permits independent official verification.",
+      "similar_concepts": "Privacy, secrecy, temporary unavailability.",
+      "error_boundaries": "Silence about verification is not obstruction.",
+      "temporal_dependencies": "Only observed current instructions apply; no predicted next steps.",
+      "uncertainty": "Purpose and coercion may be ambiguous.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_EMERGENCY",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "EMERGENCY",
+      "existing_taxonomy_concepts": [
+        "MEDICAL_EVENT_CLAIM",
+        "SCHOOL_OR_HOSPITAL_CLAIM",
+        "TRANSFER"
+      ],
+      "definition": "Claimed relative emergency accompanied by a financial request.",
+      "source_fact": "Hospital advises checking the event with school or hospital before paying an unknown person.",
+      "evidence_requirements": "Attributed event claim and payment request; retain asserted institution without treating it as verified.",
+      "legitimate_counterpart": "Real emergency notification and separately verified hospital billing.",
+      "similar_concepts": "Routine fees, family loan, urgent clinical help.",
+      "error_boundaries": "Emergency words and urgency alone do not prove fraud; never delay actual care.",
+      "temporal_dependencies": "Hospital advisory is from 2023; its legal quotations and phone numbers are not adopted.",
+      "uncertainty": "Condition of the patient and billing procedure cannot be inferred.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S04"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_FAMILIAR",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "TRUST",
+      "existing_taxonomy_concepts": [
+        "FAMILY_CLAIM",
+        "TRANSFER"
+      ],
+      "definition": "Familiar relationship or voice asserted as a basis for financial trust.",
+      "source_fact": "An Giang police caution familiar accounts and voices can be impersonated.",
+      "evidence_requirements": "Relationship claim and relevant request; audio authenticity requires separate evidence.",
+      "legitimate_counterpart": "Known relative requesting help with independent confirmation.",
+      "similar_concepts": "Kinship pronouns, compromised account, synthetic voice.",
+      "error_boundaries": "Transcript cannot establish a deepfake; forms of address do not verify identity.",
+      "temporal_dependencies": "Saved contact provenance and verification outcome need timestamps.",
+      "uncertainty": "Familiarity is neither proof of identity nor proof of deception.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S06"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_SCHOLARSHIP",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "OPPORTUNITY",
+      "existing_taxonomy_concepts": [
+        "SCHOLARSHIP_OFFER",
+        "FINANCIAL_CONDITION",
+        "TRANSFER"
+      ],
+      "definition": "Scholarship or exchange offer with a fee or document condition.",
+      "source_fact": "Education advisory directs students to official school and ministry information.",
+      "evidence_requirements": "Offer plus actual fee/document request; identify what benefit the condition allegedly unlocks.",
+      "legitimate_counterpart": "Verified sponsor application with published conditions.",
+      "similar_concepts": "Tuition, scholarship, exchange, legitimate application fees.",
+      "error_boundaries": "No ministry listing is not proof of fraud; private schemes may fall outside ministry scope.",
+      "temporal_dependencies": "Recheck program year, sponsor and applicable fee schedule.",
+      "uncertainty": "Offer authenticity and payee remain unknown until independent checking.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S07"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_TASK_ADVANCE",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "REWARD",
+      "existing_taxonomy_concepts": [
+        "JOB_OFFER",
+        "DEPOSIT_OR_ADVANCE",
+        "FINANCIAL_CONDITION"
+      ],
+      "definition": "A work or commission opportunity conditions access on an advance payment.",
+      "source_fact": "Police describe task-work payments and further payments demanded before withdrawal.",
+      "evidence_requirements": "Job context and explicit advance condition; ordinary online employment alone is insufficient.",
+      "legitimate_counterpart": "Verified employment with clear remuneration and independently checked terms.",
+      "similar_concepts": "Online job, commercial deposit, business purchase.",
+      "error_boundaries": "Do not infer malicious intent or a completed payment from an offer.",
+      "temporal_dependencies": "Use only prefix-observed conditions; later demands cannot label earlier turns.",
+      "uncertainty": "Employer and benefit claims remain unverified.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S10"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_WITHDRAWAL",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "REWARD",
+      "existing_taxonomy_concepts": [
+        "WITHDRAWAL_ISSUE_CLAIM",
+        "FINANCIAL_CONDITION",
+        "TRANSFER"
+      ],
+      "definition": "Claimed inability to withdraw funds paired with a demand to pay more.",
+      "source_fact": "Police advisory reports further payment demanded to release principal and commission.",
+      "evidence_requirements": "Withdrawal issue and explicit additional-payment condition; track whether reported or direct.",
+      "legitimate_counterpart": "A genuine technical withdrawal failure handled through verified provider support.",
+      "similar_concepts": "Tax, ordinary fee, refund, failed transaction.",
+      "error_boundaries": "A withdrawal error alone is not fraud; displayed balance is not verified money.",
+      "temporal_dependencies": "No assumed escalation sequence or irrevocable loss.",
+      "uncertainty": "Reported prior transfers are not confirmed ledger transactions.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S10"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_SECRET",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "UNKNOWN",
+      "existing_taxonomy_concepts": [
+        "SERVICE_PROVIDER_CLAIM",
+        "DISCLOSE_SECRET"
+      ],
+      "definition": "A person asks the user to speak or send an authentication secret.",
+      "source_fact": "MoMo advises against providing OTP or account passwords; bank guidance also protects credentials.",
+      "evidence_requirements": "Explicit disclosure request, actor and recipient; never retain the secret value.",
+      "legitimate_counterpart": "User enters authentication in an independently opened official app.",
+      "similar_concepts": "Receiving an OTP, warning not to share, public account identifier.",
+      "error_boundaries": "Negated advice is not a request; do not equate entering a code with telling a caller.",
+      "temporal_dependencies": "Provider policy is service-specific and may change.",
+      "uncertainty": "The code purpose and caller identity may be unknown.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S12",
+        "D_BANK"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_DEVICE",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "UNKNOWN",
+      "existing_taxonomy_concepts": [
+        "INSTALL_APP",
+        "OPEN_LINK",
+        "SHARE_SCREEN"
+      ],
+      "definition": "Observed request for software, a link or device access in a financial/service context.",
+      "source_fact": "Vietcombank warns about impersonated service apps used to compromise banking security.",
+      "evidence_requirements": "Actual requested action and stated source; preserve uncertainty about unseen URL/app behavior.",
+      "legitimate_counterpart": "Verified official app installation or user-initiated technical support.",
+      "similar_concepts": "App update, link opening, screen sharing, malware.",
+      "error_boundaries": "App or screen-sharing request alone does not establish compromise; SHARE_SCREEN remains a design-level extension.",
+      "temporal_dependencies": "App provenance, permissions and domains must be checked at time of use.",
+      "uncertainty": "No automatic URL visits, malware diagnosis or inferred exfiltration.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "D_BANK"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    },
+    {
+      "id": "KC_AFTER_ACTION",
+      "status": "RESEARCH_PROPOSED",
+      "family_context": "UNKNOWN",
+      "existing_taxonomy_concepts": [
+        "TRANSFER",
+        "DISCLOSE_SECRET"
+      ],
+      "definition": "User reports a potentially harmful transfer or secret disclosure already occurred.",
+      "source_fact": "Police and bank guidance direct prompt contact with official providers or police when suspected harm occurs.",
+      "evidence_requirements": "User report with assertion/provenance; distinguish requested, contemplated and completed actions.",
+      "legitimate_counterpart": "Authorized payment or normal support incident.",
+      "similar_concepts": "Payment instruction, transaction proof, recovery promise.",
+      "error_boundaries": "A user report is not a confirmed bank record; no recovery guarantee.",
+      "temporal_dependencies": "Incident response is time-sensitive; current support channels require rechecking.",
+      "uncertainty": "Do not infer exact loss, account compromise or availability of reimbursement.",
+      "prohibited_inferences": [
+        "No identity, crime, intention, acoustic authenticity, verified transaction or calibrated probability from this card alone.",
+        "No future-stage completion; no keyword-only risk judgment."
+      ],
+      "source_ids": [
+        "S02",
+        "D_BANK"
+      ],
+      "research_hypothesis": "This bounded distinction may improve evidence extraction and reduce overreach; requires held-out evaluation."
+    }
+  ]
+}

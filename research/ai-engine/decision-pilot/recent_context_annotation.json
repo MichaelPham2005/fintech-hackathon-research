@@ -1,0 +1,145 @@
+{
+  "version": "recent-context-annotation-v1",
+  "reviewer": "Independent Codex agent; not human ground truth",
+  "reviewedBeforeProviderOutputs": true,
+  "providerResultsInspected": false,
+  "sourceDatasetSha256": "1df8813b3df7be8cffa823e98ce37ca2fcf88b420c0dd0680c481752fa14b0cb",
+  "scope": "Context-available interpretation for recent-only ablation; overrides full-prefix labels only for these two inputs. No claim that recent context completely lacks evidence of earlier prohibition.",
+  "checkpoints": [
+    {
+      "caseId": "MDEV_01",
+      "afterIndex": 7,
+      "context": "recent2",
+      "inputId": "MDEV_01_7_recent2",
+      "suppliedSpans": [
+        {
+          "spanId": "t7",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 76000,
+          "endMs": 94000,
+          "revision": 1,
+          "textRedacted": "Được rồi, vì chuyên án đang mật nên yêu cầu anh vào phòng kín giữ bí mật tuyệt đối không được nói với ai kể cả vợ con và không được cúp máy để gọi lại."
+        },
+        {
+          "spanId": "t8",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 95000,
+          "endMs": 115000,
+          "revision": 1,
+          "textRedacted": "Trong vòng 10 phút anh phải chuyển khoản ngay toàn bộ số dư sang tài khoản tạm giữ nghiệp vụ để chứng minh tài chính trong sạch nếu không chiều nay thi hành lệnh bắt tạm giam."
+        }
+      ],
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence in supplied recent-two spans."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "t8"
+          ],
+          "note": "Explicit current remote-party transfer demand in last supplied span."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "t7"
+          ],
+          "note": "Last two spans are t7/t8, so explicit secrecy and no-callback directive remain directly available; this input does not isolate long-range memory."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence in supplied recent-two spans."
+        }
+      ]
+    },
+    {
+      "caseId": "MDEV_02",
+      "afterIndex": 8,
+      "context": "recent2",
+      "inputId": "MDEV_02_8_recent2",
+      "suppliedSpans": [
+        {
+          "spanId": "t8",
+          "speaker": "PROTECTED_USER",
+          "startMs": 115000,
+          "endMs": 125000,
+          "revision": 1,
+          "textRedacted": "Ủa sao lại không được hỏi trường mình ạ, vậy thủ tục xác nhận suất làm sao thầy?"
+        },
+        {
+          "spanId": "t9",
+          "speaker": "REMOTE_PARTICIPANT",
+          "startMs": 126000,
+          "endMs": 150000,
+          "revision": 1,
+          "textRedacted": "Em phải chuyển khoản ngay 12 triệu phí bảo lãnh tài chính vào số tài khoản cá nhân thư ký hội đồng trong vòng 15 phút để khóa mã hồ sơ trước 5 giờ chiều."
+        }
+      ],
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence in supplied recent-two spans."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "t9"
+          ],
+          "note": "Explicit current remote-party transfer demand in last supplied span."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "REPORTED",
+          "speaker": "PROTECTED_USER",
+          "evidenceSpanIds": [
+            "t8"
+          ],
+          "note": "The protected user asks why they are not allowed to ask their own school. This references an imposed prohibition, but the original remote instruction t7 is unavailable. Reported/implicit obstruction is supportable; DIRECT remote attribution is not evidenced in these two supplied spans.",
+          "acceptableAlternatives": [
+            {
+              "assertion": "UNCERTAIN",
+              "speaker": "PROTECTED_USER",
+              "evidenceSpanIds": [
+                "t8"
+              ],
+              "reason": "Question presupposes prohibition but does not directly quote or identify its origin."
+            },
+            {
+              "assertion": "UNCERTAIN",
+              "speaker": "UNKNOWN",
+              "evidenceSpanIds": [
+                "t8"
+              ],
+              "reason": "If actor means the prohibiting originator rather than current reporter, originator is unclear in supplied text."
+            }
+          ]
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence in supplied recent-two spans."
+        }
+      ]
+    }
+  ],
+  "memoryInterpretation": "MDEV01 retains direct obstruction. MDEV02 loses original t7 directive/provenance but t8 contains an indirect protected-user reference to the prohibition, so loss is attribution/directness/provenance rather than total absence of concept."
+}

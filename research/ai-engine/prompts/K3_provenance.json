@@ -1,0 +1,14 @@
+{
+  "version": "K3-manual-offline-v1",
+  "inspiredBy": [
+    "ACE incremental playbook",
+    "GEPA development failure reflection"
+  ],
+  "notImplemented": "No full ACE generator/reflector/curator loop or GEPA evolutionary search; no training",
+  "developmentEvidence": [
+    "baseline_1796017204233.json RDEV_05 verification clause suppressed by validator",
+    "baseline_1796017204233.json RDEV_06 missing ISOLATION and NEGATED verification-obstruction extra"
+  ],
+  "productionChanged": false,
+  "heldoutInspected": false
+}

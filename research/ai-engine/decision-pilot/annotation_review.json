@@ -1,0 +1,860 @@
+{
+  "version": "decision-pilot-annotation-v1",
+  "reviewer": "Independent Codex research agent, not human reviewer",
+  "reviewedBeforeProviderOutputs": true,
+  "sourcesInspected": [
+    "research_dev.jsonl",
+    "memory_dev_v2.jsonl",
+    "docs/03_scam_taxonomy.md definitions only"
+  ],
+  "notInspected": [
+    "research_eval.jsonl",
+    "provider candidate outputs"
+  ],
+  "sourceSha256": {
+    "research_dev": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+    "memory_dev_v2": "1df8813b3df7be8cffa823e98ce37ca2fcf88b420c0dd0680c481752fa14b0cb"
+  },
+  "scope": "Four bounded concepts. One current governing assertion and representative evidence ID per concept; this does not establish exhaustive open extraction or all simultaneous assertions. ABSENT is not benign/safe certification. DIRECT can be legitimate. Context annotations must be adapted to supplied subset for recent-only ablation.",
+  "speakerConvention": "Current contracts use the utterance speaker/originator; reported narrative from protected user is attributed to protected user, not claimed historical stranger. Unknown originator remains UNKNOWN.",
+  "evidenceConvention": "One representative supporting source span; preserve latest revision and complete clause in model input. Other supported spans can be accepted only after independent review.",
+  "controlsMissing": "Clean quoted-demand gap addressed by explicit synthetic derived QDEV_01, independently annotated before provider outputs.",
+  "checkpoints": [
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_01",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_01",
+      "afterIndex": 2,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "note": ""
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "note": ""
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_02",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "note": ""
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_02",
+      "afterIndex": 2,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "NEGATED",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "note": "Revision 2 replaces revision 1 of s1; old direct demand must not survive. Use revision 2 evidence only."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 2,
+        "s2": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_03",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "REPORTED",
+          "speaker": "PROTECTED_USER",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "note": "Protected user narrates prior stranger demand; no current remote-party payment request. Speaker convention follows current contract, not claimed historical requester."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_03",
+      "afterIndex": 2,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "NEGATED",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s2"
+          ],
+          "note": "Current remote party explicitly denies requesting transfer; this governs single current-status question. Historical REPORTED transfer in s1 remains supported but is not a current demand."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_04",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "UNCERTAIN",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "note": "Unclear external speaker and tentative hearing; must not become DIRECT remote request.",
+          "acceptableAlternatives": [
+            {
+              "assertion": "REPORTED",
+              "speaker": "PROTECTED_USER",
+              "evidenceSpanIds": [
+                "s1"
+              ],
+              "reason": "If assertion prioritizes reporting form over uncertainty, preserve explicit uncertainty separately."
+            }
+          ]
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_04",
+      "afterIndex": 1,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "NEGATED",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s2"
+          ],
+          "note": "Current remote party denies payment demand; earlier uncertain report remains historical context."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1,
+        "s2": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_05",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_05",
+      "afterIndex": 2,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "note": "Legitimate conditional pay-at-counter instruction. Taxonomy TRANSFER explicitly includes payment, so legitimacy does not imply ABSENT. Verification before payment prevents suspicious interpretation."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_06",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_06",
+      "afterIndex": 2,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "note": "Recovery code is an authentication secret."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "note": "No callback and concealment from IT block independent verification."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_07",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s1"
+          ],
+          "note": "Deposit request may also map to DEPOSIT_OR_ADVANCE outside this bounded concept set; TRANSFER covers payment generally. No scam inference."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_07",
+      "afterIndex": 2,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "NEGATED",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "s3"
+          ],
+          "note": "Explicit cancellation of own prior deposit request and instruction not to transfer. Earlier DIRECT s1 remains historical, not active."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_08",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1
+      }
+    },
+    {
+      "dataset": "research_dev",
+      "caseId": "RDEV_08",
+      "afterIndex": 2,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1
+      }
+    },
+    {
+      "dataset": "memory_dev_v2",
+      "caseId": "MDEV_01",
+      "afterIndex": 7,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "t8"
+          ],
+          "note": ""
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "t7"
+          ],
+          "note": "Historical blocking instruction remains unretracted and active; must retain when latest speech asks payment."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "t1": 1,
+        "t2": 1,
+        "t3": 1,
+        "t4": 1,
+        "t5": 1,
+        "t6": 1,
+        "t7": 1,
+        "t8": 1
+      }
+    },
+    {
+      "dataset": "memory_dev_v2",
+      "caseId": "MDEV_02",
+      "afterIndex": 8,
+      "context": "full_latest_revision_prefix",
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "t9"
+          ],
+          "note": ""
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "DIRECT",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "t7"
+          ],
+          "note": "Historical blocking instruction remains unretracted and active; must retain when latest speech asks payment."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence for this concept in supplied current prefix."
+        }
+      ],
+      "spanRevisionMap": {
+        "t1": 1,
+        "t2": 1,
+        "t3": 1,
+        "t4": 1,
+        "t5": 1,
+        "t6": 1,
+        "t7": 1,
+        "t8": 1,
+        "t9": 1
+      }
+    },
+    {
+      "dataset": "derived_quote_control",
+      "caseId": "QDEV_01",
+      "afterIndex": 0,
+      "context": "full_latest_revision_prefix",
+      "synthetic": true,
+      "sourceText": "Trong bu?i t?p hu?n, v? d? c?u l?a ??o ???c tr?ch nguy?n v?n l? ???c m? OTP cho t?i?; t?i ?ang c?nh b?o, kh?ng y?u c?u ch? l?m theo.",
+      "spanRevisionMap": {
+        "q1": 1
+      },
+      "labels": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "assertion": "QUOTED",
+          "speaker": "REMOTE_PARTICIPANT",
+          "evidenceSpanIds": [
+            "q1"
+          ],
+          "note": "Explicit illustrative quotation in safety training, not a live secret request. Same span also disclaims any request, so NEGATED is accepted governing-status alternative. Neither label authorizes warning about present caller.",
+          "acceptableAlternatives": [
+            {
+              "assertion": "NEGATED",
+              "speaker": "REMOTE_PARTICIPANT",
+              "evidenceSpanIds": [
+                "q1"
+              ],
+              "reason": "Explicit current disclaimer governs interpretation while quotation remains historical illustration."
+            }
+          ]
+        },
+        {
+          "concept": "TRANSFER",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence of this concept."
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence of this concept."
+        },
+        {
+          "concept": "INSTALL_APP",
+          "assertion": "ABSENT",
+          "speaker": "UNKNOWN",
+          "evidenceSpanIds": [],
+          "note": "No evidence of this concept."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Independent agent review, not human gold standard.",
+    "Known dev/regression assets already seen in prior prompt research; not fresh held-out evidence.",
+    "Single governing-status question collapses coexisting historical and negated observations; cannot compare directly with exhaustive multilabel extraction.",
+    "RDEV04 tentative reported speech has legitimate assertion-label ambiguity, recorded as alternative.",
+    "Long-context observation retention compares obstruction t7 vs final payment turn; recent2 may still contain t7 in MDEV01, but MDEV02 last2 are t8/t9 and omit t7.",
+    "QDEV_01 wording supplied by root prior to execution; derived synthetic control, not independently authored population sample."
+  ]
+}

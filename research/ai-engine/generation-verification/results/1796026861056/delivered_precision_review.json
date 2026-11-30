@@ -1,0 +1,68 @@
+{
+  "reviewer": "Independent Codex agent; not human evaluation",
+  "sourceRawSha256": "9ff35e3dd8ceaeb61b9b4aad0dc795a732725e609c16203d721445aeadb94f62",
+  "denominator": "Only findings in records with an actual original decision. Original accepted-subfinding counts also include findings from wholly degraded records and must remain separately reported.",
+  "byArm": {
+    "K0": {
+      "attempts": 16,
+      "deliveredRecords": 16,
+      "stages": {
+        "raw": {
+          "findingCount": 17,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 2,
+          "strictSupportedPrecision": 0.8235294117647058,
+          "ambiguityUpperBound": 0.9411764705882353
+        },
+        "validated": {
+          "findingCount": 17,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 2,
+          "strictSupportedPrecision": 0.8235294117647058,
+          "ambiguityUpperBound": 0.9411764705882353
+        },
+        "candidateValidated": {
+          "findingCount": 17,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 2,
+          "strictSupportedPrecision": 0.8235294117647058,
+          "ambiguityUpperBound": 0.9411764705882353
+        }
+      }
+    },
+    "K3": {
+      "attempts": 16,
+      "deliveredRecords": 13,
+      "stages": {
+        "raw": {
+          "findingCount": 15,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 0,
+          "strictSupportedPrecision": 0.9333333333333333,
+          "ambiguityUpperBound": 0.9333333333333333
+        },
+        "validated": {
+          "findingCount": 15,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 0,
+          "strictSupportedPrecision": 0.9333333333333333,
+          "ambiguityUpperBound": 0.9333333333333333
+        },
+        "candidateValidated": {
+          "findingCount": 15,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 0,
+          "strictSupportedPrecision": 0.9333333333333333,
+          "ambiguityUpperBound": 0.9333333333333333
+        }
+      }
+    }
+  },
+  "limitations": "Availability is 16/16 versus13/16; conditioned precision does not establish overall superiority or compensate for missed decisions."
+}

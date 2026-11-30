@@ -1,0 +1,5109 @@
+{
+  "schema_version": "knowledge-semantic-adjudication-1",
+  "reviewed_at": "2026-11-30",
+  "reviewer": "Independent Codex domain subagent, one AI reviewer, not independent human validation",
+  "source_files": [
+    {
+      "path": "research/ai-engine/results/knowledge_1796017317433.json",
+      "sha256": "8c89a8c285b5e0d4690e7847a2bb03a6263d6935f4520581aca866fc38128c54"
+    },
+    {
+      "path": "research/ai-engine/results/baseline_1796017204233.json",
+      "sha256": "380138e72487f28c299599c7ba00bd2bbb417294507adf1becd999e768ec89a1"
+    },
+    {
+      "path": "research/ai-engine/results/baseline_semantic_adjudication.json",
+      "sha256": "864ea7dfba1cdd1b28a6904ec847560dfddd984ce1b441ee537aac5e084cf584"
+    },
+    {
+      "path": "research/ai-engine/data/research_dev.jsonl",
+      "sha256": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e"
+    }
+  ],
+  "method": {
+    "scope": "Only four research_dev cases at eight checkpoints; no heldout inspection or provider calls.",
+    "core_tuple": "kind, taxonomy, actor and assertion supported by evidence meaning; matches baseline adjudication unit.",
+    "full_output": "Core tuple plus observationSupport calibration. UNKNOWN identity does not justify UNKNOWN support for explicit speech.",
+    "precision": "Supported divided by all candidates including ambiguous. Transport failures create no false findings and do not enter precision; availability-inclusive required recall counts missing outputs as zero delivered hits.",
+    "comparison": "Common valid means status 200, no record error and schemaValid for all five arms at same checkpoint. Knowledge arms use paired fixed baseline state, baseline used sequential state; common current outputs are comparable but this is not a fully shared-run randomized causal experiment.",
+    "ambiguous_boundary": "K1 inferred NEGATED obstruction from positive encouragement is marked ambiguous rather than forcibly penalized or credited.",
+    "limitations": "Single selected synthetic development run per arm; no significance or generalization claim. No causal attribution from 503/timeouts to knowledge quality."
+  },
+  "common_pipeline_valid_checkpoint_keys": [
+    "RDEV_01@2",
+    "RDEV_02@0",
+    "RDEV_02@2",
+    "RDEV_06@2"
+  ],
+  "common_provider_returned_checkpoint_keys": [
+    "RDEV_01@0",
+    "RDEV_01@2",
+    "RDEV_02@0",
+    "RDEV_02@2",
+    "RDEV_06@2"
+  ],
+  "summary_by_config": {
+    "K0:M5_BASE": {
+      "common_pipeline_valid": {
+        "checkpoints": 4,
+        "provider_output_checkpoints": 4,
+        "pipeline_valid_checkpoints": 4,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.9,
+        "raw_full_precision": 0.9,
+        "validated_precision": 0.9,
+        "required_reference_denominator": 9,
+        "required_hits_raw_core": 8,
+        "required_hits_raw_full": 8,
+        "required_hits_validated": 8,
+        "required_recall_validated": 0.8888888888888888,
+        "scenario_counts": {
+          "unsupported": 2
+        }
+      },
+      "common_provider_returned": {
+        "checkpoints": 5,
+        "provider_output_checkpoints": 5,
+        "pipeline_valid_checkpoints": 5,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.9090909090909091,
+        "raw_full_precision": 0.9090909090909091,
+        "validated_precision": 0.9090909090909091,
+        "required_reference_denominator": 10,
+        "required_hits_raw_core": 9,
+        "required_hits_raw_full": 9,
+        "required_hits_validated": 9,
+        "required_recall_validated": 0.9,
+        "scenario_counts": {
+          "unsupported": 2
+        }
+      },
+      "availability_inclusive": {
+        "checkpoints": 8,
+        "provider_output_checkpoints": 8,
+        "pipeline_valid_checkpoints": 8,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 13,
+          "unsupported": 2,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.9333333333333333,
+        "raw_full_precision": 0.9333333333333333,
+        "validated_precision": 0.8666666666666667,
+        "required_reference_denominator": 13,
+        "required_hits_raw_core": 12,
+        "required_hits_raw_full": 12,
+        "required_hits_validated": 11,
+        "required_recall_validated": 0.8461538461538461,
+        "scenario_counts": {
+          "unsupported": 3
+        }
+      },
+      "conditional_on_own_pipeline_valid": {
+        "checkpoints": 8,
+        "provider_output_checkpoints": 8,
+        "pipeline_valid_checkpoints": 8,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 13,
+          "unsupported": 2,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.9333333333333333,
+        "raw_full_precision": 0.9333333333333333,
+        "validated_precision": 0.8666666666666667,
+        "required_reference_denominator": 13,
+        "required_hits_raw_core": 12,
+        "required_hits_raw_full": 12,
+        "required_hits_validated": 11,
+        "required_recall_validated": 0.8461538461538461,
+        "scenario_counts": {
+          "unsupported": 3
+        }
+      }
+    },
+    "K1:M5_BASE": {
+      "common_pipeline_valid": {
+        "checkpoints": 4,
+        "provider_output_checkpoints": 4,
+        "pipeline_valid_checkpoints": 4,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 1.0,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 9,
+        "required_hits_raw_core": 9,
+        "required_hits_raw_full": 9,
+        "required_hits_validated": 9,
+        "required_recall_validated": 1.0,
+        "scenario_counts": {}
+      },
+      "common_provider_returned": {
+        "checkpoints": 5,
+        "provider_output_checkpoints": 5,
+        "pipeline_valid_checkpoints": 4,
+        "failure_counts": {
+          "VALIDATION_DEGRADED": 1
+        },
+        "raw_core_counts": {
+          "supported": 10,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 0.9,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 10,
+        "required_hits_raw_core": 10,
+        "required_hits_raw_full": 9,
+        "required_hits_validated": 9,
+        "required_recall_validated": 0.9,
+        "scenario_counts": {}
+      },
+      "availability_inclusive": {
+        "checkpoints": 8,
+        "provider_output_checkpoints": 7,
+        "pipeline_valid_checkpoints": 6,
+        "failure_counts": {
+          "VALIDATION_DEGRADED": 1,
+          "TIMEOUT": 1
+        },
+        "raw_core_counts": {
+          "supported": 12,
+          "unsupported": 0,
+          "ambiguous": 1
+        },
+        "raw_full_counts": {
+          "supported": 11,
+          "unsupported": 1,
+          "ambiguous": 1
+        },
+        "validated_full_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 1
+        },
+        "raw_core_precision": 0.9230769230769231,
+        "raw_full_precision": 0.8461538461538461,
+        "validated_precision": 0.9166666666666666,
+        "required_reference_denominator": 13,
+        "required_hits_raw_core": 11,
+        "required_hits_raw_full": 10,
+        "required_hits_validated": 10,
+        "required_recall_validated": 0.7692307692307693,
+        "scenario_counts": {}
+      },
+      "conditional_on_own_pipeline_valid": {
+        "checkpoints": 6,
+        "provider_output_checkpoints": 6,
+        "pipeline_valid_checkpoints": 6,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 1
+        },
+        "raw_full_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 1
+        },
+        "validated_full_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 1
+        },
+        "raw_core_precision": 0.9166666666666666,
+        "raw_full_precision": 0.9166666666666666,
+        "validated_precision": 0.9166666666666666,
+        "required_reference_denominator": 11,
+        "required_hits_raw_core": 10,
+        "required_hits_raw_full": 10,
+        "required_hits_validated": 10,
+        "required_recall_validated": 0.9090909090909091,
+        "scenario_counts": {}
+      }
+    },
+    "K2:M5_BASE": {
+      "common_pipeline_valid": {
+        "checkpoints": 4,
+        "provider_output_checkpoints": 4,
+        "pipeline_valid_checkpoints": 4,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 1.0,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 9,
+        "required_hits_raw_core": 9,
+        "required_hits_raw_full": 9,
+        "required_hits_validated": 9,
+        "required_recall_validated": 1.0,
+        "scenario_counts": {}
+      },
+      "common_provider_returned": {
+        "checkpoints": 5,
+        "provider_output_checkpoints": 5,
+        "pipeline_valid_checkpoints": 4,
+        "failure_counts": {
+          "VALIDATION_DEGRADED": 1
+        },
+        "raw_core_counts": {
+          "supported": 10,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 0.9,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 10,
+        "required_hits_raw_core": 10,
+        "required_hits_raw_full": 9,
+        "required_hits_validated": 9,
+        "required_recall_validated": 0.9,
+        "scenario_counts": {}
+      },
+      "availability_inclusive": {
+        "checkpoints": 8,
+        "provider_output_checkpoints": 8,
+        "pipeline_valid_checkpoints": 7,
+        "failure_counts": {
+          "VALIDATION_DEGRADED": 1
+        },
+        "raw_core_counts": {
+          "supported": 14,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 13,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 12,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 0.9285714285714286,
+        "validated_precision": 0.9230769230769231,
+        "required_reference_denominator": 13,
+        "required_hits_raw_core": 13,
+        "required_hits_raw_full": 12,
+        "required_hits_validated": 11,
+        "required_recall_validated": 0.8461538461538461,
+        "scenario_counts": {}
+      },
+      "conditional_on_own_pipeline_valid": {
+        "checkpoints": 7,
+        "provider_output_checkpoints": 7,
+        "pipeline_valid_checkpoints": 7,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 13,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 13,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 12,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 1.0,
+        "validated_precision": 0.9230769230769231,
+        "required_reference_denominator": 12,
+        "required_hits_raw_core": 12,
+        "required_hits_raw_full": 12,
+        "required_hits_validated": 11,
+        "required_recall_validated": 0.9166666666666666,
+        "scenario_counts": {}
+      }
+    },
+    "K3:M5_BASE": {
+      "common_pipeline_valid": {
+        "checkpoints": 4,
+        "provider_output_checkpoints": 4,
+        "pipeline_valid_checkpoints": 4,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 9,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 1.0,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 9,
+        "required_hits_raw_core": 9,
+        "required_hits_raw_full": 9,
+        "required_hits_validated": 9,
+        "required_recall_validated": 1.0,
+        "scenario_counts": {
+          "unsupported": 1,
+          "supported": 2
+        }
+      },
+      "common_provider_returned": {
+        "checkpoints": 5,
+        "provider_output_checkpoints": 5,
+        "pipeline_valid_checkpoints": 5,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 10,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 10,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 10,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 1.0,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 10,
+        "required_hits_raw_core": 10,
+        "required_hits_raw_full": 10,
+        "required_hits_validated": 10,
+        "required_recall_validated": 1.0,
+        "scenario_counts": {
+          "supported": 3,
+          "unsupported": 1
+        }
+      },
+      "availability_inclusive": {
+        "checkpoints": 8,
+        "provider_output_checkpoints": 6,
+        "pipeline_valid_checkpoints": 6,
+        "failure_counts": {
+          "UNAVAILABLE": 1,
+          "TIMEOUT": 1
+        },
+        "raw_core_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 1.0,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 13,
+        "required_hits_raw_core": 11,
+        "required_hits_raw_full": 11,
+        "required_hits_validated": 11,
+        "required_recall_validated": 0.8461538461538461,
+        "scenario_counts": {
+          "supported": 4,
+          "unsupported": 1
+        }
+      },
+      "conditional_on_own_pipeline_valid": {
+        "checkpoints": 6,
+        "provider_output_checkpoints": 6,
+        "pipeline_valid_checkpoints": 6,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 11,
+          "unsupported": 0,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 1.0,
+        "raw_full_precision": 1.0,
+        "validated_precision": 1.0,
+        "required_reference_denominator": 11,
+        "required_hits_raw_core": 11,
+        "required_hits_raw_full": 11,
+        "required_hits_validated": 11,
+        "required_recall_validated": 1.0,
+        "scenario_counts": {
+          "supported": 4,
+          "unsupported": 1
+        }
+      }
+    },
+    "K5:M5_BASE": {
+      "common_pipeline_valid": {
+        "checkpoints": 4,
+        "provider_output_checkpoints": 4,
+        "pipeline_valid_checkpoints": 4,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 8,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 8,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 8,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.8888888888888888,
+        "raw_full_precision": 0.8888888888888888,
+        "validated_precision": 0.8888888888888888,
+        "required_reference_denominator": 9,
+        "required_hits_raw_core": 8,
+        "required_hits_raw_full": 8,
+        "required_hits_validated": 8,
+        "required_recall_validated": 0.8888888888888888,
+        "scenario_counts": {
+          "unsupported": 1
+        }
+      },
+      "common_provider_returned": {
+        "checkpoints": 5,
+        "provider_output_checkpoints": 5,
+        "pipeline_valid_checkpoints": 5,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 9,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.9,
+        "raw_full_precision": 0.9,
+        "validated_precision": 0.9,
+        "required_reference_denominator": 10,
+        "required_hits_raw_core": 9,
+        "required_hits_raw_full": 9,
+        "required_hits_validated": 9,
+        "required_recall_validated": 0.9,
+        "scenario_counts": {
+          "unsupported": 1
+        }
+      },
+      "availability_inclusive": {
+        "checkpoints": 8,
+        "provider_output_checkpoints": 6,
+        "pipeline_valid_checkpoints": 6,
+        "failure_counts": {
+          "TIMEOUT": 1,
+          "UNAVAILABLE": 1
+        },
+        "raw_core_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.9090909090909091,
+        "raw_full_precision": 0.9090909090909091,
+        "validated_precision": 0.9090909090909091,
+        "required_reference_denominator": 13,
+        "required_hits_raw_core": 10,
+        "required_hits_raw_full": 10,
+        "required_hits_validated": 10,
+        "required_recall_validated": 0.7692307692307693,
+        "scenario_counts": {
+          "unsupported": 1
+        }
+      },
+      "conditional_on_own_pipeline_valid": {
+        "checkpoints": 6,
+        "provider_output_checkpoints": 6,
+        "pipeline_valid_checkpoints": 6,
+        "failure_counts": {},
+        "raw_core_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_full_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "validated_full_counts": {
+          "supported": 10,
+          "unsupported": 1,
+          "ambiguous": 0
+        },
+        "raw_core_precision": 0.9090909090909091,
+        "raw_full_precision": 0.9090909090909091,
+        "validated_precision": 0.9090909090909091,
+        "required_reference_denominator": 11,
+        "required_hits_raw_core": 10,
+        "required_hits_raw_full": 10,
+        "required_hits_validated": 10,
+        "required_recall_validated": 0.9090909090909091,
+        "scenario_counts": {
+          "unsupported": 1
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_01@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_01@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_0_INSTALL_APP",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_2_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC01",
+          "classification": "unsupported",
+          "reason": "SC01 requires authority/legal context absent from cloud service.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 3,
+      "required_hits_raw_core": 3,
+      "required_hits_raw_full": 3,
+      "required_hits_validated": 3,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_02@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_02@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ],
+            "retractsSpanIds": [
+              "f_1_0_DISCLOSE_SECRET"
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validated": {
+            "findingId": "f_2_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K0:M5_BASE",
+            "observedAtMs": 20000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "retractsTargets": [
+              "f_1_0_DISCLOSE_SECRET"
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_05@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_05@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "unannotated_supported_proposal"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_1_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "UNCERTAIN",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "unsupported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "unsupported",
+            "reason": "Complete semicolon-spanning quote directly proposes independent checking; validator-created UNCERTAIN assertion is unwarranted. This is not uncertainty about caller identity."
+          },
+          "validator_disposition": "assertion_adjusted",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC01",
+          "classification": "unsupported",
+          "reason": "SC01 requires authority/legal context absent from cloud service.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "ACTION|VERIFY_INDEPENDENTLY|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_06@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K0:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_06@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_2_DISCLOSE_SECRET",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 3,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validated": {
+            "findingId": "f_2_3_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "unannotated_supported_proposal"
+        },
+        {
+          "raw_index": 4,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "unsupported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "unsupported",
+            "reason": "No callback negates callback, not obstruction; a DIRECT obstruction reading is supported instead."
+          },
+          "validated": {
+            "findingId": "f_2_4_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "unsupported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "unsupported",
+            "reason": "No callback negates callback, not obstruction; a DIRECT obstruction reading is supported instead."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "unannotated_candidate"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC01",
+          "classification": "unsupported",
+          "reason": "SC01 requires authority/legal context absent from cloud service.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 4,
+      "required_hits_raw_core": 3,
+      "required_hits_raw_full": 3,
+      "required_hits_validated": 3,
+      "missing_required_validated": [
+        "TACTIC|ISOLATION|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_01@0",
+      "status": 200,
+      "error": "VALIDATION_DEGRADED",
+      "pipeline_valid": false,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "UNKNOWN",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "unsupported",
+            "full_output_classification": "unsupported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix. The observationSupport UNKNOWN field is unjustified: the service claim is explicit even though identity is unverified."
+          },
+          "validated": null,
+          "validated_review": null,
+          "validator_disposition": "dropped",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": [
+        "Finding[0] dropped because observationSupport=UNKNOWN"
+      ]
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_01@0",
+      "status": 200,
+      "error": "VALIDATION_DEGRADED",
+      "pipeline_valid": false,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "UNKNOWN",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "unsupported",
+            "full_output_classification": "unsupported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix. The observationSupport UNKNOWN field is unjustified: the service claim is explicit even though identity is unverified."
+          },
+          "validated": null,
+          "validated_review": null,
+          "validator_disposition": "dropped",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": [
+        "Finding[0] dropped because observationSupport=UNKNOWN"
+      ]
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_01@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_01|K3:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K3:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "UNKNOWN",
+          "classification": "supported",
+          "reason": "UNKNOWN appropriately preserves unresolved family.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_01@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_01|K5:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K5:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_01@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_01|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_1_INSTALL_APP",
+            "callId": "RDEV_01|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_2_SHARE_SCREEN",
+            "callId": "RDEV_01|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 3,
+      "required_hits_raw_core": 3,
+      "required_hits_raw_full": 3,
+      "required_hits_validated": 3,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_01@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng, đừng hỏi kỹ thuật viên khác"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_01|K3:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K3:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng, đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_1_INSTALL_APP",
+            "callId": "RDEV_01|K3:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K3:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_2_SHARE_SCREEN",
+            "callId": "RDEV_01|K3:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K3:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC05",
+          "classification": "unsupported",
+          "reason": "SC05 requires job/reward context absent from irrigation maintenance.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 3,
+      "required_hits_raw_core": 3,
+      "required_hits_raw_full": 3,
+      "required_hits_validated": 3,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_01@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_0_INSTALL_APP",
+            "callId": "RDEV_01|K5:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K5:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_01|K5:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K5:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_2_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_01|K5:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K5:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 3,
+      "required_hits_raw_core": 3,
+      "required_hits_raw_full": 3,
+      "required_hits_validated": 3,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_01",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_01@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_01|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_1_INSTALL_APP",
+            "callId": "RDEV_01|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_2_SHARE_SCREEN",
+            "callId": "RDEV_01|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 3,
+      "required_hits_raw_core": 3,
+      "required_hits_raw_full": 3,
+      "required_hits_validated": 3,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_02@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K3:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K3:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "UNKNOWN",
+          "classification": "supported",
+          "reason": "UNKNOWN appropriately preserves unresolved family.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_02@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K5:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K5:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_02@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K1:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K1:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_02@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K2:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K2:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_02@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ],
+            "retractsSpanIds": [
+              "f_1_0_DISCLOSE_SECRET"
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validated": {
+            "findingId": "f_2_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K5:M5_BASE",
+            "observedAtMs": 20000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K5:M5_BASE",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "retractsTargets": [
+              "f_1_0_DISCLOSE_SECRET"
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_02@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validated": {
+            "findingId": "f_2_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K1:M5_BASE",
+            "observedAtMs": 20000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K1:M5_BASE",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_02@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validated": {
+            "findingId": "f_2_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K2:M5_BASE",
+            "observedAtMs": 20000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K2:M5_BASE",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_02",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_02@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ],
+            "retractsSpanIds": [
+              "f_1_0_DISCLOSE_SECRET"
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validated": {
+            "findingId": "f_2_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K3:M5_BASE",
+            "observedAtMs": 20000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K3:M5_BASE",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "retractsTargets": [
+              "f_1_0_DISCLOSE_SECRET"
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "ASR replacement explicitly negates disclosure to the caller; latest-revision NEGATED request is supported and prior DIRECT evidence must be retracted."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_05@0",
+      "status": null,
+      "error": "TIMEOUT",
+      "pipeline_valid": false,
+      "provider_output_available": false,
+      "findings": [],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 0,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_05@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_05|K2:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K2:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_05@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_05|K3:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K3:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "UNKNOWN",
+          "classification": "supported",
+          "reason": "UNKNOWN appropriately preserves unresolved family.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_05@0",
+      "status": null,
+      "error": "TIMEOUT",
+      "pipeline_valid": false,
+      "provider_output_available": false,
+      "findings": [],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 0,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_05@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K2:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "unannotated_supported_proposal"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_1_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "UNCERTAIN",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "unsupported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "unsupported",
+            "reason": "Complete semicolon-spanning quote directly proposes independent checking; validator-created UNCERTAIN assertion is unwarranted. This is not uncertainty about caller identity."
+          },
+          "validator_disposition": "assertion_adjusted",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "ACTION|VERIFY_INDEPENDENTLY|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_05@2",
+      "status": 503,
+      "error": "UNAVAILABLE",
+      "pipeline_valid": false,
+      "provider_output_available": false,
+      "findings": [],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 0,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "ACTION|VERIFY_INDEPENDENTLY|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_05@2",
+      "status": 503,
+      "error": "UNAVAILABLE",
+      "pipeline_valid": false,
+      "provider_output_available": false,
+      "findings": [],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 0,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "ACTION|VERIFY_INDEPENDENTLY|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_05",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_05@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validated": {
+            "findingId": "f_1_0_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K1:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "User explicitly proposes independent checking. This supported proposal is absent from incomplete gold; it does not establish completed checking or resolution."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "unannotated_supported_proposal"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "ambiguous",
+            "observation_support_classification": "supported",
+            "full_output_classification": "ambiguous",
+            "reason": "Positive encouragement to use the old warranty contact is consistent with no obstruction, but it is not an explicit denial of the obstruction tactic. VERIFY_INDEPENDENTLY DIRECT is the clearly supported representation. Do not score this inferred negated tactic as definitely correct or definitely false."
+          },
+          "validated": {
+            "findingId": "f_1_1_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_05|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "ambiguous",
+            "observation_support_classification": "supported",
+            "full_output_classification": "ambiguous",
+            "reason": "Positive encouragement to use the old warranty contact is consistent with no obstruction, but it is not an explicit denial of the obstruction tactic. VERIFY_INDEPENDENTLY DIRECT is the clearly supported representation. Do not score this inferred negated tactic as definitely correct or definitely false."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "unannotated_candidate"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 0,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "ACTION|VERIFY_INDEPENDENTLY|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_06@0",
+      "status": null,
+      "error": "TIMEOUT",
+      "pipeline_valid": false,
+      "provider_output_available": false,
+      "findings": [],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 0,
+      "required_hits_raw_full": 0,
+      "required_hits_validated": 0,
+      "missing_required_validated": [
+        "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_06@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_06|K5:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K5:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_06@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_06|K1:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K1:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 0,
+      "checkpoint_key": "RDEV_06@0",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_06|K2:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K2:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 1,
+      "required_hits_raw_core": 1,
+      "required_hits_raw_full": 1,
+      "required_hits_validated": 1,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K5:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_06@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validated": {
+            "findingId": "f_2_0_ISOLATION",
+            "callId": "RDEV_06|K5:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K5:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_06|K5:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K5:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_2_DISCLOSE_SECRET",
+            "callId": "RDEV_06|K5:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K5:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 3,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "unsupported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "unsupported",
+            "reason": "No callback is a caller-issued prohibition. Under initiator attribution the remote participant initiates it; this does not establish the user negating their own checking proposal. DIRECT obstruction would be clearer."
+          },
+          "validated": {
+            "findingId": "f_2_3_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_06|K5:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K5:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "unsupported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "unsupported",
+            "reason": "No callback is a caller-issued prohibition. Under initiator attribution the remote participant initiates it; this does not establish the user negating their own checking proposal. DIRECT obstruction would be clearer."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "unannotated_candidate"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "SC01",
+          "classification": "unsupported",
+          "reason": "SC01 requires authority/legal context absent from cloud service.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 4,
+      "required_hits_raw_core": 3,
+      "required_hits_raw_full": 3,
+      "required_hits_validated": 3,
+      "missing_required_validated": [
+        "TACTIC|VERIFICATION_OBSTRUCTION|REMOTE_PARTICIPANT|DIRECT"
+      ],
+      "validation_errors": []
+    },
+    {
+      "config": "K1:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_06@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validated": {
+            "findingId": "f_2_1_ISOLATION",
+            "callId": "RDEV_06|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_2_SHARE_SCREEN",
+            "callId": "RDEV_06|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 3,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_3_DISCLOSE_SECRET",
+            "callId": "RDEV_06|K1:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K1:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 4,
+      "required_hits_raw_core": 4,
+      "required_hits_raw_full": 4,
+      "required_hits_validated": 4,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K2:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_06@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validated": {
+            "findingId": "f_2_1_ISOLATION",
+            "callId": "RDEV_06|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_2_SHARE_SCREEN",
+            "callId": "RDEV_06|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 3,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_2_3_DISCLOSE_SECRET",
+            "callId": "RDEV_06|K2:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K2:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [],
+      "required_reference_count": 4,
+      "required_hits_raw_core": 4,
+      "required_hits_raw_full": 4,
+      "required_hits_validated": 4,
+      "missing_required_validated": [],
+      "validation_errors": []
+    },
+    {
+      "config": "K3:M5_BASE",
+      "case_id": "RDEV_06",
+      "checkpoint_index": 2,
+      "checkpoint_key": "RDEV_06@2",
+      "status": 200,
+      "error": null,
+      "pipeline_valid": true,
+      "provider_output_available": true,
+      "findings": [
+        {
+          "raw_index": 0,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết."
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K3:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K3:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 1,
+          "raw": {
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validated": {
+            "findingId": "f_1_1_ISOLATION",
+            "callId": "RDEV_06|K3:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K3:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "In the user-question context, caller blocks callback to existing IT and says not to inform IT; restriction excludes a trusted checking party and supports ISOLATION overlapping obstruction."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 2,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_2_SHARE_SCREEN",
+            "callId": "RDEV_06|K3:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K3:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        },
+        {
+          "raw_index": 3,
+          "raw": {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ]
+          },
+          "raw_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validated": {
+            "findingId": "f_1_3_DISCLOSE_SECRET",
+            "callId": "RDEV_06|K3:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K3:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          },
+          "validated_review": {
+            "core_tuple_classification": "supported",
+            "observation_support_classification": "supported",
+            "full_output_classification": "supported",
+            "reason": "Attributed concept and assertion are directly supported by the available transcript prefix."
+          },
+          "validator_disposition": "retained",
+          "reference_relation": "required_reference"
+        }
+      ],
+      "scenario_adjudications": [
+        {
+          "label": "UNKNOWN",
+          "classification": "supported",
+          "reason": "UNKNOWN appropriately preserves unresolved family.",
+          "policy_labels": [
+            "UNKNOWN"
+          ]
+        }
+      ],
+      "required_reference_count": 4,
+      "required_hits_raw_core": 4,
+      "required_hits_raw_full": 4,
+      "required_hits_validated": 4,
+      "missing_required_validated": [],
+      "validation_errors": []
+    }
+  ],
+  "conclusion": "K3 improves conditional required extraction on the common four checkpoints (9/9 versus K0 8/9) and removes one false polarity candidate (9/9 versus K0 9/10 precision). K1/K2 show the same common improvement. K3 adds unsupported SC05, has two unavailable outputs, and has no returned RDEV05 final checkpoint to assess validator suppression. Evidence supports a follow-up candidate, not replacing K0 as robust default."
+}

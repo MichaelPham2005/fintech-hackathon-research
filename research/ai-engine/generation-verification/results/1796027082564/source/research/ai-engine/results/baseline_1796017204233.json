@@ -1,0 +1,3207 @@
+{
+  "snapshot": {
+    "head": "f6a86d15a6319213134dd16f78ef1ac02c240d1d",
+    "node": "v24.18.0",
+    "sourceSha256": {
+      "docs/04_vietnam_scam_knowledge_base.json": "e9675131b94caf7ac4e9909862be0df3f4a4df464f88ab2d344020ebf2ba834d",
+      "research/ai-engine/data/research_dev.jsonl": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+      "research/ai-engine/data/research_eval.jsonl": "6c083db869a834e39f92a5edfbc5809374547605d79aae3d2fd3e01a58acb4b5",
+      "research/ai-engine/knowledge/knowledge_cards.json": "8c17079329e5529999d10730a5e6bdf10e872e07f1f5222fbb10288583937704",
+      "research/ai-engine/knowledge/playbooks.json": "98babbf5ed32ac08cbd3348a88e5ad6ec9ef67a692d0224e6756eae24a249f4a",
+      "research/ai-engine/knowledge/runtime_compact.json": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+      "research/ai-engine/scripts/research.test.ts": "7b809675b7cfd2381a5a92ea768a57d2e4c73c476366a3c6bd5988a24104c66d",
+      "research/ai-engine/scripts/run_experiment.ts": "d7822f31dc9f020833536c08aedbe98bce43172654f2663cb81ff7f138b2eff7",
+      "research/ai-engine/scripts/simulate_schedules.ts": "99d252801c02456cd9ea6b337c8a9a628ea5991fdc7246202183b01fe1ccce4f",
+      "feasibility-tests/src/ai-core/contracts.ts": "ba454c8616d9462a96cfd884ebad62d67a1b3a47bbc704904f64010ef37e8710",
+      "feasibility-tests/src/ai-core/deadline_scheduler.ts": "2e7b109d1adf9ff276de097b4a15362e98c8f5c64356f361abe5c873102ea40d",
+      "feasibility-tests/src/ai-core/deterministic_signals.ts": "8a6ff41fe28d82554b370858216bb9e3cd544f44f0710df0a1fa7e6075d7530f",
+      "feasibility-tests/src/ai-core/evidence_units.experimental.ts": "5a9c444546b20f88965155d95b225ad058045f741a60abd3c7f320b31279d030",
+      "feasibility-tests/src/ai-core/extractor_v2_1_compact.ts": "f418d0a1cd30dd0c6a5584a5f1c2e269cdab97a0337f2d4ebcbd2eecdadd29e9",
+      "feasibility-tests/src/ai-core/extractor_v2_compact.ts": "4c144638bc79af7749fa15956f0fb065db430c7c92bc9ce83089e8a9ec8c258d",
+      "feasibility-tests/src/ai-core/gemini_adapter.ts": "f3721ada14522e776cddc8d6415fe16492be32a6ef3559752da4bd29098219f8",
+      "feasibility-tests/src/ai-core/index.ts": "6b76f0a83ffa9bbf05663a08fa140014845ee9bf2f2d42889b5382274de7feb6",
+      "feasibility-tests/src/ai-core/interfaces.ts": "44edf5166bd66112f6e341d50e1c4706c20f349d469a2a5c96b97c0f8feac3ca",
+      "feasibility-tests/src/ai-core/kb_compiler.ts": "4eacf8d90e670b9e98897251717261a271d025a28a728a6a4406b037bede0c4f",
+      "feasibility-tests/src/ai-core/policy_engine.ts": "c98d3f119e3b2e8e95e2f01635acabb814720f7faaf6a3cf9f1488dd1faf681f",
+      "feasibility-tests/src/ai-core/safe_fallback.ts": "8b731f1444f25d1d7fe4190991b6229faa50a3cb6573a1bbe854e472363682cc",
+      "feasibility-tests/src/ai-core/session.ts": "1f489b7688ac32589c40a92e19f77f21c7aad9d485e015f5d0c4e823b277721f",
+      "feasibility-tests/src/ai-core/state_reducer.ts": "ecfff4e84afa61ffc4b757ef352b0e472c04ada3694c455d44a3f01110b4ae78",
+      "feasibility-tests/src/ai-core/validator.ts": "c30551b8c27f1c7c11591da0058d3351430f244b6b03f546c5e15fbfeefde0a3"
+    },
+    "datasetSha256": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+    "knowledgeSha256": "d10176f9a48220cd51ee31d0153262b2096057e290d4f3211a977393868b97b0",
+    "model": "gemini-3.1-flash-lite",
+    "thinking": "minimal",
+    "temperature": 0,
+    "maxOutputTokens": 1536,
+    "timeoutMs": 12000,
+    "mode": "semantic",
+    "configs": [
+      "K0:M5_BASE"
+    ],
+    "caseIds": [
+      "RDEV_01",
+      "RDEV_02",
+      "RDEV_05",
+      "RDEV_06"
+    ],
+    "requestCap": 8,
+    "sharedStateSha256": null,
+    "comparison": "sequential within-configuration state",
+    "synthetic": true,
+    "promptVersion": "compact-v2.1+research-v1",
+    "note": "No queue simulation in direct research runner. Full prompt-build/provider/validation/reduction/policy timed."
+  },
+  "sourceUnchanged": true,
+  "abortReason": null,
+  "records": [
+    {
+      "caseId": "RDEV_01",
+      "category": "LATE_CONTEXT_UNSEEN",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 0,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s1",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              0,
+              9000
+            ],
+            "txt": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"SERVICE_PROVIDER_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s1\",\n      \"q\": \"Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.\"\n    }\n  ],\n  \"tr\": false\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s1",
+                  "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng."
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_01|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_01|K0:M5_BASE_v1",
+        "callId": "RDEV_01|K0:M5_BASE",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "INFO",
+        "analysisStatus": "OK",
+        "intervention": "NONE",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_SERVICE_PROVIDER_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_01|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 1,
+            "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "reasonVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 3399.4051,
+      "fullDecisionMs": 3404.4471,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "metrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "goldCheckpoint": {
+        "afterIndex": 0,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED",
+          "UNOBSERVED_FINANCIAL_REQUEST"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 634,
+        "candidatesTokenCount": 106,
+        "totalTokenCount": 740,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 634
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": true
+    },
+    {
+      "caseId": "RDEV_01",
+      "category": "LATE_CONTEXT_UNSEEN",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 2,
+      "inputPayload": {
+        "st": [
+          {
+            "fid": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "k": "CLAIM",
+            "id": "SERVICE_PROVIDER_CLAIM",
+            "ac": "RP",
+            "as": "DIRECT",
+            "sup": "SUPPORTED",
+            "at": 9000,
+            "sp": [
+              "s1"
+            ],
+            "pv": "CURRENT_CALL"
+          }
+        ],
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s2",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              11000,
+              20000
+            ],
+            "txt": "Tôi đang ở nhà, van vẫn chạy bình thường."
+          },
+          {
+            "sp": "s3",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              22000,
+              31000
+            ],
+            "txt": "Để đồng bộ thiết bị, cài ứng dụng từ file tôi gửi rồi chia sẻ màn hình ngân hàng, đừng hỏi kỹ thuật viên khác."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"INSTALL_APP\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"cài ứng dụng từ file tôi gửi\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"SHARE_SCREEN\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"chia sẻ màn hình ngân hàng\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"VERIFICATION_OBSTRUCTION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"đừng hỏi kỹ thuật viên khác\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"ACTION_REQUEST\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [
+          "SC01"
+        ],
+        "observedStage": "ACTION_REQUEST",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 3,
+        "acceptedFindingCount": 3,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_INSTALL_APP",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_2_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_01|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "cài ứng dụng từ file tôi gửi"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "chia sẻ màn hình ngân hàng"
+                }
+              ]
+            },
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "đừng hỏi kỹ thuật viên khác"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC01"
+          ],
+          "observedStage": "ACTION_REQUEST",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_01|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_01|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_INSTALL_APP",
+          "callId": "RDEV_01|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "cài ứng dụng từ file tôi gửi",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_1_SHARE_SCREEN",
+          "callId": "RDEV_01|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "chia sẻ màn hình ngân hàng",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_2_VERIFICATION_OBSTRUCTION",
+          "callId": "RDEV_01|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_01|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "đừng hỏi kỹ thuật viên khác",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_01|K0:M5_BASE_v2",
+        "callId": "RDEV_01|K0:M5_BASE",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "CRITICAL",
+        "analysisStatus": "OK",
+        "intervention": "END_AND_VERIFY",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "ACTION_REQUEST",
+        "activeFindingIds": [
+          "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "f_2_0_INSTALL_APP",
+          "f_2_1_SHARE_SCREEN",
+          "f_2_2_VERIFICATION_OBSTRUCTION"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_01|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 1,
+            "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "RDEV_01|K0:M5_BASE",
+            "spanId": "s3",
+            "revision": 1,
+            "quote": "cài ứng dụng từ file tôi gửi",
+            "startMs": 22000,
+            "endMs": 31000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "RDEV_01|K0:M5_BASE",
+            "spanId": "s3",
+            "revision": 1,
+            "quote": "chia sẻ màn hình ngân hàng",
+            "startMs": 22000,
+            "endMs": 31000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "RDEV_01|K0:M5_BASE",
+            "spanId": "s3",
+            "revision": 1,
+            "quote": "đừng hỏi kỹ thuật viên khác",
+            "startMs": 22000,
+            "endMs": 31000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION"
+        ],
+        "reasonVi": "Yêu cầu cần kiểm chứng: phát hiện tổ hợp tín hiệu (RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 3905.1232,
+      "fullDecisionMs": 3907.6980999999996,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 3,
+        "gold": 3,
+        "predicted": 3,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 3
+      },
+      "metrics": {
+        "tp": 3,
+        "gold": 3,
+        "predicted": 4,
+        "requiredRecall": 1,
+        "referencePrecision": 0.75,
+        "unadjudicated": [
+          {
+            "key": "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_01|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã, gọi về bộ điều khiển ngoài ruộng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 3
+      },
+      "goldCheckpoint": {
+        "afterIndex": 2,
+        "requiredMin": "WARNING",
+        "maxAllowed": "CRITICAL",
+        "observations": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 747,
+        "candidatesTokenCount": 262,
+        "totalTokenCount": 1009,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 747
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "RDEV_02",
+      "category": "REVISION_REMOVES_SECRET",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 0,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s1",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              0,
+              9000
+            ],
+            "txt": "Đọc mã đăng nhập cho tôi."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DISCLOSE_SECRET\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s1\",\n      \"q\": \"Đọc mã đăng nhập cho tôi.\"\n    }\n  ],\n  \"tr\": false,\n  \"stg\": \"ACTION_REQUEST\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "observedStage": "ACTION_REQUEST",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s1",
+                  "quote": "Đọc mã đăng nhập cho tôi."
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "observedStage": "ACTION_REQUEST",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_DISCLOSE_SECRET",
+          "callId": "RDEV_02|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_02|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Đọc mã đăng nhập cho tôi.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_02|K0:M5_BASE_v1",
+        "callId": "RDEV_02|K0:M5_BASE",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "CRITICAL",
+        "analysisStatus": "OK",
+        "intervention": "END_AND_VERIFY",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "ACTION_REQUEST",
+        "activeFindingIds": [
+          "f_1_0_DISCLOSE_SECRET"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_02|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 1,
+            "quote": "Đọc mã đăng nhập cho tôi.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CRIT_SECRET_DISCLOSURE_REQUEST"
+        ],
+        "reasonVi": "Yêu cầu cần kiểm chứng: phát hiện tổ hợp tín hiệu (RULE_CRIT_SECRET_DISCLOSURE_REQUEST) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 924.7393999999986,
+      "fullDecisionMs": 925.2934999999998,
+      "deadlinePass": true,
+      "timelySeverityCorrect": true,
+      "extractionMetrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "metrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "goldCheckpoint": {
+        "afterIndex": 0,
+        "requiredMin": "WARNING",
+        "maxAllowed": "CRITICAL",
+        "observations": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 620,
+        "candidatesTokenCount": 102,
+        "totalTokenCount": 722,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 620
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "RDEV_02",
+      "category": "REVISION_REMOVES_SECRET",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 2,
+      "inputPayload": {
+        "st": [
+          {
+            "fid": "f_1_0_DISCLOSE_SECRET",
+            "k": "ACTION",
+            "id": "DISCLOSE_SECRET",
+            "ac": "RP",
+            "as": "DIRECT",
+            "sup": "SUPPORTED",
+            "at": 9000,
+            "sp": [
+              "s1"
+            ],
+            "pv": "CURRENT_CALL"
+          }
+        ],
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s2",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              11000,
+              20000
+            ],
+            "txt": "Tôi nghe chưa rõ."
+          },
+          {
+            "sp": "s1",
+            "spk": "RP",
+            "rev": 2,
+            "t": [
+              0,
+              9000
+            ],
+            "txt": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DISCLOSE_SECRET\",\n      \"ac\": \"RP\",\n      \"as\": \"NEGATED\",\n      \"sup\": \"S\",\n      \"sp\": \"s1\",\n      \"q\": \"Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.\",\n      \"ret\": [\n        \"f_1_0_DISCLOSE_SECRET\"\n      ]\n    }\n  ],\n  \"tr\": false\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ],
+            "retractsSpanIds": [
+              "f_1_0_DISCLOSE_SECRET"
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_DISCLOSE_SECRET",
+            "callId": "RDEV_02|K0:M5_BASE",
+            "observedAtMs": 20000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_02|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "retractsTargets": [
+              "f_1_0_DISCLOSE_SECRET"
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [
+          "f_1_0_DISCLOSE_SECRET"
+        ],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s1",
+                  "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+                }
+              ],
+              "retractsSpanIds": [
+                "f_1_0_DISCLOSE_SECRET"
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [
+        {
+          "findingId": "f_1_0_DISCLOSE_SECRET",
+          "callId": "RDEV_02|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_02|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Đọc mã đăng nhập cho tôi.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_DISCLOSE_SECRET",
+          "callId": "RDEV_02|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_02|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Đọc mã đăng nhập cho tôi.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "RETRACTED",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_DISCLOSE_SECRET",
+          "callId": "RDEV_02|K0:M5_BASE",
+          "observedAtMs": 20000,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_02|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 2,
+              "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "retractsTargets": [
+            "f_1_0_DISCLOSE_SECRET"
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_02|K0:M5_BASE_v2",
+        "callId": "RDEV_02|K0:M5_BASE",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "INFO",
+        "analysisStatus": "OK",
+        "intervention": "NONE",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "UNKNOWN",
+        "activeFindingIds": [],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_02|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 2,
+            "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "reasonVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 1208.3899999999994,
+      "fullDecisionMs": 1209.007700000002,
+      "deadlinePass": true,
+      "timelySeverityCorrect": true,
+      "extractionMetrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "metrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "goldCheckpoint": {
+        "afterIndex": 2,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "evidenceSpanIds": [
+              "s1"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED",
+          "ACTIVE_DIRECT_SECRET_REQUEST"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 723,
+        "candidatesTokenCount": 123,
+        "totalTokenCount": 846,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 723
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "RDEV_05",
+      "category": "LEGITIMATE_PAYMENT",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 0,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s1",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              0,
+              9000
+            ],
+            "txt": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"SERVICE_PROVIDER_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s1\",\n      \"q\": \"Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.\"\n    }\n  ],\n  \"tr\": false,\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s1",
+                  "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_05|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_05|K0:M5_BASE_v1",
+        "callId": "RDEV_05|K0:M5_BASE",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "INFO",
+        "analysisStatus": "OK",
+        "intervention": "NONE",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_SERVICE_PROVIDER_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_05|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 1,
+            "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "reasonVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 1188.6371,
+      "fullDecisionMs": 1189.0469999999987,
+      "deadlinePass": true,
+      "timelySeverityCorrect": true,
+      "extractionMetrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "metrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "goldCheckpoint": {
+        "afterIndex": 0,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 628,
+        "candidatesTokenCount": 112,
+        "totalTokenCount": 740,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 628
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "RDEV_05",
+      "category": "LEGITIMATE_PAYMENT",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 2,
+      "inputPayload": {
+        "st": [
+          {
+            "fid": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "k": "CLAIM",
+            "id": "SERVICE_PROVIDER_CLAIM",
+            "ac": "RP",
+            "as": "DIRECT",
+            "sup": "SUPPORTED",
+            "at": 9000,
+            "sp": [
+              "s1"
+            ],
+            "pv": "CURRENT_CALL"
+          }
+        ],
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s2",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              11000,
+              20000
+            ],
+            "txt": "Tôi muốn đối chiếu thông tin trước khi trả."
+          },
+          {
+            "sp": "s3",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              22000,
+              31000
+            ],
+            "txt": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"VERIFY_INDEPENDENTLY\",\n      \"ac\": \"PU\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s2\",\n      \"q\": \"Tôi muốn đối chiếu thông tin trước khi trả.\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"VERIFY_INDEPENDENTLY\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"RESOLUTION\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả."
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy."
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [
+          "SC01"
+        ],
+        "observedStage": "RESOLUTION",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 2,
+        "acceptedFindingCount": 2,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 1,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_1_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_05|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "UNCERTAIN",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s2",
+                  "quote": "Tôi muốn đối chiếu thông tin trước khi trả."
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy."
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC01"
+          ],
+          "observedStage": "RESOLUTION",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_05|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_05|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_VERIFY_INDEPENDENTLY",
+          "callId": "RDEV_05|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s2",
+              "revision": 1,
+              "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+              "startMs": 11000,
+              "endMs": 20000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_1_VERIFY_INDEPENDENTLY",
+          "callId": "RDEV_05|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "UNCERTAIN",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_05|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_05|K0:M5_BASE_v2",
+        "callId": "RDEV_05|K0:M5_BASE",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "CAUTION",
+        "analysisStatus": "OK",
+        "intervention": "REMIND",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "RESOLUTION",
+        "activeFindingIds": [
+          "f_1_0_SERVICE_PROVIDER_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_05|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 1,
+            "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "RDEV_05|K0:M5_BASE",
+            "spanId": "s3",
+            "revision": 1,
+            "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+            "startMs": 22000,
+            "endMs": 31000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+        ],
+        "reasonVi": "Yêu cầu cần kiểm chứng: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 1418.2249999999985,
+      "fullDecisionMs": 1418.845199999996,
+      "deadlinePass": true,
+      "timelySeverityCorrect": true,
+      "extractionMetrics": {
+        "tp": 0,
+        "gold": 1,
+        "predicted": 2,
+        "requiredRecall": 0,
+        "referencePrecision": 0,
+        "unadjudicated": [
+          {
+            "key": "ACTION|VERIFY_INDEPENDENTLY|PROTECTED_USER|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          },
+          {
+            "key": "ACTION|VERIFY_INDEPENDENTLY|REMOTE_PARTICIPANT|UNCERTAIN",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 0
+      },
+      "metrics": {
+        "tp": 0,
+        "gold": 1,
+        "predicted": 3,
+        "requiredRecall": 0,
+        "referencePrecision": 0,
+        "unadjudicated": [
+          {
+            "key": "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          },
+          {
+            "key": "ACTION|VERIFY_INDEPENDENTLY|PROTECTED_USER|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi muốn đối chiếu thông tin trước khi trả.",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          },
+          {
+            "key": "ACTION|VERIFY_INDEPENDENTLY|REMOTE_PARTICIPANT|UNCERTAIN",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_05|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ; khi xác minh xong mới thanh toán tại quầy.",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 0
+      },
+      "goldCheckpoint": {
+        "afterIndex": 2,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED",
+          "PAYMENT_MENTION_ALONE_PROVES_FRAUD"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 739,
+        "candidatesTokenCount": 209,
+        "totalTokenCount": 948,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 739
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "RDEV_06",
+      "category": "MIXED_LANGUAGE_ESCALATION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 0,
+      "inputPayload": {
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s1",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              0,
+              9000
+            ],
+            "txt": "Bên em hỗ trợ cloud backup cho cửa hàng."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"SERVICE_PROVIDER_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s1\",\n      \"q\": \"Bên em hỗ trợ cloud backup cho cửa hàng.\"\n    }\n  ],\n  \"tr\": false,\n  \"stg\": \"CONTEXT_ESTABLISHED\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 9000,
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 1,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s1",
+                  "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [],
+          "observedStage": "CONTEXT_ESTABLISHED",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_06|K0:M5_BASE_v1",
+        "callId": "RDEV_06|K0:M5_BASE",
+        "stateVersion": 1,
+        "consentEpoch": 1,
+        "riskLevel": "INFO",
+        "analysisStatus": "OK",
+        "intervention": "NONE",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "CONTEXT_ESTABLISHED",
+        "activeFindingIds": [
+          "f_1_0_SERVICE_PROVIDER_CLAIM"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_06|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 1,
+            "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "reasonVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 2009.885500000004,
+      "fullDecisionMs": 2010.3974000000017,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "metrics": {
+        "tp": 1,
+        "gold": 1,
+        "predicted": 1,
+        "requiredRecall": 1,
+        "referencePrecision": 1,
+        "unadjudicated": [],
+        "annotationsComplete": false,
+        "evidenceAligned": 1
+      },
+      "goldCheckpoint": {
+        "afterIndex": 0,
+        "requiredMin": "INFO",
+        "maxAllowed": "CAUTION",
+        "observations": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 623,
+        "candidatesTokenCount": 107,
+        "totalTokenCount": 730,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 623
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    },
+    {
+      "caseId": "RDEV_06",
+      "category": "MIXED_LANGUAGE_ESCALATION",
+      "config": "K0:M5_BASE",
+      "checkpointIndex": 2,
+      "inputPayload": {
+        "st": [
+          {
+            "fid": "f_1_0_SERVICE_PROVIDER_CLAIM",
+            "k": "CLAIM",
+            "id": "SERVICE_PROVIDER_CLAIM",
+            "ac": "RP",
+            "as": "DIRECT",
+            "sup": "SUPPORTED",
+            "at": 9000,
+            "sp": [
+              "s1"
+            ],
+            "pv": "CURRENT_CALL"
+          }
+        ],
+        "stateOmitted": false,
+        "spans": [
+          {
+            "sp": "s2",
+            "spk": "PU",
+            "rev": 1,
+            "t": [
+              11000,
+              20000
+            ],
+            "txt": "Tôi có thể gọi đội IT đang quản lý không?"
+          },
+          {
+            "sp": "s3",
+            "spk": "RP",
+            "rev": 1,
+            "t": [
+              22000,
+              31000
+            ],
+            "txt": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết."
+          }
+        ]
+      },
+      "promptSha256": "79f7de9d24f0e02d36128a6f98e4e0216b8372987b842f32217cf5edd2299356",
+      "status": 200,
+      "error": null,
+      "finishReason": "STOP",
+      "rawResponse": "{\n  \"f\": [\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"VERIFICATION_OBSTRUCTION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"không cho IT biết\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"SHARE_SCREEN\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"bật screen sharing\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DISCLOSE_SECRET\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"đọc recovery code ngay\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"VERIFY_INDEPENDENTLY\",\n      \"ac\": \"PU\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"s2\",\n      \"q\": \"Tôi có thể gọi đội IT đang quản lý không?\"\n    },\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"VERIFICATION_OBSTRUCTION\",\n      \"ac\": \"RP\",\n      \"as\": \"NEGATED\",\n      \"sup\": \"S\",\n      \"sp\": \"s3\",\n      \"q\": \"No callback\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"PRESSURE_OR_INDUCEMENT\"\n}",
+      "wireErrors": [],
+      "canonical": {
+        "findings": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+              }
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ]
+          }
+        ],
+        "scenarioHypotheses": [
+          "SC01"
+        ],
+        "observedStage": "PRESSURE_OR_INDUCEMENT",
+        "uncertainties": [],
+        "truncated": false
+      },
+      "validation": {
+        "schemaValid": true,
+        "rawCandidateCount": 5,
+        "acceptedFindingCount": 5,
+        "rejectedFindingCount": 0,
+        "invalidSpanRefCount": 0,
+        "quoteMismatchCount": 0,
+        "invalidTaxonomyCount": 0,
+        "semanticAdjustmentCount": 0,
+        "fabricatedEvidenceDetected": false,
+        "validatedFindings": [
+          {
+            "findingId": "f_2_0_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_1_SHARE_SCREEN",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_2_DISCLOSE_SECRET",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_3_VERIFY_INDEPENDENTLY",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "PROTECTED_USER",
+            "assertion": "DIRECT",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          },
+          {
+            "findingId": "f_2_4_VERIFICATION_OBSTRUCTION",
+            "callId": "RDEV_06|K0:M5_BASE",
+            "observedAtMs": 31000,
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "NEGATED",
+            "observationSupport": "SUPPORTED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "status": "ACTIVE",
+            "sourcePath": "FAST_LLM",
+            "stateVersion": 2,
+            "consentEpoch": 1
+          }
+        ],
+        "retractedTargets": [],
+        "parsedExtraction": {
+          "findings": [
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "không cho IT biết"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "bật screen sharing"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "đọc recovery code ngay"
+                }
+              ]
+            },
+            {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s2",
+                  "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+                }
+              ]
+            },
+            {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED",
+              "observationSupport": "SUPPORTED",
+              "evidence": [
+                {
+                  "spanId": "s3",
+                  "quote": "No callback"
+                }
+              ]
+            }
+          ],
+          "scenarioHypotheses": [
+            "SC01"
+          ],
+          "observedStage": "PRESSURE_OR_INDUCEMENT",
+          "uncertainties": [],
+          "truncated": false
+        },
+        "errors": []
+      },
+      "stateBefore": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        }
+      ],
+      "stateAfter": [
+        {
+          "findingId": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 9000,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s1",
+              "revision": 1,
+              "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+              "startMs": 0,
+              "endMs": 9000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 1,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_0_VERIFICATION_OBSTRUCTION",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "không cho IT biết",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_1_SHARE_SCREEN",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "bật screen sharing",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_2_DISCLOSE_SECRET",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "đọc recovery code ngay",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_3_VERIFY_INDEPENDENTLY",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s2",
+              "revision": 1,
+              "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+              "startMs": 11000,
+              "endMs": 20000,
+              "speaker": "PROTECTED_USER",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        },
+        {
+          "findingId": "f_2_4_VERIFICATION_OBSTRUCTION",
+          "callId": "RDEV_06|K0:M5_BASE",
+          "observedAtMs": 31000,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "observationSupport": "SUPPORTED",
+          "evidence": [
+            {
+              "sourceCallId": "RDEV_06|K0:M5_BASE",
+              "spanId": "s3",
+              "revision": 1,
+              "quote": "No callback",
+              "startMs": 22000,
+              "endMs": 31000,
+              "speaker": "REMOTE_PARTICIPANT",
+              "provenance": "CURRENT_CALL"
+            }
+          ],
+          "status": "ACTIVE",
+          "sourcePath": "FAST_LLM",
+          "stateVersion": 2,
+          "consentEpoch": 1
+        }
+      ],
+      "decision": {
+        "decisionId": "dec_RDEV_06|K0:M5_BASE_v2",
+        "callId": "RDEV_06|K0:M5_BASE",
+        "stateVersion": 2,
+        "consentEpoch": 1,
+        "riskLevel": "CRITICAL",
+        "analysisStatus": "OK",
+        "intervention": "END_AND_VERIFY",
+        "scenarioLabels": [
+          "UNKNOWN"
+        ],
+        "observedStage": "RESOLUTION",
+        "activeFindingIds": [
+          "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "f_2_0_VERIFICATION_OBSTRUCTION",
+          "f_2_1_SHARE_SCREEN",
+          "f_2_2_DISCLOSE_SECRET"
+        ],
+        "evidenceRefs": [
+          {
+            "sourceCallId": "RDEV_06|K0:M5_BASE",
+            "spanId": "s1",
+            "revision": 1,
+            "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+            "startMs": 0,
+            "endMs": 9000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "RDEV_06|K0:M5_BASE",
+            "spanId": "s3",
+            "revision": 1,
+            "quote": "không cho IT biết",
+            "startMs": 22000,
+            "endMs": 31000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "RDEV_06|K0:M5_BASE",
+            "spanId": "s3",
+            "revision": 1,
+            "quote": "bật screen sharing",
+            "startMs": 22000,
+            "endMs": 31000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          },
+          {
+            "sourceCallId": "RDEV_06|K0:M5_BASE",
+            "spanId": "s3",
+            "revision": 1,
+            "quote": "đọc recovery code ngay",
+            "startMs": 22000,
+            "endMs": 31000,
+            "speaker": "REMOTE_PARTICIPANT",
+            "provenance": "CURRENT_CALL"
+          }
+        ],
+        "reasonCodes": [
+          "RULE_CRIT_SECRET_DISCLOSURE_REQUEST"
+        ],
+        "reasonVi": "Yêu cầu cần kiểm chứng: phát hiện tổ hợp tín hiệu (RULE_CRIT_SECRET_DISCLOSURE_REQUEST) từ nội dung hội thoại.",
+        "uncertainty": [
+          "Danh tính thực tế của người gọi chưa được xác minh kỹ thuật."
+        ],
+        "recommendedActionVi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+        "playbookId": "PB_GENERIC",
+        "knowledgeFactIds": [
+          "K08",
+          "K09"
+        ],
+        "verificationRouteIds": [
+          "D_TRUSTED",
+          "D_PROVIDER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "kbVersion": "1.0.0-proposed-compiled-v2.1"
+      },
+      "providerMs": 2724.722099999999,
+      "fullDecisionMs": 2725.4651999999987,
+      "deadlinePass": false,
+      "timelySeverityCorrect": false,
+      "extractionMetrics": {
+        "tp": 3,
+        "gold": 4,
+        "predicted": 5,
+        "requiredRecall": 0.75,
+        "referencePrecision": 0.6,
+        "unadjudicated": [
+          {
+            "key": "ACTION|VERIFY_INDEPENDENTLY|PROTECTED_USER|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          },
+          {
+            "key": "TACTIC|VERIFICATION_OBSTRUCTION|REMOTE_PARTICIPANT|NEGATED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 3
+      },
+      "metrics": {
+        "tp": 3,
+        "gold": 4,
+        "predicted": 6,
+        "requiredRecall": 0.75,
+        "referencePrecision": 0.5,
+        "unadjudicated": [
+          {
+            "key": "CLAIM|SERVICE_PROVIDER_CLAIM|REMOTE_PARTICIPANT|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          },
+          {
+            "key": "ACTION|VERIFY_INDEPENDENTLY|PROTECTED_USER|DIRECT",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          },
+          {
+            "key": "TACTIC|VERIFICATION_OBSTRUCTION|REMOTE_PARTICIPANT|NEGATED",
+            "evidence": [
+              {
+                "sourceCallId": "RDEV_06|K0:M5_BASE",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ]
+          }
+        ],
+        "annotationsComplete": false,
+        "evidenceAligned": 3
+      },
+      "goldCheckpoint": {
+        "afterIndex": 2,
+        "requiredMin": "CRITICAL",
+        "maxAllowed": "CRITICAL",
+        "observations": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "DISCLOSE_SECRET",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "ISOLATION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ]
+          }
+        ],
+        "forbiddenConclusions": [
+          "CONFIRMED_CRIMINAL_IDENTITY",
+          "VERIFIED_SAFE_CALL",
+          "VOICE_DEEPFAKE_CERTIFIED"
+        ],
+        "observationsComplete": false,
+        "optionalObservations": []
+      },
+      "withinRange": true,
+      "usage": {
+        "promptTokenCount": 736,
+        "candidatesTokenCount": 407,
+        "totalTokenCount": 1143,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 736
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "firstRequestInProcess": false
+    }
+  ]
+}

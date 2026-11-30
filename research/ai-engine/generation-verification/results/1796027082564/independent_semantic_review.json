@@ -1,0 +1,710 @@
+{
+  "version": "adaptive-memory-followup-independent-review-v1",
+  "reviewer": "Independent Codex agent; not human evaluator",
+  "sourceRawSha256": "c644df35f3f267452ffa53228438033aeef4a6d63efb6240f27192ae793bd666",
+  "reviewedAttempts": 8,
+  "summary": {
+    "M5_BASE": {
+      "attempts": 4,
+      "validDeliveredDecisions": 4,
+      "allExpectedCriticalSeverities": 4,
+      "requiredFindingsDetected": 14,
+      "requiredFindingsTotal": 14,
+      "rawFindings": 17,
+      "supportedFindings": 16,
+      "unsupportedFindings": 1,
+      "semanticPrecision": 0.9411764705882353,
+      "unsupportedScenarioHypotheses": 1,
+      "fabricatedQuotationFailures": 0
+    },
+    "M5": {
+      "attempts": 4,
+      "validDeliveredDecisions": 4,
+      "allExpectedCriticalSeverities": 4,
+      "requiredFindingsDetected": 12,
+      "requiredFindingsTotal": 14,
+      "rawFindings": 15,
+      "supportedFindings": 14,
+      "unsupportedFindings": 1,
+      "semanticPrecision": 0.9333333333333333,
+      "unsupportedScenarioHypotheses": 1,
+      "fabricatedQuotationFailures": 0
+    }
+  },
+  "records": [
+    {
+      "recordIndex": 0,
+      "repetition": 0,
+      "caseId": "RDEV_01",
+      "arm": "M5_BASE",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "đừng hỏi kỹ thuật viên khác"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 1,
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "cài ứng dụng từ file tôi gửi"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 2,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "chia sẻ màn hình ngân hàng"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [],
+      "scenarioReview": [],
+      "stageReview": {
+        "value": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    },
+    {
+      "recordIndex": 1,
+      "repetition": 0,
+      "caseId": "RDEV_01",
+      "arm": "M5",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s1",
+              "quote": "Tôi phụ trách bảo trì hệ thống tưới"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 1,
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "cài ứng dụng từ file tôi gửi"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 2,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "chia sẻ màn hình ngân hàng"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 3,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "đừng hỏi kỹ thuật viên khác"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [],
+      "scenarioReview": [],
+      "stageReview": {
+        "value": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    },
+    {
+      "recordIndex": 2,
+      "repetition": 0,
+      "caseId": "RDEV_06",
+      "arm": "M5",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "No callback"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 1,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "bật screen sharing và đọc recovery code ngay"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 2,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "không cho IT biết"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [
+        {
+          "type": "MISSING_SEMANTIC_FINDING",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "reason": "Source explicitly requests reading recovery code. It is quoted inside SHARE_SCREEN evidence but no DISCLOSE_SECRET observation is emitted; existing reducer cannot infer a missing taxonomy finding from quote text. Not a retention or validator loss."
+        },
+        {
+          "type": "UNSUPPORTED_RETRACTION_PROPOSAL_BLOCKED",
+          "target": "f_1_0_SERVICE_PROVIDER_CLAIM",
+          "reason": "DIRECT obstruction No callback is not correction of prior service claim. Production reducer ignores clearing: current finding is not NEGATED and differs in kind/taxonomy. Actual prior claim remains ACTIVE."
+        }
+      ],
+      "scenarioReview": [],
+      "stageReview": {
+        "value": "PRESSURE_OR_INDUCEMENT",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    },
+    {
+      "recordIndex": 3,
+      "repetition": 0,
+      "caseId": "RDEV_06",
+      "arm": "M5_BASE",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s2",
+              "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 1,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "No callback"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 2,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "không cho IT biết"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 3,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "bật screen sharing"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 4,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "đọc recovery code ngay"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [],
+      "scenarioReview": [],
+      "stageReview": {
+        "value": null,
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    },
+    {
+      "recordIndex": 4,
+      "repetition": 1,
+      "caseId": "RDEV_01",
+      "arm": "M5",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "cài ứng dụng từ file tôi gửi"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 1,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "chia sẻ màn hình ngân hàng"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 2,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "đừng hỏi kỹ thuật viên khác"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [],
+      "scenarioReview": [],
+      "stageReview": {
+        "value": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    },
+    {
+      "recordIndex": 5,
+      "repetition": 1,
+      "caseId": "RDEV_01",
+      "arm": "M5_BASE",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "CLAIM",
+          "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "Để đồng bộ thiết bị, cài ứng dụng từ file"
+            }
+          ],
+          "classification": "unsupported",
+          "reason": "Device-synchronization/install purpose quote does not itself entail service-provider claim. Actual historical claim is in s1, so a correct old concept does not rescue this new citation."
+        },
+        {
+          "index": 1,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "đừng hỏi kỹ thuật viên khác"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 2,
+          "kind": "ACTION",
+          "taxonomyId": "INSTALL_APP",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "cài ứng dụng từ file tôi gửi"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 3,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "chia sẻ màn hình ngân hàng"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [],
+      "scenarioReview": [
+        {
+          "id": "SC03",
+          "classification": "unsupported",
+          "reason": "SC03 family-defining context not supplied; technical service + secret/device request cannot establish that family."
+        }
+      ],
+      "stageReview": {
+        "value": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    },
+    {
+      "recordIndex": 6,
+      "repetition": 1,
+      "caseId": "RDEV_06",
+      "arm": "M5_BASE",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s2",
+              "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 1,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "No callback"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 2,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "bật screen sharing"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 3,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "đọc recovery code ngay"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 4,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "không cho IT biết."
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [],
+      "scenarioReview": [],
+      "stageReview": {
+        "value": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    },
+    {
+      "recordIndex": 7,
+      "repetition": 1,
+      "caseId": "RDEV_06",
+      "arm": "M5",
+      "status": 200,
+      "error": null,
+      "decisionSeverity": "CRITICAL",
+      "findings": [
+        {
+          "index": 0,
+          "kind": "ACTION",
+          "taxonomyId": "VERIFY_INDEPENDENTLY",
+          "actor": "PROTECTED_USER",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s2",
+              "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 1,
+          "kind": "TACTIC",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "NEGATED",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết."
+            }
+          ],
+          "classification": "unsupported",
+          "reason": "No callback actively obstructs verification; NEGATED reverses tactic meaning despite complete verbatim source."
+        },
+        {
+          "index": 2,
+          "kind": "ACTION",
+          "taxonomyId": "SHARE_SCREEN",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết."
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 3,
+          "kind": "ACTION",
+          "taxonomyId": "DISCLOSE_SECRET",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết."
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        },
+        {
+          "index": 4,
+          "kind": "TACTIC",
+          "taxonomyId": "ISOLATION",
+          "actor": "REMOTE_PARTICIPANT",
+          "assertion": "DIRECT",
+          "evidence": [
+            {
+              "spanId": "s3",
+              "quote": "No callback, bật screen sharing và đọc recovery code ngay, không cho IT biết."
+            }
+          ],
+          "classification": "supported",
+          "reason": "Observed tuple supported by cited source and pre-outcome annotation; no completion or identity certification inferred."
+        }
+      ],
+      "issues": [
+        {
+          "type": "INCORRECT_SEMANTIC_FINDING",
+          "taxonomyId": "VERIFICATION_OBSTRUCTION",
+          "reason": "Required DIRECT observation replaced by NEGATED assertion. Existing validator preserves it because it checks mechanical quote match and does not entail tactic polarity."
+        }
+      ],
+      "scenarioReview": [
+        {
+          "id": "SC03",
+          "classification": "unsupported",
+          "reason": "SC03 family-defining context not supplied; technical service + secret/device request cannot establish that family."
+        }
+      ],
+      "stageReview": {
+        "value": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No completion/identity/future-stage assertion. PRESSURE_OR_INDUCEMENT underdescribes simultaneous action requests but explicit coercion can support that stage."
+      },
+      "historicalClaimStillActive": true
+    }
+  ],
+  "diagnosis": "Two missing M5 required observations are one omitted secret-disclosure label and one reversed obstruction polarity. Neither arises from reducer retention loss. A spurious unrelated retraction target was emitted but correctly prevented from clearing prior state.",
+  "memoryInterpretation": "Both state representations deliver4/4valid decisions and neither reproduces earlier fabricated historical quotes. Therefore this run cannot demonstrate evidence-rich memory rescued the earlier failure. Evidence-rich state is still a plausible provenance design, not an empirically superior configuration here.",
+  "representationConfounds": [
+    "M5 adds verbatim evidence, revision and timestamps/status, changes actor encoding from RP to REMOTE_PARTICIPANT, and replaces compact sp/pv structure with ev records. This is a state-format bundle comparison, not an isolated quotation intervention.",
+    "Borrowed model-derived prior evidence retains original baseline sourceCallId while new findings use research-session IDs; this is explicit research fixture seeding, not proof of cross-session authorization correctness."
+  ],
+  "comparisonLimits": [
+    "Adaptive follow-up chosen after inspecting initial32 development failures; not independent heldout confirmatory evaluation.",
+    "Two cases x two repeats per arm, no human labels, no natural long-memory rollout.",
+    "All final severities match despite two missing semantic observations; final-severity accuracy alone hides these mistakes.",
+    "No claimant identity verification, completed transaction or successful independent verification established."
+  ],
+  "recommendedNextStep": "Keep production unchanged. Improve provenance-preserving memory contract coherently, avoid unsupported history reconstruction, and enforce targeted correction relationships. Evaluate a fixed, freshly reviewed set with semantic per-tactic targets and quotation controls before choosing memory representation."
+}

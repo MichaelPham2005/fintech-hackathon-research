@@ -1,0 +1,150 @@
+{
+  "mode": "deterministic simulation",
+  "assumptions": "Span-end readiness only; no word-alignment/STT arrival times. Fixed batching waits next3/5/8s boundary. Event-driven trigger delay0 excludes STT/model/queue. Not semantic or real-time performance proof.",
+  "rows": [
+    {
+      "caseId": "RDEV_01",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_01",
+      "afterIndex": 2,
+      "referencePrefixReadyMs": 31000,
+      "wait3s": 2000,
+      "wait5s": 4000,
+      "wait8s": 1000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_02",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_02",
+      "afterIndex": 2,
+      "referencePrefixReadyMs": 20000,
+      "wait3s": 1000,
+      "wait5s": 0,
+      "wait8s": 4000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_03",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_03",
+      "afterIndex": 2,
+      "referencePrefixReadyMs": 31000,
+      "wait3s": 2000,
+      "wait5s": 4000,
+      "wait8s": 1000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_04",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_04",
+      "afterIndex": 1,
+      "referencePrefixReadyMs": 20000,
+      "wait3s": 1000,
+      "wait5s": 0,
+      "wait8s": 4000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_05",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_05",
+      "afterIndex": 2,
+      "referencePrefixReadyMs": 31000,
+      "wait3s": 2000,
+      "wait5s": 4000,
+      "wait8s": 1000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_06",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_06",
+      "afterIndex": 2,
+      "referencePrefixReadyMs": 31000,
+      "wait3s": 2000,
+      "wait5s": 4000,
+      "wait8s": 1000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_07",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_07",
+      "afterIndex": 2,
+      "referencePrefixReadyMs": 31000,
+      "wait3s": 2000,
+      "wait5s": 4000,
+      "wait8s": 1000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_08",
+      "afterIndex": 0,
+      "referencePrefixReadyMs": 9000,
+      "wait3s": 0,
+      "wait5s": 1000,
+      "wait8s": 7000,
+      "eventDrivenWait": 0
+    },
+    {
+      "caseId": "RDEV_08",
+      "afterIndex": 2,
+      "referencePrefixReadyMs": 31000,
+      "wait3s": 2000,
+      "wait5s": 4000,
+      "wait8s": 1000,
+      "eventDrivenWait": 0
+    }
+  ]
+}

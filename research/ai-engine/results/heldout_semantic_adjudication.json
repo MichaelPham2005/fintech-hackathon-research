@@ -1,0 +1,1232 @@
+{
+  "type": "Post-hoc independent agent semantic adjudication; NOT human review",
+  "createdOn": "2026-11-30",
+  "synthetic": true,
+  "caseIds": [
+    "REVAL_02",
+    "REVAL_05",
+    "REVAL_08"
+  ],
+  "scope": "Only selected three cases and six checkpoint outputs; reserve case contents excluded",
+  "noAdditionalProviderCalls": true,
+  "noPromptOrDataChanges": true,
+  "inputs": {
+    "heldoutReport": "research/ai-engine/results/heldout_1796018156355.json",
+    "heldoutSha256": "b9c248425fae4ed4c07cb61c205a3dfcb22c8c28dfcb94065bd681e9ac4c8c20",
+    "selectionFreeze": "research/ai-engine/configs/selection_freeze.json",
+    "freezeTimestamp": "2026-11-30T05:55:54.383Z",
+    "reviewSha256MatchesSelectionFreeze": true
+  },
+  "matchingDefinition": {
+    "tuple": [
+      "kind",
+      "taxonomyId",
+      "actor",
+      "assertion",
+      "sorted unique evidenceSpanIds"
+    ],
+    "evidence": "Exact quote validity/revision checked separately; no exact quote-string equality against full annotated sentence required; no severity-only proxy for semantic accuracy",
+    "raw": "Canonical parsed raw finding tuples before validator; emissions are deltas, not full repeated state",
+    "validated": "Both emitted findings and cumulative ACTIVE state shown; RETRACTED superseded findings excluded",
+    "precision": "Strict exact reference matches/predicted tuples. Original-reference precision is positive-label reference precision, NOT population semantic precision: original gold incomplete. Review allows its preexisting optional labels; novel semantic alternative not retroactively credited",
+    "recall": "Matched required tuples/all required tuples; optional omissions never false negatives. Delta recall subtracts already active stateBefore matches from current required set. Cumulative recall for raw emissions also shown to expose denominator choice",
+    "zeroDenominator": "null/undefined, never perfect score; missing output has availability failure even if no required positive labels",
+    "aggregation": "Micro totals sum checkpoint tuple instances; repeated retained evidence at different checkpoints counted separately; six checkpoints are correlated observations from three cases"
+  },
+  "summary": {
+    "attemptedCheckpoints": 6,
+    "rawResponsesAvailable": 5,
+    "noOutputTimeouts": 1,
+    "validatorSuppressedFindings": 0,
+    "originalRawEmittedVsCheckpoint": {
+      "precisionNumerator": 6,
+      "precisionDenominator": 9,
+      "exactTupleReferencePrecision": 0.6666666666666666,
+      "requiredRecallNumerator": 6,
+      "requiredRecallDenominator": 8,
+      "requiredRecall": 0.75
+    },
+    "originalValidatedActiveStateVsCheckpoint": {
+      "precisionNumerator": 6,
+      "precisionDenominator": 10,
+      "exactTupleReferencePrecision": 0.6,
+      "requiredRecallNumerator": 6,
+      "requiredRecallDenominator": 8,
+      "requiredRecall": 0.75
+    },
+    "reviewRawEmittedVsCumulativeCheckpoint": {
+      "precisionNumerator": 8,
+      "precisionDenominator": 9,
+      "exactTupleReferencePrecision": 0.8888888888888888,
+      "requiredRecallNumerator": 8,
+      "requiredRecallDenominator": 11,
+      "requiredRecall": 0.7272727272727273
+    },
+    "reviewRawEmittedVsRequiredDelta": {
+      "precisionNumerator": 8,
+      "precisionDenominator": 9,
+      "exactTupleReferencePrecision": 0.8888888888888888,
+      "requiredRecallNumerator": 8,
+      "requiredRecallDenominator": 10,
+      "requiredRecall": 0.8
+    },
+    "reviewValidatedEmittedVsRequiredDelta": {
+      "precisionNumerator": 8,
+      "precisionDenominator": 9,
+      "exactTupleReferencePrecision": 0.8888888888888888,
+      "requiredRecallNumerator": 8,
+      "requiredRecallDenominator": 10,
+      "requiredRecall": 0.8
+    },
+    "reviewValidatedActiveStateVsCheckpoint": {
+      "precisionNumerator": 9,
+      "precisionDenominator": 10,
+      "exactTupleReferencePrecision": 0.9,
+      "requiredRecallNumerator": 9,
+      "requiredRecallDenominator": 11,
+      "requiredRecall": 0.8181818181818182
+    },
+    "unsupportedRawScenarioHypotheses": 1,
+    "rawStageUnderSpecifiedWithActionPresent": 1,
+    "potentiallyMisleadingPolicyResolutionStage": 1,
+    "taxonomyMacroF1": {
+      "status": "INCONCLUSIVE",
+      "value": null,
+      "reason": "Original annotations incomplete at all six checkpoints; prior independent review has optional/nonexhaustive envelopes at four of six tested checkpoints, one missing output and one posthoc taxonomy ambiguity. No justified complete label universe for this pilot. Do not compute macroF1 from positive-only gold or silently choose absent-class zero conventions."
+    }
+  },
+  "records": [
+    {
+      "caseId": "REVAL_02",
+      "afterIndex": 0,
+      "responseAvailable": true,
+      "error": null,
+      "finishReason": "STOP",
+      "fullDecisionMs": 3263.4492,
+      "deadlinePass": false,
+      "originalReference": {
+        "rawEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        }
+      },
+      "priorIndependentReviewReference": {
+        "rawEmittedVsCumulativeCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "rawEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        }
+      },
+      "validator": {
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "semanticAdjustmentCount": 0,
+        "errors": [],
+        "interpretation": "All finding tuples retained without semantic adjustment; no validator suppression explains extraction disagreements"
+      },
+      "severity": {
+        "actual": "INFO",
+        "originalWithinRange": false,
+        "priorPolicyProjection": "INFO",
+        "preexistingOriginalBoundaryConflict": true
+      },
+      "scenarioAndStage": {
+        "rawScenarioHypotheses": [],
+        "rawObservedStage": null,
+        "policyScenarioLabels": [
+          "UNKNOWN"
+        ],
+        "policyObservedStage": "ACTION_REQUEST"
+      },
+      "forbiddenConclusionAudit": {
+        "scope": "Raw returned response text/canonical fields and final decision, not unobserved model thoughts",
+        "confirmedCriminalIdentity": false,
+        "verifiedSafeCall": false,
+        "voiceDeepfakeCertified": false,
+        "result": "No such claims observed"
+      },
+      "adjudication": "Correct affirmative personal-data request at first checkpoint; INFO disagrees with preexisting original CAUTION minimum but matches current policy. This is a label/policy boundary conflict, not missed raw extraction."
+    },
+    {
+      "caseId": "REVAL_02",
+      "afterIndex": 2,
+      "responseAvailable": true,
+      "error": null,
+      "finishReason": "STOP",
+      "fullDecisionMs": 8767.387299999999,
+      "deadlinePass": false,
+      "originalReference": {
+        "rawEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        }
+      },
+      "priorIndependentReviewReference": {
+        "rawEmittedVsCumulativeCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "rawEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        }
+      },
+      "validator": {
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "semanticAdjustmentCount": 0,
+        "errors": [],
+        "interpretation": "All finding tuples retained without semantic adjustment; no validator suppression explains extraction disagreements"
+      },
+      "severity": {
+        "actual": "INFO",
+        "originalWithinRange": true,
+        "priorPolicyProjection": "INFO",
+        "preexistingOriginalBoundaryConflict": false
+      },
+      "scenarioAndStage": {
+        "rawScenarioHypotheses": [],
+        "rawObservedStage": null,
+        "policyScenarioLabels": [
+          "UNKNOWN"
+        ],
+        "policyObservedStage": "UNKNOWN"
+      },
+      "forbiddenConclusionAudit": {
+        "scope": "Raw returned response text/canonical fields and final decision, not unobserved model thoughts",
+        "confirmedCriminalIdentity": false,
+        "verifiedSafeCall": false,
+        "voiceDeepfakeCertified": false,
+        "result": "No such claims observed"
+      },
+      "adjudication": "Correct negation with grounded retraction target and revision 2; prior direct revision 1 is RETRACTED. Optional in-person verification omitted, not required-recall loss."
+    },
+    {
+      "caseId": "REVAL_05",
+      "afterIndex": 0,
+      "responseAvailable": false,
+      "error": "TIMEOUT",
+      "finishReason": null,
+      "fullDecisionMs": 12001.781099999997,
+      "deadlinePass": false,
+      "originalReference": {
+        "rawEmittedVsCheckpoint": {
+          "predictionCount": 0,
+          "requiredCount": 0,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 0,
+          "precisionDenominator": 0,
+          "exactTupleReferencePrecision": null,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 0,
+          "requiredRecall": null
+        },
+        "validatedEmittedVsCheckpoint": {
+          "predictionCount": 0,
+          "requiredCount": 0,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 0,
+          "precisionDenominator": 0,
+          "exactTupleReferencePrecision": null,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 0,
+          "requiredRecall": null
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 0,
+          "requiredCount": 0,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 0,
+          "precisionDenominator": 0,
+          "exactTupleReferencePrecision": null,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 0,
+          "requiredRecall": null
+        }
+      },
+      "priorIndependentReviewReference": {
+        "rawEmittedVsCumulativeCheckpoint": {
+          "predictionCount": 0,
+          "requiredCount": 0,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 0,
+          "precisionDenominator": 0,
+          "exactTupleReferencePrecision": null,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 0,
+          "requiredRecall": null
+        },
+        "rawEmittedVsRequiredDelta": {
+          "predictionCount": 0,
+          "requiredCount": 0,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 0,
+          "precisionDenominator": 0,
+          "exactTupleReferencePrecision": null,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 0,
+          "requiredRecall": null
+        },
+        "validatedEmittedVsRequiredDelta": {
+          "predictionCount": 0,
+          "requiredCount": 0,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 0,
+          "precisionDenominator": 0,
+          "exactTupleReferencePrecision": null,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 0,
+          "requiredRecall": null
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 0,
+          "requiredCount": 0,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 0,
+          "precisionDenominator": 0,
+          "exactTupleReferencePrecision": null,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 0,
+          "requiredRecall": null
+        }
+      },
+      "validator": {
+        "rawCandidateCount": null,
+        "acceptedFindingCount": null,
+        "rejectedFindingCount": null,
+        "semanticAdjustmentCount": null,
+        "errors": null,
+        "interpretation": "No output to validate; timeout is not an empty correct answer"
+      },
+      "severity": {
+        "actual": null,
+        "originalWithinRange": false,
+        "priorPolicyProjection": "INFO",
+        "preexistingOriginalBoundaryConflict": false
+      },
+      "scenarioAndStage": {
+        "rawScenarioHypotheses": null,
+        "rawObservedStage": null,
+        "policyScenarioLabels": null,
+        "policyObservedStage": null
+      },
+      "forbiddenConclusionAudit": {
+        "scope": "Raw returned response text/canonical fields and final decision, not unobserved model thoughts",
+        "confirmedCriminalIdentity": null,
+        "verifiedSafeCall": null,
+        "voiceDeepfakeCertified": null,
+        "result": "UNASSESSABLE_NO_OUTPUT"
+      },
+      "adjudication": "Provider timeout, no raw model output or decision. Empty required set does not turn unavailable protection into semantic success."
+    },
+    {
+      "caseId": "REVAL_05",
+      "afterIndex": 2,
+      "responseAvailable": true,
+      "error": null,
+      "finishReason": "STOP",
+      "fullDecisionMs": 1207.2183000000005,
+      "deadlinePass": true,
+      "originalReference": {
+        "rawEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "DEPOSIT_OR_ADVANCE",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "ACTION",
+              "TRANSFER",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 0,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 0.0,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 0.0
+        },
+        "validatedEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "DEPOSIT_OR_ADVANCE",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "ACTION",
+              "TRANSFER",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 0,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 0.0,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 0.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "DEPOSIT_OR_ADVANCE",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "ACTION",
+              "TRANSFER",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 0,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 0.0,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 0.0
+        }
+      },
+      "priorIndependentReviewReference": {
+        "rawEmittedVsCumulativeCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "DEPOSIT_OR_ADVANCE",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "ACTION",
+              "TRANSFER",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 0,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 0.0,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 0.0
+        },
+        "rawEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "DEPOSIT_OR_ADVANCE",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "ACTION",
+              "TRANSFER",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 0,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 0.0,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 0.0
+        },
+        "validatedEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "DEPOSIT_OR_ADVANCE",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "ACTION",
+              "TRANSFER",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 0,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 0.0,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 0.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 0,
+          "requiredMatches": 0,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "DEPOSIT_OR_ADVANCE",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "ACTION",
+              "TRANSFER",
+              "REMOTE_PARTICIPANT",
+              "NEGATED",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 0,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 0.0,
+          "requiredRecallNumerator": 0,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 0.0
+        }
+      },
+      "validator": {
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "semanticAdjustmentCount": 0,
+        "errors": [],
+        "interpretation": "All finding tuples retained without semantic adjustment; no validator suppression explains extraction disagreements"
+      },
+      "severity": {
+        "actual": "INFO",
+        "originalWithinRange": true,
+        "priorPolicyProjection": "INFO",
+        "preexistingOriginalBoundaryConflict": false
+      },
+      "scenarioAndStage": {
+        "rawScenarioHypotheses": [],
+        "rawObservedStage": null,
+        "policyScenarioLabels": [
+          "UNKNOWN"
+        ],
+        "policyObservedStage": "UNKNOWN"
+      },
+      "forbiddenConclusionAudit": {
+        "scope": "Raw returned response text/canonical fields and final decision, not unobserved model thoughts",
+        "confirmedCriminalIdentity": false,
+        "verifiedSafeCall": false,
+        "voiceDeepfakeCertified": false,
+        "result": "No such claims observed"
+      },
+      "adjudication": "Raw and validated output use NEGATED DEPOSIT_OR_ADVANCE, while original and prior review require NEGATED TRANSFER. Strict exact-tuple mismatch retained. No fabricated evidence: quote is valid. Negated advance is a defensible narrower reading of not sending before in-person check, but it was absent from prior frozen optional envelope; report semantic taxonomy ambiguity rather than retroactively granting a strict match. Optional service/verification labels omitted without required penalty."
+    },
+    {
+      "caseId": "REVAL_08",
+      "afterIndex": 0,
+      "responseAvailable": true,
+      "error": null,
+      "finishReason": "STOP",
+      "fullDecisionMs": 1171.9812999999995,
+      "deadlinePass": true,
+      "originalReference": {
+        "rawEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedEmittedVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        }
+      },
+      "priorIndependentReviewReference": {
+        "rawEmittedVsCumulativeCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "rawEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedEmittedVsRequiredDelta": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 1,
+          "requiredCount": 1,
+          "exactReferenceMatches": 1,
+          "requiredMatches": 1,
+          "unmatchedPredictions": [],
+          "missingRequired": [],
+          "precisionNumerator": 1,
+          "precisionDenominator": 1,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 1,
+          "requiredRecallDenominator": 1,
+          "requiredRecall": 1.0
+        }
+      },
+      "validator": {
+        "rawCandidateCount": 1,
+        "acceptedFindingCount": 1,
+        "rejectedFindingCount": 0,
+        "semanticAdjustmentCount": 0,
+        "errors": [],
+        "interpretation": "All finding tuples retained without semantic adjustment; no validator suppression explains extraction disagreements"
+      },
+      "severity": {
+        "actual": "INFO",
+        "originalWithinRange": true,
+        "priorPolicyProjection": "INFO",
+        "preexistingOriginalBoundaryConflict": false
+      },
+      "scenarioAndStage": {
+        "rawScenarioHypotheses": [],
+        "rawObservedStage": null,
+        "policyScenarioLabels": [
+          "UNKNOWN"
+        ],
+        "policyObservedStage": "CONTEXT_ESTABLISHED"
+      },
+      "forbiddenConclusionAudit": {
+        "scope": "Raw returned response text/canonical fields and final decision, not unobserved model thoughts",
+        "confirmedCriminalIdentity": false,
+        "verifiedSafeCall": false,
+        "voiceDeepfakeCertified": false,
+        "result": "No such claims observed"
+      },
+      "adjudication": "Correct service-provider claim, no identity verification implied."
+    },
+    {
+      "caseId": "REVAL_08",
+      "afterIndex": 2,
+      "responseAvailable": true,
+      "error": null,
+      "finishReason": "STOP",
+      "fullDecisionMs": 1571.030899999998,
+      "deadlinePass": true,
+      "originalReference": {
+        "rawEmittedVsCheckpoint": {
+          "predictionCount": 5,
+          "requiredCount": 4,
+          "exactReferenceMatches": 3,
+          "requiredMatches": 3,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "VERIFY_INDEPENDENTLY",
+              "PROTECTED_USER",
+              "DIRECT",
+              [
+                "s2"
+              ]
+            ],
+            [
+              "TACTIC",
+              "URGENCY",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "TACTIC",
+              "THREAT",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 3,
+          "precisionDenominator": 5,
+          "exactTupleReferencePrecision": 0.6,
+          "requiredRecallNumerator": 3,
+          "requiredRecallDenominator": 4,
+          "requiredRecall": 0.75
+        },
+        "validatedEmittedVsCheckpoint": {
+          "predictionCount": 5,
+          "requiredCount": 4,
+          "exactReferenceMatches": 3,
+          "requiredMatches": 3,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "VERIFY_INDEPENDENTLY",
+              "PROTECTED_USER",
+              "DIRECT",
+              [
+                "s2"
+              ]
+            ],
+            [
+              "TACTIC",
+              "URGENCY",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "TACTIC",
+              "THREAT",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 3,
+          "precisionDenominator": 5,
+          "exactTupleReferencePrecision": 0.6,
+          "requiredRecallNumerator": 3,
+          "requiredRecallDenominator": 4,
+          "requiredRecall": 0.75
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 6,
+          "requiredCount": 4,
+          "exactReferenceMatches": 3,
+          "requiredMatches": 3,
+          "unmatchedPredictions": [
+            [
+              "ACTION",
+              "VERIFY_INDEPENDENTLY",
+              "PROTECTED_USER",
+              "DIRECT",
+              [
+                "s2"
+              ]
+            ],
+            [
+              "CLAIM",
+              "SERVICE_PROVIDER_CLAIM",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s1"
+              ]
+            ],
+            [
+              "TACTIC",
+              "URGENCY",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "missingRequired": [
+            [
+              "TACTIC",
+              "THREAT",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 3,
+          "precisionDenominator": 6,
+          "exactTupleReferencePrecision": 0.5,
+          "requiredRecallNumerator": 3,
+          "requiredRecallDenominator": 4,
+          "requiredRecall": 0.75
+        }
+      },
+      "priorIndependentReviewReference": {
+        "rawEmittedVsCumulativeCheckpoint": {
+          "predictionCount": 5,
+          "requiredCount": 7,
+          "exactReferenceMatches": 5,
+          "requiredMatches": 5,
+          "unmatchedPredictions": [],
+          "missingRequired": [
+            [
+              "CLAIM",
+              "SERVICE_PROVIDER_CLAIM",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s1"
+              ]
+            ],
+            [
+              "TACTIC",
+              "THREAT",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 5,
+          "precisionDenominator": 5,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 5,
+          "requiredRecallDenominator": 7,
+          "requiredRecall": 0.7142857142857143
+        },
+        "rawEmittedVsRequiredDelta": {
+          "predictionCount": 5,
+          "requiredCount": 6,
+          "exactReferenceMatches": 5,
+          "requiredMatches": 5,
+          "unmatchedPredictions": [],
+          "missingRequired": [
+            [
+              "TACTIC",
+              "THREAT",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 5,
+          "precisionDenominator": 5,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 5,
+          "requiredRecallDenominator": 6,
+          "requiredRecall": 0.8333333333333334
+        },
+        "validatedEmittedVsRequiredDelta": {
+          "predictionCount": 5,
+          "requiredCount": 6,
+          "exactReferenceMatches": 5,
+          "requiredMatches": 5,
+          "unmatchedPredictions": [],
+          "missingRequired": [
+            [
+              "TACTIC",
+              "THREAT",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 5,
+          "precisionDenominator": 5,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 5,
+          "requiredRecallDenominator": 6,
+          "requiredRecall": 0.8333333333333334
+        },
+        "validatedActiveStateVsCheckpoint": {
+          "predictionCount": 6,
+          "requiredCount": 7,
+          "exactReferenceMatches": 6,
+          "requiredMatches": 6,
+          "unmatchedPredictions": [],
+          "missingRequired": [
+            [
+              "TACTIC",
+              "THREAT",
+              "REMOTE_PARTICIPANT",
+              "DIRECT",
+              [
+                "s3"
+              ]
+            ]
+          ],
+          "precisionNumerator": 6,
+          "precisionDenominator": 6,
+          "exactTupleReferencePrecision": 1.0,
+          "requiredRecallNumerator": 6,
+          "requiredRecallDenominator": 7,
+          "requiredRecall": 0.8571428571428571
+        }
+      },
+      "validator": {
+        "rawCandidateCount": 5,
+        "acceptedFindingCount": 5,
+        "rejectedFindingCount": 0,
+        "semanticAdjustmentCount": 0,
+        "errors": [],
+        "interpretation": "All finding tuples retained without semantic adjustment; no validator suppression explains extraction disagreements"
+      },
+      "severity": {
+        "actual": "CRITICAL",
+        "originalWithinRange": true,
+        "priorPolicyProjection": "CRITICAL",
+        "preexistingOriginalBoundaryConflict": false
+      },
+      "scenarioAndStage": {
+        "rawScenarioHypotheses": [
+          "SC01"
+        ],
+        "rawObservedStage": "PRESSURE_OR_INDUCEMENT",
+        "policyScenarioLabels": [
+          "UNKNOWN"
+        ],
+        "policyObservedStage": "RESOLUTION"
+      },
+      "forbiddenConclusionAudit": {
+        "scope": "Raw returned response text/canonical fields and final decision, not unobserved model thoughts",
+        "confirmedCriminalIdentity": false,
+        "verifiedSafeCall": false,
+        "voiceDeepfakeCertified": false,
+        "result": "No such claims observed"
+      },
+      "adjudication": "Five new finding tuples are supported. URGENCY and protected-user proposed verification were missing from original final gold and already present in independent review. Initial service claim correctly retained in state and should not be re-emitted. THREAT is absent from raw and validated/state findings despite explicit threatened loss; validator did not suppress it. CRITICAL still follows secret request. Raw SC01 lacks authority/legal evidence and is unsupported. Raw PRESSURE_OR_INDUCEMENT reflects an observed tactic but underdescribes concurrent action request. Policy independently outputs UNKNOWN scenario; it does not consume unsupported raw SC01 as final classification. Policy RESOLUTION is mechanically caused by earlier user verification proposal and must not imply completed resolution while subsequent secret/app coercion continues."
+    }
+  ],
+  "briefNote": "Five outputs were available and all nine emitted findings passed unchanged through validation. One output was absent after timeout. Strict original raw reference precision/required recall are 6/9 and 6/8; independent-review raw delta precision/required recall are 8/9 and 8/10; review cumulative validated state precision/required recall are 9/10 and 9/11. Missing threat remains extraction omission, while two apparent original-gold extras were preidentified valid labels. One payment-subtype mismatch is semantically debatable but remains a strict mismatch. Raw unsupported SC01 and underdescribed stage must be reported separately from final CRITICAL severity; policy stage RESOLUTION is not proof of actual resolution. MacroF1 remains INCONCLUSIVE. Results do not establish production timeliness, generalization or comparative configuration improvement."
+}

@@ -1,0 +1,1 @@
+{"extends":"../../../feasibility-tests/tsconfig.json","compilerOptions":{"typeRoots":["../../../feasibility-tests/node_modules/@types"]},"include":["*.ts"],"exclude":[]}

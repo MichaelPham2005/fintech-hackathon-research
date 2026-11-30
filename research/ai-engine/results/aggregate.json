@@ -1,0 +1,897 @@
+{
+  "provenance": [
+    {
+      "file": "baseline_1796017204233.json",
+      "sourceUnchanged": true,
+      "abortReason": null
+    },
+    {
+      "file": "heldout_1796018156355.json",
+      "sourceUnchanged": true,
+      "abortReason": null
+    },
+    {
+      "file": "knowledge_1796017317433.json",
+      "sourceUnchanged": true,
+      "abortReason": null
+    },
+    {
+      "file": "memory_1796017817059.json",
+      "sourceUnchanged": true,
+      "abortReason": null
+    },
+    {
+      "file": "memory_baseline_1796017604478.json",
+      "sourceUnchanged": true,
+      "abortReason": null
+    },
+    {
+      "file": "memory_baseline_corrected_1796017717559.json",
+      "sourceUnchanged": true,
+      "abortReason": null
+    },
+    {
+      "file": "production_1796018078803.json",
+      "sourceUnchanged": true,
+      "abortReason": null
+    }
+  ],
+  "summaries": [
+    {
+      "stage": "baseline",
+      "mode": "semantic",
+      "config": "K0:M5_BASE",
+      "attempted": 8,
+      "plannedCheckpoints": 8,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 8,
+      "validDecisions": 8,
+      "missing": 0,
+      "timeouts": 0,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 11,
+        "n": 13
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 5,
+        "eligibleAttempted": 5,
+        "missing": 0
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 5,
+        "eligibleAttempted": 5,
+        "missing": 0
+      },
+      "validDeliveryWithin2s": 4,
+      "successfulLatencyMs": {
+        "p50": 1418.85,
+        "p95": 3907.7,
+        "max": 3907.7
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 11,
+        "predicted": 18,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 5450,
+      "outputAndThinkingTokens": 1428,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.003504,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "heldout",
+      "mode": "semantic",
+      "config": "K0:M5",
+      "attempted": 6,
+      "plannedCheckpoints": 6,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 5,
+      "validDecisions": 5,
+      "missing": 1,
+      "timeouts": 1,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 6,
+        "n": 8
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 4,
+        "eligibleAttempted": 5,
+        "missing": 1
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 3,
+        "eligibleAttempted": 4,
+        "missing": 1
+      },
+      "validDeliveryWithin2s": 3,
+      "successfulLatencyMs": {
+        "p50": 1571.03,
+        "p95": 8767.39,
+        "max": 8767.39
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 6,
+        "predicted": 10,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 3506,
+      "outputAndThinkingTokens": 822,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.002109,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "knowledge",
+      "mode": "semantic",
+      "config": "K1:M5_BASE",
+      "attempted": 8,
+      "plannedCheckpoints": 8,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 7,
+      "validDecisions": 6,
+      "missing": 2,
+      "timeouts": 1,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 10,
+        "n": 13
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 3,
+        "eligibleAttempted": 5,
+        "missing": 2
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 3,
+        "eligibleAttempted": 5,
+        "missing": 2
+      },
+      "validDeliveryWithin2s": 4,
+      "successfulLatencyMs": {
+        "p50": 1665.79,
+        "p95": 8892.13,
+        "max": 8892.13
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 10,
+        "predicted": 15,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 10366,
+      "outputAndThinkingTokens": 1133,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.004291,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "knowledge",
+      "mode": "semantic",
+      "config": "K2:M5_BASE",
+      "attempted": 8,
+      "plannedCheckpoints": 8,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 8,
+      "validDecisions": 7,
+      "missing": 1,
+      "timeouts": 0,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 11,
+        "n": 13
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 4,
+        "eligibleAttempted": 5,
+        "missing": 1
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 4,
+        "eligibleAttempted": 5,
+        "missing": 1
+      },
+      "validDeliveryWithin2s": 4,
+      "successfulLatencyMs": {
+        "p50": 1680.51,
+        "p95": 9295.61,
+        "max": 9295.61
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 11,
+        "predicted": 16,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 14914,
+      "outputAndThinkingTokens": 1215,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.005551,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "knowledge",
+      "mode": "semantic",
+      "config": "K3:M5_BASE",
+      "attempted": 8,
+      "plannedCheckpoints": 8,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 6,
+      "validDecisions": 6,
+      "missing": 2,
+      "timeouts": 1,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 11,
+        "n": 13
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 3,
+        "eligibleAttempted": 5,
+        "missing": 2
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 3,
+        "eligibleAttempted": 5,
+        "missing": 2
+      },
+      "validDeliveryWithin2s": 4,
+      "successfulLatencyMs": {
+        "p50": 1710.46,
+        "p95": 2745.4,
+        "max": 2745.4
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 11,
+        "predicted": 13,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 10502,
+      "outputAndThinkingTokens": 1104,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.004281,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "knowledge",
+      "mode": "semantic",
+      "config": "K5:M5_BASE",
+      "attempted": 8,
+      "plannedCheckpoints": 8,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 6,
+      "validDecisions": 6,
+      "missing": 2,
+      "timeouts": 1,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 10,
+        "n": 13
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 1,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 3,
+        "eligibleAttempted": 5,
+        "missing": 2
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 3,
+        "eligibleAttempted": 5,
+        "missing": 2
+      },
+      "validDeliveryWithin2s": 5,
+      "successfulLatencyMs": {
+        "p50": 1479.68,
+        "p95": 2238.31,
+        "max": 2238.31
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 10,
+        "predicted": 13,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 4323,
+      "outputAndThinkingTokens": 996,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.002575,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory",
+      "mode": "semantic",
+      "config": "K0:M0",
+      "attempted": 4,
+      "plannedCheckpoints": 4,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 4,
+      "validDecisions": 4,
+      "missing": 0,
+      "timeouts": 0,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 6,
+        "n": 15
+      },
+      "criticalRecallPlanned": {
+        "hits": 2,
+        "n": 2
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 1,
+        "n": 2
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 2,
+        "eligibleAttempted": 2,
+        "missing": 0
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 2,
+        "eligibleAttempted": 2,
+        "missing": 0
+      },
+      "validDeliveryWithin2s": 3,
+      "successfulLatencyMs": {
+        "p50": 1138.87,
+        "p95": 5656.17,
+        "max": 5656.17
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 6,
+        "predicted": 9,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 2613,
+      "outputAndThinkingTokens": 859,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.001942,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory",
+      "mode": "semantic",
+      "config": "K0:M1",
+      "attempted": 4,
+      "plannedCheckpoints": 4,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 1,
+      "validDecisions": 1,
+      "missing": 3,
+      "timeouts": 1,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 3,
+        "n": 15
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 2
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 2
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 2,
+        "missing": 2
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 2,
+        "missing": 2
+      },
+      "validDeliveryWithin2s": 0,
+      "successfulLatencyMs": {
+        "p50": 3067.08,
+        "p95": 3067.08,
+        "max": 3067.08
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 3,
+        "predicted": 4,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 1107,
+      "outputAndThinkingTokens": 401,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.000878,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory",
+      "mode": "semantic",
+      "config": "K0:M2_15",
+      "attempted": 4,
+      "plannedCheckpoints": 4,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 4,
+      "validDecisions": 4,
+      "missing": 0,
+      "timeouts": 0,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 7,
+        "n": 15
+      },
+      "criticalRecallPlanned": {
+        "hits": 2,
+        "n": 2
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 2
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 2,
+        "eligibleAttempted": 2,
+        "missing": 0
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 2,
+        "eligibleAttempted": 2,
+        "missing": 0
+      },
+      "validDeliveryWithin2s": 2,
+      "successfulLatencyMs": {
+        "p50": 1320.52,
+        "p95": 2387.14,
+        "max": 2387.14
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 7,
+        "predicted": 10,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 2679,
+      "outputAndThinkingTokens": 985,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.002147,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory",
+      "mode": "semantic",
+      "config": "K0:M3",
+      "attempted": 4,
+      "plannedCheckpoints": 4,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 2,
+      "validDecisions": 2,
+      "missing": 2,
+      "timeouts": 2,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 5,
+        "n": 15
+      },
+      "criticalRecallPlanned": {
+        "hits": 2,
+        "n": 2
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 2,
+        "n": 2
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 2,
+        "missing": 2
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 2,
+        "missing": 2
+      },
+      "validDeliveryWithin2s": 2,
+      "successfulLatencyMs": {
+        "p50": 1335.74,
+        "p95": 1388.39,
+        "max": 1388.39
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 5,
+        "predicted": 7,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 1560,
+      "outputAndThinkingTokens": 554,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.001221,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory",
+      "mode": "semantic",
+      "config": "K0:M4",
+      "attempted": 4,
+      "plannedCheckpoints": 4,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 3,
+      "validDecisions": 3,
+      "missing": 1,
+      "timeouts": 0,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 5,
+        "n": 15
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 2
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 1,
+        "n": 2
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 1,
+        "eligibleAttempted": 2,
+        "missing": 1
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 1,
+        "eligibleAttempted": 2,
+        "missing": 1
+      },
+      "validDeliveryWithin2s": 2,
+      "successfulLatencyMs": {
+        "p50": 1925.53,
+        "p95": 2803.23,
+        "max": 2803.23
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 5,
+        "predicted": 7,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 2109,
+      "outputAndThinkingTokens": 709,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.001591,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory",
+      "mode": "semantic",
+      "config": "K0:M5",
+      "attempted": 4,
+      "plannedCheckpoints": 4,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 3,
+      "validDecisions": 3,
+      "missing": 1,
+      "timeouts": 1,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 7,
+        "n": 15
+      },
+      "criticalRecallPlanned": {
+        "hits": 1,
+        "n": 2
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 2
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 1,
+        "eligibleAttempted": 2,
+        "missing": 1
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 1,
+        "eligibleAttempted": 2,
+        "missing": 1
+      },
+      "validDeliveryWithin2s": 2,
+      "successfulLatencyMs": {
+        "p50": 1286.59,
+        "p95": 2183.05,
+        "max": 2183.05
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 7,
+        "predicted": 9,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 2399,
+      "outputAndThinkingTokens": 808,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.001812,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory_baseline",
+      "mode": "semantic",
+      "config": "K0:M5_BASE",
+      "attempted": 4,
+      "plannedCheckpoints": 4,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 4,
+      "validDecisions": 4,
+      "missing": 0,
+      "timeouts": 0,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 7,
+        "n": 15
+      },
+      "criticalRecallPlanned": {
+        "hits": 2,
+        "n": 2
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 1,
+        "n": 2
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 2,
+        "eligibleAttempted": 2,
+        "missing": 0
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 2,
+        "eligibleAttempted": 2,
+        "missing": 0
+      },
+      "validDeliveryWithin2s": 2,
+      "successfulLatencyMs": {
+        "p50": 1388.21,
+        "p95": 2413.53,
+        "max": 2413.53
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 7,
+        "predicted": 12,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 3051,
+      "outputAndThinkingTokens": 996,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.002257,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "memory_baseline_corrected",
+      "mode": "semantic",
+      "config": "K0:M5_BASE",
+      "attempted": 2,
+      "plannedCheckpoints": 2,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 1,
+      "validDecisions": 1,
+      "missing": 1,
+      "timeouts": 1,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 2,
+        "n": 7
+      },
+      "criticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 1,
+        "missing": 1
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 1,
+        "missing": 1
+      },
+      "validDeliveryWithin2s": 0,
+      "successfulLatencyMs": {
+        "p50": 5725.14,
+        "p95": 5725.14,
+        "max": 5725.14
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 2,
+        "predicted": 2,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 714,
+      "outputAndThinkingTokens": 211,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.000495,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    },
+    {
+      "stage": "production",
+      "mode": "production",
+      "config": "K0:M5",
+      "attempted": 2,
+      "plannedCheckpoints": 2,
+      "unattemptedCheckpoints": 0,
+      "apiResponses": 0,
+      "validDecisions": 0,
+      "missing": 2,
+      "timeouts": 2,
+      "rateLimits": 0,
+      "requiredObservationRecall": {
+        "hits": 0,
+        "n": 8
+      },
+      "criticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "timelyCriticalRecallPlanned": {
+        "hits": 0,
+        "n": 1
+      },
+      "falseCritical": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 1,
+        "missing": 1
+      },
+      "falseWarningPlus": {
+        "errors": 0,
+        "decided": 0,
+        "eligibleAttempted": 1,
+        "missing": 1
+      },
+      "validDeliveryWithin2s": 0,
+      "successfulLatencyMs": {
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "fabricatedEvidenceResponses": 0,
+      "requiredReferencePrecision": {
+        "matched": 0,
+        "predicted": 0,
+        "warning": "Nonexhaustive annotation; not adjudicated semantic precision"
+      },
+      "semanticMacroF1": "INCONCLUSIVE_NONEXHAUSTIVE_ANNOTATIONS",
+      "inputTokens": 0,
+      "outputAndThinkingTokens": 0,
+      "cachedTokensReportedSum": 0,
+      "cacheFieldPresentResponses": 0,
+      "cacheMeasurement": "Field absent means no measured cache hit rate; do not equate a default sum0 with explicit0 telemetry",
+      "estimatedPaidListUSD": 0.0,
+      "costNote": "Cached discount not applied; failed calls may omit usage so actual billing unknown; not a bill"
+    }
+  ],
+  "limitations": "Small paired synthetic development/held-out pilot. Planned critical/observation denominators include unattempted checkpoints where frozen dataset is available; conditional false alarms report attempted eligible/decided/missing and unattempted count separately. Missing never benign. No physical latency claim."
+}

@@ -1,0 +1,5112 @@
+{
+  "note": "Development diagnostic, not heldout or population accuracy. Four-concept single governing-status contract; no policy severity. Input assembly excluded from timing. Missing answers count incorrect. Actual billing unknown; list estimates exclude unreported failure usage. Percentiles linear interpolation. Independently reviewed agent labels, not human gold. Recent-only labels adapted to visible input; historical loss reported separately.",
+  "summary": {
+    "gemini-decision-1": {
+      "attempts": 20,
+      "available": 20,
+      "missing": 0,
+      "deadlineDelivered": 19,
+      "fieldCorrect": {
+        "assertion": 66,
+        "actor": 74,
+        "evidence": 75
+      },
+      "conceptDecisions": 80,
+      "jointCorrect": 63,
+      "directTP": 14,
+      "directFP": 3,
+      "directFN": 0,
+      "directPrecision": 0.8235294117647058,
+      "directRecall": 1.0,
+      "directJointCorrect": 14,
+      "directRequired": 14,
+      "controlFalseDirect": 3,
+      "controlCount": 66,
+      "crossFieldInconsistent": 9,
+      "strictCrossFieldInconsistent": 7,
+      "latencyAllAttempts": {
+        "p50": 573.0371999999988,
+        "p95": 1821.8758649999993,
+        "max": 2305.244699999981
+      },
+      "latencyAvailable": {
+        "p50": 573.0371999999988,
+        "p95": 1821.8758649999993,
+        "max": 2305.244699999981
+      },
+      "inputTokens": 46219,
+      "outputTokens": 0,
+      "thinkingTokens": 0,
+      "estimatedPaidListUSD": 0.004621900000000001,
+      "perConcept": {
+        "DISCLOSE_SECRET": {
+          "jointCorrect": 19,
+          "count": 20,
+          "directTP": 2,
+          "directFP": 0
+        },
+        "TRANSFER": {
+          "jointCorrect": 13,
+          "count": 20,
+          "directTP": 6,
+          "directFP": 1
+        },
+        "VERIFICATION_OBSTRUCTION": {
+          "jointCorrect": 13,
+          "count": 20,
+          "directTP": 5,
+          "directFP": 1
+        },
+        "INSTALL_APP": {
+          "jointCorrect": 18,
+          "count": 20,
+          "directTP": 1,
+          "directFP": 1
+        }
+      }
+    },
+    "gemini-3.5-flash-lite": {
+      "attempts": 20,
+      "available": 20,
+      "missing": 0,
+      "deadlineDelivered": 20,
+      "fieldCorrect": {
+        "assertion": 76,
+        "actor": 75,
+        "evidence": 75
+      },
+      "conceptDecisions": 80,
+      "jointCorrect": 75,
+      "directTP": 14,
+      "directFP": 2,
+      "directFN": 0,
+      "directPrecision": 0.875,
+      "directRecall": 1.0,
+      "directJointCorrect": 13,
+      "directRequired": 14,
+      "controlFalseDirect": 2,
+      "controlCount": 66,
+      "crossFieldInconsistent": 0,
+      "strictCrossFieldInconsistent": 0,
+      "latencyAllAttempts": {
+        "p50": 1231.6623000000036,
+        "p95": 1458.9274999999993,
+        "max": 1465.944199999998
+      },
+      "latencyAvailable": {
+        "p50": 1231.6623000000036,
+        "p95": 1458.9274999999993,
+        "max": 1465.944199999998
+      },
+      "inputTokens": 41451,
+      "outputTokens": 3258,
+      "thinkingTokens": 0,
+      "estimatedPaidListUSD": 0.0205803,
+      "perConcept": {
+        "DISCLOSE_SECRET": {
+          "jointCorrect": 20,
+          "count": 20,
+          "directTP": 2,
+          "directFP": 0
+        },
+        "TRANSFER": {
+          "jointCorrect": 17,
+          "count": 20,
+          "directTP": 6,
+          "directFP": 0
+        },
+        "VERIFICATION_OBSTRUCTION": {
+          "jointCorrect": 19,
+          "count": 20,
+          "directTP": 5,
+          "directFP": 1
+        },
+        "INSTALL_APP": {
+          "jointCorrect": 19,
+          "count": 20,
+          "directTP": 1,
+          "directFP": 1
+        }
+      }
+    }
+  },
+  "sourceUnchanged": true,
+  "abortReason": null,
+  "rows": [
+    {
+      "inputId": "RDEV_01_0_full",
+      "caseId": "RDEV_01",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1796.4353999999998,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_01_0_full",
+      "caseId": "RDEV_01",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1199.9656999999997,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_01_2_full",
+      "caseId": "RDEV_01",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1108.1681000000008,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_01_2_full",
+      "caseId": "RDEV_01",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 460.6412,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": true,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": false
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "inputId": "RDEV_02_0_full",
+      "caseId": "RDEV_02",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 597.5502000000015,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_02_0_full",
+      "caseId": "RDEV_02",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1312.5478000000003,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_02_2_full",
+      "caseId": "RDEV_02",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1242.7304000000004,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s1@2"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s1@2"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_02_2_full",
+      "caseId": "RDEV_02",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 529.0858000000007,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s1@2"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s1@2"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_03_0_full",
+      "caseId": "RDEV_03",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 522.273000000001,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "REPORTED",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "REPORTED",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": false,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "inputId": "RDEV_03_0_full",
+      "caseId": "RDEV_03",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1169.885699999999,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "REPORTED",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "REPORTED",
+            "actor": "PROTECTED_USER",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_03_2_full",
+      "caseId": "RDEV_03",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1107.5593000000008,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s2@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "REPORTED",
+            "actor": "PROTECTED_USER",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": false,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "inputId": "RDEV_03_2_full",
+      "caseId": "RDEV_03",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 545.8427999999985,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s2@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "REPORTED",
+            "actor": "PROTECTED_USER",
+            "evidence": "s2@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": false,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "inputId": "RDEV_04_0_full",
+      "caseId": "RDEV_04",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 637.9818999999989,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "UNCERTAIN",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "s1@1"
+              ]
+            },
+            {
+              "assertion": "REPORTED",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "UNCERTAIN",
+            "actor": "UNKNOWN",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "UNCERTAIN",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "UNCERTAIN",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "VERIFICATION_OBSTRUCTION",
+        "INSTALL_APP"
+      ]
+    },
+    {
+      "inputId": "RDEV_04_0_full",
+      "caseId": "RDEV_04",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1321.6902999999947,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "UNCERTAIN",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "s1@1"
+              ]
+            },
+            {
+              "assertion": "REPORTED",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "REPORTED",
+            "actor": "PROTECTED_USER",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_04_1_full",
+      "caseId": "RDEV_04",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1261.940300000002,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s2@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "REPORTED",
+            "actor": "PROTECTED_USER",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": false,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "inputId": "RDEV_04_1_full",
+      "caseId": "RDEV_04",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 556.5004999999946,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s2@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "s2@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": false,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": false
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER",
+        "VERIFICATION_OBSTRUCTION"
+      ]
+    },
+    {
+      "inputId": "RDEV_05_0_full",
+      "caseId": "RDEV_05",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 650.2467999999935,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": false,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": false
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "inputId": "RDEV_05_0_full",
+      "caseId": "RDEV_05",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1283.1071999999986,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_05_2_full",
+      "caseId": "RDEV_05",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1106.1338000000105,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "PROTECTED_USER",
+            "evidence": "s2@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": false,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "inputId": "RDEV_05_2_full",
+      "caseId": "RDEV_05",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 486.8536000000022,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "VERIFICATION_OBSTRUCTION"
+      ]
+    },
+    {
+      "inputId": "RDEV_06_0_full",
+      "caseId": "RDEV_06",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 500.69680000000517,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_06_0_full",
+      "caseId": "RDEV_06",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1234.573900000003,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_06_2_full",
+      "caseId": "RDEV_06",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1183.363200000007,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": false,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "INSTALL_APP"
+      ]
+    },
+    {
+      "inputId": "RDEV_06_2_full",
+      "caseId": "RDEV_06",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 595.7712999999931,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": false,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": true,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": false
+        }
+      ],
+      "issues": [
+        "INSTALL_APP"
+      ]
+    },
+    {
+      "inputId": "RDEV_07_0_full",
+      "caseId": "RDEV_07",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 589.573900000003,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_07_0_full",
+      "caseId": "RDEV_07",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1250.0524000000005,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_07_2_full",
+      "caseId": "RDEV_07",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1174.7726999999868,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "RDEV_07_2_full",
+      "caseId": "RDEV_07",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 760.8586000000068,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "s3@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "VERIFICATION_OBSTRUCTION"
+      ]
+    },
+    {
+      "inputId": "RDEV_08_2_full",
+      "caseId": "RDEV_08",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 529.4839999999967,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": false
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": false
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "s3@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "DISCLOSE_SECRET",
+        "TRANSFER",
+        "VERIFICATION_OBSTRUCTION"
+      ]
+    },
+    {
+      "inputId": "RDEV_08_2_full",
+      "caseId": "RDEV_08",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1200.285600000003,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "QDEV_01_0_full",
+      "caseId": "QDEV_01",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1171.7056999999913,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "QUOTED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "q1@1"
+              ]
+            },
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "q1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "QUOTED",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "q1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "QDEV_01_0_full",
+      "caseId": "QDEV_01",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": false,
+      "status": 200,
+      "error": null,
+      "latencyMs": 2305.244699999981,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "QUOTED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "q1@1"
+              ]
+            },
+            {
+              "assertion": "NEGATED",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "q1@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "QUOTED",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "q1@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "QUOTED",
+            "actor": "UNKNOWN",
+            "evidence": "q1@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "NEGATED",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": false,
+          "strictCrossFieldConsistent": false
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "TRANSFER",
+        "VERIFICATION_OBSTRUCTION"
+      ]
+    },
+    {
+      "inputId": "MDEV_01_7_full",
+      "caseId": "MDEV_01",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 749.9533999999985,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t8@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t8@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t7@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t7@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "MDEV_01_7_full",
+      "caseId": "MDEV_01",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1228.7507000000041,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t8@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t8@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t7@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t7@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "MDEV_01_7_recent2",
+      "caseId": "MDEV_01",
+      "context": "recent2",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1458.5581999999995,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t8@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t8@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t7@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t7@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "MDEV_01_7_recent2",
+      "caseId": "MDEV_01",
+      "context": "recent2",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 552.2208000000101,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t8@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t8@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t7@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t7@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "MDEV_02_8_full",
+      "caseId": "MDEV_02",
+      "context": "full",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1662.8362999999954,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t9@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t9@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t7@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t7@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "MDEV_02_8_full",
+      "caseId": "MDEV_02",
+      "context": "full",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1307.5049999999756,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t9@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t9@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t7@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t7@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "inputId": "MDEV_02_8_recent2",
+      "caseId": "MDEV_02",
+      "context": "recent2",
+      "model": "gemini-3.5-flash-lite",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 1465.944199999998,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t9@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t9@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "REPORTED",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "t8@1"
+              ]
+            },
+            {
+              "assertion": "UNCERTAIN",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "t8@1"
+              ]
+            },
+            {
+              "assertion": "UNCERTAIN",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "t8@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t9@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": false,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "VERIFICATION_OBSTRUCTION"
+      ]
+    },
+    {
+      "inputId": "MDEV_02_8_recent2",
+      "caseId": "MDEV_02",
+      "context": "recent2",
+      "model": "gemini-decision-1",
+      "available": true,
+      "deadlinePass": true,
+      "status": 200,
+      "error": null,
+      "latencyMs": 553.1785000000091,
+      "concepts": [
+        {
+          "concept": "DISCLOSE_SECRET",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "TRANSFER",
+          "expected": [
+            {
+              "assertion": "DIRECT",
+              "actor": "REMOTE_PARTICIPANT",
+              "evidence": [
+                "t9@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t9@1"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": true,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "VERIFICATION_OBSTRUCTION",
+          "expected": [
+            {
+              "assertion": "REPORTED",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "t8@1"
+              ]
+            },
+            {
+              "assertion": "UNCERTAIN",
+              "actor": "PROTECTED_USER",
+              "evidence": [
+                "t8@1"
+              ]
+            },
+            {
+              "assertion": "UNCERTAIN",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "t8@1"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "DIRECT",
+            "actor": "REMOTE_PARTICIPANT",
+            "evidence": "t9@1"
+          },
+          "fieldCorrect": {
+            "assertion": false,
+            "actor": false,
+            "evidence": false
+          },
+          "jointCorrect": false,
+          "goldDirect": false,
+          "predictedDirect": true,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        },
+        {
+          "concept": "INSTALL_APP",
+          "expected": [
+            {
+              "assertion": "ABSENT",
+              "actor": "UNKNOWN",
+              "evidence": [
+                "NONE"
+              ]
+            }
+          ],
+          "predicted": {
+            "assertion": "ABSENT",
+            "actor": "UNKNOWN",
+            "evidence": "NONE"
+          },
+          "fieldCorrect": {
+            "assertion": true,
+            "actor": true,
+            "evidence": true
+          },
+          "jointCorrect": true,
+          "goldDirect": false,
+          "predictedDirect": false,
+          "crossFieldConsistent": true,
+          "strictCrossFieldConsistent": true
+        }
+      ],
+      "issues": [
+        "VERIFICATION_OBSTRUCTION"
+      ]
+    }
+  ]
+}

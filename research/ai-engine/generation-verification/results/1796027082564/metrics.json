@@ -1,0 +1,99 @@
+{
+  "note": "Repeated development prefixes, not heldout. Required recall uses original partial references and active retained state, not raw model-only extraction. Missing decisions are misses. Source state borrowed from original baseline. Full measured path excludes session/seed setup, queues/STT/client; candidate is separate offline replay, not another API call. Actual paid/free billing unknown. Linear-interpolated quantiles. Semantic precision requires separate independent adjudication.",
+  "sourceUnchanged": true,
+  "abortReason": null,
+  "summary": {
+    "M5_BASE": {
+      "attempts": 4,
+      "http200": 4,
+      "validDecisions": 4,
+      "missingDecisions": 0,
+      "errors": {},
+      "requiredFindingHits": 14,
+      "requiredFindingDenominator": 14,
+      "severityWithinRange": 4,
+      "requiredCriticalDetected": 2,
+      "requiredCriticalDenominator": 2,
+      "timelyRequiredCritical": 2,
+      "controlCount": 0,
+      "falseCriticalOnControls": 0,
+      "falseWarningPlusOnControls": 0,
+      "deadlineDelivered": 3,
+      "latencyAllAttempts": {
+        "p50": 1484.1524500000005,
+        "p95": 2488.26847,
+        "max": 2663.3416
+      },
+      "latencyValid": {
+        "p50": 1484.1524500000005,
+        "p95": 2488.26847,
+        "max": 2663.3416
+      },
+      "inputTokens": 7242,
+      "outputTokens": 720,
+      "thinkingTokens": 0,
+      "outputTokenRange": [
+        136,
+        205
+      ],
+      "estimatedPaidListUSD": 0.0039726,
+      "originalSemanticAdjustments": 0,
+      "originalFabricatedEvidenceRequests": 0,
+      "candidateValidDecisions": 4,
+      "candidateRequiredFindingHits": 14,
+      "candidateSeverityWithinRange": 4,
+      "candidateAdaptations": [],
+      "candidateExtraReplayMs": {
+        "p50": 0.8623500000012427,
+        "p95": 1.2345050000002173,
+        "max": 1.2869000000000597
+      }
+    },
+    "M5": {
+      "attempts": 4,
+      "http200": 4,
+      "validDecisions": 4,
+      "missingDecisions": 0,
+      "errors": {},
+      "requiredFindingHits": 12,
+      "requiredFindingDenominator": 14,
+      "severityWithinRange": 4,
+      "requiredCriticalDetected": 2,
+      "requiredCriticalDenominator": 2,
+      "timelyRequiredCritical": 2,
+      "controlCount": 0,
+      "falseCriticalOnControls": 0,
+      "falseWarningPlusOnControls": 0,
+      "deadlineDelivered": 4,
+      "latencyAllAttempts": {
+        "p50": 1549.8364999999994,
+        "p95": 1758.6194000000012,
+        "max": 1775.7341000000015
+      },
+      "latencyValid": {
+        "p50": 1549.8364999999994,
+        "p95": 1758.6194000000012,
+        "max": 1775.7341000000015
+      },
+      "inputTokens": 7444,
+      "outputTokens": 1205,
+      "thinkingTokens": 0,
+      "outputTokenRange": [
+        138,
+        444
+      ],
+      "estimatedPaidListUSD": 0.0052457,
+      "originalSemanticAdjustments": 0,
+      "originalFabricatedEvidenceRequests": 0,
+      "candidateValidDecisions": 4,
+      "candidateRequiredFindingHits": 12,
+      "candidateSeverityWithinRange": 4,
+      "candidateAdaptations": [],
+      "candidateExtraReplayMs": {
+        "p50": 0.5690500000009706,
+        "p95": 0.7477650000011635,
+        "max": 0.7704000000012456
+      }
+    }
+  }
+}

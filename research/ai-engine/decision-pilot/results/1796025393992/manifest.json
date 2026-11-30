@@ -1,0 +1,27 @@
+{
+  "source": {
+    "research\\ai-engine\\decision-pilot\\pilot.ts": "b966890dbbcc04308fb04a614f57ca7096aad38a8b2eddefc06c669edbf6d366",
+    "research\\ai-engine\\decision-pilot\\run.ts": "c33e346d9efbb8991178937811b87086a7f142c4b01b5bba0fe2b27c95ca7710",
+    "research\\ai-engine\\decision-pilot\\pilot.test.ts": "5db45ea25ffc9f8d2c94b2e83875d54179531022fcf728e64b154e8561807d9a",
+    "research\\ai-engine\\decision-pilot\\PLAN.md": "fd939c44d94650b484d6a16c9ca1799ad8a51d1eace77fa1d547dc7051ef5712",
+    "research\\ai-engine\\decision-pilot\\annotation_review.json": "10a0c9e1f9525042832bb7804769271d4f71f903b897c588e69c8c220d1df280",
+    "research\\ai-engine\\data\\research_dev.jsonl": "b253df124e88eca368c3ff134fcf87363eb0f2af1d53315859527b39942fdd6e",
+    "research\\ai-engine\\data\\memory_dev_v2.jsonl": "1df8813b3df7be8cffa823e98ce37ca2fcf88b420c0dd0680c481752fa14b0cb"
+  },
+  "inputsSha256": "88d4b1823843c38d540eeb84cc7209b085b3396892df4e10e9cba93de625a2cb",
+  "models": [
+    "gemini-decision-1",
+    "gemini-3.5-flash-lite"
+  ],
+  "timeoutMs": 12000,
+  "productionDeadlineMs": 2000,
+  "maxAttempts": 40,
+  "spacingMs": 5000,
+  "flashThinking": "minimal",
+  "flashOutputAllowance": 1536,
+  "temperature": 0,
+  "mode": "semantic diagnostic; posthoc direct-path 2s",
+  "node": "v24.18.0",
+  "head": "f6a86d15a6319213134dd16f78ef1ac02c240d1d",
+  "freeOrPaid": "unknown; list-price estimates only"
+}

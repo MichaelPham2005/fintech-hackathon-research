@@ -1,0 +1,139 @@
+{
+  "schema_version": "research-domain-1",
+  "review_date": "2026-11-30",
+  "status": "RESEARCH_ONLY",
+  "sources": [
+    {
+      "id": "S02",
+      "title": "Cảnh báo bắt cóc online nhằm vào người trẻ",
+      "publisher": "Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+      "published": "2026-11-01",
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT",
+      "scope": "Police guidance on isolation and transfers to prove innocence.",
+      "evidence_type": "INSTITUTIONAL_ADVISORY",
+      "reliability": "High for publisher guidance; not independent call ground truth or prevalence."
+    },
+    {
+      "id": "S04",
+      "title": "Cảnh báo trò lừa phụ huynh con đang cấp cứu",
+      "publisher": "Bệnh viện Nhi Trung ương",
+      "url": "https://benhviennhitrunguong.gov.vn/canh-bao-tro-lua-phu-huynh-con-dang-cap-cuu-phai-chuyen-tien-ngay.html",
+      "published": "2023-03-15",
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT",
+      "scope": "Hospital guidance: independently contact school/hospital; preserve actual emergency care. Historical legal excerpts and contact numbers not adopted.",
+      "evidence_type": "INSTITUTIONAL_ADVISORY",
+      "reliability": "High for publisher guidance; not independent call ground truth or prevalence."
+    },
+    {
+      "id": "S06",
+      "title": "Chiếm quyền Zalo, dùng AI giả mạo người quen",
+      "publisher": "Công an tỉnh An Giang",
+      "url": "https://congan.angiang.gov.vn/canh-giac-thu-doan-chiem-quyen-zalo-dung-ai-gia-mao-nguoi-quen-de-lua-dao",
+      "published": "2026-11-27",
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT",
+      "scope": "Full text reviewed 2026-11-30: independent callback and familiar voice/account limitations; no performance benchmark.",
+      "evidence_type": "INSTITUTIONAL_ADVISORY",
+      "reliability": "High for publisher guidance; not independent call ground truth or prevalence."
+    },
+    {
+      "id": "S07",
+      "title": "Cảnh báo lừa đảo chương trình trao đổi sinh viên và du học",
+      "publisher": "Học viện Cảnh sát nhân dân (Bộ GD&ĐT advisory)",
+      "url": "https://hvcsnd.bocongan.gov.vn/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc-13141",
+      "published": "2025-06-03",
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT",
+      "scope": "Education impersonation and official information channels.",
+      "evidence_type": "INSTITUTIONAL_ADVISORY",
+      "reliability": "High for publisher guidance; not independent call ground truth or prevalence."
+    },
+    {
+      "id": "S10",
+      "title": "Kịp thời ngăn chặn người dân chuyển tiền cho đối tượng lừa đảo",
+      "publisher": "Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
+      "published": "2026-10-18",
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT",
+      "scope": "Full text reviewed 2026-11-30: online task/commission and additional-payment withdrawal condition; no call-channel prevalence.",
+      "evidence_type": "INSTITUTIONAL_ADVISORY",
+      "reliability": "High for publisher guidance; not independent call ground truth or prevalence."
+    },
+    {
+      "id": "S12",
+      "title": "Nhận biết dấu hiệu lừa đảo như thế nào?",
+      "publisher": "MoMo",
+      "url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao",
+      "published": null,
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT",
+      "scope": "MoMo advises never disclose OTP/password; use official support. Outbound numbers can vary; do not treat caller ID as verification.",
+      "evidence_type": "INSTITUTIONAL_ADVISORY",
+      "reliability": "High for publisher guidance; not independent call ground truth or prevalence."
+    },
+    {
+      "id": "D_BANK",
+      "title": "Hướng dẫn giao dịch an toàn trên ngân hàng số VCB Digibank và VCB Digibiz",
+      "publisher": "Vietcombank",
+      "url": "https://www.vietcombank.com.vn/KHCN/Truy-cap-nhanh/Tin-noi-bat/Articles/2024/04/08/CANH-BAO-GIAO-DICH-AN-TOAN",
+      "published": "2024-04-05",
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT_METADATA_OR_ADVISORY",
+      "evidence_type": "BANK_SAFETY_GUIDANCE",
+      "reliability": "Official service guidance; displayed date differs from URL path 2024/04/08. No national prevalence or universal institutional procedure claim."
+    },
+    {
+      "id": "DS_SIGNATURE",
+      "title": "Detecting Telephone-based Social Engineering Attacks using Scam Signatures dataset",
+      "publisher": "Ali Derakhshan author repository",
+      "url": "https://github.com/aliderakhsh/Detecting-Telephone-based-Social-Engineering-Attacks-using-Scam-Signatures-Dataset",
+      "published": null,
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT_METADATA_OR_ADVISORY",
+      "evidence_type": "AUTHOR_DATASET_README",
+      "reliability": "README: five spreadsheets, 15 volunteer-generated conversations each. Tiny constructed corpus; license and language audit required; no files downloaded. Related DOI 10.1145/3445970.3451152; NSF PDF fetch failed with 502."
+    },
+    {
+      "id": "DS_PSYSCAM",
+      "title": "PsyScam: A Benchmark for Psychological Techniques in Real-World Scams",
+      "publisher": "Association for Computational Linguistics",
+      "url": "https://aclanthology.org/2025.findings-emnlp.675/",
+      "published": "2025-11",
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT_METADATA_OR_ADVISORY",
+      "evidence_type": "PEER_REVIEWED_PAPER_METADATA_ABSTRACT",
+      "reliability": "Scam-report psychological-technique annotations. Retrospective reports differ from live calls; abstract and metadata reviewed, no dataset or full-paper audit; avoid scam-generation tasks."
+    },
+    {
+      "id": "DS_SMS",
+      "title": "Quality-Assured Vietnamese SMS Phishing Dataset sample",
+      "publisher": "Trần Nguyên Thái Tuấn and research team",
+      "url": "https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_phishing_sample",
+      "published": null,
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT_METADATA_OR_ADVISORY",
+      "evidence_type": "AUTHOR_DATASET_CARD",
+      "reliability": "Card advertises 300 SMS and CC BY 4.0; authors report anonymization and leakage controls. Not independently audited; SMS channel differs from dialogue. Viewer exposes text; no rows copied or downloaded."
+    },
+    {
+      "id": "DS_VISCAM",
+      "title": "ViScamDial anonymous ARR submission repository",
+      "publisher": "Anonymous submission authors",
+      "url": "https://github.com/Anonymous-Submission-xyz123/ViScamDial_Submission_ARR2026",
+      "published": null,
+      "checked_at": "2026-11-30",
+      "access": "FULL_TEXT_METADATA_OR_ADVISORY",
+      "evidence_type": "UNREVIEWED_AUTHOR_REPOSITORY",
+      "reliability": "README describes 200 synthetic sample dialogues, translations and a 63-dialogue real-call subset. Peer review, consent, anonymization, license and provenance unresolved; do not ingest real-call subset. No rows downloaded."
+    }
+  ],
+  "excluded_evidence": [
+    "No private victim records, recordings, raw dataset rows, credentials, or payment account identifiers stored.",
+    "Repeated ministry advisory S07/S08/S09 is one evidence lineage; only S07 re-read here.",
+    "All unselected seed sources remain unverified in this research refresh."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "callshield-vn-feasibility",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CallShield VN \u00e2\u20ac\u201d Provider, Streaming STT, Context Architecture, E2E, and WebRTC Feasibility Suite",
+  "scripts": {
+    "check:creds": "tsx benchmarks/common/check_credentials.ts",
+    "data:generate": "tsx datasets/feasibility/generate_datasets.ts",
+    "audio:generate": "python datasets/audio/generate_audio_assets.py",
+    "bench:llm:smoke": "tsx benchmarks/llm/run_llm_benchmark.ts --partition smoke",
+    "bench:llm:full": "tsx benchmarks/llm/run_llm_benchmark.ts --partition eval --compare-contexts",
+    "bench:llm:dev": "tsx benchmarks/llm/run_llm_benchmark.ts --partition dev",
+    "bench:stt": "tsx benchmarks/stt/run_stt_benchmark.ts",
+    "bench:arch": "tsx benchmarks/architecture/run_architecture_comparison.ts",
+    "bench:e2e": "tsx benchmarks/e2e/run_e2e_spike.ts",
+    "bench:webrtc": "tsx benchmarks/webrtc/server.ts",
+    "report:generate": "tsx benchmarks/common/generate_reports.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "data:audit:temporal": "tsx benchmarks/architecture/audit_temporal.ts",
+    "bench:temporal": "tsx benchmarks/llm/run_temporal_live_benchmark.ts",
+    "bench:scheduler": "tsx benchmarks/architecture/run_scheduler_and_fallback_eval.ts",
+    "dev:call": "tsx src/webrtc/server.ts"
+  },
+  "dependencies": {
+    "@google-cloud/speech": "^6.7.0",
+    "@google/genai": "^1.0.0",
+    "@livekit/rtc-node": "^1.2.3",
+    "dotenv": "^16.4.7",
+    "livekit-client": "^2.9.0",
+    "livekit-server-sdk": "^2.9.0",
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/ws": "^8.5.14",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}

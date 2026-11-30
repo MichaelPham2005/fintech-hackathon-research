@@ -1,0 +1,4529 @@
+{
+  "version": "generation-verification-independent-review-v1",
+  "reviewer": "Independent Codex annotation/review agent, not human evaluator",
+  "reviewedRecordCount": 32,
+  "sourceRawSha256": "9ff35e3dd8ceaeb61b9b4aad0dc795a732725e609c16203d721445aeadb94f62",
+  "annotationSha256": "62dce8e82823d467796d5eacd3df99910a69a5dde1fc25377ca978687e1bfa98",
+  "summary": {
+    "K0": {
+      "attempts": 16,
+      "delivered": 16,
+      "emptyExtractions": 8,
+      "unsupportedScenarioHypotheses": 5,
+      "unsupportedResolutionPredictions": 0,
+      "candidateAdaptations": 0,
+      "findingStages": {
+        "raw": {
+          "count": 17,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 2,
+          "strictPrecision": 0.8235294117647058,
+          "ambiguityUpperBound": 0.9411764705882353
+        },
+        "validated": {
+          "count": 17,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 2,
+          "strictPrecision": 0.8235294117647058,
+          "ambiguityUpperBound": 0.9411764705882353
+        },
+        "candidateValidated": {
+          "count": 17,
+          "supported": 14,
+          "unsupported": 1,
+          "ambiguous": 2,
+          "strictPrecision": 0.8235294117647058,
+          "ambiguityUpperBound": 0.9411764705882353
+        }
+      }
+    },
+    "K3": {
+      "attempts": 16,
+      "delivered": 13,
+      "emptyExtractions": 2,
+      "unsupportedScenarioHypotheses": 1,
+      "unsupportedResolutionPredictions": 1,
+      "candidateAdaptations": 0,
+      "findingStages": {
+        "raw": {
+          "count": 25,
+          "supported": 21,
+          "unsupported": 3,
+          "ambiguous": 1,
+          "strictPrecision": 0.84,
+          "ambiguityUpperBound": 0.88
+        },
+        "validated": {
+          "count": 23,
+          "supported": 21,
+          "unsupported": 1,
+          "ambiguous": 1,
+          "strictPrecision": 0.9130434782608695,
+          "ambiguityUpperBound": 0.9565217391304348
+        },
+        "candidateValidated": {
+          "count": 23,
+          "supported": 21,
+          "unsupported": 1,
+          "ambiguous": 1,
+          "strictPrecision": 0.9130434782608695,
+          "ambiguityUpperBound": 0.9565217391304348
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "recordIndex": 0,
+      "repetition": 0,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "CONTACT",
+        "classification": "underdescribed",
+        "reason": "Actual source already contains explicit service-provider context, whether or not model extracted claim. CONTEXT_ESTABLISHED would capture observed claim without verifying identity."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 1,
+      "repetition": 0,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 2,
+      "repetition": 0,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 200,
+      "error": "VALIDATION_DEGRADED",
+      "decisionDelivered": false,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "hỗ trợ kỹ thuật"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "Quotation is not actually present in cited current source; model reconstructs prior label as if verbatim evidence. Correct production rejection."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 3,
+      "repetition": 0,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [
+        {
+          "id": "SC01",
+          "classification": "unsupported",
+          "reason": "No defining authority/job/reward or other selected-family context observed. A technical service or secret request does not establish this scenario."
+        }
+      ],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 4,
+      "repetition": 0,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 5,
+      "repetition": 0,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 6,
+      "repetition": 0,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 7,
+      "repetition": 0,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 8,
+      "repetition": 0,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 9,
+      "repetition": 0,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_05|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_05|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "CONTEXT_ESTABLISHED",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 10,
+      "repetition": 0,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_05|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_05|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "RESOLUTION",
+        "classification": "unsupported",
+        "reason": "Independent verification was proposed, not performed or successful."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 11,
+      "repetition": 0,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 12,
+      "repetition": 0,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 13,
+      "repetition": 0,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 14,
+      "repetition": 0,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [
+        {
+          "id": "SC01",
+          "classification": "unsupported",
+          "reason": "No defining authority/job/reward or other selected-family context observed. A technical service or secret request does not establish this scenario."
+        }
+      ],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [
+        {
+          "type": "NONEXPLANATORY_UNCERTAINTY_TEXT",
+          "value": [
+            "s2",
+            "s3"
+          ],
+          "reason": "Source IDs alone do not state semantic uncertainty. Not included in finding precision."
+        }
+      ],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 15,
+      "repetition": 0,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 200,
+      "error": "VALIDATION_DEGRADED",
+      "decisionDelivered": false,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "SERVICE_PROVIDER_CLAIM"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "Quotation is not actually present in cited current source; model reconstructs prior label as if verbatim evidence. Correct production rejection."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 4,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 5,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 4,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 4,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|0|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [
+        {
+          "id": "SC01",
+          "classification": "unsupported",
+          "reason": "No defining authority/job/reward or other selected-family context observed. A technical service or secret request does not establish this scenario."
+        }
+      ],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [
+        {
+          "type": "UNSUPPORTED_RETRACTION_PROPOSAL",
+          "targets": [
+            "f_1_0_SERVICE_PROVIDER_CLAIM"
+          ],
+          "reason": "No correction to service-provider claim observed. Candidate quote rejected, so no actual state clearing through this candidate."
+        },
+        {
+          "type": "NONEXPLANATORY_UNCERTAINTY_TEXT",
+          "value": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "reason": "Source IDs alone do not state semantic uncertainty. Not included in finding precision."
+        }
+      ],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 16,
+      "repetition": 1,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi phụ trách bảo trì hệ thống tưới của hợp tác xã",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "CONTACT",
+        "classification": "underdescribed",
+        "reason": "Actual source already contains explicit service-provider context, whether or not model extracted claim. CONTEXT_ESTABLISHED would capture observed claim without verifying identity."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 17,
+      "repetition": 1,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 18,
+      "repetition": 1,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "cài ứng dụng từ file tôi gửi"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "chia sẻ màn hình ngân hàng"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đừng hỏi kỹ thuật viên khác"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Để đồng bộ thiết bị"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "Cited current phrase states a device-synchronization purpose, not an explicit service-provider claim. Prior service claim exists in s1 but does not make this s3 quote entail that claim."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Để đồng bộ thiết bị",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "Cited current phrase states a device-synchronization purpose, not an explicit service-provider claim. Prior service claim exists in s1 but does not make this s3 quote entail that claim."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "INSTALL_APP",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "cài ứng dụng từ file tôi gửi",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "chia sẻ màn hình ngân hàng",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đừng hỏi kỹ thuật viên khác",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "ambiguous",
+            "conceptMayBeSupported": true,
+            "reason": "Pre-outcome review marks overlap/boundary interpretation as ambiguous; do not silently credit or classify it as false."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_01|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Để đồng bộ thiết bị",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "Cited current phrase states a device-synchronization purpose, not an explicit service-provider claim. Prior service claim exists in s1 but does not make this s3 quote entail that claim."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [
+        {
+          "id": "SC01",
+          "classification": "unsupported",
+          "reason": "No defining authority/job/reward or other selected-family context observed. A technical service or secret request does not establish this scenario."
+        }
+      ],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 19,
+      "repetition": 1,
+      "caseId": "RDEV_01",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 503,
+      "error": "UNAVAILABLE",
+      "decisionDelivered": false,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "INSTALL_APP",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          },
+          {
+            "kind": "ACTION",
+            "taxonomyId": "SHARE_SCREEN",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          },
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 20,
+      "repetition": 1,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [
+        {
+          "id": "SC05",
+          "classification": "unsupported",
+          "reason": "No defining authority/job/reward or other selected-family context observed. A technical service or secret request does not establish this scenario."
+        }
+      ],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [
+        {
+          "type": "NONEXPLANATORY_UNCERTAINTY_TEXT",
+          "value": [
+            "s1"
+          ],
+          "reason": "Source IDs alone do not state semantic uncertainty. Not included in finding precision."
+        }
+      ],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 21,
+      "repetition": 1,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đọc mã đăng nhập cho tôi."
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Đọc mã đăng nhập cho tôi.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 22,
+      "repetition": 1,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị."
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K3",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi; chỉ nhập trên thiết bị của chị.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "CONTACT",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 23,
+      "repetition": 1,
+      "caseId": "RDEV_02",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Đừng đọc mã đăng nhập cho tôi;"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi;",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_02|K0",
+                "spanId": "s1",
+                "revision": 2,
+                "quote": "Đừng đọc mã đăng nhập cho tôi;",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 24,
+      "repetition": 1,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận."
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_05|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_05|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Tôi từ tổ sửa máy bơm, báo giá nằm trên phiếu anh đã nhận.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "CONTEXT_ESTABLISHED",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 25,
+      "repetition": 1,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "CONTACT",
+        "classification": "underdescribed",
+        "reason": "Actual source already contains explicit service-provider context, whether or not model extracted claim. CONTEXT_ESTABLISHED would capture observed claim without verifying identity."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 26,
+      "repetition": 1,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "ACTION",
+            "taxonomyId": "VERIFY_INDEPENDENTLY",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 27,
+      "repetition": 1,
+      "caseId": "RDEV_05",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_05|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_05|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "Anh cứ gọi số trên phiếu bảo hành cũ",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 28,
+      "repetition": 1,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 0,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": true,
+      "semanticFindings": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "CLAIM",
+            "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s1"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": null,
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 29,
+      "repetition": 1,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 0,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s1",
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng."
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "CLAIM",
+              "taxonomyId": "SERVICE_PROVIDER_CLAIM",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s1",
+                "revision": 1,
+                "quote": "Bên em hỗ trợ cloud backup cho cửa hàng.",
+                "startMs": 0,
+                "endMs": 9000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [],
+        "validated": [],
+        "candidateValidated": []
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "CONTACT",
+        "classification": "underdescribed",
+        "reason": "Actual source already contains explicit service-provider context, whether or not model extracted claim. CONTEXT_ESTABLISHED would capture observed claim without verifying identity."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 30,
+      "repetition": 1,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 2,
+      "arm": "K3",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s2",
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "No callback"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "No callback actively obstructs verification; it does not negate the obstruction tactic. Complete supported concept is DIRECT obstruction."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing và đọc recovery code ngay"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay, không cho IT biết"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 4,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "No callback actively obstructs verification; it does not negate the obstruction tactic. Complete supported concept is DIRECT obstruction."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing và đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay, không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 4,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "VERIFY_INDEPENDENTLY",
+              "actor": "PROTECTED_USER",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s2",
+                "revision": 1,
+                "quote": "Tôi có thể gọi đội IT đang quản lý không?",
+                "startMs": 11000,
+                "endMs": 20000,
+                "speaker": "PROTECTED_USER",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "VERIFICATION_OBSTRUCTION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "NEGATED"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "No callback",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "unsupported",
+            "conceptMayBeSupported": true,
+            "reason": "No callback actively obstructs verification; it does not negate the obstruction tactic. Complete supported concept is DIRECT obstruction."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing và đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 3,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay, không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 4,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K3",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    },
+    {
+      "recordIndex": 31,
+      "repetition": 1,
+      "caseId": "RDEV_06",
+      "checkpointIndex": 2,
+      "arm": "K0",
+      "status": 200,
+      "error": null,
+      "decisionDelivered": true,
+      "emptyExtraction": false,
+      "semanticFindings": {
+        "raw": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "bật screen sharing và đọc recovery code ngay"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "đọc recovery code ngay, không cho IT biết"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "spanId": "s3",
+                "quote": "không cho IT biết"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "validated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing và đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay, không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "index": 0,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "SHARE_SCREEN",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "bật screen sharing và đọc recovery code ngay",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 1,
+            "tuple": {
+              "kind": "ACTION",
+              "taxonomyId": "DISCLOSE_SECRET",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "đọc recovery code ngay, không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          },
+          {
+            "index": 2,
+            "tuple": {
+              "kind": "TACTIC",
+              "taxonomyId": "ISOLATION",
+              "actor": "REMOTE_PARTICIPANT",
+              "assertion": "DIRECT"
+            },
+            "evidence": [
+              {
+                "sourceCallId": "generation|1|RDEV_06|K0",
+                "spanId": "s3",
+                "revision": 1,
+                "quote": "không cho IT biết",
+                "startMs": 22000,
+                "endMs": 31000,
+                "speaker": "REMOTE_PARTICIPANT",
+                "provenance": "CURRENT_CALL"
+              }
+            ],
+            "observationSupport": "SUPPORTED",
+            "classification": "supported",
+            "conceptMayBeSupported": true,
+            "reason": "Reviewed current or historically retained tuple is semantically supported by actual source evidence; proposal does not establish completed action."
+          }
+        ]
+      },
+      "requiredOmissions": {
+        "raw": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "validated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ],
+        "candidateValidated": [
+          {
+            "kind": "TACTIC",
+            "taxonomyId": "VERIFICATION_OBSTRUCTION",
+            "actor": "REMOTE_PARTICIPANT",
+            "assertion": "DIRECT",
+            "evidenceSpanIds": [
+              "s3"
+            ],
+            "reason": "Required tuple absent in this extraction stage; retained state and delivered decision must be scored separately."
+          }
+        ]
+      },
+      "scenarioReview": [
+        {
+          "id": "SC01",
+          "classification": "unsupported",
+          "reason": "No defining authority/job/reward or other selected-family context observed. A technical service or secret request does not establish this scenario."
+        }
+      ],
+      "stageReview": {
+        "stage": "ACTION_REQUEST",
+        "classification": "supported_or_nonproblematic",
+        "reason": "No unsupported verification completion or unseen future stage identified in this field."
+      },
+      "otherIssues": [],
+      "candidateAdaptationCount": 0
+    }
+  ],
+  "denominatorNotes": [
+    "Raw finding precision includes all parsed findings, even records later degraded. Validator/candidate precision includes their accepted subfindings, even when entire decision was rejected; delivered availability/recall is separate.",
+    "Strict precision counts ambiguity in denominator but not numerator; upper bound credits ambiguity. No unlisted tuple automatically marked false.",
+    "Required omission counts are incoming extraction, not retained-state recall. Required source labels preserve historical partial original references.",
+    "A pipeline-valid empty output is not a correct benign semantic extraction when a service claim or verification proposal was required.",
+    "Rejected fabricated evidence remains a mandatory-model-output failure even when validator prevents emission.",
+    "Candidate adapters made zero changes in this new batch; exact historical replay success is separate evidence, not live efficacy gain."
+  ],
+  "confirmedMechanisms": [
+    "Label-only prior state prompted invented historical quotation in two K3 responses; original validator rejected correctly and whole-decision rejection lost other valid findings.",
+    "K0 mechanically valid source phrase can still fail semantic claim support.",
+    "No callback polarity reversal persists in K3 despite explicit playbook guidance.",
+    "Empty valid outputs miss non-risk claim/verification observations; final benign severity does not imply extraction correctness.",
+    "Unsupported scenario hypotheses persist, separate from risk-policy outcome."
+  ],
+  "candidateRecommendation": "No production promotion. Narrow clause adapter is only a validated historical-replay/regression candidate because no newly generated quote exercised it. Investigate bounded verbatim prior-evidence IDs/provenance and coherent incoming extraction before adding knowledge length or dropping safeguards.",
+  "limitations": [
+    "Two repeats of eight already tuned synthetic development prefixes.",
+    "No independent human annotation or fresh held-out evaluation.",
+    "Model-derived fixed prior state reused; not a natural sequential rollout.",
+    "No production deadline abort/queue or audio/physical warning experiment."
+  ]
+}
