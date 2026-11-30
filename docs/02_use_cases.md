@@ -991,17 +991,17 @@ The architecture must answer:
 
 Retain the source register from v2.0 as inherited research evidence. It supports taxonomy and verification design, not prevalence claims or proof that a current call is fraudulent.
 
-1. Bộ Công an — Cao Bằng: Ngăn chặn vụ giả danh cán bộ Công an, 31/03/2026.
-2. Bộ Công an — Cảnh báo lừa đảo, bắt cóc online nhằm vào người trẻ, November 2026.
-3. Báo Chính phủ — Cuộc gọi chuyển tiền cấp cứu cho con, 08/03/2023.
-4. Bệnh viện Nhi Trung ương — Cảnh báo “con đang cấp cứu,” 15/03/2023.
-5. Công an An Giang — Giả mạo số điện thoại và giọng nói AI, 23/06/2026.
-6. Công an Khánh Hòa — Deepfake giả danh người thân, 12/02/2026.
-7. Học viện CSND / Bộ GD&ĐT — Cảnh báo chương trình trao đổi và du học, 03/06/2025.
-8. Bộ Công an — Lừa đảo học sinh, tân sinh viên, 25/08/2026.
-9. Công an Vĩnh Long — Tuyển cộng tác viên online, indexed October 2026.
-10. Bộ Công an — 25 kịch bản lừa đảo trên không gian mạng năm 2026.
-11. Công an Hưng Yên — Kịch bản nhờ người thật gọi điện vay tiền, 27/10/2026.
+1. Ministry of Public Security — Cao Bang: Police-officer impersonation prevented, 31/03/2026.
+2. Ministry of Public Security — Warning about fraud and online kidnapping scams targeting young people, November 2026.
+3. Government News — Calls requesting money for a child's emergency treatment, 08/03/2023.
+4. National Children's Hospital — Warning about scams claiming a child's medical emergency, 15/03/2023.
+5. An Giang Police — Caller-number spoofing and AI-generated voices, 23/06/2026.
+6. Khanh Hoa Police — Deepfake impersonation of relatives, 12/02/2026.
+7. People's Police Academy / Ministry of Education and Training — Warning about student-exchange and study-abroad programs, 03/06/2025.
+8. Ministry of Public Security — Scams targeting students and freshmen, 25/08/2026.
+9. Vinh Long Police — Online collaborator recruitment scams, indexed October 2026.
+10. Ministry of Public Security — 25 online scam scenarios in 2026.
+11. Hung Yen Police — Scams using a real person to call and request a loan, 27/10/2026.
 
 Before publication or production use, re-audit each source, current URL, effective guidance, and official contact route.
 

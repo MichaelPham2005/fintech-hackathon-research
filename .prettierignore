@@ -1,0 +1,16 @@
+node_modules
+.next
+.cache
+pnpm-lock.yaml
+next-env.d.ts
+AGENTS.md
+coverage
+test-results
+playwright-report
+docs/01_technical_architecture.md
+docs/02_use_cases.md
+docs/03_scam_taxonomy.md
+docs/04_vietnam_scam_knowledge_base.json
+docs/05_frontend.md
+docs/frontend-audit.md
+poc

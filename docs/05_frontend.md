@@ -2,7 +2,8 @@
 
 > **Status:** Frontend implementation baseline  
 > **Audience:** Frontend developers, UI/UX designers, backend integrators, QA, hackathon presenters  
-> **Primary language:** Vietnamese  
+> **Documentation language:** English<br>
+> **Primary UI language:** Vietnamese<br>
 > **Last updated:** 2026-11-30  
 > **Scope of this document:** Product-facing frontend, starting with **Self-Test**, while reserving clean integration boundaries for **Live Two-Device Test** and **Auto Demo Stage**.
 
@@ -16,6 +17,10 @@ This file is the frontend source of truth for CallShield VN. When code, mock dat
 2. explicitly approve and record a change in the **Decision Log** at the end of this file.
 
 This is not a backend architecture specification. It defines what the frontend must communicate, how it behaves, and where backend integration boundaries exist.
+
+Documentation prose is English. Vietnamese strings below are exact product copy,
+UI labels or transcript examples, not the language of the documentation. Preserve
+those strings when implementing the Vietnamese interface.
 
 ### Product truth that must not be changed silently
 
@@ -36,7 +41,7 @@ CallShield VN exposes three product modes from one public web application.
 
 | Mode | Purpose | Input | AI expectation | Primary user |
 |---|---|---|---|---|
-| **Self-Test** | Let judges and users test specific capabilities independently | Synthetic or consented audio fixtures | Audio must pass through the real STT and semantic AI pipeline when labelled “AI thật” | Judge using one device |
+| **Self-Test** | Let judges and users test specific capabilities independently | Prepared virtual-caller audio played turn by turn, with user microphone replies in the same scenario | Audio must pass through the real STT and semantic AI pipeline when labelled “AI thật” | Judge using one device |
 | **Live Test — Two Devices** | Test new spoken input in a real WebRTC session | Live microphones from two browsers | Real-time STT, semantic analysis, evidence and policy | Judge or user with two devices/two participants |
 | **Auto Demo Stage** | Let a visitor watch a coherent story run automatically | Scripted voices and a synchronized scenario timeline | Every panel must be labelled as real pipeline, replay, or UI simulation | Judge who wants an immediate overview |
 
@@ -52,11 +57,16 @@ Self-Test is implemented first because it guarantees that a judge can use the pr
 
 - a second device;
 - another participant;
-- microphone permission;
 - team assistance;
 - locally running services.
 
 The Self-Test experience must still prove that AI is core. It must not be a sequence of precomputed screenshots or a hard-coded verdict disguised as AI.
+
+### Planned interactive Self-Test
+
+The user selects a sample incoming-call scenario. Prepared audio supplies the virtual caller's speech one turn at a time; the user answers through their microphone before the next scripted caller turn plays. Microphone replies belong to this same conversation, rather than a separate microphone-only mode. The virtual caller is scripted, not a generative chatbot.
+
+Request microphone permission after an explicit user action. Analysis must consider the caller audio and the user's replies together and use actual audio analysis services before an output is described as real AI processing. Turn-by-turn playback, microphone capture and AI integration remain future Self-Test work; the current preparation page remains unchanged.
 
 ## P1: Live Two-Device Test
 
@@ -92,23 +102,29 @@ Implement after core domain components are reusable. Auto Demo Stage reuses the 
 - **Default surface:** light neutral blue/gray.
 - **Typography:** Be Vietnam Pro, then Inter/system-ui fallback.
 - **Icons:** Lucide.
+- **Brand mark:** custom navy shield with a teal edge, white phone receiver and pale aqua signal arcs. Use the shared SVG mark in the header, footer and empty states; no gradient tile.
 - **Mascot:** minimal rounded shield called **Khiên**, no 3D cartoon treatment.
 
 ## 3.3 Design tokens
 
+The palette follows the approved Scenario Lab visual reference: deep navy text,
+teal actions and pale blue surfaces. Teal is slightly darkened to keep normal
+button text at WCAG AA contrast. Theme colors are shared tokens, not component-local values.
+
 ```css
 :root {
-  --brand-navy: #103A5C;
-  --brand-blue: #176B9C;
-  --brand-teal: #087F6D;
+  --brand-navy: #062333;
+  --brand-blue: #007F89;
+  --brand-teal: #007F89;
 
-  --surface-canvas: #F7F9FB;
+  --surface-canvas: #F0F7F8;
   --surface-card: #FFFFFF;
-  --surface-muted: #EEF3F6;
+  --surface-muted: #E9F2F5;
+  --surface-accent: #D7F1F2;
 
-  --text-primary: #15212B;
-  --text-secondary: #52616B;
-  --border-default: #D9E1E7;
+  --text-primary: #102E43;
+  --text-secondary: #405E73;
+  --border-default: #D3E3E9;
 
   --status-info: #3276B1;
   --status-caution: #B77900;
@@ -201,8 +217,8 @@ The user may stop, reset, change scenario, or return to Scenario Lab at any poin
 
 **Route:** `/`  
 **Purpose:** Explain CallShield in seconds and expose the three product modes.  
-**Primary CTA:** `Tự thử với tình huống mẫu`  
-**Secondary CTAs:** `Thử trên hai thiết bị`, `Xem demo tự động`
+**Primary CTA:** `Khám phá tình huống`
+**Secondary CTAs:** `Tạo cuộc gọi`, `Xem demo tự động`
 
 ### Desktop layout
 
@@ -214,7 +230,7 @@ The user may stop, reset, change scenario, or return to Scenario Lab at any poin
 │  Nhận ra dấu hiệu thao túng       ┌──────────────────────────────┐  │
 │  tài chính ngay trong cuộc gọi    │ Tự thử với tình huống mẫu    │  │
 │                                   │ [phone preview]               │  │
-│  Mô tả ngắn, 3 trust points       │ 1 thiết bị · AI thật          │  │
+│  Short description, 3 trust points │ 1 thiết bị · AI thật          │  │
 │                                   │ [Khám phá tình huống]         │  │
 │                                   └──────────────────────────────┘  │
 │                                   [Live 2 thiết bị] [Auto Demo]     │
@@ -224,6 +240,13 @@ The user may stop, reset, change scenario, or return to Scenario Lab at any poin
 ```
 
 ### Required copy
+
+**Self-Test card**
+
+- Title: `Trải nghiệm tình huống`
+- Description: `Chọn tình huống mẫu, nghe người gọi ảo nói từng câu và trả lời bằng mic.`
+- Detail: `1 thiết bị · Hội thoại với người gọi ảo`
+- Omit the separate preparation sentence below the featured gateway preview.
 
 **Headline**  
 `Nhận ra dấu hiệu thao túng tài chính ngay trong cuộc gọi`
@@ -238,7 +261,21 @@ The user may stop, reset, change scenario, or return to Scenario Lab at any poin
 - `Bạn có thể dừng bảo vệ bất cứ lúc nào`
 
 **Boundary notice**  
-`Phiên bản này hoạt động trong môi trường cuộc gọi WebRTC của CallShield. Sản phẩm không truy cập cuộc gọi di động hoặc ứng dụng khác.`
+`CallShield chỉ phân tích hội thoại trong cuộc gọi trên CallShield. Sản phẩm không nghe các cuộc gọi điện thoại thông thường hoặc cuộc gọi từ ứng dụng khác.`
+
+**Footer**
+
+The brand slogan is separate from the gateway headline:
+
+`Cuộc gọi đến. Bạn làm chủ.`
+
+Show the brand and slogan alongside this notice:
+
+`CallShield hỗ trợ nhận biết dấu hiệu thao túng tài chính, không xác minh danh tính người gọi. Bạn giữ quyền quyết định cuối cùng.`
+
+At desktop widths of 1280px and above, keep the notice on one line without
+truncating it. Remove restrictive text-column widths and allow the footer to
+stack and the notice to wrap on smaller screens, without horizontal overflow.
 
 ### States
 
@@ -255,19 +292,30 @@ The user may stop, reset, change scenario, or return to Scenario Lab at any poin
 - Product boundary remains visible before the footer.
 - Avoid phone mockup if it pushes CTA below the first 700–800px viewport.
 
+### Decorative process preview
+
+- Automatically repeat a coordinated 7.2-second CSS sequence, with a brief rest and reset between cycles. Do not expose play, pause or resume controls.
+- Every effect shares that cycle with zero animation delay. Encode each stage's timing inside its keyframes, including waveform bars, scanning, halos and progress, so repeated cycles remain identical.
+- Animate input waves, a scanning highlight, stage halos and progress along the connecting track. These are decorative effects, not actual audio or analysis events.
+- Keep the simulation label; omit the separate disclosure sentence below the steps.
+- With reduced motion enabled, immediately show static steps and track; hide traveling lights, halos and scanning effects.
+- Keep motion out of live regions and preserve the Self-Test CTA's keyboard order and mobile visibility.
+- Use plain Vietnamese for product copy. Keep protocol and provider terminology in technical documentation.
+
 ---
 
 ## Screen ST-02 — Scenario Lab
 
 **Route:** `/self-test`  
 **Purpose:** Let judges choose what capability to test.  
-**Primary CTA per card:** `Chạy thử`
+**Primary CTA per card:** `Khám phá tình huống`
 
 ### Header
 
-- Breadcrumb: `Trang chủ / Tự thử`
-- Title: `Phòng thử CallShield`
-- Subtitle: `Chọn một tình huống để kiểm tra cách CallShield hiểu ngữ cảnh, tìm bằng chứng và áp dụng chính sách cảnh báo.`
+- Breadcrumb: `Trang chủ / Trải nghiệm tình huống`
+- Use the shared breadcrumb trail on nested pages; reserve back links for in-flow actions rather than page-level navigation.
+- Title: `Khám phá CallShield`
+- Subtitle: `Khám phá các tình huống hội thoại để hiểu cách CallShield nhận ra dấu hiệu rủi ro và gợi ý xác minh.`
 - Current platform status.
 
 ### Capability filters
@@ -280,7 +328,7 @@ The user may stop, reset, change scenario, or return to Scenario Lab at any poin
 
 ### P0 scenario catalogue
 
-| ID | Name | Capability under test | Expected public behavior |
+| ID | Name (Vietnamese UI copy) | Capability under test | Expected public behavior |
 |---|---|---|---|
 | `police-impersonation` | Giả danh công an | Multi-turn accumulation: authority → secrecy → urgency → financial request | Escalates as evidence accumulates |
 | `family-emergency` | Người thân cấp cứu | Risk warning without blocking legitimate emergency response | Warning includes independent verification advice |
@@ -299,9 +347,9 @@ The user may stop, reset, change scenario, or return to Scenario Lab at any poin
 - `Mục tiêu kiểm tra`.
 - Capability tags.
 - Input badge: `Âm thanh tổng hợp` or `Bản ghi có đồng thuận`.
-- Pipeline badge: `Xử lý qua AI thật`, `Replay`, or `Mô phỏng giao diện`.
+- Pipeline badge: `Xử lý qua AI thật` or `Replay` when applicable. Omit a generic badge for `ui_simulation`; retain specific notices that explain prepared data or unavailable processing.
 - Approximate fixture duration for reference only.
-- CTA `Chạy thử`.
+- CTA `Khám phá tình huống`.
 
 ### Khiên guide
 
@@ -360,17 +408,21 @@ Audio fixture → STT → Semantic AI → Evidence validation → Policy engine 
 
 - `Dữ liệu mẫu · Xử lý qua AI thật`
 - `Cuộc gọi trực tiếp`
-- `Mô phỏng giao diện`
 
 Never use `AI thật` if the frontend is replaying a hard-coded result.
 
 ### Actions
 
 - Primary: `Bắt đầu chạy tình huống`
-- Secondary: `Quay lại Phòng thử`
+- Secondary: `Về danh sách tình huống`
 - Optional: `Xem dữ liệu sẽ được xử lý`
 
 ---
+
+### Current disclosure and launch implementation
+
+The disclosure uses a shared phone preview and one summary panel. The optional processing/retention section is omitted. An unchecked consent acknowledgment is required by both the client and the launch Server Action; it confirms trying synthetic data without recording, not consent from real call participants. Creating a run still produces untouched ready metadata. Success opens the reducer-driven Workspace; failures remain retryable. The server registry is bounded and retains run access for thirty minutes. Only police-impersonation and otp-negation currently support local mock timelines. Audio playback, microphone capture and real AI remain unavailable.
+
 
 ## Screen ST-04 — Self-Test Workspace
 
@@ -511,7 +563,7 @@ Fields:
 - Decision timestamp.
 - Superseded-by reference when updated.
 
-### “Điều AI không biết” card
+### "What AI does not know" card
 
 Always visible or one click away:
 
@@ -622,7 +674,7 @@ Example checks:
 ### Pipeline completion illustration
 
 ```text
-Hội thoại → Evidence → Policy → Quyết định của người dùng
+Conversation → Evidence → Policy → User decision
 ```
 
 ### Technical proof, collapsed by default
@@ -754,6 +806,20 @@ export interface ScenarioDefinition {
   enabled: boolean;
 }
 
+export interface CreateRunInput {
+  scenarioId: string;
+  mode: ExecutionMode;
+  idempotencyKey: string;
+}
+
+export interface FixturePreviewDefinition {
+  scenarioId: string;
+  source: 'synthetic' | 'consented_recording' | 'none';
+  durationMs?: number;
+  excerpts: string[];
+  audioAvailable: boolean;
+}
+
 export type ExecutionMode =
   | 'live_pipeline'
   | 'replay_real_pipeline'
@@ -859,7 +925,9 @@ Build UI against typed ports and adapters. Do not scatter `setTimeout`, fixture 
 export interface SelfTestService {
   listScenarios(): Promise<ScenarioDefinition[]>;
   getScenario(id: string): Promise<ScenarioDefinition>;
+  getFixturePreview(scenarioId: string): Promise<FixturePreviewDefinition | null>;
   createRun(input: CreateRunInput): Promise<SelfTestRun>;
+  getRun(runId: string): Promise<SelfTestRun | null>;
   startRun(runId: string): Promise<void>;
   pauseRun(runId: string): Promise<void>;
   resumeRun(runId: string): Promise<void>;
@@ -878,7 +946,7 @@ Implementations:
 ## 9.3 Mock rules
 
 - Mock results must be deterministic and scenario-specific.
-- Every simulated screen displays `Mô phỏng giao diện`.
+- Keep simulation mode in typed execution metadata. Do not display a generic simulation badge; retain specific capability and data-source notices where they explain limitations.
 - Mock code lives under `src/mocks`, never inside production domain components.
 - Production builds may include mock mode only behind an explicit environment flag.
 - Mock mode must not be the default on the judging URL.
@@ -1340,7 +1408,7 @@ Tasks:
 - FE-03.1 Define typed scenario catalogue contract.
 - FE-03.2 Implement category filters and scenario cards.
 - FE-03.3 Add execution mode and audio source badges.
-- FE-03.4 Add Khiên guide with dismiss/reopen behavior.
+- FE-03.4 Keep the Khiên guide visible without dismiss/reopen controls.
 - FE-03.5 Implement loading, unavailable and empty states.
 - FE-03.6 Seed eight P0 scenarios.
 
@@ -1391,7 +1459,7 @@ Tasks:
 - FE-06.4 Build TranscriptTimeline and utterance states.
 - FE-06.5 Build ProcessingStageRail.
 - FE-06.6 Build Observation and Policy Decision cards.
-- FE-06.7 Build “Điều AI không biết” panel.
+- FE-06.7 Build the "What AI does not know" panel.
 - FE-06.8 Build playback controller.
 
 **Acceptance gate:** At 1280px, call, transcript/evidence and AI/policy are simultaneously understandable.
@@ -1471,6 +1539,7 @@ Tasks:
 - Create/join room.
 - QR and invite link.
 - Device/microphone test.
+  - On desktop, use balanced microphone/audio and environment/readiness columns with aligned outer edges. Stack cards on smaller screens, separate status badges from actions with explicit gaps, and group readiness navigation at the bottom of its card.
 - Symmetric two-party consent.
 - LiveKit call surface.
 - Real-time transcript/evidence integration.
@@ -1498,7 +1567,7 @@ Tasks:
 
 - FE-01, FE-02, FE-03, FE-04.
 - Implement the visual structure shown in the approved sketches.
-- Use `MockSelfTestService` and show `Mô phỏng giao diện`.
+- Use `MockSelfTestService`; retain scenario-specific notices that make prepared data and unavailable real processing clear.
 
 ## Milestone 2 — Complete synchronized Self-Test
 
@@ -1570,8 +1639,8 @@ Use these terms consistently:
 
 | English concept | Vietnamese product copy |
 |---|---|
-| Self-Test | Tự thử / Phòng thử CallShield |
-| Live Test | Thử trên hai thiết bị |
+| Self-Test | Trải nghiệm tình huống / Khám phá CallShield |
+| Live Test | Cuộc gọi trực tiếp |
 | Auto Demo Stage | Demo tự động / Sân khấu trải nghiệm |
 | Evidence | Bằng chứng |
 | Observation | Dấu hiệu được quan sát |

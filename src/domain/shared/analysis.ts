@@ -1,0 +1,89 @@
+import type { ExecutionMode, PipelineStage } from './status';
+
+export type AssertionType =
+  'direct' | 'negated' | 'reported' | 'quoted' | 'corrected' | 'uncertain';
+export type StageStatus =
+  'waiting' | 'active' | 'complete' | 'degraded' | 'failed' | 'skipped';
+export interface TranscriptUtterance {
+  id: string;
+  runId: string;
+  speakerId: string;
+  speakerLabelVi: string;
+  startedAtMs: number;
+  endedAtMs?: number;
+  text: string;
+  isFinal: boolean;
+  confidence?: number;
+  assertionType?: AssertionType;
+  revisionOfId?: string;
+  retractedAt?: string;
+}
+export interface EvidenceReference {
+  id: string;
+  utteranceId: string;
+  quote: string;
+  assertionType: AssertionType;
+  source: 'current_run' | 'authorized_incident';
+  confidence?: number;
+  status: 'candidate' | 'validated' | 'retracted' | 'expired';
+  createdAt: string;
+}
+export interface Observation {
+  id: string;
+  code: string;
+  labelVi: string;
+  summaryVi: string;
+  evidenceIds: string[];
+  status: 'candidate' | 'validated' | 'superseded' | 'retracted';
+  uncertaintyVi?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface PolicyDecision {
+  id: string;
+  level: 'info' | 'caution' | 'warning' | 'critical';
+  labelVi: string;
+  summaryVi: string;
+  reasonCodes: string[];
+  observationIds: string[];
+  policyVersion: string;
+  issuedAt: string;
+  supersedesDecisionId?: string;
+}
+export interface ProcessingStage {
+  id: PipelineStage;
+  labelVi: string;
+  status: StageStatus;
+  startedAt?: string;
+  completedAt?: string;
+  measuredLatencyMs?: number;
+  messageVi?: string;
+}
+export interface DegradationInfo {
+  code: string;
+  messageVi: string;
+  affectedStages: PipelineStage[];
+  userImpactVi: string;
+  canRetry: boolean;
+}
+export type ProtectionState =
+  | 'not_started'
+  | 'awaiting_authorization'
+  | 'active'
+  | 'caution'
+  | 'warning'
+  | 'critical'
+  | 'withdrawing'
+  | 'stopped'
+  | 'degraded'
+  | 'unavailable';
+export interface AnalysisSnapshot {
+  id: string;
+  mode: ExecutionMode;
+  transcript: TranscriptUtterance[];
+  evidence: EvidenceReference[];
+  observations: Observation[];
+  policyDecisions: PolicyDecision[];
+  stages: ProcessingStage[];
+  degradation?: DegradationInfo;
+}
