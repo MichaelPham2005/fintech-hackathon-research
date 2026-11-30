@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { z } from 'zod';
+import { SelfTestWorkspace } from '@/components/self-test/self-test-workspace';
+import { ScenarioDisclosure } from '@/components/self-test/scenario-disclosure';
+import { RunUnavailable } from '@/components/self-test/run-unavailable';
+import { requireFeature } from '@/infrastructure/config/require-feature';
+import { featureFlags } from '@/infrastructure/config/env';
+import { selfTestService } from '@/infrastructure/self-test/self-test-service';
+import { vi } from '@/i18n/vi';
+
+export const metadata: Metadata = { title: vi.disclosure.title };
+export const dynamicParams = false;
+export async function generateStaticParams() {
+  if (!featureFlags.selfTest) return [];
+  return (await selfTestService.listScenarios())
+    .filter((scenario) => scenario.enabled)
+    .map((scenario) => ({ scenarioId: scenario.id }));
+}
+export default async function ScenarioEntry({
+  params,
+  searchParams,
+}: PageProps<'/self-test/[scenarioId]'>) {
+  requireFeature('selfTest');
+  const { scenarioId } = await params;
+  const scenario = await selfTestService.getScenario(scenarioId);
+  if (!scenario?.enabled) notFound();
+  const { run: runId } = await searchParams;
+  if (runId !== undefined) {
+    if (typeof runId !== 'string' || !z.uuid().safeParse(runId).success)
+      return (
+        <RunUnavailable
+          scenarioId={scenarioId}
+          scenarioTitle={scenario.titleVi}
+        />
+      );
+    const run = await selfTestService.getRun(runId);
+    if (!run || run.scenarioId !== scenarioId || run.mode !== 'ui_simulation')
+      return (
+        <RunUnavailable
+          scenarioId={scenarioId}
+          scenarioTitle={scenario.titleVi}
+        />
+      );
+    const nextScenario = scenario.recommendedNextScenarioId
+      ? await selfTestService.getScenario(scenario.recommendedNextScenarioId)
+      : null;
+    return (
+      <SelfTestWorkspace
+        key={run.id}
+        scenario={scenario}
+        initialRun={run}
+        nextScenario={nextScenario}
+      />
+    );
+  }
+  const preview = await selfTestService.getFixturePreview(scenarioId);
+  if (!preview) notFound();
+  return <ScenarioDisclosure scenario={scenario} preview={preview} />;
+}

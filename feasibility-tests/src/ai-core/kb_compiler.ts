@@ -10,7 +10,7 @@ import {
 
 // ============================================================================
 // Knowledge Base Compiler & Legacy Identifier Migrator
-// Reads `docs/docs/04_vietnam_scam_knowledge_base.json` WITHOUT mutating it,
+// Reads the knowledge registry from legacy docs/ or the frontend/docs/ layout without mutation,
 // migrates legacy UC01-UC05 fraud-family IDs -> SC01-SC05, NONE -> INFO,
 // and enforces v2.1 §6 lifecycle status (`ACTIVE` vs `REVIEW_REQUIRED`).
 // ============================================================================
@@ -90,6 +90,8 @@ export function loadAndCompileKnowledgeBase(
     path.join(repoRoot, '..', 'docs', '04_vietnam_scam_knowledge_base.json'),
     path.join(repoRoot, 'docs', '04_vietnam_scam_knowledge_base.json'),
     path.join(repoRoot, 'docs', 'docs', '04_vietnam_scam_knowledge_base.json'),
+    path.join(repoRoot, '..', 'frontend', 'docs', '04_vietnam_scam_knowledge_base.json'),
+    path.join(repoRoot, 'frontend', 'docs', '04_vietnam_scam_knowledge_base.json'),
   ];
   const kbPath = candidates.find((p) => fs.existsSync(p));
   if (!kbPath) {

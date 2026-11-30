@@ -1,0 +1,2 @@
+# Keep the frontend consistent with Prettier and Linux CI on Windows checkouts.
+* text=auto eol=lf

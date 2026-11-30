@@ -1,0 +1,368 @@
+import {
+  Check,
+  Circle,
+  CircleHelp,
+  FileCheck2,
+  GitBranch,
+  LoaderCircle,
+  ShieldAlert,
+  TriangleAlert,
+} from 'lucide-react';
+import type { Observation, SelfTestRun } from '@/domain/self-test/run';
+import type { ScenarioDefinition } from '@/domain/self-test/scenario';
+import { ScenarioCapabilities } from '../scenario-capabilities';
+import {
+  isObservationSupported,
+  selectActivePolicy,
+  selectIsDegraded,
+  selectLatestPolicy,
+  selectPolicyFindings,
+} from '@/domain/self-test/selectors';
+import { vi } from '@/i18n/vi';
+import { formatDuration } from '@/lib/format-duration';
+import { ProtectionStatus } from './protection-status';
+import { Button } from '@/components/ui/button';
+import { EvidenceQuoteCard } from './evidence-quote-card';
+
+export function ProcessingStageRail({ run }: { run: SelfTestRun }) {
+  return (
+    <section className="ws-card" aria-labelledby="processing-title">
+      <h2 id="processing-title" className="ws-card-title">
+        <GitBranch size={17} aria-hidden="true" />
+        {vi.workspace.processing}
+      </h2>
+      <ol className="ws-stage-rail">
+        {run.stages.map((stage, index) => {
+          const Icon =
+            stage.status === 'complete'
+              ? Check
+              : stage.status === 'active'
+                ? LoaderCircle
+                : ['failed', 'degraded'].includes(stage.status)
+                  ? TriangleAlert
+                  : Circle;
+          return (
+            <li key={stage.id} data-status={stage.status}>
+              <span className="ws-stage-icon">
+                <Icon size={15} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-medium">{stage.labelVi}</p>
+                <span className="text-caption text-muted-foreground">
+                  {vi.workspace.stages[stage.status]}
+                </span>
+                {stage.messageVi && (
+                  <p className="text-caption">{stage.messageVi}</p>
+                )}
+              </div>
+              <span className="ws-stage-number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+export function ObservationCard({
+  observation,
+  run,
+  onEvidence,
+}: {
+  observation: Observation;
+  run: SelfTestRun;
+  onEvidence: (id: string) => void;
+}) {
+  const supported = isObservationSupported(run, observation);
+  const evidence = run.evidence.filter((item) =>
+    observation.evidenceIds.includes(item.id),
+  );
+  return (
+    <article className="ws-observation" data-supported={supported}>
+      <div className="flex items-start gap-2">
+        <FileCheck2
+          className="mt-1 shrink-0 text-primary"
+          size={17}
+          aria-hidden="true"
+        />
+        <h3 className="font-semibold">{observation.labelVi}</h3>
+      </div>
+      <span className="ws-tag mt-2">
+        {vi.workspace.entityStatus[observation.status]}
+      </span>
+      <p className="mt-2 text-small text-muted-foreground">
+        {observation.summaryVi}
+      </p>
+      {observation.uncertaintyVi && (
+        <p className="mt-2 text-caption">{observation.uncertaintyVi}</p>
+      )}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {evidence.map((item, index) => (
+          <button
+            className="ws-evidence-link"
+            key={item.id}
+            onClick={() => onEvidence(item.utteranceId)}
+          >
+            {vi.workspace.evidence +
+              vi.workspace.space +
+              (index + 1) +
+              vi.workspace.separator}
+            {formatDuration(
+              run.transcript.find(
+                (utterance) => utterance.id === item.utteranceId,
+              )?.startedAtMs ?? 0,
+            )}
+          </button>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+export function RiskAlertCard({
+  run,
+  compact = false,
+  onEvidence,
+  onDetails,
+}: {
+  run: SelfTestRun;
+  compact?: boolean;
+  onEvidence?: () => void;
+  onDetails?: () => void;
+}) {
+  const policy = selectActivePolicy(run);
+  const latest = selectLatestPolicy(run);
+  return (
+    <section
+      className={compact ? 'ws-phone-alert' : 'ws-card ws-policy'}
+      data-level={policy?.level ?? 'info'}
+      aria-label={vi.workspace.policy}
+    >
+      {!compact && (
+        <h2 className="ws-card-title">
+          <ShieldAlert size={20} aria-hidden="true" />
+          {vi.workspace.policy}
+        </h2>
+      )}
+      <ProtectionStatus run={run} />
+      {policy?.level === 'info' && (
+        <span className="ws-tag mt-2">{policy.labelVi}</span>
+      )}
+      <p className="mt-3 text-small leading-relaxed">
+        {policy?.summaryVi ??
+          (latest ? vi.workspace.withdrawn : vi.workspace.policyEmpty)}
+      </p>
+      {onEvidence && policy && (
+        <Button
+          variant="outline"
+          className="ws-policy-action"
+          onClick={onEvidence}
+        >
+          {vi.workspace.inspect}
+        </Button>
+      )}
+      {onDetails && policy && (
+        <Button
+          variant="ghost"
+          className="ws-policy-action"
+          onClick={onDetails}
+        >
+          {vi.warning.open}
+        </Button>
+      )}
+      {!compact && run.policyDecisions.length > 0 && (
+        <details className="ws-decision-details">
+          <summary>{vi.workspace.decisionDetails}</summary>
+          {policy && (
+            <dl className="ws-policy-meta">
+              <div>
+                <dt>{vi.workspace.supporting}</dt>
+                <dd>{policy.observationIds.length}</dd>
+              </div>
+              <div>
+                <dt>{vi.workspace.version}</dt>
+                <dd>{policy.policyVersion}</dd>
+              </div>
+              <div>
+                <dt>{vi.workspace.reasons}</dt>
+                <dd>
+                  {policy.reasonCodes
+                    .map(
+                      (code) =>
+                        run.observations.find((item) => item.code === code)
+                          ?.labelVi ?? code,
+                    )
+                    .join(vi.workspace.separator)}
+                </dd>
+              </div>
+              <div>
+                <dt>{vi.workspace.final}</dt>
+                <dd>
+                  <time dateTime={policy.issuedAt}>
+                    {new Date(policy.issuedAt).toLocaleTimeString('vi-VN', {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      second: '2-digit',
+                      timeZone: 'Asia/Ho_Chi_Minh',
+                    })}
+                  </time>
+                </dd>
+              </div>
+            </dl>
+          )}
+          <ol className="ws-policy-history">
+            {run.policyDecisions.map((item) => (
+              <li key={item.id}>
+                <strong>{item.labelVi}</strong>
+                {item.id !== policy?.id && <p>{vi.workspace.withdrawn}</p>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+    </section>
+  );
+}
+
+export { RiskAlertCard as PolicyDecisionCard };
+
+export function UncertaintyCard({ detailed = false }: { detailed?: boolean }) {
+  return (
+    <section
+      className={'ws-card ws-uncertainty' + (detailed ? ' ws-unverified' : '')}
+    >
+      <h2 className="ws-card-title">
+        <CircleHelp size={18} aria-hidden="true" />
+        {detailed ? vi.workspace.unverified : vi.workspace.uncertainty}
+      </h2>
+      {detailed ? (
+        <ul>
+          {vi.workspace.unverifiedItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-small leading-relaxed text-muted-foreground">
+          {vi.workspace.uncertaintyCopy}
+        </p>
+      )}
+    </section>
+  );
+}
+
+export function WarningDetails({
+  run,
+  onEvidence,
+}: {
+  run: SelfTestRun;
+  onEvidence: (id: string) => void;
+}) {
+  const findings = selectPolicyFindings(run);
+  const renderQuote = (item: (typeof findings.evidence)[number]) => (
+    <EvidenceQuoteCard
+      key={item.id}
+      evidence={item}
+      run={run}
+      onSelect={onEvidence}
+      className="ws-warning-quote"
+    />
+  );
+  return (
+    <div className="ws-warning-details">
+      {!findings.evidence.length && (
+        <p role="alert" className="ws-degraded">
+          {vi.warning.evidenceUnavailable}
+        </p>
+      )}
+      <section className="ws-card">
+        <h2 className="ws-card-title">{vi.workspace.observedSigns}</h2>
+        <ul className="ws-warning-signs">
+          {findings.observations.map((item) => (
+            <li key={item.id}>
+              <TriangleAlert size={20} aria-hidden="true" />
+              <span>{item.labelVi}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="ws-card">
+        <h2 className="ws-card-title">{vi.workspace.callEvidence}</h2>
+        {findings.evidence.slice(-1).map(renderQuote)}
+        {findings.evidence.length > 1 && (
+          <details className="ws-more-evidence">
+            <summary>{vi.workspace.moreEvidence}</summary>
+            {findings.evidence.slice(0, -1).map(renderQuote)}
+          </details>
+        )}
+      </section>
+      <UncertaintyCard detailed />
+    </div>
+  );
+}
+
+export function AiPanels({
+  run,
+  onEvidence,
+  scenario,
+  onWarning,
+}: {
+  run: SelfTestRun;
+  onEvidence: (id: string) => void;
+  scenario?: ScenarioDefinition;
+  onWarning?: () => void;
+}) {
+  return (
+    <div className="ws-ai-stack">
+      {selectIsDegraded(run) && (
+        <div role="alert" className="ws-degraded">
+          <TriangleAlert size={18} aria-hidden="true" />
+          <div>
+            <strong>{vi.workspace.protection.degraded}</strong>
+            <p>{run.degradation?.messageVi}</p>
+            <p>{run.degradation?.userImpactVi}</p>
+          </div>
+        </div>
+      )}
+      <RiskAlertCard
+        run={run}
+        onDetails={onWarning}
+        onEvidence={() => {
+          const item = selectPolicyFindings(run).evidence.at(-1);
+          if (item) onEvidence(item.utteranceId);
+        }}
+      />
+      <ProcessingStageRail run={run} />
+      <section className="ws-card">
+        <h2 className="ws-card-title">
+          <FileCheck2 size={17} aria-hidden="true" />
+          {vi.workspace.observations}
+          <span className="ws-count">{run.observations.length}</span>
+        </h2>
+        {run.observations.length ? (
+          run.observations.map((item) => (
+            <ObservationCard
+              key={item.id}
+              observation={item}
+              run={run}
+              onEvidence={onEvidence}
+            />
+          ))
+        ) : (
+          <p className="ws-empty">{vi.workspace.observationsEmpty}</p>
+        )}
+      </section>
+      <UncertaintyCard />
+      {scenario && (
+        <section className="ws-card">
+          <h2 className="ws-card-title">{vi.workspace.capability}</h2>
+          <p className="text-small text-muted-foreground">
+            {scenario.testGoalVi}
+          </p>
+          <ScenarioCapabilities ids={scenario.capabilityIds} className="mt-3" />
+        </section>
+      )}
+    </div>
+  );
+}
