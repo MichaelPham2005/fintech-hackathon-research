@@ -589,53 +589,71 @@ for (const width of [390, 1440]) {
       );
       const step = page.getByRole('button', { name: 'Bước tiếp', exact: true });
       for (let index = 0; index < 20; index++) await step.click();
-      const dialog = page.getByRole('dialog');
-      await expect(dialog).toBeVisible();
-      await dialog
-        .getByRole('button', { name: 'Tiếp tục với bảo vệ', exact: true })
+      const report = page
+        .locator('.ws-phone-screen')
+        .getByRole('region', { name: 'Chi tiết cảnh báo', exact: true });
+      await expect(report).toBeVisible();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(report.getByRole('button')).toHaveCount(2);
+      await expect(
+        report.getByRole('button', {
+          name: 'Tiếp tục với bảo vệ',
+          exact: true,
+        }),
+      ).toHaveCount(0);
+      await page
+        .getByRole('button', { name: 'Quay lại cuộc gọi', exact: true })
         .click();
-      await expect(dialog).toHaveCount(0);
+      await expect(report).toHaveCount(0);
       await expect(step).toBeFocused();
       await page
         .locator('.ws-phone-alert')
         .getByRole('button', { name: 'Xem chi tiết cảnh báo', exact: true })
         .click();
-      const quote = dialog.locator('.ws-warning-quote').first();
-      const quoteText = await quote.locator('q').textContent();
-      await quote.click();
-      const selected = page.locator(
-        '.ws-utterance[data-selected="true"] button',
+      await expect(report.locator('.ws-warning-quote')).toHaveCount(0);
+      const screenBounds = await page.locator('.ws-phone-screen').boundingBox();
+      const reportBounds = await report.boundingBox();
+      expect(reportBounds!.x).toBeGreaterThanOrEqual(screenBounds!.x);
+      expect(reportBounds!.x + reportBounds!.width).toBeLessThanOrEqual(
+        screenBounds!.x + screenBounds!.width,
       );
-      await expect(selected).toBeFocused();
-      await expect(selected).toContainText(quoteText!);
-      expect(new URL(page.url()).hash).toContain('utterance-');
       if (width === 390)
-        await page.getByRole('tab', { name: 'Cuộc gọi', exact: true }).click();
-      await page
-        .locator('.ws-phone-alert')
-        .getByRole('button', { name: 'Xem chi tiết cảnh báo', exact: true })
-        .click();
-      await dialog
-        .getByRole('button', { name: 'Xem cách xác minh an toàn', exact: true })
-        .click();
+        await page
+          .getByRole('tab', { name: 'AI đang xử lý', exact: true })
+          .click();
+      const analysis = page.locator('.ws-agent-report');
+      await analysis.locator(':scope > summary').click();
+      const quote = analysis.locator('.ws-warning-quote').first();
+      const quoteText = await quote.locator('q').textContent();
+      await quote.locator('summary').click();
+      await expect(quote.locator('.ws-phone-utterance')).toContainText(
+        quoteText!,
+      );
       await expect(
-        dialog.getByText(
+        analysis.getByText(
           'Không sử dụng số điện thoại hoặc đường dẫn do người gọi cung cấp để xác minh.',
           { exact: true },
         ),
       ).toBeVisible();
-      await dialog
+      if (width === 390)
+        await page.getByRole('tab', { name: 'Cuộc gọi', exact: true }).click();
+      await report
         .getByRole('button', { name: 'Kết thúc và xác minh', exact: true })
+        .click();
+      await expect(page).toHaveURL(/\/self-test\/police-impersonation\?run=/);
+      const summary = page
+        .locator('.ws-phone-screen')
+        .getByRole('region', { name: 'Báo cáo cuộc gọi', exact: true });
+      await expect(summary).toBeVisible();
+      await expect(
+        summary.getByText('Báo cáo một phần', { exact: true }),
+      ).toBeVisible();
+      await page
+        .getByRole('link', { name: 'Xem chi tiết kỹ thuật', exact: true })
         .click();
       await expect(page).toHaveURL(
         /\/self-test\/police-impersonation\/result\?run=/,
       );
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-        'Bạn vừa kiểm tra các khả năng',
-      );
-      await expect(
-        page.getByText('Báo cáo một phần', { exact: true }),
-      ).toBeVisible();
       expect(
         await page
           .locator('.result-capabilities li[data-status="partial"]')

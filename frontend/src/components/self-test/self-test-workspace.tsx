@@ -1,14 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ShieldAlert } from 'lucide-react';
 import type { SelfTestRun } from '@/domain/self-test/run';
 import type { ScenarioDefinition } from '@/domain/self-test/scenario';
-import {
-  selectActivePolicy,
-  selectCanContinueProtection,
-} from '@/domain/self-test/selectors';
+import { selectActivePolicy } from '@/domain/self-test/selectors';
 import { useSelfTestRun } from '@/hooks/use-self-test-run';
 import { vi } from '@/i18n/vi';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
@@ -28,15 +24,11 @@ import {
   EvidencePanel,
 } from './workspace/transcript-timeline';
 import { AiPanels } from './workspace/ai-panels';
-import { WarningDetailSheet } from './workspace/warning-detail-sheet';
-import { CapabilityReport } from './self-test-result';
-import { featureFlags } from '@/infrastructure/config/env';
 import './workspace/workspace.css';
 
 export function SelfTestWorkspace({
   scenario,
   initialRun,
-  nextScenario = null,
 }: {
   scenario: ScenarioDefinition;
   initialRun: SelfTestRun;
@@ -52,18 +44,28 @@ export function SelfTestWorkspace({
     unavailable,
     restored,
     snapshotAvailable,
-    hasSnapshot,
   } = useSelfTestRun(initialRun);
   const run = state.run;
-  const [tab, setTab] = useState('call');
+  const policy = selectActivePolicy(run);
+  const [tabState, setTabState] = useState({
+    value: 'call',
+    policyId: policy?.id,
+  });
+  const tab =
+    policy &&
+    ['warning', 'critical'].includes(policy.level) &&
+    tabState.policyId !== policy.id
+      ? 'call'
+      : tabState.value;
+  const setTab = useCallback(
+    (value: string) => setTabState({ value, policyId: policy?.id }),
+    [policy?.id],
+  );
   const [selectedId, setSelectedId] = useState<string>();
   const [selectionVersion, setSelectionVersion] = useState(0);
   const [aiOpen, setAiOpen] = useState(false);
   const [dismissedAlert, setDismissedAlert] = useState<string>();
   const [manualPolicy, setManualPolicy] = useState<string>();
-  const [inlineResult, setInlineResult] = useState(false);
-  const router = useRouter();
-  const policy = selectActivePolicy(run);
   const alertOpen =
     !!policy &&
     (manualPolicy === policy.id ||
@@ -77,23 +79,25 @@ export function SelfTestWorkspace({
     url.hash = 'utterance-' + encodeURIComponent(id);
     window.history.replaceState(window.history.state, '', url);
   };
-  const inspect = () => {
-    setTab('evidence');
-    setSelectedId(undefined);
+  const openWarning = () => {
+    setTab('call');
+    setManualPolicy(policy?.id);
+  };
+  const closeWarning = () => {
+    setDismissedAlert(policy?.id);
+    setManualPolicy(undefined);
   };
   const resultUrl =
     '/self-test/' + scenario.id + '/result?run=' + encodeURIComponent(run.id);
   async function handleAction(action: Parameters<typeof execute>[0]) {
-    if (action === 'reset') {
+    if (action === 'reset' || action === 'restart') {
       setSelectedId(undefined);
       setDismissedAlert(undefined);
       setManualPolicy(undefined);
     }
     const success = await execute(action);
-    if (success && action === 'end_and_verify') {
-      if (hasSnapshot()) router.push(resultUrl);
-      else setInlineResult(true);
-    }
+    if (success && ['end_and_verify', 'reset', 'restart'].includes(action))
+      setTab('call');
     return success;
   }
   useEffect(() => {
@@ -113,23 +117,7 @@ export function SelfTestWorkspace({
     readHash();
     window.addEventListener('hashchange', readHash);
     return () => window.removeEventListener('hashchange', readHash);
-  }, [run.transcript]);
-  if (inlineResult)
-    return (
-      <CapabilityReport
-        run={run}
-        scenario={scenario}
-        nextScenario={nextScenario}
-        liveEnabled={featureFlags.liveTest}
-        restarting={pending}
-        restartError={error}
-        onRestart={() => {
-          void handleAction('reset').then((success) => {
-            if (success) setInlineResult(false);
-          });
-        }}
-      />
-    );
+  }, [run.transcript, setTab]);
   return (
     <div className="ws-root">
       <Breadcrumbs
@@ -148,7 +136,7 @@ export function SelfTestWorkspace({
         {['completed', 'stopped', 'failed'].includes(run.status) && (
           <div className="ws-header-mode">
             <Button asChild>
-              <Link href={resultUrl}>{vi.workspace.viewResult}</Link>
+              <Link href={resultUrl}>{vi.result.showProof}</Link>
             </Button>
           </div>
         )}
@@ -163,10 +151,18 @@ export function SelfTestWorkspace({
           <ProtectedPhoneSurface
             run={run}
             scenario={scenario}
-            onEvidence={inspect}
             onStop={() => void handleAction('end_and_verify')}
-            onWarning={() => setManualPolicy(policy?.id)}
-            disabled={pending || !ready}
+            onStart={() => void handleAction('play')}
+            onWarning={openWarning}
+            warningOpen={alertOpen}
+            onCloseWarning={closeWarning}
+            onAction={handleAction}
+            pending={pending}
+            actionError={error}
+            onRestart={() => void handleAction('restart')}
+            disabled={
+              pending || !ready || (run.status === 'ready' && unavailable)
+            }
           />
         </TabsContent>
         <TabsContent
@@ -208,7 +204,6 @@ export function SelfTestWorkspace({
                   run={run}
                   scenario={scenario}
                   onEvidence={selectUtterance}
-                  onWarning={() => setManualPolicy(policy?.id)}
                 />
               </AccordionContent>
             </AccordionItem>
@@ -250,42 +245,19 @@ export function SelfTestWorkspace({
           {vi.workspace.snapshotUnavailable}
         </p>
       )}
-      {run.userDecisions?.at(-1) && (
-        <p className="ws-user-choice">
-          {vi.warning.userChoice +
-            vi.workspace.separator +
-            vi.warning.actions[run.userDecisions.at(-1)!.action]}
-        </p>
-      )}
-      {!alertOpen && (
-        <div
-          className="sr-only"
-          role={policy?.level === 'critical' ? 'alert' : undefined}
-          aria-live="assertive"
-        >
-          {policy?.level === 'critical' ? policy.summaryVi : ''}
-        </div>
-      )}
+      <div
+        className="sr-only"
+        role={policy?.level === 'critical' ? 'alert' : undefined}
+        aria-live="assertive"
+      >
+        {policy?.level === 'critical' ? policy.summaryVi : ''}
+      </div>
       <PlaybackController
         run={run}
         onAction={(action) => void handleAction(action)}
         pending={pending}
         unavailable={unavailable || restored}
         disabled={pending || !ready}
-      />
-      <WarningDetailSheet
-        run={run}
-        open={alertOpen}
-        onClose={() => {
-          setDismissedAlert(policy?.id);
-          setManualPolicy(undefined);
-        }}
-        onEvidence={selectUtterance}
-        onAction={handleAction}
-        pending={pending}
-        canContinue={!restored && selectCanContinueProtection(run)}
-        actionError={error}
-        emergency={scenario.id === 'family-emergency'}
       />
     </div>
   );

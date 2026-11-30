@@ -8,9 +8,15 @@ import {
 } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RiskAlertCard } from '@/components/self-test/workspace/ai-panels';
-import { WarningDetailSheet } from '@/components/self-test/workspace/warning-detail-sheet';
-import { TranscriptTimeline } from '@/components/self-test/workspace/transcript-timeline';
+import {
+  AiPanels,
+  RiskAlertCard,
+} from '@/components/self-test/workspace/ai-panels';
+import {
+  PhoneWarningReport,
+  PhoneCallReport,
+} from '@/components/self-test/workspace/phone-report';
+import { ProtectedPhoneSurface } from '@/components/self-test/workspace/protected-phone-surface';
 import {
   CapabilityReport,
   SelfTestResult,
@@ -19,7 +25,7 @@ import { SelfTestWorkspace } from '@/components/self-test/self-test-workspace';
 import { BrowserRunSnapshotRepository } from '@/infrastructure/self-test/run-snapshots';
 import { MockSelfTestService } from '@/mocks/mock-self-test-service';
 import { mockScenarioCatalogue } from '@/mocks/scenario-catalogue';
-import type { SelfTestRun } from '@/domain/self-test/run';
+import type { SelfTestRun, UserAction } from '@/domain/self-test/run';
 import { scenarioState, decide } from './self-test-fixture';
 import { vi as texts } from '@/i18n/vi';
 
@@ -35,33 +41,27 @@ afterEach(() => {
 });
 function WarningHarness({
   run,
-  onSelect = () => undefined,
+  onAction = async () => true,
 }: {
   run: SelfTestRun;
-  onSelect?: (id: string) => void;
+  onAction?: (action: UserAction) => Promise<boolean>;
 }) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<string>();
   return (
-    <>
-      <button onClick={() => setOpen(true)}>{texts.warning.open}</button>
-      <TranscriptTimeline
-        run={run}
-        selectedId={selected}
-        onSelect={setSelected}
-      />
-      <WarningDetailSheet
-        run={run}
-        open={open}
-        onClose={() => setOpen(false)}
-        onEvidence={(id) => {
-          onSelect(id);
-          setSelected(id);
-        }}
-        pending={false}
-        onAction={async () => true}
-      />
-    </>
+    <ProtectedPhoneSurface
+      run={run}
+      scenario={mockScenarioCatalogue[0]}
+      warningOpen={open}
+      onWarning={() => setOpen(true)}
+      onCloseWarning={() => setOpen(false)}
+      onStop={() => undefined}
+      onStart={() => undefined}
+      onRestart={() => undefined}
+      disabled={false}
+      actionError={false}
+      pending={false}
+      onAction={onAction}
+    />
   );
 }
 describe('warning evidence and keyboard boundaries', () => {
@@ -82,70 +82,96 @@ describe('warning evidence and keyboard boundaries', () => {
     },
   );
 
-  it('restores focus to the opening control after Escape', async () => {
-    vi.useFakeTimers();
+  it('keeps warning details inside the phone without a modal and restores focus on return', async () => {
+    const state = await scenarioState('police-impersonation', 32000);
+    const onAction = vi.fn(async () => true);
+    render(<WarningHarness run={state.run} onAction={onAction} />);
+    const opener = screen.getByRole('button', { name: texts.warning.open });
+    opener.focus();
+    fireEvent.click(opener);
+    const report = screen.getByRole('region', {
+      name: texts.warning.reportTitle,
+    });
+    expect(report.closest('.ws-phone-screen')).not.toBeNull();
+    expect(
+      within(report).getByRole('heading', {
+        name: texts.workspace.warningTitle,
+      }),
+    ).toHaveFocus();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: texts.warning.returnToCall }),
+    );
+    expect(
+      screen.queryByRole('region', { name: texts.warning.reportTitle }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: texts.warning.open }),
+    ).toHaveFocus();
+    expect(onAction).not.toHaveBeenCalled();
+  });
+  it('keeps phone content concise with only two actions and no evidence or guidance controls', async () => {
     const state = await scenarioState('police-impersonation', 32000);
     render(<WarningHarness run={state.run} />);
     const opener = screen.getByRole('button', { name: texts.warning.open });
     opener.focus();
     fireEvent.click(opener);
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
-    await act(async () => vi.advanceTimersByTimeAsync(0));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(opener).toHaveFocus();
+    const report = screen.getByRole('region', {
+      name: texts.warning.reportTitle,
+    });
+    expect(report.querySelectorAll('.ws-phone-signs li')).toHaveLength(2);
+    expect(report.querySelectorAll('.ws-warning-quote')).toHaveLength(0);
+    expect(within(report).getAllByRole('button')).toHaveLength(2);
+    expect(
+      within(report).queryByRole('button', { name: texts.warning.continue }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(report).queryByRole('button', { name: texts.warning.guidance }),
+    ).not.toBeInTheDocument();
+    expect(window.location.hash).toBe('');
   });
-  it('links a quote to the exact utterance and transfers focus there after sheet close', async () => {
-    vi.useFakeTimers();
-    const state = await scenarioState('police-impersonation', 32000);
-    const onSelect = vi.fn();
-    render(<WarningHarness run={state.run} onSelect={onSelect} />);
-    const opener = screen.getByRole('button', { name: texts.warning.open });
-    opener.focus();
-    fireEvent.click(opener);
-    const quote = screen
-      .getByRole('dialog')
-      .querySelector('.ws-warning-quote')!;
-    const utteranceId = state.run.evidence.at(-1)!.utteranceId;
-    fireEvent.click(quote);
-    await act(async () => vi.advanceTimersByTimeAsync(0));
-    expect(onSelect).toHaveBeenCalledWith(utteranceId);
-    expect(document.getElementById('utterance-' + utteranceId)).toHaveFocus();
-    expect(document.getElementById('utterance-' + utteranceId)).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-  });
-  it('announces CRITICAL assertively, provides verification guidance, and does not end automatically', async () => {
+  it('keeps detailed evidence and emergency verification guidance outside the phone', async () => {
     const state = await scenarioState('police-impersonation', 77000);
     const onAction = vi.fn(async () => true);
     render(
-      <WarningDetailSheet
-        run={state.run}
-        open
-        onClose={() => undefined}
-        onEvidence={() => undefined}
-        pending={false}
-        onAction={onAction}
-        emergency
-      />,
+      <>
+        <PhoneWarningReport
+          run={state.run}
+          onClose={() => undefined}
+          pending={false}
+          onAction={onAction}
+        />
+        <AiPanels
+          run={state.run}
+          scenario={mockScenarioCatalogue.find(
+            (item) => item.id === 'family-emergency',
+          )}
+          onEvidence={() => undefined}
+        />
+      </>,
     );
-    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
-    fireEvent.click(
-      screen.getByRole('button', { name: texts.warning.guidance }),
-    );
-    expect(screen.getByText(texts.warning.checklist[2])).toBeInTheDocument();
-    expect(screen.getByText(texts.warning.emergency)).toBeInTheDocument();
+    const report = screen.getByRole('region', {
+      name: texts.warning.reportTitle,
+    });
+    expect(
+      within(report).queryByText(texts.warning.checklist[2]),
+    ).not.toBeInTheDocument();
+    expect(report.querySelectorAll('.ws-phone-signs li')).toHaveLength(2);
+    const details = document.querySelector<HTMLElement>('.ws-agent-report')!;
+    fireEvent.click(details.querySelector('summary')!);
+    expect(within(details).getByText(texts.warning.checklist[2])).toBeVisible();
+    expect(within(details).getByText(texts.warning.emergency)).toBeVisible();
+    expect(
+      details.querySelectorAll('.ws-warning-quote').length,
+    ).toBeGreaterThan(0);
     expect(onAction).not.toHaveBeenCalled();
   });
   it('shows an explicit unavailable-evidence state instead of an unsupported warning', async () => {
     const state = await scenarioState('police-impersonation', -1);
     render(
-      <WarningDetailSheet
+      <PhoneWarningReport
         run={state.run}
-        open
         onClose={() => undefined}
-        onEvidence={() => undefined}
         pending={false}
         onAction={async () => false}
       />,
@@ -154,8 +180,47 @@ describe('warning evidence and keyboard boundaries', () => {
       screen.getAllByText(texts.warning.evidenceUnavailable).length,
     ).toBeGreaterThan(0);
     expect(
-      screen.getByRole('button', { name: texts.warning.continue }),
-    ).toBeEnabled();
+      screen.queryByRole('button', { name: texts.warning.continue }),
+    ).not.toBeInTheDocument();
+  });
+  it('does not close a warning or hide an action failure when a command fails', async () => {
+    const state = await scenarioState('police-impersonation', 32000);
+    const onClose = vi.fn();
+    const onAction = vi.fn(async () => false);
+    render(
+      <PhoneWarningReport
+        run={state.run}
+        onClose={onClose}
+        onAction={onAction}
+        pending={false}
+        actionError
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: texts.warning.end }));
+    await waitFor(() =>
+      expect(onAction).toHaveBeenCalledWith('end_and_verify'),
+    );
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      texts.workspace.commandFailed,
+    );
+  });
+  it('does not promote unsupported historical findings into a final phone report', async () => {
+    const state = decide(
+      await scenarioState('police-impersonation', 32000),
+      'end_and_verify',
+    );
+    const run = {
+      ...state.run,
+      evidence: state.run.evidence.map((item) => ({
+        ...item,
+        status: 'retracted' as const,
+      })),
+    };
+    render(<PhoneCallReport run={run} actionError={false} />);
+    expect(screen.getByText(texts.result.noConclusion)).toBeInTheDocument();
+    expect(document.querySelectorAll('.ws-warning-quote')).toHaveLength(0);
+    expect(screen.getByText(texts.warning.phoneCaution)).toBeInTheDocument();
   });
 });
 describe('Result report and recovery', () => {
@@ -312,10 +377,11 @@ describe('Result report and recovery', () => {
         ).getByRole('button', { name: texts.workspace.end }),
       ),
     );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      texts.result.title,
-    );
+    const report = screen.getByRole('region', {
+      name: texts.result.phoneTitle,
+    });
+    expect(report.closest('.ws-phone-screen')).not.toBeNull();
     expect(push).not.toHaveBeenCalled();
-    expect(screen.getByText(texts.result.partial)).toBeInTheDocument();
+    expect(within(report).getByText(texts.result.partial)).toBeInTheDocument();
   });
 });

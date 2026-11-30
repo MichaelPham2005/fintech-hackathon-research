@@ -225,7 +225,7 @@ export const vi = {
     phoneTime: '9:41',
     title: 'Không gian trải nghiệm',
     subtitle:
-      'Theo dõi cuộc gọi, bằng chứng và cảnh báo trong cùng một lượt thử.',
+      'Trải nghiệm trên điện thoại, theo dõi cách agent xử lý ở bên ngoài.',
     call: 'Cuộc gọi',
     evidence: 'Bằng chứng',
     ai: 'AI đang xử lý',
@@ -269,6 +269,8 @@ export const vi = {
     reset: 'Chạy lại',
     step: 'Bước tiếp',
     end: 'Kết thúc lượt thử',
+    startCall: 'Bắt đầu cuộc gọi',
+    restartCall: 'Gọi lại',
     busy: 'Đang xử lý thao tác…',
     commandFailed: 'Không thể thực hiện thao tác. Vui lòng thử lại.',
     retry: 'Thử lại thao tác',
@@ -326,6 +328,14 @@ export const vi = {
     },
   },
   warning: {
+    analysisDetails: 'Phân tích chi tiết và cách xác minh',
+    keySigns: 'Điểm cần lưu ý',
+    phoneCaution:
+      'Chưa xác minh danh tính người gọi. Hãy kiểm tra qua kênh độc lập.',
+    detailsOutside:
+      'Bằng chứng và phân tích chi tiết nằm ở các mục bên ngoài điện thoại.',
+    reportTitle: 'Chi tiết cảnh báo',
+    returnToCall: 'Quay lại cuộc gọi',
     end: 'Kết thúc và xác minh',
     continue: 'Tiếp tục với bảo vệ',
     stop: 'Dừng bảo vệ',
@@ -356,6 +366,8 @@ export const vi = {
     },
   },
   result: {
+    phoneTitle: 'Báo cáo cuộc gọi',
+    noConclusion: 'Chưa đủ cơ sở kết luận',
     breadcrumb: 'Kết quả lượt thử',
     milliseconds: ' ms',
     noPrecomputedVerdict: 'Không dùng verdict tính sẵn',

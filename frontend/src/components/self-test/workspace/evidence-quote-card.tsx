@@ -63,11 +63,6 @@ export function EvidenceQuoteCard({
       <q className="ws-evidence-quote">{evidence.quote}</q>
       <span className="ws-warning-tags">
         <AssertionBadge assertion={evidence.assertionType} />
-        <span className="ws-tag">
-          {vi.warning.source +
-            vi.workspace.separator +
-            vi.workspace.sources[evidence.source]}
-        </span>
       </span>
       {utterance?.confidence !== undefined && utterance.confidence < 0.8 && (
         <span className="ws-evidence-uncertainty">

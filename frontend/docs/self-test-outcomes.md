@@ -4,7 +4,7 @@ ST-05, ST-06 and ST-07 are implemented from docs/05_frontend.md; frontend-sot.md
 
 ## Warning and evidence
 
-RiskAlertCard is the existing policy surface, reused for info, caution, warning and critical. EvidenceQuoteCard is shared by the evidence panel and WarningDetailSheet. Each quote identifies speaker, time, assertion, source, audit status and available uncertainty. A quote selects its utterance, updates a transcript deep link and moves keyboard focus to the corresponding row. Closing a sheet normally returns focus to its opener; evidence navigation transfers focus to the selected row. CRITICAL has an assertive live region. Icons remain static and no coach dialogue appears in warning mode.
+RiskAlertCard is the existing policy surface, reused for info, caution, warning and critical. PhoneWarningReport replaces the viewport-level warning sheet with a concise phone summary: assessment, at most two key signs, a short uncertainty notice, and end/stop actions. Evidence and verification checklists live outside the phone in the expandable AI analysis report. Opening a report leaves playback running; the phone toolbar returns without a continue/resume command or a new decision. The outer evidence panel retains EvidenceQuoteCard and transcript deep links for inspecting agent processing. CRITICAL has an assertive live region. Icons remain static and no coach dialogue appears in warning mode.
 
 VerificationGuidance presents the approved independent-channel checklist. Emergency scenarios preserve the emergency-specific guidance. Opening guidance does not verify identity or make a user decision.
 
@@ -12,9 +12,9 @@ VerificationGuidance presents the approved independent-channel checklist. Emerge
 
 SelfTestService.applyUserDecision emits a typed user.decision event. The reducer stores its immutable audit entry.
 
-- continue_protected records the choice and resumes paused playback without changing evidence or risk findings.
+- continue_protected remains supported by the domain service for adapters; the phone UI does not issue it merely to return from a report.
 - stop_protection records protectionStoppedAt while retaining the playing/paused session. Subsequent mock analysis events are suppressed; fixture completion and an explicit end remain possible. Re-enabling protection requires reset.
-- end_and_verify records the choice, ends the run and cancels playback. The UI opens /self-test/[scenarioId]/result?run=<id>.
+- end_and_verify records the choice, ends the run and cancels playback. The phone shows a concise report in place; an external technical-details link opens /self-test/[scenarioId]/result?run=<id>.
 
 Warning appearance never invokes an end action. Decisions and retracted/superseded findings remain in history. Selectors exclude unsupported or inactive decisions from current warnings.
 
