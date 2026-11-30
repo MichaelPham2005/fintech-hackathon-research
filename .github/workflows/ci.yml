@@ -8,6 +8,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
     env:
       NEXT_PUBLIC_APP_ENV: test
       NEXT_PUBLIC_ENABLE_SELF_TEST: 'true'
@@ -16,10 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: frontend/.nvmrc
           cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
@@ -33,7 +39,7 @@ jobs:
         with:
           name: browser-checks
           path: |
-            .cache/playwright/report/
-            .cache/playwright/results/
+            frontend/.cache/playwright/report/
+            frontend/.cache/playwright/results/
           include-hidden-files: true
           retention-days: 7

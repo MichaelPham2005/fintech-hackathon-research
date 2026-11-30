@@ -32,7 +32,7 @@ Date: 2026-11-30. Scope: frontend foundation; Self-Test screens and engine are n
 ## Source of truth and decisions
 
 - Use [05_frontend.md](05_frontend.md), as previously confirmed by the user, and the [audit report](frontend-audit.md). The frontend-sot.md path still does not exist; no duplicate document is created.
-- A standalone Next.js application at the repository root preserves all research and POC documents. No monorepo or empty shared package is created.
+- The standalone Next.js application was initially placed at the repository root. It has since moved to `frontend/` so a backend can live beside it; its source, tests, docs and POC are kept with the frontend.
 - Next 16.4.6, React 19.3.1, strict TypeScript 6.0.3, CSS-first Tailwind 4.3.5 and pnpm 11.25.0. Versions and the dependency tree are recorded in package.json and pnpm-lock.yaml.
 - Use only the Radix primitives required for shadcn/ui: Slot, Dialog/Sheet, Tabs, Accordion and Tooltip. Button/Badge use variants; Card/Alert/Skeleton are simple semantic components. Toast is not added because no behavior requires it.
 - Be Vietnam Pro uses next/font/google with the Vietnamese subset and is self-hosted by the application after build. Network access is needed only to fetch the font at build time, not in users' browsers.
@@ -80,12 +80,12 @@ The post-build E2E run found an unstable Tooltip assertion: focusing an element 
 
 The only existing file modified during the initial implementation was .gitignore. The frontend-audit.md document predated that task and was preserved. New foundation files from that implementation are listed below.
 
-- [.env.example](../.env.example)
-- [.github/workflows/ci.yml](../.github/workflows/ci.yml)
+- [.env.example](../../.env.example)
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml)
 - [.nvmrc](../.nvmrc)
 - [.prettierignore](../.prettierignore)
 - [.prettierrc.json](../.prettierrc.json)
-- [AGENTS.md](../AGENTS.md)
+- [AGENTS.md](../../AGENTS.md)
 - [README.md](../README.md)
 - [components.json](../components.json)
 - [docs/frontend-foundation.md](../docs/frontend-foundation.md)

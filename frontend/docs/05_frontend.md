@@ -979,7 +979,9 @@ When the backend is ready:
 
 # 10. Frontend repository structure
 
-Assumption: a standalone Next.js application using the App Router. If a monorepo already exists, preserve the same internal boundaries under `apps/web`.
+This checkout keeps the Next.js application in `frontend/` and reserves sibling `backend/` for the backend. Preserve the internal app boundaries there; if the repository later adopts a workspace, `apps/web` is an optional alternative.
+
+The tree below illustrates that optional workspace target, not the current checkout layout.
 
 ```text
 callshield-vn/
