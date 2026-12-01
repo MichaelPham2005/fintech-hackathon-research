@@ -4,9 +4,13 @@ import { selectIsDegraded } from '@/domain/self-test/selectors';
 import { vi } from '@/i18n/vi';
 
 export function ProtectionStatus({ run }: { run: SelfTestRun }) {
+  const hasActiveWarning = ['caution', 'warning', 'critical'].includes(
+    run.protectionState,
+  );
   const status =
     !run.protectionStoppedAt &&
     selectIsDegraded(run) &&
+    !hasActiveWarning &&
     !['failed', 'stopped', 'completed'].includes(run.status)
       ? 'degraded'
       : run.protectionState;

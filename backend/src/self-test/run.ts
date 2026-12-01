@@ -329,7 +329,9 @@ export class SelfTestRunEngine {
     const protectionState = !this.acceptsInput
       ? "stopped"
       : this.limited
-        ? "degraded"
+        ? latest && latest !== "info"
+          ? latest
+          : "degraded"
         : this.status === "ready"
           ? "not_started"
           : !latest || latest === "info"

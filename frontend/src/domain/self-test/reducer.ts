@@ -46,10 +46,15 @@ function reconcile(run: SelfTestRun, at: string): SelfTestRun {
       protectionState: next.status === 'failed' ? 'unavailable' : 'stopped',
     };
   if (next.protectionStoppedAt) return { ...next, protectionState: 'stopped' };
-  if (selectIsDegraded(next)) return { ...next, protectionState: 'degraded' };
+  const policy = selectLatestPolicy(next);
+  const activeWarning =
+    policy && isPolicySupported(next, policy) && policy.level !== 'info'
+      ? policy.level
+      : undefined;
+  if (selectIsDegraded(next))
+    return { ...next, protectionState: activeWarning ?? 'degraded' };
   if (['ready', 'idle'].includes(next.status))
     return { ...next, protectionState: 'not_started' };
-  const policy = selectLatestPolicy(next);
   return {
     ...next,
     protectionState: policy

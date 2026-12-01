@@ -33,13 +33,14 @@ export function selectActivePolicy(
   run: SelfTestRun,
 ): PolicyDecision | undefined {
   if (
-    selectIsDegraded(run) ||
     !!run.protectionStoppedAt ||
     ['ready', 'idle', 'stopped', 'failed', 'completed'].includes(run.status)
   )
     return undefined;
   const latest = selectLatestPolicy(run);
-  return latest && isPolicySupported(run, latest) ? latest : undefined;
+  if (!latest || !isPolicySupported(run, latest)) return undefined;
+  if (selectIsDegraded(run) && latest.level === 'info') return undefined;
+  return latest;
 }
 export function selectCurrentRiskLevel(run: SelfTestRun) {
   return selectActivePolicy(run)?.level;

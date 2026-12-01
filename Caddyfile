@@ -1,0 +1,7 @@
+app.uyyy.tech {
+	reverse_proxy frontend:3000
+}
+
+api.uyyy.tech {
+	reverse_proxy backend:4000
+}

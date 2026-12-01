@@ -331,6 +331,30 @@ describe('Self-Test reducer', () => {
     );
     expect(failed.failure?.code).toBe('FAILED');
   });
+  it('keeps an active warning policy when a subsequent turn degrades', () => {
+    const warned = replay('police-impersonation', 32000);
+    const activeBefore = selectActivePolicy(warned.run);
+    expect(activeBefore?.level).toBe('warning');
+    const degraded = selfTestReducer(
+      warned,
+      event(
+        {
+          type: 'service.degraded',
+          degradation: {
+            code: 'ANALYSIS_INCOMPLETE',
+            messageVi: 'Chưa thể hoàn tất phân tích lượt nói.',
+            affectedStages: ['semantic_analysis'],
+            userImpactVi: 'Chưa có kết luận mới cho lượt này.',
+            canRetry: true,
+          },
+        },
+        { stateVersion: 99 },
+      ),
+    );
+    expect(selectIsDegraded(degraded.run)).toBe(true);
+    expect(selectActivePolicy(degraded.run)?.id).toBe(activeBefore?.id);
+    expect(degraded.run.protectionState).toBe('warning');
+  });
   it.each(['warning', 'critical'] as const)(
     'does not support %s from negated OTP evidence',
     (level) => {
