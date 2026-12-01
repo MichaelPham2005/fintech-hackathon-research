@@ -44,7 +44,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { VerificationGuidance } from './workspace/warning-detail-sheet';
+import { VerificationGuidance } from './workspace/phone-report';
 import {
   TranscriptTimeline,
   EvidencePanel,

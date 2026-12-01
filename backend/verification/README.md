@@ -1,5 +1,11 @@
 # Single-browser integration check
 
+## Merged UI wiring
+
+The UI proposal at `fac0f3f` is integrated with the continuous backend from `01707de`. The main phone and `/engine-test` share one audio/session controller. Incoming phone call/warning/report layouts, responsive panes and CSS are preserved. Phone controls start and end actual streaming sessions, mute actual tracks/playback and create a fresh owned session on restart. The address bar and report lookup follow the new session through Next.js navigation.
+
+Final local checks passed 282 frontend tests, 65 backend tests, one wire consumer contract test, TypeScript, lint, formatting and Docker builds. Chromium exercised the merged desktop phone and 390px mobile layout, automatic audio, real synthetic microphone capture, track mute/unmute, inline critical warning, stop/flush, new-session restart, correct URL, report reload and the diagnostic page. This run used injected semantic/STT providers. The unchanged provider integration remains supported by the historical real measurements below. No new semantic accuracy or physical device acceptance result is claimed.
+
 ## Continuous test measurements on 2026-12-01
 
 All five fictional fixed-script lines have VieNeu WAV audio with exact text, duration and hashes in `frontend/public/engine-test-audio/manifest.json`. Generated lines are 42–64 characters long and clips are 2.21–4.20 seconds. Runtime playback uses these packaged files.

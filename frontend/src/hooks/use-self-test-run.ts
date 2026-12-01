@@ -18,7 +18,14 @@ import {
 } from '@/infrastructure/self-test/backend-client';
 
 export type PlaybackAction =
-  'play' | 'pause' | 'resume' | 'reset' | 'step' | 'stop' | UserAction;
+  | 'play'
+  | 'pause'
+  | 'resume'
+  | 'reset'
+  | 'restart'
+  | 'step'
+  | 'stop'
+  | UserAction;
 export function useSelfTestRun(initialRun: SelfTestRun) {
   const [seed] = useState(initialRun);
   const [state, dispatch] = useReducer(
@@ -128,7 +135,10 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
       setPending(true);
       setError(false);
       try {
-        if (
+        if (action === 'restart') {
+          await adapter.resetRun(seed.id);
+          await adapter.startRun(seed.id);
+        } else if (
           ['continue_protected', 'stop_protection', 'end_and_verify'].includes(
             action,
           )

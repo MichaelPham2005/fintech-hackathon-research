@@ -1,5 +1,6 @@
 export interface ContinuousMicrophone {
   stop(): void;
+  setMuted?(muted: boolean): void;
 }
 
 export async function startContinuousMicrophone(
@@ -65,7 +66,15 @@ export async function startContinuousMicrophone(
     worklet.connect(context.destination);
     await context.resume();
     signal?.throwIfAborted();
-    return { stop };
+    return {
+      stop,
+      setMuted(muted) {
+        if (!stopped)
+          stream.getTracks().forEach((track) => {
+            track.enabled = !muted;
+          });
+      },
+    };
   } catch (error) {
     stop();
     throw error;

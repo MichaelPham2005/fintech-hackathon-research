@@ -162,9 +162,12 @@ try {
     ['police-impersonation', 3],
   ]) {
     if (providerBlocked) break;
-    await page.goto(origin + '/self-test/' + scenario);
+    // Keep this bounded provider comparison on the manual diagnostic surface.
+    // The production phone starts automatic continuous playback instead.
+    await page.goto(origin + '/engine-test');
+    await page.getByLabel('Kịch bản').selectOption(scenario);
     await page.getByRole('checkbox').check();
-    await page.getByRole('button', { name: 'Bắt đầu chạy tình huống' }).click();
+    await page.getByRole('button', { name: 'Tạo phiên kiểm thử' }).click();
     const advance = page.getByRole('button', {
       name: 'Hiện lời người gọi tiếp theo',
     });
@@ -200,14 +203,16 @@ try {
       const level =
         event.type === 'policy.issued' ? event.decision.level : null;
       const expected = level === 'info' ? 'active' : (level ?? 'degraded');
-      const badge = page.locator('.ws-protection').first();
-      await expect(badge).toHaveAttribute('data-protection', expected);
+      const badge = page
+        .locator('p')
+        .filter({ hasText: /^Trạng thái bảo vệ:/ });
+      await expect(badge).toContainText(expected);
       const row = {
         scenario,
         source: voice ? 'synthetic microphone' : 'fixed text',
         turn: i + 1,
         level,
-        rendered: await badge.getAttribute('data-protection'),
+        rendered: await badge.textContent(),
         actionToSocketMs: event.receipt - start,
       };
       report.decisions.push(row);

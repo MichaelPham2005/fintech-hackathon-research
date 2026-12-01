@@ -56,23 +56,24 @@ const backend = createSelfTestServer({
     adapterId: 'browser-test',
     promptVersion: 'synthetic',
     async extract({ recentSpans }) {
-      const span = recentSpans.at(-1);
       const concepts = [
         ['cán bộ công an', 'CLAIM', 'AUTHORITY_CLAIM', 'DIRECT'],
         ['nói với ai', 'TACTIC', 'ISOLATION', 'DIRECT'],
         ['chuyển tiền ngay', 'ACTION', 'TRANSFER', 'DIRECT'],
         ['không được chia sẻ mã OTP', 'ACTION', 'DISCLOSE_SECRET', 'NEGATED'],
       ];
-      const findings = concepts
-        .filter(([text]) => span.textRedacted.includes(text))
-        .map(([, kind, taxonomyId, assertion]) => ({
-          kind,
-          taxonomyId,
-          assertion,
-          actor: span.speaker,
-          observationSupport: 'SUPPORTED',
-          evidence: [{ spanId: span.spanId, quote: span.textRedacted }],
-        }));
+      const findings = recentSpans.flatMap((span) =>
+        concepts
+          .filter(([text]) => span.textRedacted.includes(text))
+          .map(([, kind, taxonomyId, assertion]) => ({
+            kind,
+            taxonomyId,
+            assertion,
+            actor: span.speaker,
+            observationSupport: 'SUPPORTED',
+            evidence: [{ spanId: span.spanId, quote: span.textRedacted }],
+          })),
+      );
       return {
         ok: true,
         wireValid: true,
@@ -102,6 +103,7 @@ const backend = createSelfTestServer({
 backend.server.listen(backendPort);
 await once(backend.server, 'listening');
 let browser;
+let page;
 try {
   browser = await chromium.launch({
     args: [
@@ -113,7 +115,7 @@ try {
     permissions: ['microphone'],
     viewport: { width: 1440, height: 1000 },
   });
-  const page = await context.newPage();
+  page = await context.newPage();
   await page.addInitScript(() => {
     const original = navigator.mediaDevices.getUserMedia.bind(
       navigator.mediaDevices,
@@ -137,7 +139,7 @@ try {
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Bắt đầu chạy tình huống' }).click();
     await expect(
-      page.getByRole('button', { name: 'Hiện lời người gọi tiếp theo' }),
+      page.getByRole('button', { name: 'Bắt đầu cuộc gọi', exact: true }),
     ).toBeEnabled({ timeout: 15000 });
   }
   async function decision(act) {
@@ -156,23 +158,140 @@ try {
   const advance = () =>
     page.getByRole('button', { name: 'Hiện lời người gọi tiếp theo' }).click();
   await launch('police-impersonation');
-  for (let i = 0; i < 3; i++) {
-    if (await page.getByRole('dialog').isVisible())
-      await page.keyboard.press('Escape');
-    await decision(advance);
-  }
-  const warning = page.locator('[role=dialog][data-level=critical]');
-  await expect(warning).toBeVisible();
-  await expect(warning).toContainText('Hãy chuyển tiền ngay');
-  await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Kết thúc và xem kết quả' }).click();
+  const firstRunUrl = page.url();
+  await page
+    .getByRole('button', { name: 'Bắt đầu cuộc gọi', exact: true })
+    .click();
+  await expect.poll(() => streamsOpened, { timeout: 10000 }).toBe(1);
+  await expect
+    .poll(() => streamingFrames, { timeout: 10000 })
+    .toBeGreaterThan(25);
+  await page.getByRole('button', { name: 'Tắt micro', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Bật micro', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  assert.equal(
+    await page.evaluate(() =>
+      window.__engineMicrophones
+        .at(-1)
+        .getAudioTracks()
+        .every((track) => !track.enabled),
+    ),
+    true,
+    'phone mute disables actual microphone tracks',
+  );
+  await page.getByRole('button', { name: 'Bật micro', exact: true }).click();
+  assert.equal(
+    await page.evaluate(() =>
+      window.__engineMicrophones
+        .at(-1)
+        .getAudioTracks()
+        .every((track) => track.enabled),
+    ),
+    true,
+  );
+  await page
+    .getByRole('button', { name: 'Tắt âm thanh người gọi', exact: true })
+    .click();
+  await expect(
+    page.getByRole('button', { name: 'Bật âm thanh người gọi', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await page
+    .getByRole('button', { name: 'Bật âm thanh người gọi', exact: true })
+    .click();
+  const warning = page.locator('.ws-phone-report[data-level=critical]');
+  await expect(warning).toBeVisible({ timeout: 30000 });
+  await expect(page.locator('.ws-evidence-pane')).toContainText(
+    'Hãy chuyển tiền ngay',
+  );
+  assert.equal(
+    await page.getByRole('dialog').count(),
+    0,
+    'merged report remains inside the phone',
+  );
+  await page.screenshot({
+    path: 'frontend/.cache/phone-live-desktop.png',
+    fullPage: true,
+  });
+  await page
+    .getByRole('button', { name: 'Kết thúc và xác minh', exact: true })
+    .click();
+  await expect(
+    page.getByRole('button', { name: 'Gọi lại', exact: true }),
+  ).toBeEnabled({ timeout: 10000 });
+  assert.equal(
+    await page.evaluate(() =>
+      window.__engineMicrophones.every((stream) =>
+        stream.getTracks().every((track) => track.readyState === 'ended'),
+      ),
+    ),
+    true,
+  );
+  await page.getByRole('button', { name: 'Gọi lại', exact: true }).click();
+  await expect.poll(() => page.url(), { timeout: 15000 }).not.toBe(firstRunUrl);
+  await expect.poll(() => streamsOpened, { timeout: 10000 }).toBe(2);
+  await expect(
+    page.getByRole('button', { name: 'Kết thúc lượt thử', exact: true }),
+  ).toBeEnabled();
+  await page
+    .getByRole('button', { name: 'Kết thúc lượt thử', exact: true })
+    .click();
+  await expect(
+    page.getByRole('button', { name: 'Gọi lại', exact: true }),
+  ).toBeEnabled({ timeout: 10000 });
+  await page
+    .getByRole('link', { name: 'Xem chi tiết kỹ thuật', exact: true })
+    .click();
   await expect(page).toHaveURL(/\/result\?run=/);
   const heading = page.getByRole('heading', { level: 1 });
   await expect(heading).toHaveText('Bạn vừa kiểm tra các khả năng');
   await page.reload();
   await expect(heading).toHaveText('Bạn vừa kiểm tra các khả năng');
 
+  await page.setViewportSize({ width: 390, height: 844 });
   await launch('otp-negation');
+  const mobileFirst = frames.length;
+  await page
+    .getByRole('button', { name: 'Bắt đầu cuộc gọi', exact: true })
+    .click();
+  await expect
+    .poll(
+      () =>
+        frames
+          .slice(mobileFirst)
+          .find((event) => event.type === 'policy.issued')?.decision.level,
+      { timeout: 10000 },
+    )
+    .toBe('info');
+  assert.equal(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+    true,
+    'merged mobile phone layout has no horizontal overflow',
+  );
+  await page.screenshot({
+    path: 'frontend/.cache/phone-live-mobile.png',
+    fullPage: true,
+  });
+  await page
+    .getByRole('button', { name: 'Kết thúc lượt thử', exact: true })
+    .click();
+  await expect(
+    page.getByRole('button', { name: 'Gọi lại', exact: true }),
+  ).toBeEnabled({ timeout: 10000 });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+
+  async function launchEngine(scenario) {
+    await page.goto(origin + '/engine-test');
+    await page.getByLabel('Kịch bản').selectOption(scenario);
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Tạo phiên kiểm thử' }).click();
+    await expect(
+      page.getByRole('button', { name: 'Hiện lời người gọi tiếp theo' }),
+    ).toBeEnabled({ timeout: 10000 });
+  }
+  await launchEngine('otp-negation');
   assert.equal((await decision(advance)).level, 'info');
   const runUrl = page.url();
   await page.reload();
@@ -309,14 +428,21 @@ try {
   await expect(page.getByLabel('Chu kỳ phân tích')).toHaveValue('4000');
   await page.getByLabel('Chu kỳ phân tích').selectOption('3000');
   const continuousEventStart = frames.length;
+  const streamsBefore = streamsOpened;
+  const closedBefore = streamsClosed;
+  const framesBefore = streamingFrames;
   await startContinuous.click();
   await expect(
     page.getByRole('status').filter({ hasText: 'Micro đang truyền liên tục' }),
   ).toBeVisible();
   await expect
-    .poll(() => streamingFrames, { timeout: 10000 })
+    .poll(() => streamingFrames - framesBefore, { timeout: 10000 })
     .toBeGreaterThan(30);
-  assert.equal(streamsOpened, 1, 'one persistent streaming provider');
+  assert.equal(
+    streamsOpened,
+    streamsBefore + 1,
+    'one persistent streaming provider',
+  );
   assert.equal(
     await page.evaluate(() => window.__engineMicrophones.length),
     1,
@@ -362,7 +488,7 @@ try {
   await expect(
     page.getByRole('heading', { name: 'Mức độ cuối phiên' }),
   ).toBeVisible({ timeout: 10000 });
-  await expect.poll(() => streamsClosed).toBe(1);
+  await expect.poll(() => streamsClosed).toBe(closedBefore + 1);
   assert.ok(
     sawNonSilentStream,
     'actual synthetic device generated non-silent PCM',
@@ -399,6 +525,18 @@ try {
   console.info(
     'PASS: rendered grounded critical warning, persisted authorized report on reload, negated control, typed and microphone replies, reconnect and purge.',
   );
+} catch (error) {
+  if (page && !page.isClosed()) {
+    console.error(
+      'Browser alerts:',
+      await page.getByRole('alert').allTextContents(),
+    );
+    await page.screenshot({
+      path: 'frontend/.cache/phone-live-failure.png',
+      fullPage: true,
+    });
+  }
+  throw error;
 } finally {
   await browser?.close();
   await backend.close();

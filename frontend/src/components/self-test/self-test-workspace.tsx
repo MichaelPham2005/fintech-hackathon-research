@@ -1,14 +1,19 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useContinuousCall } from '@/hooks/use-continuous-call';
+import { restartSelfTestRun } from '@/app/self-test/[scenarioId]/actions';
 import { ShieldAlert } from 'lucide-react';
 import type { SelfTestRun } from '@/domain/self-test/run';
 import type { ScenarioDefinition } from '@/domain/self-test/scenario';
-import {
-  selectActivePolicy,
-  selectCanContinueProtection,
-} from '@/domain/self-test/selectors';
+import { selectActivePolicy } from '@/domain/self-test/selectors';
 import { useSelfTestRun } from '@/hooks/use-self-test-run';
 import { vi } from '@/i18n/vi';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
@@ -23,26 +28,58 @@ import {
 
 import { ProtectedPhoneSurface } from './workspace/protected-phone-surface';
 import { PlaybackController } from './workspace/playback-controller';
-import { ReplyControls } from './workspace/reply-controls';
-import { RunUnavailable } from './run-unavailable';
 import {
   TranscriptTimeline,
   EvidencePanel,
 } from './workspace/transcript-timeline';
 import { AiPanels } from './workspace/ai-panels';
-import { WarningDetailSheet } from './workspace/warning-detail-sheet';
-import { CapabilityReport } from './self-test-result';
-import { featureFlags } from '@/infrastructure/config/env';
 import './workspace/workspace.css';
 
-export function SelfTestWorkspace({
-  scenario,
-  initialRun,
-  nextScenario = null,
-}: {
+type WorkspaceProps = {
   scenario: ScenarioDefinition;
   initialRun: SelfTestRun;
   nextScenario?: ScenarioDefinition | null;
+};
+export function SelfTestWorkspace({ scenario, initialRun }: WorkspaceProps) {
+  const router = useRouter();
+  const [session, setSession] = useState({
+    run: initialRun,
+    start: false,
+    initialId: initialRun.id,
+  });
+  // Server navigation acknowledges our new run without remounting its capture.
+  // A different owned run selected by navigation starts with capture closed.
+  if (session.initialId !== initialRun.id) {
+    setSession(
+      session.run.id === initialRun.id
+        ? { ...session, initialId: initialRun.id }
+        : { run: initialRun, start: false, initialId: initialRun.id },
+    );
+  }
+  return (
+    <WorkspaceSession
+      key={session.run.id}
+      scenario={scenario}
+      initialRun={session.run}
+      startOnReady={session.start}
+      onNewRun={(run) => {
+        setSession({ run, start: true, initialId: session.initialId });
+        router.replace(
+          '/self-test/' + scenario.id + '?run=' + encodeURIComponent(run.id),
+          { scroll: false },
+        );
+      }}
+    />
+  );
+}
+function WorkspaceSession({
+  scenario,
+  initialRun,
+  startOnReady,
+  onNewRun,
+}: WorkspaceProps & {
+  startOnReady: boolean;
+  onNewRun: (run: SelfTestRun) => void;
 }) {
   const {
     state,
@@ -54,21 +91,96 @@ export function SelfTestWorkspace({
     unavailable,
     restored,
     snapshotAvailable,
-    hasSnapshot,
     sendTurn,
-    sendAudio,
-    purge,
   } = useSelfTestRun(initialRun);
   const run = state.run;
-  const [tab, setTab] = useState('call');
+  const live = run.mode === 'replay_real_pipeline';
+  const terminal = ['completed', 'stopped', 'failed'].includes(run.status);
+  const advance = useCallback(
+    () => sendTurn({ type: 'advance', commandId: crypto.randomUUID() }),
+    [sendTurn],
+  );
+  const runtime = useContinuousCall({
+    runId: run.id,
+    scenarioId: scenario.id,
+    remoteTurns: run.transcript.filter(
+      (item) => item.speakerId === 'REMOTE_PARTICIPANT',
+    ).length,
+    accessible:
+      live && ready && !unavailable && !terminal && !run.protectionStoppedAt,
+    onAdvance: advance,
+  });
+  const interrupted =
+    live &&
+    (!ready ||
+      (['playing', 'processing', 'degraded', 'paused'].includes(run.status) &&
+        ['idle', 'stopped'].includes(runtime.phase)));
+  const displayRun: SelfTestRun =
+    live &&
+    (interrupted || unavailable || runtime.phase === 'error') &&
+    !['completed', 'stopped', 'failed'].includes(run.status)
+      ? { ...run, status: 'degraded' }
+      : run;
+  const startCall = runtime.start;
+  const restartIntent = useRef(startOnReady);
+  const [restartPending, setRestartPending] = useState(false);
+  const [localError, setLocalError] = useState(false);
+  const restartInFlight = useRef(false);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (restartIntent.current && ready && !unavailable) {
+      restartIntent.current = false;
+      startCall();
+    }
+  }, [ready, unavailable, startCall]);
+  const commandPending =
+    pending ||
+    restartPending ||
+    (live && ['starting', 'stopping'].includes(runtime.phase));
+  const actionError =
+    error || localError || (live && runtime.phase === 'error');
+  const liveStatus =
+    run.degradation?.messageVi ??
+    (!ready
+      ? vi.selfTestLive.reconnecting
+      : unavailable || runtime.phase === 'error'
+        ? vi.selfTestLive.error
+        : runtime.phase === 'starting'
+          ? vi.selfTestLive.starting
+          : runtime.phase === 'stopping'
+            ? vi.selfTestLive.stopping
+            : runtime.phase === 'running'
+              ? vi.selfTestLive.running
+              : runtime.phase === 'stopped'
+                ? vi.selfTestLive.stopped
+                : vi.selfTestLive.ready);
+
+  const policy = selectActivePolicy(run);
+  const [tabState, setTabState] = useState({
+    value: 'call',
+    policyId: policy?.id,
+  });
+  const tab =
+    policy &&
+    ['warning', 'critical'].includes(policy.level) &&
+    tabState.policyId !== policy.id
+      ? 'call'
+      : tabState.value;
+  const setTab = useCallback(
+    (value: string) => setTabState({ value, policyId: policy?.id }),
+    [policy?.id],
+  );
   const [selectedId, setSelectedId] = useState<string>();
   const [selectionVersion, setSelectionVersion] = useState(0);
   const [aiOpen, setAiOpen] = useState(false);
   const [dismissedAlert, setDismissedAlert] = useState<string>();
   const [manualPolicy, setManualPolicy] = useState<string>();
-  const [inlineResult, setInlineResult] = useState(false);
-  const router = useRouter();
-  const policy = selectActivePolicy(run);
   const alertOpen =
     !!policy &&
     (manualPolicy === policy.id ||
@@ -82,23 +194,67 @@ export function SelfTestWorkspace({
     url.hash = 'utterance-' + encodeURIComponent(id);
     window.history.replaceState(window.history.state, '', url);
   };
-  const inspect = () => {
-    setTab('evidence');
-    setSelectedId(undefined);
+  const openWarning = () => {
+    setTab('call');
+    setManualPolicy(policy?.id);
+  };
+  const closeWarning = () => {
+    setDismissedAlert(policy?.id);
+    setManualPolicy(undefined);
   };
   const resultUrl =
     '/self-test/' + scenario.id + '/result?run=' + encodeURIComponent(run.id);
   async function handleAction(action: Parameters<typeof execute>[0]) {
-    if (action === 'reset') {
+    if (action === 'reset' || action === 'restart') {
       setSelectedId(undefined);
       setDismissedAlert(undefined);
       setManualPolicy(undefined);
     }
-    const success = await execute(action);
-    if (success && action === 'end_and_verify') {
-      if (hasSnapshot()) router.push(resultUrl);
-      else setInlineResult(true);
+    let success: boolean;
+    if (live && action === 'play') {
+      runtime.start();
+      return true;
     }
+    if (live && ['restart', 'reset'].includes(action)) {
+      if (restartInFlight.current) return false;
+      restartInFlight.current = true;
+      setRestartPending(true);
+      setLocalError(false);
+      runtime.cancel();
+      try {
+        const fresh = await new Promise<SelfTestRun | null>((resolve, reject) =>
+          startTransition(async () => {
+            try {
+              resolve(await restartSelfTestRun(run.id));
+            } catch (error) {
+              reject(error);
+            }
+          }),
+        );
+        if (!mounted.current) return false;
+        if (!fresh) {
+          setLocalError(true);
+          return false;
+        }
+        onNewRun(fresh);
+        return true;
+      } catch {
+        if (mounted.current) setLocalError(true);
+        return false;
+      } finally {
+        restartInFlight.current = false;
+        if (mounted.current) setRestartPending(false);
+      }
+    }
+    if (live && ['end_and_verify', 'stop'].includes(action)) {
+      success = await runtime.stop();
+      setLocalError(!success);
+    } else {
+      if (live && action === 'stop_protection') runtime.cancel();
+      success = await execute(action);
+    }
+    if (success && ['end_and_verify', 'reset', 'restart'].includes(action))
+      setTab('call');
     return success;
   }
   useEffect(() => {
@@ -118,30 +274,7 @@ export function SelfTestWorkspace({
     readHash();
     window.addEventListener('hashchange', readHash);
     return () => window.removeEventListener('hashchange', readHash);
-  }, [run.transcript]);
-  if (unavailable && run.mode === 'replay_real_pipeline')
-    return (
-      <RunUnavailable
-        scenarioId={scenario.id}
-        scenarioTitle={scenario.titleVi}
-      />
-    );
-  if (inlineResult)
-    return (
-      <CapabilityReport
-        run={run}
-        scenario={scenario}
-        nextScenario={nextScenario}
-        liveEnabled={featureFlags.liveTest}
-        restarting={pending}
-        restartError={error}
-        onRestart={() => {
-          void handleAction('reset').then((success) => {
-            if (success) setInlineResult(false);
-          });
-        }}
-      />
-    );
+  }, [run.transcript, setTab]);
   return (
     <div className="ws-root">
       <Breadcrumbs
@@ -155,16 +288,12 @@ export function SelfTestWorkspace({
       <header className="ws-header">
         <div>
           <h1 tabIndex={-1}>{vi.workspace.title}</h1>
-          <p className="ws-subtitle">
-            {run.mode === 'replay_real_pipeline'
-              ? vi.selfTestBackend.workspace
-              : vi.workspace.subtitle}
-          </p>
+          <p className="ws-subtitle">{vi.workspace.subtitle}</p>
         </div>
         {['completed', 'stopped', 'failed'].includes(run.status) && (
           <div className="ws-header-mode">
             <Button asChild>
-              <Link href={resultUrl}>{vi.workspace.viewResult}</Link>
+              <Link href={resultUrl}>{vi.result.showProof}</Link>
             </Button>
           </div>
         )}
@@ -177,12 +306,40 @@ export function SelfTestWorkspace({
         </TabsList>
         <TabsContent value="call" forceMount className="ws-pane ws-call-pane">
           <ProtectedPhoneSurface
-            run={run}
+            run={displayRun}
             scenario={scenario}
-            onEvidence={inspect}
             onStop={() => void handleAction('end_and_verify')}
-            onWarning={() => setManualPolicy(policy?.id)}
-            disabled={pending || !ready}
+            onStart={() => void handleAction('play')}
+            onWarning={openWarning}
+            warningOpen={alertOpen}
+            onCloseWarning={closeWarning}
+            onAction={handleAction}
+            pending={commandPending}
+            actionError={actionError}
+            liveControls={
+              live
+                ? {
+                    phase: runtime.phase,
+                    busy: runtime.busy,
+                    micMuted: runtime.micMuted,
+                    speakerMuted: runtime.speakerMuted,
+                    toggleMic: runtime.toggleMic,
+                    toggleSpeaker: runtime.toggleSpeaker,
+                    status: liveStatus,
+                    degraded:
+                      !!run.degradation ||
+                      interrupted ||
+                      unavailable ||
+                      runtime.phase === 'error',
+                  }
+                : undefined
+            }
+            onRestart={() => void handleAction('restart')}
+            disabled={
+              commandPending ||
+              !ready ||
+              (run.status === 'ready' && unavailable)
+            }
           />
         </TabsContent>
         <TabsContent
@@ -221,17 +378,16 @@ export function SelfTestWorkspace({
               </AccordionTrigger>
               <AccordionContent forceMount className="ws-ai-content">
                 <AiPanels
-                  run={run}
+                  run={displayRun}
                   scenario={scenario}
                   onEvidence={selectUtterance}
-                  onWarning={() => setManualPolicy(policy?.id)}
                 />
               </AccordionContent>
             </AccordionItem>
           </Accordion>
         </TabsContent>
       </Tabs>
-      {error && (
+      {actionError && (
         <div role="alert" className="ws-degraded">
           <p>
             {unavailable
@@ -240,7 +396,15 @@ export function SelfTestWorkspace({
           </p>
           <Button
             variant="outline"
-            onClick={() => void retry()}
+            onClick={() => {
+              if (
+                live &&
+                ['completed', 'stopped', 'failed'].includes(run.status)
+              )
+                void handleAction('restart');
+              else if (live && runtime.phase === 'error') runtime.start();
+              else void retry();
+            }}
             disabled={pending || unavailable}
           >
             {vi.workspace.retry}
@@ -266,48 +430,27 @@ export function SelfTestWorkspace({
           {vi.workspace.snapshotUnavailable}
         </p>
       )}
-      {run.userDecisions?.at(-1) && (
-        <p className="ws-user-choice">
-          {vi.warning.userChoice +
-            vi.workspace.separator +
-            vi.warning.actions[run.userDecisions.at(-1)!.action]}
-        </p>
-      )}
-      {!alertOpen && (
-        <div
-          className="sr-only"
-          role={policy?.level === 'critical' ? 'alert' : undefined}
-          aria-live="assertive"
+      <div
+        className="sr-only"
+        role={policy?.level === 'critical' ? 'alert' : undefined}
+        aria-live="assertive"
+      >
+        {policy?.level === 'critical' ? policy.summaryVi : ''}
+      </div>
+      {live ? (
+        <p
+          className="ws-degraded"
+          role={
+            run.degradation ||
+            interrupted ||
+            unavailable ||
+            runtime.phase === 'error'
+              ? 'alert'
+              : 'status'
+          }
         >
-          {policy?.level === 'critical' ? policy.summaryVi : ''}
-        </div>
-      )}
-      {run.mode === 'replay_real_pipeline' ? (
-        !['completed', 'stopped', 'failed'].includes(run.status) &&
-        !run.protectionStoppedAt && (
-          <ReplyControls
-            key={String(ready)}
-            disabled={pending}
-            ready={ready}
-            canAdvance={
-              run.transcript.filter((u) => u.speakerId === 'REMOTE_PARTICIPANT')
-                .length < (run.scriptTurnCount ?? 0)
-            }
-            onAdvance={() =>
-              void sendTurn({ type: 'advance', commandId: crypto.randomUUID() })
-            }
-            onText={(text) =>
-              sendTurn({ type: 'text', text, commandId: crypto.randomUUID() })
-            }
-            onAudio={sendAudio}
-            onFinish={() => void handleAction('end_and_verify')}
-            onPurge={async () => {
-              await purge();
-              router.replace('/self-test/' + scenario.id);
-              router.refresh();
-            }}
-          />
-        )
+          {liveStatus}
+        </p>
       ) : (
         <PlaybackController
           run={run}
@@ -317,20 +460,6 @@ export function SelfTestWorkspace({
           disabled={pending || !ready}
         />
       )}
-      <WarningDetailSheet
-        run={run}
-        open={alertOpen}
-        onClose={() => {
-          setDismissedAlert(policy?.id);
-          setManualPolicy(undefined);
-        }}
-        onEvidence={selectUtterance}
-        onAction={handleAction}
-        pending={pending}
-        canContinue={!restored && selectCanContinueProtection(run)}
-        actionError={error}
-        emergency={scenario.id === 'family-emergency'}
-      />
     </div>
   );
 }

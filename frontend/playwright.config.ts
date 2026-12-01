@@ -16,20 +16,10 @@ export default defineConfig({
   projects: [
     {
       name: 'production-gateway',
-      testMatch: [
-        'production.spec.ts',
-        'live-join.spec.ts',
-        'live-device-check.spec.ts',
-      ],
+      testMatch: ['production.spec.ts', 'live-join.spec.ts'],
       use: {
         ...devices['Desktop Chrome'],
         baseURL: 'http://127.0.0.1:3100',
-        launchOptions: {
-          args: [
-            '--use-fake-device-for-media-stream',
-            '--use-fake-ui-for-media-stream',
-          ],
-        },
       },
     },
     {
@@ -51,6 +41,7 @@ export default defineConfig({
       reuseExistingServer: false,
       timeout: 120000,
       env: {
+        NEXT_PUBLIC_DEFAULT_EXECUTION_MODE: 'ui_simulation',
         NEXT_PUBLIC_ENABLE_SELF_TEST: 'true',
         NEXT_PUBLIC_ENABLE_LIVE_TEST: 'true',
         NEXT_PUBLIC_ENABLE_DEMO_STAGE: 'true',

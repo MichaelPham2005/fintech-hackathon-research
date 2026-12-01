@@ -452,7 +452,7 @@ The disclosure uses a shared phone preview and one summary panel. The optional p
 
 - Phone surface and transcript shown side by side.
 - AI panel becomes a right sheet or lower accordion.
-- Selected critical alert may overlay as a sheet.
+- Selected critical alerts replace the call content inside the phone, without covering agent panels.
 
 ### Mobile, under 768px
 
@@ -461,7 +461,7 @@ The disclosure uses a shared phone preview and one summary panel. The optional p
   - `Cuộc gọi`
   - `Bằng chứng`
   - `AI đang xử lý`
-- WARNING/CRITICAL opens a full-screen sheet.
+- WARNING/CRITICAL opens an internally scrolling report inside the phone screen.
 - Controls remain reachable without hover.
 
 ### Phone surface
@@ -588,7 +588,7 @@ In Self-Test, “step forward” advances to the next controlled fixture segment
 
 ## Screen ST-05 — Warning and Evidence Detail
 
-**Presentation:** Side sheet on desktop; full-screen sheet on mobile.  
+**Presentation:** A concise summary inside the phone screen on every breakpoint; no viewport-level modal or backdrop. Keep at most two key signs and a short uncertainty notice here; detailed evidence and verification guidance belong in the outer analysis section. Viewing the report does not pause the call. The toolbar returns to the call without issuing continue/resume commands.
 **Purpose:** Explain a warning using evidence, uncertainty, and safe next actions.
 
 ### Required structure
@@ -621,9 +621,9 @@ STT: Có thể chưa chính xác     [Xem trong hội thoại]
 ### User actions
 
 - Primary: `Kết thúc và xác minh`
-- Secondary: `Tiếp tục với bảo vệ`
-- Tertiary: `Dừng bảo vệ`
-- Text action: `Xem cách xác minh an toàn`
+- Secondary: `Dừng bảo vệ`
+- The toolbar back control returns to the ongoing call; no separate continue-protection button is needed.
+- Verification guidance is available in the outer analysis section.
 
 ### Critical behavior
 
@@ -638,7 +638,7 @@ STT: Có thể chưa chính xác     [Xem trong hội thoại]
 
 ## Screen ST-06 — Verification Guidance
 
-**Presentation:** Inline outcome panel or dedicated sheet.  
+**Presentation:** Expandable guidance in the outer analysis section and the optional technical report, not another phone screen.
 **Purpose:** Convert a warning into a useful action without claiming verification.
 
 ### Core checklist
@@ -658,6 +658,8 @@ For an emergency scenario, do not instruct the user to ignore the emergency. Use
 
 **Route:** `/self-test/[scenarioId]/result`  
 **Purpose:** Prove what the user tested and what parts of the pipeline actually ran.
+
+Ending a call first shows a concise `Báo cáo cuộc gọi` inside the phone, retaining the outer agent visualization. The route above is an optional technical report reached through `Xem chi tiết kỹ thuật`; it is not the primary phone experience.
 
 ### Primary result block
 
@@ -1183,7 +1185,8 @@ Do not introduce Redux, XState, Framer Motion, Storybook, and another component 
 - `PolicyDecisionCard`
 - `UncertaintyCard`
 - `RiskAlertCard`
-- `WarningDetailSheet`
+- `PhoneWarningReport`
+- `PhoneCallReport`
 - `VerificationChecklist`
 - `CapabilityReport`
 - `TechnicalProofAccordion`
@@ -1259,7 +1262,7 @@ Reducer requirements:
 - Do not auto-scroll transcript when the user has manually moved away from the latest utterance.
 - Provide textual alternatives to waveform and animated stage indicators.
 - Do not encode severity only by color.
-- Warning sheets must trap focus correctly and restore focus when closed.
+- Phone warning reports focus their heading on entry and restore focus on return. They are non-modal and must not trap focus away from the outer agent visualization.
 - Audio controls need accessible labels and current state.
 - Vietnamese diacritics must render correctly at all supported weights.
 
@@ -1347,7 +1350,7 @@ Prioritize:
 3. Run reported speech → verify it is labelled `Lời kể lại`.
 4. Run speaker correction → verify old evidence is retracted or superseded.
 5. Run degraded scenario → verify UI never says safe.
-6. Test mobile viewport for phone surface and warning full-screen sheet.
+6. Test mobile viewport for phone surface, warning report containment and in-phone user actions.
 7. Refresh during run → restore safely from snapshot or provide a clear restart path.
 
 ## Visual regression
@@ -1359,7 +1362,7 @@ Capture at:
 - 1280×800
 - 1440×900
 
-Priority screens: Gateway, Scenario Lab, Workspace at each risk level, Warning Sheet, Result Report.
+Priority screens: Gateway, Scenario Lab, Workspace at each risk level, Phone Warning Report, Phone Call Report and Technical Report.
 
 ---
 
@@ -1476,7 +1479,7 @@ Tasks:
 
 - FE-07.1 Build evidence cards and transcript linking.
 - FE-07.2 Build risk-level alert variants.
-- FE-07.3 Build WarningDetailSheet for desktop/mobile.
+- FE-07.3 Build PhoneWarningReport inside the phone surface for desktop/mobile, without a viewport-level sheet.
 - FE-07.4 Build uncertainty and unverified-information sections.
 - FE-07.5 Build continue, stop protection, end and verify actions.
 - FE-07.6 Build evidence retraction/supersession state.

@@ -97,9 +97,8 @@ it('opens one microphone, forwards frames, and synchronously releases tracks and
   const stop = vi.fn(),
     disconnect = vi.fn(),
     close = vi.fn().mockResolvedValue(undefined);
-  const getUserMedia = vi
-    .fn()
-    .mockResolvedValue({ getTracks: () => [{ stop }] });
+  const track = { stop, enabled: true };
+  const getUserMedia = vi.fn().mockResolvedValue({ getTracks: () => [track] });
   vi.stubGlobal('navigator', { mediaDevices: { getUserMedia } });
   const port = {
     onmessage: null as null | ((e: { data: ArrayBuffer }) => void),
@@ -125,6 +124,10 @@ it('opens one microphone, forwards frames, and synchronously releases tracks and
   );
   const send = vi.fn();
   const capture = await startContinuousMicrophone(send, vi.fn());
+  capture.setMuted?.(true);
+  expect(track.enabled).toBe(false);
+  capture.setMuted?.(false);
+  expect(track.enabled).toBe(true);
   port.onmessage?.({ data: new ArrayBuffer(1280) });
   expect(send).toHaveBeenCalledOnce();
   capture.stop();

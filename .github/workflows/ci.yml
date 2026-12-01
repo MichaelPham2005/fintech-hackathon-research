@@ -12,6 +12,7 @@ jobs:
       run:
         working-directory: frontend
     env:
+      NEXT_PUBLIC_DEFAULT_EXECUTION_MODE: 'ui_simulation'
       NEXT_PUBLIC_APP_ENV: test
       NEXT_PUBLIC_ENABLE_SELF_TEST: 'true'
       NEXT_PUBLIC_ENABLE_LIVE_TEST: 'true'

@@ -55,7 +55,7 @@ export default async function ScenarioEntry({
       : null;
     return (
       <SelfTestWorkspace
-        key={run.id}
+        key={scenarioId}
         scenario={scenario}
         initialRun={run}
         nextScenario={nextScenario}

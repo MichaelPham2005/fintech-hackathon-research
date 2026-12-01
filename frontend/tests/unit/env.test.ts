@@ -6,6 +6,7 @@ describe('public environment', () => {
     expect(env.NEXT_PUBLIC_ENABLE_SELF_TEST).toBe(true);
     expect(env.NEXT_PUBLIC_ENABLE_LIVE_TEST).toBe(true);
     expect(env.NEXT_PUBLIC_ENABLE_DEMO_STAGE).toBe(false);
+    expect(env.NEXT_PUBLIC_DEFAULT_EXECUTION_MODE).toBe('replay_real_pipeline');
   });
   it('parses false as false rather than coercing a truthy string', () => {
     expect(

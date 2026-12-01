@@ -108,6 +108,8 @@ test("one consent enables only the fixed synthetic caller; classify ordered pref
   }
   const snapshot = engine.snapshot();
   assert.equal(snapshot.policyDecisions.at(-1).level, "critical");
+  assert.doesNotMatch(snapshot.policyDecisions.at(-1).summaryVi, /RULE_/);
+  assert.match(snapshot.policyDecisions.at(-1).reasonCodes.join(","), /RULE_CRIT_/);
   for (const oid of snapshot.policyDecisions.at(-1).observationIds) {
     const obs = snapshot.observations.find((o) => o.id === oid);
     for (const id of obs.evidenceIds) {

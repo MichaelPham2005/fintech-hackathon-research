@@ -24,7 +24,7 @@ const schema = z.object({
   NEXT_PUBLIC_WS_BASE_URL: wsUrl.default('ws://localhost:4000'),
   NEXT_PUBLIC_DEFAULT_EXECUTION_MODE: z
     .enum(['ui_simulation', 'replay_real_pipeline', 'live_pipeline'])
-    .default('ui_simulation'),
+    .default('replay_real_pipeline'),
   NEXT_PUBLIC_ENABLE_SELF_TEST: flag.prefault('true'),
   NEXT_PUBLIC_ENABLE_LIVE_TEST: flag.prefault('true'),
   NEXT_PUBLIC_ENABLE_DEMO_STAGE: flag,

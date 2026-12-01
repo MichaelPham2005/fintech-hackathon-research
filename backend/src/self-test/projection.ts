@@ -81,7 +81,9 @@ function policy(
     id: d.decisionId,
     level: level[d.riskLevel],
     labelVi: levelLabels[d.riskLevel],
-    summaryVi: d.reasonVi + " " + d.recommendedActionVi,
+    summaryVi:
+      d.reasonVi.replace(/\s*\(RULE_[A-Z0-9_]+(?:,\s*RULE_[A-Z0-9_]+)*\)/g, "") +
+      " " + d.recommendedActionVi,
     reasonCodes: d.reasonCodes,
     observationIds,
     policyVersion: d.policyVersion,

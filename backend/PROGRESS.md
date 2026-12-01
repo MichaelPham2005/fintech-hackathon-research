@@ -4,6 +4,18 @@
 
 Provide a stable `/engine-test` surface for testing scripts, typed replies, microphone transcription, Gemini findings and local call traces independently of the product Self-Test layout.
 
+## Merged UI integration
+
+The owner merged UI revision `fac0f3f` onto implementation `01707de` and requested live wiring while preserving the incoming phone layout. Two component conflicts were resolved using the incoming UI as the visual baseline. The phone call, warning and report screens and the outer transcript/evidence/AI panels are retained.
+
+`frontend/src/hooks/use-continuous-call.ts` now owns the shared runtime for both the diagnostic page and the main phone. Phone start opens persistent capture and automatic caller playback. Mute controls affect actual microphone tracks and speaker playback. Hang-up flushes and retains the report. Restart creates a new owned session, uses Next-aware routing and preserves the new controller across server acknowledgments. Returning to an older report never opens the microphone.
+
+Regressions cover pending-permission cancellation, disconnection truthfulness, terminal retry, graceful stop ordering and source-counted audio playback. In real mode, only the two backend-supported scripts can launch. Internal rule IDs stay in structured technical output and are removed from the user-facing summary.
+
+The incoming merge remains uncommitted. Its original staged changes are preserved, and both component conflicts are resolved. Final verification passed 282 frontend tests and 65 backend tests, the consumer contract, TypeScript, lint, formatting and both Docker builds. An initial Docker Hub metadata TLS timeout recovered on retry. The final Chromium harness passed desktop and mobile phone flows, actual track mute, automatic caller playback, inline warnings, hang-up, fresh restart URL, report reload and the diagnostic page. Provider responses in this browser harness were injected. No new live provider calls were made for the UI integration.
+
+The configured real-provider Compose services have been restarted with the new UI. Both `/self-test` and `/engine-test` return HTTP 200 and the backend health endpoint is healthy. Live mode is now the application default. CI visual fixtures explicitly select `ui_simulation`.
+
 ## Approved follow-up
 
 The continuous Start/Stop implementation is running locally with streaming microphone transcription, automatic fixed-script audio playback, configurable semantic cadence (default four seconds), retained validated conversation memory and owner-private formatted model/validation/policy diagnostics. Final Docker and Chromium checks passed.

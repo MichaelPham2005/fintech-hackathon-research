@@ -5,7 +5,7 @@ import {
   FileCheck2,
   GitBranch,
   LoaderCircle,
-  ShieldAlert,
+  Scale,
   TriangleAlert,
 } from 'lucide-react';
 import type { Observation, SelfTestRun } from '@/domain/self-test/run';
@@ -22,7 +22,8 @@ import { vi } from '@/i18n/vi';
 import { formatDuration } from '@/lib/format-duration';
 import { ProtectionStatus } from './protection-status';
 import { Button } from '@/components/ui/button';
-import { EvidenceQuoteCard } from './evidence-quote-card';
+import { AssertionBadge } from './evidence-quote-card';
+import { VerificationGuidance } from './phone-report';
 
 export function ProcessingStageRail({ run }: { run: SelfTestRun }) {
   return (
@@ -142,7 +143,7 @@ export function RiskAlertCard({
     >
       {!compact && (
         <h2 className="ws-card-title">
-          <ShieldAlert size={20} aria-hidden="true" />
+          <Scale size={20} aria-hidden="true" />
           {vi.workspace.policy}
         </h2>
       )}
@@ -254,21 +255,38 @@ export function UncertaintyCard({ detailed = false }: { detailed?: boolean }) {
 
 export function WarningDetails({
   run,
-  onEvidence,
+  findings = selectPolicyFindings(run),
 }: {
   run: SelfTestRun;
-  onEvidence: (id: string) => void;
+  findings?: ReturnType<typeof selectPolicyFindings>;
 }) {
-  const findings = selectPolicyFindings(run);
-  const renderQuote = (item: (typeof findings.evidence)[number]) => (
-    <EvidenceQuoteCard
-      key={item.id}
-      evidence={item}
-      run={run}
-      onSelect={onEvidence}
-      className="ws-warning-quote"
-    />
-  );
+  const renderQuote = (item: (typeof findings.evidence)[number]) => {
+    const utterance = run.transcript.find(
+      (utterance) => utterance.id === item.utteranceId,
+    );
+    return (
+      <details key={item.id} className="ws-phone-evidence ws-warning-quote">
+        <summary>
+          <span className="ws-evidence-meta">
+            {(utterance?.speakerLabelVi ?? vi.disclosure.caller) +
+              vi.workspace.separator +
+              formatDuration(utterance?.startedAtMs ?? 0)}
+          </span>
+          <q>{item.quote}</q>
+          <span className="ws-evidence-target">{vi.warning.viewUtterance}</span>
+        </summary>
+        <p className="ws-phone-utterance">
+          {utterance?.text ?? vi.warning.evidenceUnavailable}
+        </p>
+        <AssertionBadge assertion={item.assertionType} />
+        {utterance?.confidence !== undefined && utterance.confidence < 0.8 && (
+          <p className="ws-evidence-uncertainty">
+            {vi.workspace.lowConfidence}
+          </p>
+        )}
+      </details>
+    );
+  };
   return (
     <div className="ws-warning-details">
       {!findings.evidence.length && (
@@ -282,7 +300,14 @@ export function WarningDetails({
           {findings.observations.map((item) => (
             <li key={item.id}>
               <TriangleAlert size={20} aria-hidden="true" />
-              <span>{item.labelVi}</span>
+              <span>
+                {item.labelVi}
+                {item.uncertaintyVi && (
+                  <small className="ws-evidence-uncertainty">
+                    {item.uncertaintyVi}
+                  </small>
+                )}
+              </span>
             </li>
           ))}
         </ul>
@@ -354,6 +379,16 @@ export function AiPanels({
         )}
       </section>
       <UncertaintyCard />
+      {(selectActivePolicy(run) ||
+        run.userDecisions?.at(-1)?.action === 'end_and_verify') && (
+        <details className="ws-card ws-agent-report">
+          <summary>{vi.warning.analysisDetails}</summary>
+          {selectActivePolicy(run) && <WarningDetails run={run} />}
+          <VerificationGuidance
+            emergency={scenario?.id === 'family-emergency'}
+          />
+        </details>
+      )}
       {scenario && (
         <section className="ws-card">
           <h2 className="ws-card-title">{vi.workspace.capability}</h2>

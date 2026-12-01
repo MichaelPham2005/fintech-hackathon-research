@@ -15,3 +15,22 @@ export async function createSelfTestRun(input: unknown): Promise<LaunchResult> {
     return launchBackendRun(input);
   return launchRun(input, selfTestService, featureFlags.selfTest);
 }
+
+// Restart is an explicit user request to consent to a new owned session.
+export async function restartSelfTestRun(runId: string) {
+  const { getBackendRun } =
+    await import('@/infrastructure/self-test/backend-service');
+  const previous = await getBackendRun(runId);
+  if (
+    !previous ||
+    !['completed', 'stopped', 'failed'].includes(previous.status)
+  )
+    return null;
+  const result = await launchBackendRun({
+    scenarioId: previous.scenarioId,
+    mode: 'replay_real_pipeline',
+    consentAccepted: true,
+    idempotencyKey: crypto.randomUUID(),
+  });
+  return result.status === 'success' ? getBackendRun(result.runId) : null;
+}

@@ -1,3 +1,6 @@
+vi.mock('@/app/self-test/[scenarioId]/actions', () => ({
+  restartSelfTestRun: vi.fn(),
+}));
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SelfTestWorkspace } from '@/components/self-test/self-test-workspace';
@@ -18,7 +21,10 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date('2026-11-30T00:00:00Z'));
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 async function ready(scenarioId = scenario.id) {
   return new MockSelfTestService().createRun({
     scenarioId,
@@ -93,32 +99,85 @@ describe('Self-Test Workspace', () => {
     expect(
       view.container.querySelectorAll('.ws-evidence-pane .ws-observation'),
     ).toHaveLength(1);
-    expect(screen.getAllByText('Yêu cầu trực tiếp')).toHaveLength(2);
+    expect(
+      within(
+        view.container.querySelector<HTMLElement>('.ws-evidence-pane')!,
+      ).getAllByText('Yêu cầu trực tiếp'),
+    ).toHaveLength(2);
   });
-  it('opens a warning sheet and updates phone/policy in sync without a real AI claim', async () => {
+  it('opens an in-phone warning, keeps agent panels available and shows the final report in place', async () => {
     const view = render(
       <SelfTestWorkspace scenario={scenario} initialRun={await ready()} />,
     );
     await click('Phát tình huống');
     await act(async () => vi.advanceTimersByTimeAsync(32000));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const report = screen.getByRole('region', { name: 'Chi tiết cảnh báo' });
+    expect(report.closest('.ws-phone-screen')).not.toBeNull();
     expect(
       view.container.querySelectorAll('[data-protection="warning"]'),
-    ).toHaveLength(2);
-    const dialog = screen.getByRole('dialog');
-    expect(dialog.querySelectorAll('.ws-warning-signs li')).toHaveLength(2);
-    expect(dialog.querySelectorAll('.ws-warning-quote')).toHaveLength(2);
-    await click('Tiếp tục với bảo vệ');
-    await act(async () => vi.advanceTimersByTimeAsync(0));
+    ).toHaveLength(1);
+    expect(report.querySelectorAll('.ws-phone-signs li')).toHaveLength(2);
+    expect(report.querySelectorAll('.ws-warning-quote')).toHaveLength(0);
     expect(
-      view.container.querySelector('.ws-playback button:nth-child(2)'),
-    ).toHaveFocus();
-    await act(async () => vi.advanceTimersByTimeAsync(23000));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+      within(report).queryByRole('button', { name: 'Tiếp tục với bảo vệ' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tạm dừng' })).toBeEnabled();
+    await act(async () => vi.advanceTimersByTimeAsync(16000));
+    expect(view.container.querySelectorAll('.ws-utterance')).toHaveLength(3);
+    expect(
+      screen.getByRole('region', { name: 'Chi tiết cảnh báo' }),
+    ).toBeInTheDocument();
+    await click('Quay lại cuộc gọi');
+    await act(async () => vi.advanceTimersByTimeAsync(0));
+    expect(screen.getByRole('button', { name: 'Tạm dừng' })).toHaveFocus();
+    await act(async () => vi.advanceTimersByTimeAsync(7000));
+    expect(
+      screen.getByRole('region', { name: 'Chi tiết cảnh báo' }),
+    ).toBeInTheDocument();
     expect(
       view.container.querySelectorAll('[data-protection="critical"]'),
-    ).toHaveLength(2);
+    ).toHaveLength(1);
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
     expect(screen.queryByText('Xử lý qua AI thật')).not.toBeInTheDocument();
+    await click('Kết thúc và xác minh');
+    const summary = screen.getByRole('region', { name: 'Báo cáo cuộc gọi' });
+    expect(summary.closest('.ws-phone-screen')).not.toBeNull();
+    expect(push).not.toHaveBeenCalled();
+    expect(within(summary).getByText('Báo cáo một phần')).toBeInTheDocument();
+    expect(view.container.querySelector('.ws-ai-stack')).toBeInTheDocument();
+    await click('Gọi lại');
+    expect(
+      screen.queryByRole('region', { name: 'Báo cáo cuộc gọi' }),
+    ).not.toBeInTheDocument();
+    expect(view.container.querySelectorAll('.ws-utterance')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Tạm dừng' })).toBeEnabled();
+  });
+  it('starts, ends with a report and starts a fresh call from the red phone control', async () => {
+    const view = render(
+      <SelfTestWorkspace scenario={scenario} initialRun={await ready()} />,
+    );
+    await click('Bắt đầu cuộc gọi');
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    expect(view.container.querySelectorAll('.ws-utterance')).toHaveLength(1);
+    const phone =
+      view.container.querySelector<HTMLElement>('.ws-phone-screen')!;
+    await act(async () =>
+      fireEvent.click(
+        within(phone).getByRole('button', { name: 'Kết thúc lượt thử' }),
+      ),
+    );
+    expect(
+      within(phone).getByRole('region', { name: 'Báo cáo cuộc gọi' }),
+    ).toBeInTheDocument();
+    await click('Gọi lại');
+    expect(
+      within(phone).queryByRole('region', { name: 'Báo cáo cuộc gọi' }),
+    ).not.toBeInTheDocument();
+    expect(view.container.querySelectorAll('.ws-utterance')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Tạm dừng' })).toBeEnabled();
+    await act(async () => vi.advanceTimersByTimeAsync(15000));
+    expect(view.container.querySelectorAll('.ws-utterance')).toHaveLength(1);
   });
   it('shows a precise unsupported-timeline state and prevents repeated launches', async () => {
     const other = mockScenarioCatalogue[1];
@@ -133,6 +192,32 @@ describe('Self-Test Workspace', () => {
       screen.getByRole('button', { name: 'Phát tình huống' }),
     ).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Bước tiếp' })).toBeDisabled();
+  });
+  it('keeps the report on restart failure and does not start until reset succeeds', async () => {
+    const start = vi.spyOn(MockSelfTestService.prototype, 'startRun');
+    const reset = vi.spyOn(MockSelfTestService.prototype, 'resetRun');
+    const view = render(
+      <SelfTestWorkspace scenario={scenario} initialRun={await ready()} />,
+    );
+    await click('Bắt đầu cuộc gọi');
+    const phone =
+      view.container.querySelector<HTMLElement>('.ws-phone-screen')!;
+    await act(async () =>
+      fireEvent.click(
+        within(phone).getByRole('button', { name: 'Kết thúc lượt thử' }),
+      ),
+    );
+    reset.mockRejectedValueOnce(new Error('Reset failed'));
+    await click('Gọi lại');
+    expect(
+      within(phone).getByRole('region', { name: 'Báo cáo cuộc gọi' }),
+    ).toBeInTheDocument();
+    expect(within(phone).getByRole('alert')).toBeInTheDocument();
+    expect(start).toHaveBeenCalledTimes(1);
+    await click('Gọi lại');
+    expect(reset).toHaveBeenCalledTimes(2);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('button', { name: 'Tạm dừng' })).toBeEnabled();
   });
   it('stops timers and unsubscribes on unmount', async () => {
     const view = render(

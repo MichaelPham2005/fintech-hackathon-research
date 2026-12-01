@@ -2,7 +2,9 @@
 
 For a separate page focused on microphone, actual transcripts, model findings and local call traces, open `/engine-test`. See [the engine test guide](ENGINE_TEST.md).
 
-Open `/self-test/police-impersonation` for a fictional escalation or `/self-test/otp-negation` for a safety reminder. Give consent and advance the caller's script one line at a time. Type a reply or hold the microphone button, speak, and release. The same browser receives findings, supporting quotes and the policy decision over a private WebSocket. Each released caller line can trigger analysis without a user reply.
+Open `/self-test/police-impersonation` for a fictional escalation or `/self-test/otp-negation` for a safety reminder. Give consent, then press the phone's call button. The caller clips play automatically while the microphone streams to Google STT. Gemini receives newly available transcript evidence on the shared four-second cadence. The same browser receives findings, supporting quotes and policy decisions over a private WebSocket.
+
+The merged UI keeps warnings and the final summary inside the phone, with transcript, evidence and AI details in the outer panels. Hang-up releases capture and completes the report. Calling again creates a fresh owned backend session. Microphone and speaker buttons affect actual audio. Use headphones and fictional replies. In real mode, scenarios without backend scripts are disabled. The diagnostic `/engine-test` page retains its manual text controls and configurable continuous controls.
 
 ## Local startup
 

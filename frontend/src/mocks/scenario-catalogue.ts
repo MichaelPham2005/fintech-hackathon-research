@@ -67,6 +67,11 @@ const metadata: Metadata[] = [
 export const mockScenarioCatalogue: ScenarioDefinition[] = metadata.map(
   (entry) => {
     const copy = vi.lab.scenarios[entry.id];
+    const live =
+      env.NEXT_PUBLIC_DEFAULT_EXECUTION_MODE === 'replay_real_pipeline';
+    const supported = ['police-impersonation', 'otp-negation'].includes(
+      entry.id,
+    );
     return {
       ...entry,
       slug: entry.id,
@@ -75,11 +80,8 @@ export const mockScenarioCatalogue: ScenarioDefinition[] = metadata.map(
       testGoalVi: copy.goal,
       audioSource: 'synthetic',
       executionModes:
-        env.NEXT_PUBLIC_DEFAULT_EXECUTION_MODE === 'replay_real_pipeline' &&
-        ['police-impersonation', 'otp-negation'].includes(entry.id)
-          ? ['replay_real_pipeline']
-          : ['ui_simulation'],
-      enabled: true,
+        live && supported ? ['replay_real_pipeline'] : ['ui_simulation'],
+      enabled: !live || supported,
     };
   },
 );
