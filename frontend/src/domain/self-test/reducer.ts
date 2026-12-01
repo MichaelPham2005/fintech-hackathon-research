@@ -193,7 +193,9 @@ export function selfTestReducer(
       )
         return state;
       const incoming = structuredClone(event.run);
-      if (event.epoch === state.epoch) {
+      // An authenticated, versioned backend snapshot is the complete current run;
+      // a reconnect may have missed restoration, withdrawal, or evidence retraction.
+      if (event.epoch === state.epoch && incoming.mode === 'ui_simulation') {
         incoming.stages = run.stages.reduce(
           (items, old) =>
             items.some((item) => item.id === old.id) ? items : [...items, old],

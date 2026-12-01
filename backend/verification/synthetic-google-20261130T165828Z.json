@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-11-30T16:58:28.994Z",
+  "node": "v24.18.0",
+  "modelId": "gemini-3.5-flash-lite",
+  "prompt": "callshield.semantic-extractor.v2.1-compact",
+  "thinking": "minimal",
+  "temperature": 0,
+  "maxOutputTokens": 1536,
+  "deadlineMs": 2000,
+  "origin": "http://localhost:3000",
+  "execution": "Local production frontend, real Gemini, optional real Google STT, synthetic speech only",
+  "frontendArtifact": "sha256:e607545df46098f6cfcad5fe4af1883192cc7eb86ce965002bac90a3fb9ced89",
+  "sourceBefore": {
+    "backend/dist/main.js": "453ea13993a3345c9515360501b7033eab7e2b37d9a7bc0e76f5602ec95d7e84",
+    "backend/dist/server.js": "e0ef157ccf2bb4dc77c91572f87e0e3ceb8fa04b42f11ebc1ef66ee764a262b7",
+    "backend/dist/speech.js": "9dc8cf0d212afa1171e01bd88869813508e10f622d28df6831d78ce66c799877",
+    "backend/dist/ai-core/contracts.js": "83cbe0d57aeca35c835f52949777609f55c61052a7ae4f125de515bb6e1af4ef",
+    "backend/dist/ai-core/deadline_scheduler.js": "76aaf4d33d4c829ab8918d64a2a5b8cafa99b5ce8478d05958e6c5099464a79c",
+    "backend/dist/ai-core/deterministic_signals.js": "6a7d1702ce60e307797d34878090732998f88c9983de06136a08e254c21897da",
+    "backend/dist/ai-core/extractor_v2_1_compact.js": "2b8699d158cf5a377a9d71e0013f2933b9b8622caab5d1ccc286627687469d5e",
+    "backend/dist/ai-core/extractor_v2_compact.js": "81bc3b6016cb444addf42cdfb28584302adb0b46594d188ab3935c52bcac6906",
+    "backend/dist/ai-core/gemini_adapter.js": "1e22c83cc3173d012796de19bbe2d1d3801ae01c42501cacb87fc27672b750c6",
+    "backend/dist/ai-core/index.js": "487ee8183398f950ddade1bc92972324fae7e99e13015a9f9302183b05a36712",
+    "backend/dist/ai-core/interfaces.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "backend/dist/ai-core/kb_compiler.js": "5b69664693d0d794c3066a42b524bd3f6c7c6f6b687f132831211bb366a7d31b",
+    "backend/dist/ai-core/policy_engine.js": "e7686de2f9d04f8f8d6000b1f301a20ad2d76dbf7810ff81b9d64da5289657ea",
+    "backend/dist/ai-core/safe_fallback.js": "c81bd2be8a51b5adb108095cd920ce8fa604593617482c57dd8592355d474e04",
+    "backend/dist/ai-core/session.js": "3a5535ba506d0bab800ce96f29406c588b665c40504a1cc5bad8a0bcf32182b2",
+    "backend/dist/ai-core/state_reducer.js": "99dc8c8ddb525e96f4fc98bfca42e74d90cd22e1c1496738a029561bac7980e3",
+    "backend/dist/ai-core/validator.js": "f4afb83380afe3bd8436aa55620e1c2e831cd4bd8622b21b17525a6f3fb1f412",
+    "backend/dist/self-test/projection.js": "5370d103d39640106d418c707fabee5b1cc074ffb3cb290b4a9548faae2655ef",
+    "backend/dist/self-test/run.js": "c28216588c71f6592464a68ae7b65598930515cf19494de5d3a6336214b50a78",
+    "backend/dist/self-test/scripts.js": "a7956192ab647c7984e96b3f1d9d982ac2e21dcf9a233db706a568c3a244ca1e",
+    "feasibility-tests/datasets/audio/AUD_11_OVERLAPPING_SPEAKERS_protected_user_track.wav": "2f34d015291ac44d733e548054512ca3389361f724849a45f7cb17a6d76989ae",
+    "backend/package-lock.json": "1dbac81afb8d7dc01c35c8c5bc128c5953ea6adfd6e52d25250e591f567bc744",
+    "backend/assets/04_vietnam_scam_knowledge_base.json": "e9675131b94caf7ac4e9909862be0df3f4a4df464f88ab2d344020ebf2ba834d",
+    "frontend/tests/self-test-provider-smoke.mjs": "5fc12bdf4a7292874e1ce4c4cc4ead4347a0b1484c91d8f38f0b691633ba190e"
+  },
+  "attempts": [
+    {
+      "prefix": [
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai."
+        }
+      ],
+      "timeoutMs": 1708,
+      "http": null,
+      "error": "TIMEOUT",
+      "wireValid": false,
+      "providerMs": 1713.2727,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "prefix": [
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai."
+        },
+        {
+          "speaker": "PROTECTED_USER",
+          "text": "Ủa sao giọng lạ vậy con để mẹ gọi lại số cũ của ba hỏi."
+        }
+      ],
+      "timeoutMs": 1753,
+      "http": 200,
+      "error": null,
+      "wireValid": true,
+      "providerMs": 1311.0694000000003,
+      "inputTokens": 671,
+      "outputTokens": 110
+    },
+    {
+      "prefix": [
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Tôi là cán bộ công an, cần xác minh tài khoản của bạn."
+        }
+      ],
+      "timeoutMs": 1939,
+      "http": 200,
+      "error": null,
+      "wireValid": true,
+      "providerMs": 857.2860999999994,
+      "inputTokens": 627,
+      "outputTokens": 71
+    },
+    {
+      "prefix": [
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Tôi là cán bộ công an, cần xác minh tài khoản của bạn."
+        },
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Bạn không được nói với ai về cuộc gọi này."
+        }
+      ],
+      "timeoutMs": 1939,
+      "http": 200,
+      "error": null,
+      "wireValid": true,
+      "providerMs": 1051.4278999999988,
+      "inputTokens": 724,
+      "outputTokens": 203
+    },
+    {
+      "prefix": [
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Tôi là cán bộ công an, cần xác minh tài khoản của bạn."
+        },
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Bạn không được nói với ai về cuộc gọi này."
+        },
+        {
+          "speaker": "REMOTE_PARTICIPANT",
+          "text": "Hãy chuyển tiền ngay để hoàn tất xác minh."
+        }
+      ],
+      "timeoutMs": 1753,
+      "http": 200,
+      "error": null,
+      "wireValid": true,
+      "providerMs": 974.8051999999989,
+      "inputTokens": 817,
+      "outputTokens": 89
+    }
+  ],
+  "decisions": [
+    {
+      "scenario": "otp-negation",
+      "source": "fixed text",
+      "turn": 1,
+      "level": null,
+      "rendered": "degraded",
+      "actionToSocketMs": 2002.3942999999995
+    },
+    {
+      "scenario": "otp-negation",
+      "source": "synthetic microphone",
+      "turn": 2,
+      "level": "info",
+      "rendered": "active",
+      "actionToSocketMs": 4636.367899999999
+    },
+    {
+      "scenario": "police-impersonation",
+      "source": "fixed text",
+      "turn": 1,
+      "level": "info",
+      "rendered": "active",
+      "actionToSocketMs": 912.2379000000001
+    },
+    {
+      "scenario": "police-impersonation",
+      "source": "fixed text",
+      "turn": 2,
+      "level": "caution",
+      "rendered": "caution",
+      "actionToSocketMs": 1095.9536000000007
+    },
+    {
+      "scenario": "police-impersonation",
+      "source": "fixed text",
+      "turn": 3,
+      "level": "critical",
+      "rendered": "critical",
+      "actionToSocketMs": 1213.8679999999986
+    }
+  ],
+  "speech": [
+    {
+      "pcmMs": 3960,
+      "text": "Ủa sao giọng lạ vậy con để mẹ gọi lại số cũ của ba hỏi.",
+      "status": "transcribed",
+      "sttMs": 3080.8207999999995
+    }
+  ],
+  "sourceUnchanged": true
+}

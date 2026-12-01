@@ -170,6 +170,29 @@ describe('mock run creation boundary', () => {
 });
 
 describe('disclosure and launch UI', () => {
+  it('discloses the user reply processing and launches a backend replay run', async () => {
+    const scenario = {
+      ...mockScenarioCatalogue[0],
+      executionModes: ['replay_real_pipeline'] as const,
+    };
+    createRun.mockResolvedValue({ status: 'success', runId: RUN_ID });
+    render(
+      <ScenarioDisclosure
+        scenario={{ ...scenario, executionModes: [...scenario.executionModes] }}
+        preview={
+          (await new MockSelfTestService().getFixturePreview(scenario.id))!
+        }
+      />,
+    );
+    expect(screen.getByText(/Google Speech-to-Text/)).toHaveTextContent(
+      'Gemini',
+    );
+    await userEvent.click(screen.getByRole('checkbox'));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Bắt đầu chạy tình huống' }),
+    );
+    expect(createRun.mock.calls[0][0].mode).toBe('replay_real_pipeline');
+  });
   it('requires an explicit consent choice and revokes launch access when unchecked', async () => {
     const service = new MockSelfTestService();
     render(

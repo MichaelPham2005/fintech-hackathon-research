@@ -1,5 +1,6 @@
 import type { ScenarioDefinition } from '@/domain/self-test/scenario';
 import { vi } from '@/i18n/vi';
+import { env } from '@/infrastructure/config/env';
 
 type ScenarioId = keyof typeof vi.lab.scenarios;
 type Metadata = Pick<
@@ -73,7 +74,11 @@ export const mockScenarioCatalogue: ScenarioDefinition[] = metadata.map(
       summaryVi: copy.summary,
       testGoalVi: copy.goal,
       audioSource: 'synthetic',
-      executionModes: ['ui_simulation'],
+      executionModes:
+        env.NEXT_PUBLIC_DEFAULT_EXECUTION_MODE === 'replay_real_pipeline' &&
+        ['police-impersonation', 'otp-negation'].includes(entry.id)
+          ? ['replay_real_pipeline']
+          : ['ui_simulation'],
       enabled: true,
     };
   },

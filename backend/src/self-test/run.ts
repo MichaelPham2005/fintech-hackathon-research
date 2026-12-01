@@ -1,0 +1,594 @@
+import { createHash, randomUUID } from "node:crypto";
+import type { InferenceSpanInput } from "../ai-core/contracts.js";
+import { StatefulHybridSessionCoordinator } from "../ai-core/deadline_scheduler.js";
+import type {
+  ScheduledDecisionMetrics,
+  SemanticExtractorAdapter,
+} from "../ai-core/interfaces.js";
+import type { CompiledKnowledgeBase } from "../ai-core/kb_compiler.js";
+import { redactAndNormalizeVietnamese } from "../ai-core/validator.js";
+import {
+  AnalysisProjection,
+  utterance,
+  type AnalysisChange,
+} from "./projection.js";
+import { getScript, scriptVersion } from "./scripts.js";
+import { LocalExtractionTraces } from "./traces.js";
+
+const stageLabels = {
+  audio_ingestion: "Nhận âm thanh",
+  speech_to_text: "Chuyển giọng nói thành văn bản",
+  semantic_analysis: "Phân tích ngữ nghĩa",
+  evidence_validation: "Xác thực bằng chứng",
+  policy_evaluation: "Đánh giá rủi ro",
+};
+type StageId = keyof typeof stageLabels;
+type Stage = {
+  id: StageId;
+  labelVi: string;
+  status: "waiting" | "skipped" | "active" | "complete" | "degraded";
+  measuredLatencyMs?: number;
+};
+type Status = "ready" | "playing" | "degraded" | "completed" | "stopped";
+type UserDecision = {
+  id: string;
+  action: "continue_protected" | "stop_protection";
+  at: string;
+};
+const degradation = {
+  code: "ANALYSIS_INCOMPLETE",
+  messageVi: "Chưa thể hoàn tất phân tích lượt nói.",
+  affectedStages: [
+    "semantic_analysis",
+    "evidence_validation",
+    "policy_evaluation",
+  ] as StageId[],
+  userImpactVi: "Chưa có kết luận mới cho lượt này.",
+  canRetry: true,
+};
+const sttDegradation: typeof degradation = {
+  code: "STT_UNAVAILABLE",
+  messageVi: "Không thể chuyển giọng nói thành văn bản.",
+  affectedStages: ["speech_to_text"],
+  userImpactVi: "Bạn có thể nhập câu trả lời bằng văn bản.",
+  canRetry: true,
+};
+export type TurnCommand = {
+  type:
+    "advance" | "text" | "finish" | "stop_protection" | "continue_protected";
+  commandId: string;
+  text?: string;
+};
+type Lifecycle =
+  | { type: "run.started"; fixtureVersion: string }
+  | { type: "run.completed" | "service.restored" }
+  | { type: "run.snapshot"; run: ReturnType<SelfTestRunEngine["snapshot"]> }
+  | { type: "stage.updated"; stage: Stage }
+  | { type: "user.decision"; decision: UserDecision }
+  | { type: "service.degraded"; degradation: typeof degradation };
+export type RunEvent = (AnalysisChange | Lifecycle) & {
+  runId: string;
+  epoch: number;
+  at: string;
+  eventId: string;
+  stateVersion: number;
+};
+type RunOptions = {
+  id: string;
+  scenarioId: string;
+  selfTestConsent: true;
+  extractor: SemanticExtractorAdapter;
+  knowledge: CompiledKnowledgeBase;
+  modelId?: string;
+  emit: (event: RunEvent) => void;
+};
+const maxTurns = 64;
+const maxCommands = maxTurns * 2;
+
+export class SelfTestRunEngine {
+  private readonly extractionTraces = new LocalExtractionTraces();
+  private readonly script: readonly string[];
+  private readonly coordinator: StatefulHybridSessionCoordinator;
+  private readonly analysis = new AnalysisProjection();
+  private readonly commands = new Map<string, string>();
+  private readonly stages: Stage[] = (
+    Object.keys(stageLabels) as StageId[]
+  ).map((id) => ({
+    id,
+    labelVi: stageLabels[id],
+    status: "waiting",
+  }));
+  private readonly userDecisions: UserDecision[] = [];
+  private readonly degradationHistory: {
+    at: string;
+    info: typeof degradation;
+    restoredAt?: string;
+  }[] = [];
+  private readonly clockStart = performance.now();
+  private version = 0;
+  private generation = 0;
+  private scriptPosition = 0;
+  private turnCount = 0;
+  private status: Status = "ready";
+  private startedAt?: string;
+  private endedAt?: string;
+  private protectionStoppedAt?: string;
+  private usedVoice = false;
+  private pending = 0;
+  private continuousTimer?: NodeJS.Timeout;
+  private continuousStopping = false;
+  private intervalMs?: number;
+  private continuousOriginMs = 0;
+  private queuedAt?: number;
+  private readonly queuedSpans = new Map<string, InferenceSpanInput>();
+  private readonly streamRevisions = new Map<string, number>();
+  private readonly tasks = new Set<Promise<void>>();
+
+  get continuousActive() {
+    return !!this.continuousTimer;
+  }
+
+  startContinuous(options: {
+    intervalMs: 3000 | 4000 | 5000 | 8000;
+    diagnostics: boolean;
+  }) {
+    if (
+      !this.acceptsInput ||
+      this.continuousActive ||
+      this.pending ||
+      this.continuousStopping
+    )
+      throw new Error("Continuous run unavailable");
+    if (
+      ![3000, 4000, 5000, 8000].includes(options.intervalMs) ||
+      typeof options.diagnostics !== "boolean"
+    )
+      throw new Error("Invalid continuous configuration");
+    this.start();
+    this.intervalMs = options.intervalMs;
+    this.continuousOriginMs = Math.round(performance.now() - this.clockStart);
+    this.extractionTraces.setDiagnosticCapture(options.diagnostics);
+    this.coordinator.setDiagnosticCapture(options.diagnostics);
+    this.continuousTimer = setInterval(() => {
+      if (!this.pending) this.flushContinuous();
+    }, options.intervalMs);
+  }
+
+  async stopContinuous() {
+    if (!this.continuousActive || this.continuousStopping)
+      throw new Error("Continuous run inactive");
+    clearInterval(this.continuousTimer);
+    this.continuousTimer = undefined;
+    this.continuousStopping = true;
+    const generation = this.generation;
+    this.flushContinuous();
+    await Promise.allSettled([...this.tasks]);
+    this.continuousStopping = false;
+    if (generation !== this.generation || !this.acceptsInput) return;
+    this.coordinator.revokeConsent();
+    this.status = "completed";
+    this.endedAt = new Date().toISOString();
+    this.publish({ type: "run.completed" });
+  }
+
+  streamTranscript(input: {
+    spanId: string;
+    revision: number;
+    startMs: number;
+    endMs: number;
+    text: string;
+    isFinal: boolean;
+    stability?: number;
+  }) {
+    if (!this.continuousActive || !this.acceptsInput || this.continuousStopping)
+      throw new Error("Continuous run inactive");
+    if (
+      !/^[a-zA-Z0-9_-]{1,100}$/.test(input.spanId) ||
+      !Number.isSafeInteger(input.revision) ||
+      input.revision < 1 ||
+      !Number.isFinite(input.startMs) ||
+      !Number.isFinite(input.endMs) ||
+      input.startMs < 0 ||
+      input.endMs < input.startMs ||
+      (input.stability !== undefined &&
+        (!Number.isFinite(input.stability) ||
+          input.stability < 0 ||
+          input.stability > 1)) ||
+      typeof input.isFinal !== "boolean" ||
+      typeof input.text !== "string" ||
+      !input.text.trim() ||
+      input.text.length > 2000
+    )
+      throw new Error("Invalid transcript span");
+    const id = "stt-" + input.spanId;
+    const previous = this.streamRevisions.get(id);
+    if (previous !== undefined && input.revision <= previous)
+      throw new Error("Stale transcript revision");
+    if (previous === undefined && this.turnCount >= maxTurns)
+      throw new Error("Run turn limit reached");
+    if (previous === undefined) this.turnCount++;
+    this.streamRevisions.set(id, input.revision);
+    this.usedVoice = true;
+    this.setStage("audio_ingestion", "complete");
+    this.setStage("speech_to_text", input.isFinal ? "complete" : "active");
+    const span: InferenceSpanInput = {
+      spanId: id,
+      revision: input.revision,
+      speaker: "PROTECTED_USER",
+      startMs: this.continuousOriginMs + input.startMs,
+      endMs: this.continuousOriginMs + input.endMs,
+      textRedacted: redactAndNormalizeVietnamese(input.text).textRedacted,
+    };
+    const entry = {
+      ...utterance(this.opts.id, span, "voice"),
+      isFinal: input.isFinal,
+    };
+    const index = this.analysis.transcript.findIndex((t) => t.id === id);
+    if (index < 0) this.analysis.transcript.push(entry);
+    else this.analysis.transcript[index] = entry;
+    this.publish({ type: "transcript.upserted", utterance: entry });
+    this.coordinator.observeRevision(span);
+    this.analysis.retractSpan(id, (change) => this.publish(change));
+    if (input.isFinal || (input.stability ?? 0) >= 0.85) this.queue(span);
+    else {
+      this.queuedSpans.delete(id);
+      if (!this.queuedSpans.size) this.queuedAt = undefined;
+    }
+  }
+
+  private queue(span: InferenceSpanInput) {
+    this.queuedAt ??= performance.now();
+    this.queuedSpans.set(span.spanId, span);
+  }
+
+  private flushContinuous() {
+    if (!this.queuedSpans.size) return;
+    const spans = [...this.queuedSpans.values()];
+    const cadenceWaitMs = Math.max(
+      0,
+      performance.now() - (this.queuedAt ?? performance.now()),
+    );
+    this.queuedSpans.clear();
+    this.queuedAt = undefined;
+    this.analyze(spans, cadenceWaitMs);
+  }
+
+  private analyze(spans: InferenceSpanInput[], cadenceWaitMs?: number) {
+    this.setStage("semantic_analysis", "active");
+    const generation = this.generation;
+    this.pending++;
+    const result =
+      cadenceWaitMs === undefined
+        ? this.coordinator.ingestSpan(spans[0]!).then((m) => [m])
+        : this.coordinator.ingestSpans(spans);
+    const task = result
+      .then((results) => {
+        for (const metrics of results) {
+          if (this.generation !== generation || metrics.jobId === this.lastJob)
+            continue;
+          this.lastJob = metrics.jobId;
+          this.extractionTraces.apply(
+            metrics,
+            cadenceWaitMs === undefined
+              ? undefined
+              : {
+                  analysisIntervalMs: this.intervalMs!,
+                  cadenceWaitMs,
+                  transcriptToDecisionMs:
+                    cadenceWaitMs + metrics.totalDecisionPathMs,
+                },
+          );
+          delete metrics.diagnosticTrace;
+          this.apply(metrics);
+        }
+      })
+      .catch(() => {
+        if (this.generation === generation) this.degrade();
+      })
+      .finally(() => {
+        this.pending--;
+        this.tasks.delete(task);
+      });
+    this.tasks.add(task);
+  }
+  private lastJob?: string;
+  private lastTurnEnd = 0;
+  private analyzed = false;
+  private limited?: typeof degradation;
+
+  constructor(private readonly opts: RunOptions) {
+    if (opts.selfTestConsent !== true)
+      throw new Error("Self-Test consent required");
+    this.script = getScript(opts.scenarioId);
+    this.coordinator = new StatefulHybridSessionCoordinator({
+      callId: opts.id,
+      kb: opts.knowledge,
+      extractor: this.extractionTraces.wrap(opts.extractor, opts.modelId),
+      sourceMode: "self_test_script",
+    });
+    this.coordinator.grantConsent("PROTECTED_USER");
+  }
+
+  get stateVersion() {
+    return this.version;
+  }
+  traces() {
+    return this.extractionTraces.snapshot();
+  }
+  get epoch() {
+    return this.generation;
+  }
+  get acceptsInput() {
+    return this.status !== "stopped" && this.status !== "completed";
+  }
+
+  snapshot() {
+    const { transcript, evidence, observations, policyDecisions } =
+      this.analysis;
+    const latest = policyDecisions.at(-1)?.level;
+    const protectionState = !this.acceptsInput
+      ? "stopped"
+      : this.limited
+        ? "degraded"
+        : this.status === "ready"
+          ? "not_started"
+          : !latest || latest === "info"
+            ? "active"
+            : latest;
+    return structuredClone({
+      id: this.opts.id,
+      scenarioId: this.opts.scenarioId,
+      mode: "replay_real_pipeline" as const,
+      status: this.status,
+      protectionState,
+      fixtureVersion: scriptVersion,
+      scriptTurnCount: this.script.length,
+      startedAt: this.startedAt,
+      endedAt: this.endedAt,
+      protectionStoppedAt: this.protectionStoppedAt,
+      transcript,
+      evidence,
+      observations,
+      policyDecisions,
+      stages: this.stages,
+      userDecisions: this.userDecisions,
+      degradation: this.limited,
+      degradationHistory: this.degradationHistory,
+      technicalProof: {
+        source: "backend" as const,
+        usedPrecomputedVerdict: false,
+        knowledgeVersion: this.opts.knowledge.kbVersion,
+        semanticModelLabel: this.analyzed
+          ? (this.opts.modelId ?? this.opts.extractor.adapterId)
+          : undefined,
+        speechToTextProviderLabel: this.usedVoice
+          ? "Google Speech-to-Text v2"
+          : undefined,
+      },
+    });
+  }
+
+  private publish(change: AnalysisChange | Lifecycle) {
+    this.opts.emit(
+      structuredClone({
+        ...change,
+        runId: this.opts.id,
+        epoch: this.generation,
+        stateVersion: ++this.version,
+        eventId: randomUUID(),
+        at: new Date().toISOString(),
+      }),
+    );
+  }
+
+  private setStage(
+    id: StageId,
+    status: Stage["status"],
+    measuredLatencyMs?: number,
+  ) {
+    const stage = this.stages.find((s) => s.id === id)!;
+    Object.assign(stage, { status, measuredLatencyMs });
+    this.publish({ type: "stage.updated", stage });
+  }
+
+  private runOnce(
+    id: string,
+    type: string,
+    value: string,
+    process: () => void,
+  ) {
+    if (typeof id !== "string" || !id.length || id.length > 128)
+      throw new Error("Invalid command ID");
+    const fingerprint = createHash("sha256")
+      .update(JSON.stringify([type, value]))
+      .digest("hex");
+    if (this.commands.has(id)) {
+      if (this.commands.get(id) !== fingerprint)
+        throw new Error("Conflicting command ID");
+      return;
+    }
+    if (!this.acceptsInput || this.continuousStopping)
+      throw new Error("Run closed");
+    if (
+      this.commands.size >= maxCommands &&
+      type !== "finish" &&
+      type !== "stop_protection"
+    )
+      throw new Error("Run command limit reached");
+    process();
+    if (this.status !== "stopped") this.commands.set(id, fingerprint);
+  }
+
+  command(command: TurnCommand) {
+    const { commandId, type, text } = command;
+    this.runOnce(commandId, type, text ?? "", () => {
+      switch (type) {
+        case "advance": {
+          const line = this.script[this.scriptPosition];
+          if (!line) throw new Error("Script complete");
+          this.ingest(line, "script");
+          this.scriptPosition++;
+          return;
+        }
+        case "text":
+          this.ingest(text ?? "", "text");
+          return;
+        case "continue_protected":
+          if (!this.startedAt) throw new Error("Run has not started");
+          this.recordDecision("continue_protected", commandId);
+          return;
+        case "finish":
+          if (this.continuousActive)
+            throw new Error("Stop continuous run first");
+          if (this.pending) throw new Error("Analysis in progress");
+          if (!this.startedAt) throw new Error("Run has not started");
+          this.coordinator.revokeConsent();
+          this.status = "completed";
+          this.endedAt = new Date().toISOString();
+          this.publish({ type: "run.completed" });
+          return;
+        case "stop_protection":
+          this.recordDecision("stop_protection", commandId);
+          this.stop();
+          return;
+        default:
+          throw new Error("Unknown command");
+      }
+    });
+  }
+
+  private recordDecision(action: UserDecision["action"], id: string) {
+    const decision = { id, action, at: new Date().toISOString() };
+    this.userDecisions.push(decision);
+    this.publish({ type: "user.decision", decision });
+  }
+
+  voice(
+    text: string,
+    commandId: string,
+    timing?: { durationMs: number; sttMs: number },
+  ) {
+    this.runOnce(commandId, "voice", text, () =>
+      this.ingest(text, "voice", timing),
+    );
+  }
+
+  voiceFailed() {
+    if (!this.acceptsInput) return;
+    this.start();
+    this.setStage("audio_ingestion", "complete");
+    this.setStage("speech_to_text", "degraded");
+    this.degrade(sttDegradation);
+  }
+
+  private start() {
+    if (this.startedAt) return;
+    this.startedAt = new Date().toISOString();
+    this.status = "playing";
+    this.publish({ type: "run.started", fixtureVersion: scriptVersion });
+  }
+
+  private ingest(
+    raw: string,
+    source: "script" | "text" | "voice",
+    timing?: { durationMs: number; sttMs: number },
+  ) {
+    if (
+      typeof raw !== "string" ||
+      !raw.trim() ||
+      raw.length > 2000 ||
+      this.turnCount >= maxTurns
+    )
+      throw new Error("Invalid turn");
+    const text = redactAndNormalizeVietnamese(raw).textRedacted;
+    this.start();
+    if (source === "voice") {
+      this.usedVoice = true;
+      this.setStage("audio_ingestion", "complete");
+      this.setStage("speech_to_text", "complete", timing?.sttMs);
+    } else if (
+      (!this.usedVoice && this.turnCount === 0) ||
+      this.limited === sttDegradation
+    ) {
+      this.setStage("audio_ingestion", "skipped");
+      this.setStage("speech_to_text", "skipped");
+    }
+    const endMs = Math.max(
+      this.lastTurnEnd + 1,
+      Math.round(performance.now() - this.clockStart),
+    );
+    const startMs = Math.max(0, endMs - (timing?.durationMs ?? 0));
+    this.lastTurnEnd = endMs;
+    const span: InferenceSpanInput = {
+      spanId: "t" + ++this.turnCount,
+      revision: 1,
+      speaker: source === "script" ? "REMOTE_PARTICIPANT" : "PROTECTED_USER",
+      startMs,
+      endMs,
+      textRedacted: text,
+    };
+    const entry = utterance(this.opts.id, span, source);
+    this.analysis.transcript.push(entry);
+    this.publish({ type: "transcript.upserted", utterance: entry });
+    if (this.continuousActive) this.queue(span);
+    else this.analyze([span]);
+  }
+
+  private apply(metrics: ScheduledDecisionMetrics) {
+    const { decision } = metrics;
+    if (
+      !decision ||
+      metrics.usedDegradedFallback ||
+      decision.analysisStatus !== "OK"
+    ) {
+      this.degrade();
+      return;
+    }
+    this.analyzed = true;
+    this.setStage("semantic_analysis", "complete", metrics.providerLatencyMs);
+    this.setStage("evidence_validation", "complete");
+    this.analysis.apply(
+      decision,
+      this.coordinator.stateManager.findings,
+      this.opts.knowledge,
+      (change) => this.publish(change),
+      new Date().toISOString(),
+    );
+    this.setStage("policy_evaluation", "complete");
+    if (this.limited && !this.stages.some((s) => s.status === "degraded")) {
+      this.limited = undefined;
+      this.status = "playing";
+      this.degradationHistory.at(-1)!.restoredAt = new Date().toISOString();
+      this.publish({ type: "service.restored" });
+    }
+  }
+
+  private degrade(info = degradation) {
+    if (info === degradation) this.setStage("semantic_analysis", "degraded");
+    if (this.limited === info) return;
+    this.limited = info;
+    this.status = "degraded";
+    this.degradationHistory.push({ at: new Date().toISOString(), info });
+    this.publish({ type: "service.degraded", degradation: info });
+  }
+
+  /** Revocation removes all private content, including the report and command hashes. */
+  stop() {
+    if (this.status === "stopped") return;
+    this.generation++;
+    clearInterval(this.continuousTimer);
+    this.continuousTimer = undefined;
+    this.queuedSpans.clear();
+    this.queuedAt = undefined;
+    this.streamRevisions.clear();
+    this.extractionTraces.clear();
+    this.coordinator.revokeConsent();
+    this.analysis.clear();
+    this.commands.clear();
+    this.degradationHistory.length = this.userDecisions.length = 0;
+    this.limited = undefined;
+    this.status = "stopped";
+    this.endedAt = this.protectionStoppedAt = new Date().toISOString();
+    this.publish({ type: "run.snapshot", run: this.snapshot() });
+  }
+}

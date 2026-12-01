@@ -54,7 +54,12 @@ export function selectCapabilityReport(run: SelfTestRun): CapabilityResult[] {
     {
       id: 'context',
       status: status(
-        ['speech_to_text', 'semantic_analysis'],
+        run.mode === 'replay_real_pipeline' &&
+          run.stages.some(
+            (s) => s.id === 'speech_to_text' && s.status === 'skipped',
+          )
+          ? ['semantic_analysis']
+          : ['speech_to_text', 'semantic_analysis'],
         final.length >= 2,
         final.length > 0,
       ),
@@ -102,13 +107,19 @@ export function selectReportPipeline(run: SelfTestRun) {
   ];
 }
 export function selectIsPartialReport(run: SelfTestRun) {
+  const covered = (id: PipelineStage) => {
+    const status = run.stages.find((stage) => stage.id === id)?.status;
+    return (
+      status === 'complete' ||
+      (run.mode === 'replay_real_pipeline' &&
+        status === 'skipped' &&
+        (id === 'audio_ingestion' || id === 'speech_to_text'))
+    );
+  };
   return (
     run.status !== 'completed' ||
     !!run.degradation ||
-    run.stages.some((item) => item.status !== 'complete') ||
-    pipelineStages.some(
-      (id) => run.stages.find((item) => item.id === id)?.status !== 'complete',
-    )
+    !pipelineStages.every(covered)
   );
 }
 export function selectDegradationHistory(run: SelfTestRun) {

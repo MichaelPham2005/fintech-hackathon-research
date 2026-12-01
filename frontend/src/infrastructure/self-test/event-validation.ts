@@ -23,8 +23,18 @@ const utterance = z
     endedAtMs: z.number().nonnegative().optional(),
     text: id,
     isFinal: z.boolean(),
+    revision: z.number().int().positive().optional(),
     confidence: confidence.optional(),
     assertionType: assertion.optional(),
+    assertionClauses: z
+      .array(
+        z.object({
+          start: z.number().int().nonnegative(),
+          end: z.number().int().positive(),
+          assertionType: assertion,
+        }),
+      )
+      .optional(),
     revisionOfId: id.optional(),
     retractedAt: at.optional(),
   })
@@ -126,6 +136,7 @@ const run = z.object({
   startedAt: at.optional(),
   endedAt: at.optional(),
   fixtureVersion: id.optional(),
+  scriptTurnCount: z.number().int().positive().optional(),
   transcript: z.array(utterance).refine(unique),
   evidence: z.array(evidence).refine(unique),
   observations: z.array(observation).refine(unique),

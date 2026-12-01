@@ -1,0 +1,9 @@
+services:
+  backend:
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /var/run/callshield/adc.json
+    volumes:
+      - type: bind
+        source: ${CALLSHIELD_ADC_FILE:?Set the absolute path to your local ADC JSON file}
+        target: /var/run/callshield/adc.json
+        read_only: true

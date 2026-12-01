@@ -23,9 +23,11 @@ export function FixturePreview({
         </div>
         <h2 className="ws-phone-title">{scenario.titleVi}</h2>
         <p className="ws-caller-notice">{vi.disclosure.caller}</p>
-        <p className="ws-phone-time">
-          {formatDuration(preview.durationMs ?? 0)}
-        </p>
+        {!scenario.executionModes.includes('replay_real_pipeline') && (
+          <p className="ws-phone-time">
+            {formatDuration(preview.durationMs ?? 0)}
+          </p>
+        )}
         <CallWaveform />
         <div className="disclosure-excerpt">
           <q>{preview.excerpts[0]}</q>

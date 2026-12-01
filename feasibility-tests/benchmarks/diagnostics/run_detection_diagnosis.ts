@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import crypto from 'node:crypto';
+import { sourceManifest as hashRuntimeSources } from '../common/source_manifest.js';
 import { fileURLToPath } from 'node:url';
 import { toInferenceSpans,validateExtractionOutput } from '../common/validator.js';
 import { evaluateDeterministicPolicy } from '../common/policy_engine.js';
@@ -10,7 +10,7 @@ const kb=loadAndCompileKnowledgeBase('feasibility_seed');
 export function runLocalDiagnosis(){
  const dir='reports/feasibility/raw';const id=Date.now();
  const sources=['benchmarks/common/validator.ts','benchmarks/common/policy_engine.ts','benchmarks/architecture/run_architecture_comparison.ts','benchmarks/ai_core/deadline_scheduler.ts','benchmarks/ai_core/gemini_adapter.ts','prompts/feasibility/extractor_v2_1_compact.ts','benchmarks/diagnostics/run_detection_diagnosis.ts'];
- const hash=()=>Object.fromEntries([...sources,...fs.readdirSync('src/ai-core').filter(f=>f.endsWith('.ts')).map(f=>'src/ai-core/'+f)].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));const manifest=hash();
+ const hash=()=>hashRuntimeSources(sources);const manifest=hash();
  fs.writeFileSync(`${dir}/diagnosis_${id}_manifest.json`,JSON.stringify({startedAt:new Date().toISOString(),node:process.version,sourceSha256:manifest},null,2));
  const cases=['datasets/dev/temporal_dev_cases.jsonl','datasets/eval/temporal_eval_cases.jsonl'].flatMap(p=>fs.readFileSync(p,'utf8').trim().split(/\r?\n/).map(l=>TemporalBenchmarkCaseSchema.parse(JSON.parse(l))));
  const oracles=cases.map(c=>{

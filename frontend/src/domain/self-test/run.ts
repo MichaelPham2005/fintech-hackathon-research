@@ -42,6 +42,7 @@ export interface SelfTestRun {
   startedAt?: string;
   endedAt?: string;
   fixtureVersion?: string;
+  scriptTurnCount?: number;
   transcript: TranscriptUtterance[];
   evidence: EvidenceReference[];
   observations: Observation[];

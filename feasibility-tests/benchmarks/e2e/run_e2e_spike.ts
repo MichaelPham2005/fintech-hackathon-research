@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+import { sourceManifest as hashRuntimeSources } from '../common/source_manifest.js';
 import { StatefulHybridSessionCoordinator } from '../ai_core/deadline_scheduler.js';
 import { GeminiCompactExtractorAdapter } from '../ai_core/gemini_adapter.js';
 import dotenv from 'dotenv';
@@ -486,7 +486,7 @@ export async function runAll11FailureAndRobustnessTests(): Promise<FailureRobust
 }
 
 async function main() {
-  const hashSources=()=>Object.fromEntries(fs.readdirSync('src/ai-core').filter(f=>f.endsWith('.ts')).map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync('src/ai-core/'+f)).digest('hex')]));
+  const hashSources=()=>hashRuntimeSources(['benchmarks/e2e/run_e2e_spike.ts']);
   const sourceManifest=hashSources();
   const experimentId=Date.now();
   fs.writeFileSync(`reports/feasibility/raw/e2e_${experimentId}_manifest.json`,JSON.stringify({sourceManifest,node:process.version},null,2));

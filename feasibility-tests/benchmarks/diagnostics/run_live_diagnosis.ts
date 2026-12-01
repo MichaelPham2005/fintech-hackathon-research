@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import crypto from 'node:crypto';
+import { sourceManifest as hashRuntimeSources } from '../common/source_manifest.js';
 import dotenv from 'dotenv';
 import { performance } from 'node:perf_hooks';
 import { GeminiCompactExtractorAdapter } from '../ai_core/gemini_adapter.js';
@@ -8,7 +8,7 @@ import { loadAndCompileKnowledgeBase } from '../common/kb_compiler.js';
 import { AuthoritativeSessionStateManager } from '../architecture/run_architecture_comparison.js';
 dotenv.config();
 const sources=['benchmarks/diagnostics/run_live_diagnosis.ts','benchmarks/ai_core/gemini_adapter.ts','benchmarks/ai_core/interfaces.ts','benchmarks/common/validator.ts','benchmarks/common/policy_engine.ts','benchmarks/architecture/run_architecture_comparison.ts','prompts/feasibility/extractor_v2_1_compact.ts'];
-const hashes=()=>Object.fromEntries([...sources,...fs.readdirSync('src/ai-core').filter(f=>f.endsWith('.ts')).map(f=>'src/ai-core/'+f)].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
+const hashes=()=>hashRuntimeSources(sources);
 const manifest=hashes(),id=Date.now(),out=`reports/feasibility/raw/live_diagnosis_${id}`;
 const clips=JSON.parse(fs.readFileSync('datasets/audio/audio_manifest.json','utf8')).clips.filter((x:any)=>['AUD_01_NORTHERN_AUTHORITY','AUD_04_FAST_SPEECH_OTP','AUD_05_SLOW_SPEECH_LEGIT'].includes(x.audioId));
 if(clips.some((c:any)=>!c.synthetic))throw new Error('Synthetic fixtures required');

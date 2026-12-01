@@ -13,10 +13,12 @@ export function LaunchRunButton({
   scenarioId,
   enabled,
   children,
+  mode = 'ui_simulation',
 }: {
   scenarioId: string;
   enabled: boolean;
   children?: ReactNode;
+  mode?: 'ui_simulation' | 'replay_real_pipeline';
 }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
@@ -40,7 +42,7 @@ export function LaunchRunButton({
       requestKey.current ??= crypto.randomUUID();
       const result = await createSelfTestRun({
         scenarioId,
-        mode: 'ui_simulation',
+        mode,
         idempotencyKey: requestKey.current,
         consentAccepted,
       });
@@ -66,8 +68,16 @@ export function LaunchRunButton({
       <section className="disclosure-consent">
         <ShieldCheck size={34} aria-hidden="true" />
         <div>
-          <h2>{vi.disclosure.consentTitle}</h2>
-          <p>{vi.disclosure.consentDescription}</p>
+          <h2>
+            {mode === 'replay_real_pipeline'
+              ? vi.selfTestBackend.consentTitle
+              : vi.disclosure.consentTitle}
+          </h2>
+          <p>
+            {mode === 'replay_real_pipeline'
+              ? vi.selfTestBackend.consentNotice
+              : vi.disclosure.consentDescription}
+          </p>
           <label className="disclosure-checkbox">
             <input
               type="checkbox"
@@ -75,7 +85,11 @@ export function LaunchRunButton({
               disabled={pending || !enabled}
               onChange={(event) => setConsentAccepted(event.target.checked)}
             />
-            <span>{vi.disclosure.consentLabel}</span>
+            <span>
+              {mode === 'replay_real_pipeline'
+                ? vi.selfTestBackend.consentLabel
+                : vi.disclosure.consentLabel}
+            </span>
           </label>
         </div>
       </section>

@@ -99,10 +99,12 @@ export function ProtectedPhoneSurface({
         <p className="ws-caller-notice">{vi.workspace.callerNotice}</p>
         <p className="ws-phone-time" aria-label={vi.workspace.progress}>
           {formatDuration(selectTranscriptProgressMs(run))}
-          <span>
-            {vi.workspace.durationSeparator +
-              formatDuration(scenario.fixtureDurationMs ?? 0)}
-          </span>
+          {run.mode === 'ui_simulation' && (
+            <span>
+              {vi.workspace.durationSeparator +
+                formatDuration(scenario.fixtureDurationMs ?? 0)}
+            </span>
+          )}
         </p>
         <CallWaveform run={run} />
         {observation && (
@@ -129,14 +131,20 @@ export function ProtectedPhoneSurface({
           >
             <PhoneOff size={22} aria-hidden="true" />
           </button>
-          <button disabled aria-label={vi.workspace.micUnavailable}>
-            <MicOff size={19} aria-hidden="true" />
-          </button>
+          {run.mode === 'ui_simulation' && (
+            <button disabled aria-label={vi.workspace.micUnavailable}>
+              <MicOff size={19} aria-hidden="true" />
+            </button>
+          )}
         </div>
         <p className="mb-4 text-center text-caption text-muted-foreground">
-          {vi.workspace.audioUnavailable +
-            vi.workspace.separator +
-            vi.workspace.micUnavailable}
+          {run.mode === 'replay_real_pipeline'
+            ? run.transcript
+                .filter((u) => u.speakerId === 'REMOTE_PARTICIPANT')
+                .at(-1)?.text
+            : vi.workspace.audioUnavailable +
+              vi.workspace.separator +
+              vi.workspace.micUnavailable}
         </p>
       </PhoneFrame>
     </section>

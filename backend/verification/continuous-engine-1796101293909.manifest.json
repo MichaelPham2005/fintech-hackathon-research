@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-12-01T05:11:07.233Z",
+  "captureBoundary": "Post-run supporting file hashes. Compiled runtime source before/after hashes are in the original report. Runner source archived before provenance-only improvements.",
+  "runnerArchive": "backend/verification/continuous-engine-1796101293909.runner.mjs",
+  "hashes": {
+    "backend/scripts/check-continuous-engine.mjs": "466e914cdce06988ff06d11cd85ed440af85a78934b45388ce857d7488e417e6",
+    "backend/package-lock.json": "3e9d6647034f8864577c3dc039abf3729ba584be5c5a0c52c6373ae1148f4013",
+    "backend/assets/04_vietnam_scam_knowledge_base.json": "e9675131b94caf7ac4e9909862be0df3f4a4df464f88ab2d344020ebf2ba834d",
+    "frontend/public/engine-test-audio/manifest.json": "5c27daaf07b4995577eb43df2d55a2d1ae9b8043c55f8f9cc9bdd29f774e0d8d",
+    "frontend/public/engine-test-audio/otp-negation-1.wav": "25a88d539140072756598e06f8491f07845d42cafaa314e26315ddc3863f8f9a",
+    "backend/verification/continuous-engine-1796101293909.json": "7f807284ecfe7e47225e01f69a3c385c9c44a8c0238f9dba0cda4b28810b8672"
+  }
+}

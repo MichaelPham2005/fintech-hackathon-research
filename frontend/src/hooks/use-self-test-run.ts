@@ -12,6 +12,10 @@ import {
 } from '@/domain/self-test/reducer';
 import { createSelfTestService } from '@/infrastructure/self-test/composition-root';
 import { browserRunSnapshots } from '@/infrastructure/self-test/run-snapshots';
+import {
+  BackendSelfTestClient,
+  type TurnCommand,
+} from '@/infrastructure/self-test/backend-client';
 
 export type PlaybackAction =
   'play' | 'pause' | 'resume' | 'reset' | 'step' | 'stop' | UserAction;
@@ -23,6 +27,8 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
     createSelfTestState,
   );
   const service = useRef<SelfTestService | null>(null);
+  const backend = useRef<BackendSelfTestClient | null>(null);
+  const retryCommand = useRef<TurnCommand | null>(null);
   const inFlight = useRef(false);
   const lastAction = useRef<PlaybackAction>('play');
   const [pending, setPending] = useState(false);
@@ -33,6 +39,17 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
   const [snapshotAvailable, setSnapshotAvailable] = useState(true);
   const snapshotSaved = useRef(true);
   useEffect(() => {
+    if (seed.mode === 'replay_real_pipeline') {
+      const client = new BackendSelfTestClient(seed.id);
+      backend.current = client;
+      const unsubscribe = client.subscribe(dispatch, setReady, () =>
+        setUnavailable(true),
+      );
+      return () => {
+        unsubscribe();
+        backend.current = null;
+      };
+    }
     const repository = browserRunSnapshots();
     const saved = repository.load(seed.id, seed.scenarioId);
     let current = saved ?? createSelfTestState(seed);
@@ -68,8 +85,42 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
       void adapter.stopRun(seed.id).catch(() => undefined);
     };
   }, [seed]);
+  const sendTurn = useCallback(async (command: TurnCommand) => {
+    const client = backend.current;
+    if (!client || inFlight.current) return false;
+    inFlight.current = true;
+    setPending(true);
+    setError(false);
+    retryCommand.current = command;
+    try {
+      await client.turn(command);
+      retryCommand.current = null;
+      return true;
+    } catch {
+      if (backend.current === client) setError(true);
+      return false;
+    } finally {
+      inFlight.current = false;
+      if (backend.current === client) setPending(false);
+    }
+  }, []);
+  const sendAudio = async (pcm: Uint8Array<ArrayBuffer>, key: string) => {
+    const client = backend.current;
+    if (!client) throw new Error('Session unavailable');
+    await client.audio(pcm, key);
+  };
   const execute = useCallback(
     async (action: PlaybackAction): Promise<boolean> => {
+      if (backend.current) {
+        const type = action === 'end_and_verify' ? 'finish' : action;
+        if (
+          type === 'finish' ||
+          type === 'continue_protected' ||
+          type === 'stop_protection'
+        )
+          return sendTurn({ type, commandId: crypto.randomUUID() });
+        return false;
+      }
       const adapter = service.current;
       if (!adapter || inFlight.current) return false;
       inFlight.current = true;
@@ -108,7 +159,7 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
         if (service.current === adapter) setPending(false);
       }
     },
-    [seed.id],
+    [seed.id, sendTurn],
   );
   return {
     state,
@@ -120,6 +171,16 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
     restored,
     snapshotAvailable,
     hasSnapshot: () => snapshotSaved.current,
-    retry: () => execute(lastAction.current),
+    retry: () =>
+      retryCommand.current
+        ? sendTurn(retryCommand.current)
+        : execute(lastAction.current),
+    sendTurn,
+    sendAudio,
+    purge: async () => {
+      const client = backend.current;
+      if (!client) throw new Error('Session unavailable');
+      await client.stop();
+    },
   };
 }

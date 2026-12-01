@@ -111,7 +111,9 @@ export function TranscriptTimeline({
           <span className="ws-count">{run.transcript.length}</span>
         </h2>
         <p className="text-caption text-muted-foreground">
-          {vi.workspace.transcriptDescription}
+          {run.mode === 'replay_real_pipeline'
+            ? vi.selfTestBackend.transcript
+            : vi.workspace.transcriptDescription}
         </p>
       </div>
       <div

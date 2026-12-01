@@ -88,16 +88,21 @@ export function ScenarioCard({
       </div>
       <ScenarioCapabilities ids={scenario.capabilityIds} className="mt-4" />
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <AudioSourceBadge source={scenario.audioSource} />
-        {scenario.fixtureDurationMs !== undefined && (
-          <span
-            aria-label={`${vi.lab.duration}: ${formatDuration(scenario.fixtureDurationMs)}`}
-            className="flex items-center gap-1.5 text-caption text-muted-foreground"
-          >
-            <Clock3 className="size-3.5" aria-hidden="true" />
-            {`${vi.lab.durationPrefix}${formatDuration(scenario.fixtureDurationMs)}`}
-          </span>
+        {mode === 'replay_real_pipeline' ? (
+          <span>{vi.selfTestBackend.script}</span>
+        ) : (
+          <AudioSourceBadge source={scenario.audioSource} />
         )}
+        {mode !== 'replay_real_pipeline' &&
+          scenario.fixtureDurationMs !== undefined && (
+            <span
+              aria-label={`${vi.lab.duration}: ${formatDuration(scenario.fixtureDurationMs)}`}
+              className="flex items-center gap-1.5 text-caption text-muted-foreground"
+            >
+              <Clock3 className="size-3.5" aria-hidden="true" />
+              {`${vi.lab.durationPrefix}${formatDuration(scenario.fixtureDurationMs)}`}
+            </span>
+          )}
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <ExecutionModeBadge mode={mode} />

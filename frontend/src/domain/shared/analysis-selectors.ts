@@ -20,7 +20,15 @@ export function isEvidenceGrounded(
     utterance.isFinal &&
     !utterance.retractedAt &&
     utterance.text.includes(evidence.quote) &&
-    utterance.assertionType === evidence.assertionType
+    (utterance.assertionType === evidence.assertionType ||
+      (run.mode === 'replay_real_pipeline' &&
+        !!utterance.assertionClauses?.some(
+          (clause) =>
+            clause.assertionType === evidence.assertionType &&
+            clause.start >= 0 &&
+            clause.end <= utterance.text.length &&
+            utterance.text.slice(clause.start, clause.end) === evidence.quote,
+        )))
   );
 }
 export function selectValidatedEvidence(

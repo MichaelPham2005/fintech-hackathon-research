@@ -7,6 +7,7 @@ import { RunUnavailable } from '@/components/self-test/run-unavailable';
 import { requireFeature } from '@/infrastructure/config/require-feature';
 import { featureFlags } from '@/infrastructure/config/env';
 import { selfTestService } from '@/infrastructure/self-test/self-test-service';
+import { getBackendRun } from '@/infrastructure/self-test/backend-service';
 import { vi } from '@/i18n/vi';
 
 export const metadata: Metadata = { title: vi.disclosure.title };
@@ -34,8 +35,15 @@ export default async function ScenarioEntry({
           scenarioTitle={scenario.titleVi}
         />
       );
-    const run = await selfTestService.getRun(runId);
-    if (!run || run.scenarioId !== scenarioId || run.mode !== 'ui_simulation')
+    const real = scenario.executionModes.includes('replay_real_pipeline');
+    const run = real
+      ? await getBackendRun(runId)
+      : await selfTestService.getRun(runId);
+    if (
+      !run ||
+      run.scenarioId !== scenarioId ||
+      !scenario.executionModes.includes(run.mode)
+    )
       return (
         <RunUnavailable
           scenarioId={scenarioId}

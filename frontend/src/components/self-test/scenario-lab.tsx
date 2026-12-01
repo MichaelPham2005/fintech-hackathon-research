@@ -39,7 +39,13 @@ export function ScenarioLab({
       </div>
       <Alert className="flex items-start gap-3 [&>svg]:mb-0">
         <Info aria-hidden="true" />
-        <AlertDescription>{vi.lab.mockNotice}</AlertDescription>
+        <AlertDescription>
+          {scenarios.some((item) =>
+            item.executionModes.includes('replay_real_pipeline'),
+          )
+            ? vi.selfTestBackend.catalogue
+            : vi.lab.mockNotice}
+        </AlertDescription>
       </Alert>
       {(health === 'degraded' || health === 'unavailable') && (
         <Alert role="status" aria-live="polite">

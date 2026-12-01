@@ -20,6 +20,8 @@ export function ScenarioDisclosure({
   scenario: ScenarioDefinition;
   preview: FixturePreviewDefinition;
 }) {
+  const real = scenario.executionModes.includes('replay_real_pipeline');
+  const mode = real ? 'replay_real_pipeline' : 'ui_simulation';
   return (
     <div className="disclosure-root">
       <Breadcrumbs
@@ -52,8 +54,10 @@ export function ScenarioDisclosure({
           </span>
         </div>
         <Card className="disclosure-summary">
-          <ExecutionModeBadge mode="ui_simulation" />
-          <p className="disclosure-intro">{vi.disclosure.conciseNotice}</p>
+          <ExecutionModeBadge mode={mode} />
+          <p className="disclosure-intro">
+            {real ? vi.selfTestBackend.intro : vi.disclosure.conciseNotice}
+          </p>
           <dl className="disclosure-facts">
             <div>
               <dt>{vi.disclosure.selectedScenario}</dt>
@@ -73,25 +77,31 @@ export function ScenarioDisclosure({
               <dt>{vi.disclosure.dataTitle}</dt>
               <dd>
                 <div className="flex flex-wrap items-center gap-3">
-                  <AudioSourceBadge source={preview.source} />
-                  <span>{formatDuration(preview.durationMs ?? 0)}</span>
+                  {real ? (
+                    <span>{vi.selfTestBackend.script}</span>
+                  ) : (
+                    <>
+                      <AudioSourceBadge source={preview.source} />
+                      <span>{formatDuration(preview.durationMs ?? 0)}</span>
+                    </>
+                  )}
                 </div>
               </dd>
             </div>
           </dl>
           <LaunchRunButton
             scenarioId={scenario.id}
-            enabled={
-              scenario.enabled &&
-              scenario.executionModes.includes('ui_simulation')
-            }
+            mode={mode}
+            enabled={scenario.enabled && scenario.executionModes.includes(mode)}
           >
             <Alert className="disclosure-warning">
               <TriangleAlert aria-hidden="true" />
               <div>
                 <h2>{vi.disclosure.limitationTitle}</h2>
                 <AlertDescription>
-                  {vi.disclosure.limitationShort}
+                  {real
+                    ? vi.selfTestBackend.limitation
+                    : vi.disclosure.limitationShort}
                 </AlertDescription>
               </div>
             </Alert>

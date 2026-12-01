@@ -1,0 +1,455 @@
+import http, { type IncomingMessage, type ServerResponse } from 'node:http';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
+import { WebSocket, WebSocketServer } from 'ws';
+import { z } from 'zod';
+import type { SemanticExtractorAdapter } from './ai-core/interfaces.js';
+import type { CompiledKnowledgeBase } from './ai-core/kb_compiler.js';
+import { SelfTestRunEngine } from './self-test/run.js';
+import { validateRunEvent } from './self-test/output.js';
+import type { StreamingSpeech } from './streaming-speech.js';
+
+type Options = {
+  knowledge: CompiledKnowledgeBase;
+  extractor: SemanticExtractorAdapter;
+  modelId?: string;
+  transcribe?: (pcm: Buffer, signal: AbortSignal) => Promise<string>;
+  streamingSpeech?: StreamingSpeech;
+  allowedOrigin: string;
+  ttlMs?: number;
+  maxRuns?: number;
+};
+const id = z.string().uuid();
+const createRequest = z.object({
+  scenarioId: z.enum(['police-impersonation', 'otp-negation']),
+  consentAccepted: z.literal(true),
+  idempotencyKey: id,
+}).strict();
+const commandRequest = z.union([
+  z.object({ type: z.literal('text'), commandId: id, text: z.string().trim().min(1).max(2000) }).strict(),
+  z.object({ type: z.enum(['advance', 'finish', 'stop_protection', 'continue_protected']), commandId: id }).strict(),
+]);
+const root = '/v1/self-test/runs';
+const continuousRequest = z.union([
+  z.object({ type: z.literal('start'), intervalMs: z.union([z.literal(3000), z.literal(4000), z.literal(5000), z.literal(8000)]), diagnostics: z.boolean() }).strict(),
+  z.object({ type: z.literal('stop') }).strict(),
+]);
+const ticketRequest = z.object({ channel: z.enum(['events', 'audio']).default('events') }).strict();
+const maxAudioBytes = 20 * 16_000 * 2;
+
+class ApiError extends Error {
+  constructor(readonly status: number, readonly code: string) { super(code); }
+}
+type AudioReceipt = { hash: string; error?: ApiError };
+type OwnedRun = {
+  id: string;
+  creationKey: string;
+  scenarioId: string;
+  access: string;
+  expires: number;
+  engine: SelfTestRunEngine;
+  sockets: Set<WebSocket>;
+  tickets: Map<string, { expires: number; channel: 'events' | 'audio' }>;
+  audioSocket?: WebSocket;
+  streaming?: { session: ReturnType<StreamingSpeech['open']>; epoch: number; started: number; frames: number };
+  continuousTimer?: ReturnType<typeof setTimeout>;
+  audioEnding?: boolean;
+  upload?: AbortController;
+  audioReceipts: Map<string, AudioReceipt>;
+};
+function secret() {
+  return randomBytes(32).toString('base64url');
+}
+function json(res: ServerResponse, code: number, value: unknown) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(value));
+}
+function mediaType(req: IncomingMessage) {
+  return (req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
+}
+async function readBody(req: IncomingMessage, limit: number, audio?: {
+  signal: AbortSignal;
+  assertActive: () => void;
+}) {
+  if (Number(req.headers['content-length'] ?? 0) > limit) throw new ApiError(413, 'too_large');
+  const chunks: Buffer[] = [];
+  let length = 0;
+  function wipeChunks() {
+    for (const chunk of chunks) chunk.fill(0);
+    chunks.length = 0;
+  }
+  function abortRead() {
+    wipeChunks();
+    req.destroy();
+  }
+  audio?.signal.addEventListener('abort', abortRead, { once: true });
+  try {
+    audio?.assertActive();
+    for await (const chunk of req) {
+      try {
+        audio?.assertActive();
+        length += chunk.length;
+        if (length > limit) throw new ApiError(413, 'too_large');
+        chunks.push(chunk);
+      } catch (error) {
+        if (audio) chunk.fill(0);
+        throw error;
+      }
+    }
+    audio?.assertActive();
+    return Buffer.concat(chunks, length);
+  } finally {
+    if (audio) {
+      audio.signal.removeEventListener('abort', abortRead);
+      wipeChunks();
+    }
+  }
+}
+async function readJson<T>(req: IncomingMessage, schema: z.ZodType<T>): Promise<T> {
+  if (mediaType(req) !== 'application/json') throw new ApiError(415, 'invalid_content_type');
+  const body = await readBody(req, 16_384);
+  let value: unknown;
+  try { value = JSON.parse(body.toString('utf8')); } catch { throw new ApiError(400, 'invalid_json'); }
+  const parsed = schema.safeParse(value);
+  if (!parsed.success) throw new ApiError(400, 'invalid_input');
+  return parsed.data;
+}
+function snapshot(run: OwnedRun) {
+  const event = validateRunEvent({
+    type: 'run.snapshot', runId: run.id, epoch: run.engine.epoch,
+    stateVersion: run.engine.stateVersion, at: new Date().toISOString(),
+    eventId: randomUUID(), run: run.engine.snapshot(),
+  });
+  if (event.type !== 'run.snapshot') throw new Error('Invalid Self-Test snapshot');
+  return event;
+}
+function send(socket: WebSocket, value: unknown) {
+  if (socket.readyState !== WebSocket.OPEN) return;
+  if (socket.bufferedAmount > 256 * 1024) { socket.terminate(); return; }
+  try { socket.send(JSON.stringify(validateRunEvent(value))); }
+  catch { socket.close(1011, 'Invalid event'); }
+}
+export function createSelfTestServer(options: Options) {
+  const runs = new Map<string, OwnedRun>();
+  const creates = new Map<string, OwnedRun>();
+  // Keep only a creation nonce until its original expiry after deletion. A delayed
+  // create retry must not resurrect an explicitly stopped run with its old consent.
+  const retiredKeys = new Map<string, number>();
+  const maxRuns = options.maxRuns ?? 32;
+  const ttl = options.ttlMs ?? 30 * 60_000;
+  const wsServer = new WebSocketServer({ noServer: true, maxPayload: 2048, perMessageDeflate: false });
+
+  function closeAudio(run: OwnedRun) {
+    run.audioEnding = false;
+    clearTimeout(run.continuousTimer);
+    run.continuousTimer = undefined;
+    const streaming = run.streaming;
+    run.streaming = undefined;
+    streaming?.session.close();
+    const socket = run.audioSocket;
+    run.audioSocket = undefined;
+    socket?.close(1000, 'Audio ended');
+  }
+  function failAudio(run: OwnedRun) {
+    const finishing = run.audioEnding;
+    closeAudio(run);
+    if (current(run) && run.engine.continuousActive) {
+      run.engine.voiceFailed();
+      if (!finishing) void run.engine.stopContinuous().catch(() => {});
+    }
+  }
+
+  function remove(run: OwnedRun) {
+    runs.delete(run.id);
+    creates.delete(run.creationKey);
+    if (run.expires > Date.now()) retiredKeys.set(run.creationKey, run.expires);
+    run.upload?.abort();
+    closeAudio(run);
+    run.tickets.clear();
+    run.audioReceipts.clear();
+    run.engine.stop();
+    const cleared = snapshot(run);
+    for (const ws of run.sockets) {
+      send(ws, cleared);
+      ws.close(1000, 'Run ended');
+    }
+  }
+  function current(run: OwnedRun) {
+    if (runs.get(run.id) !== run) return false;
+    if (run.expires > Date.now()) return true;
+    remove(run);
+    return false;
+  }
+  function create(input: z.infer<typeof createRequest>) {
+    for (const [key, expiry] of retiredKeys) if (expiry <= Date.now()) retiredKeys.delete(key);
+    if (retiredKeys.has(input.idempotencyKey)) throw new ApiError(410, 'run_ended');
+    const existing = creates.get(input.idempotencyKey);
+    if (existing && current(existing)) {
+      if (input.scenarioId !== existing.scenarioId) throw new ApiError(409, 'idempotency_conflict');
+      return existing;
+    }
+    for (const run of runs.values()) current(run);
+    if (runs.size >= maxRuns || runs.size + retiredKeys.size >= maxRuns * 16)
+      throw new ApiError(429, 'capacity_unavailable');
+    const runId = randomUUID();
+    const sockets = new Set<WebSocket>();
+    const engine = new SelfTestRunEngine({
+      id: runId, scenarioId: input.scenarioId, selfTestConsent: true,
+      knowledge: options.knowledge, extractor: options.extractor, modelId: options.modelId,
+      emit(event) {
+        const owner = runs.get(runId);
+        if (owner?.streaming && (owner.streaming.epoch !== engine.epoch || !engine.continuousActive)) closeAudio(owner);
+        if (owner && current(owner)) for (const socket of sockets) send(socket, event);
+      },
+    });
+    const run: OwnedRun = {
+      id: runId, creationKey: input.idempotencyKey, scenarioId: input.scenarioId,
+      access: secret(), expires: Date.now() + ttl, sockets, engine, audioReceipts: new Map(), tickets: new Map(),
+    };
+    creates.set(input.idempotencyKey, run);
+    runs.set(runId, run);
+    return run;
+  }
+  async function audio(req: IncomingMessage, run: OwnedRun) {
+    const commandId = id.safeParse(req.headers['idempotency-key']);
+    if (!commandId.success) throw new ApiError(400, 'invalid_command_id');
+    if (mediaType(req) !== 'application/octet-stream') throw new ApiError(415, 'invalid_content_type');
+    if (!run.engine.acceptsInput) throw new ApiError(409, 'run_inactive');
+    if (run.engine.continuousActive) throw new ApiError(409, 'audio_busy');
+    if (run.upload) throw new ApiError(409, 'audio_busy');
+    const controller = new AbortController();
+    run.upload = controller;
+    const epoch = run.engine.epoch;
+    function assertActive() {
+      if (!current(run) || epoch !== run.engine.epoch || !run.engine.acceptsInput || controller.signal.aborted)
+        throw new ApiError(409, 'run_inactive');
+    }
+    let pcm: Buffer | undefined;
+    const wipePcm = () => { pcm?.fill(0); };
+    controller.signal.addEventListener('abort', wipePcm, { once: true });
+    const expiryTimer = setTimeout(() => controller.abort(), Math.max(0, run.expires - Date.now())).unref();
+    try {
+      pcm = await readBody(req, maxAudioBytes, { signal: controller.signal, assertActive });
+      assertActive();
+      if (pcm.length < 2 || pcm.length % 2 !== 0) throw new ApiError(400, 'invalid_audio');
+      const hash = createHash('sha256').update(pcm).digest('hex');
+      const receipt = run.audioReceipts.get(commandId.data);
+      if (receipt) {
+        if (receipt.hash !== hash) throw new ApiError(409, 'idempotency_conflict');
+        if (receipt.error) throw receipt.error;
+        return;
+      }
+      if (run.audioReceipts.size >= 64) throw new ApiError(429, 'audio_limit');
+      const result: AudioReceipt = { hash };
+      run.audioReceipts.set(commandId.data, result);
+      const begin = performance.now();
+      try {
+        if (!options.transcribe) throw new Error('STT is not configured');
+        const text = (await options.transcribe(pcm, controller.signal)).trim();
+        assertActive();
+        if (!text) throw new ApiError(422, 'speech_not_detected');
+        try {
+          run.engine.voice(text, commandId.data, { durationMs: pcm.length / 32, sttMs: performance.now() - begin });
+        } catch { throw new ApiError(409, 'turn_rejected'); }
+      } catch (e) {
+        assertActive();
+        if (!(e instanceof ApiError)) run.engine.voiceFailed();
+        result.error = e instanceof ApiError ? e : new ApiError(503, 'stt_unavailable');
+        throw result.error;
+      }
+    } finally {
+      clearTimeout(expiryTimer);
+      controller.signal.removeEventListener('abort', wipePcm);
+      wipePcm();
+      if (run.upload === controller) run.upload = undefined;
+    }
+  }
+  async function handle(req: IncomingMessage, res: ServerResponse) {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Vary', 'Origin');
+    if (req.headers.origin !== undefined) {
+      if (req.headers.origin !== options.allowedOrigin) throw new ApiError(403, 'origin_rejected');
+      res.setHeader('Access-Control-Allow-Origin', options.allowedOrigin);
+    }
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type, Idempotency-Key',
+      }).end();
+      return;
+    }
+    if (req.url === '/healthz' && req.method === 'GET') { json(res, 200, { ok: true }); return; }
+    if (req.url === root && req.method === 'POST') {
+      const owner = create(await readJson(req, createRequest));
+      json(res, 201, { run: snapshot(owner).run, accessToken: owner.access });
+      return;
+    }
+    const path = /^\/v1\/self-test\/runs\/([\w-]+)(?:\/(turns|ticket|audio|stop|traces|continuous))?$/.exec(req.url ?? '');
+    if (!path) throw new ApiError(404, 'not_found');
+    const run = runs.get(path[1]);
+    if (!run || !current(run) || req.headers.authorization !== 'Bearer ' + run.access)
+      throw new ApiError(401, 'unauthorized');
+    if (req.method === 'GET' && !path[2]) { json(res, 200, snapshot(run)); return; }
+    if (req.method === 'GET' && path[2] === 'traces') { json(res, 200, run.engine.traces()); return; }
+    if (req.method !== 'POST') throw new ApiError(405, 'method_not_allowed');
+    switch (path[2]) {
+      case 'stop':
+        remove(run);
+        res.writeHead(204).end();
+        return;
+      case 'ticket': {
+        let channel: 'events' | 'audio';
+        if (mediaType(req) === '') {
+          if ((await readBody(req, 1024)).length !== 0) throw new ApiError(415, 'invalid_content_type');
+          channel = 'events';
+        } else ({ channel } = await readJson(req, ticketRequest));
+        if (!current(run)) throw new ApiError(401, 'unauthorized');
+        for (const [key, value] of run.tickets) if (value.expires <= Date.now() || value.channel === channel) run.tickets.delete(key);
+        const ticket = secret();
+        run.tickets.set(ticket, { channel, expires: Math.min(run.expires, Date.now() + 30_000) });
+        json(res, 200, { ticket });
+        return;
+      }
+      case 'continuous': {
+        const cmd = await readJson(req, continuousRequest);
+        if (!current(run)) throw new ApiError(401, 'unauthorized');
+        if (cmd.type === 'start') {
+          if (!options.streamingSpeech) throw new ApiError(503, 'stt_unavailable');
+          if (run.upload) throw new ApiError(409, 'audio_busy');
+          try { run.engine.startContinuous(cmd); } catch { throw new ApiError(409, 'turn_rejected'); }
+          run.continuousTimer = setTimeout(() => {
+            closeAudio(run);
+            void run.engine.stopContinuous().catch(() => {});
+          }, Math.min(180_000, Math.max(0, run.expires - Date.now()))).unref();
+        } else {
+          if (run.audioEnding) throw new ApiError(409, 'audio_busy');
+          run.audioEnding = true;
+          let finishDeadline: ReturnType<typeof setTimeout> | undefined;
+          try {
+            const session = run.streaming?.session;
+            if (session?.finish) await Promise.race([
+              session.finish(),
+              new Promise<void>(resolve => { finishDeadline = setTimeout(resolve, 1000).unref(); }),
+            ]);
+          } catch { run.engine.voiceFailed(); }
+          finally { clearTimeout(finishDeadline); }
+          closeAudio(run);
+          if (!current(run)) throw new ApiError(401, 'unauthorized');
+          try { await run.engine.stopContinuous(); } catch { throw new ApiError(409, 'turn_rejected'); }
+        }
+        json(res, 202, { accepted: true });
+        return;
+      }
+      case 'turns': {
+        const cmd = await readJson(req, commandRequest);
+        if (!current(run)) throw new ApiError(401, 'unauthorized');
+        if (run.upload && (cmd.type === 'advance' || cmd.type === 'text')) throw new ApiError(409, 'audio_busy');
+        try { run.engine.command(cmd); } catch { throw new ApiError(409, 'turn_rejected'); }
+        if (cmd.type === 'finish' || cmd.type === 'stop_protection') run.upload?.abort();
+        if (cmd.type === 'finish' || cmd.type === 'stop_protection') closeAudio(run);
+        if (cmd.type === 'stop_protection') run.audioReceipts.clear();
+        json(res, 202, { accepted: true });
+        return;
+      }
+      case 'audio':
+        await audio(req, run);
+        json(res, 202, { accepted: true });
+        return;
+      default:
+        throw new ApiError(404, 'not_found');
+    }
+  }
+  const server = http.createServer({ requestTimeout: 30_000, headersTimeout: 10_000 }, (req, res) => {
+    void handle(req, res).catch((e: unknown) => {
+      if (res.destroyed || res.headersSent) return;
+      const err = e instanceof ApiError ? e : new ApiError(500, 'internal_error');
+      json(res, err.status, { code: err.code });
+    });
+  });
+  server.on('upgrade', (req, socket, head) => {
+    if (req.url !== '/v1/self-test/events' || req.headers.origin !== options.allowedOrigin ||
+        wsServer.clients.size >= maxRuns * 3 + 4) { socket.destroy(); return; }
+    wsServer.handleUpgrade(req, socket, head, ws => {
+      let owner: OwnedRun | undefined;
+      const timeout = setTimeout(() => ws.terminate(), 5000).unref();
+      ws.on('error', () => ws.terminate());
+      ws.on('close', () => {
+        clearTimeout(timeout);
+        owner?.sockets.delete(ws);
+        if (owner?.audioSocket === ws && !owner.audioEnding) failAudio(owner);
+      });
+      ws.on('message', (raw, binary) => {
+        if (owner) {
+          if (owner.audioSocket === ws && owner.audioEnding) { ws.close(1008); return; }
+          if (owner.audioSocket !== ws || !binary || (Array.isArray(raw) ? raw.reduce((n, chunk) => n + chunk.length, 0) : raw.byteLength) !== 1280 ||
+            !current(owner) || !owner.engine.continuousActive || ws.bufferedAmount > 256 * 1024) {
+            if (owner.audioSocket === ws) failAudio(owner);
+            ws.close(1008); return;
+          }
+          const run = owner;
+          if (!run.streaming) {
+            const epoch = run.engine.epoch;
+            try {
+              const session = options.streamingSpeech!.open(span => {
+                if (run.audioSocket !== ws || !current(run) || run.engine.epoch !== epoch || !run.engine.continuousActive) {
+                  return;
+                }
+                try { run.engine.streamTranscript(span); } catch { failAudio(run); }
+              }, () => { if (run.audioSocket === ws) failAudio(run); });
+              if (run.audioSocket !== ws || !current(run) || run.engine.epoch !== epoch || !run.engine.continuousActive) {
+                session.close(); return;
+              }
+              run.streaming = { session, epoch, started: performance.now(), frames: 0 };
+            } catch { failAudio(run); return; }
+          }
+          try {
+            // ws has already bounded this message; forward one frame without a queue.
+            const frame = Buffer.isBuffer(raw) ? raw : Buffer.from(raw as ArrayBuffer);
+            run.streaming.frames++;
+            if (run.streaming.frames > 4500 || run.streaming.frames > 10 + Math.floor((performance.now() - run.streaming.started) / 40)) {
+              failAudio(run); return;
+            }
+            if (!run.streaming.session.write(frame)) failAudio(run);
+          } catch { failAudio(run); }
+          return;
+        }
+        if (binary) { ws.close(1008); return; }
+        let ticket: unknown;
+        try { ticket = JSON.parse(raw.toString()).ticket; } catch { ws.close(1008); return; }
+        if (typeof ticket !== 'string' || ticket.length !== 43) { ws.close(1008); return; }
+        const run = Array.from(runs.values()).find(item => item.tickets.has(ticket as string));
+        const claim = run?.tickets.get(ticket);
+        if (!run || !claim || claim.expires <= Date.now() || !current(run) || run.sockets.size >= 3 ||
+          (claim.channel === 'audio' && run.audioSocket)) {
+          ws.close(1008);
+          return;
+        }
+        owner = run;
+        run.tickets.delete(ticket);
+        if (claim.channel === 'audio') run.audioSocket = ws;
+        clearTimeout(timeout);
+        run.sockets.add(ws);
+        try { send(ws, snapshot(run)); }
+        catch { ws.close(1011, 'Invalid event'); }
+      });
+    });
+  });
+  const sweeping = setInterval(() => {
+    for (const run of runs.values()) current(run);
+    for (const [key, expiry] of retiredKeys) if (expiry <= Date.now()) retiredKeys.delete(key);
+  }, Math.min(ttl, 5000)).unref();
+  async function close() {
+    clearInterval(sweeping);
+    for (const run of runs.values()) remove(run);
+    retiredKeys.clear();
+    for (const ws of wsServer.clients) ws.terminate();
+    wsServer.close();
+    if (!server.listening) return;
+    await new Promise<void>(resolve => {
+      server.close(() => resolve());
+      server.closeAllConnections();
+    });
+  }
+  return { server, close };
+}

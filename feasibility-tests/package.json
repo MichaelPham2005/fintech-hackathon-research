@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "CallShield VN \u00e2\u20ac\u201d Provider, Streaming STT, Context Architecture, E2E, and WebRTC Feasibility Suite",
+  "description": "CallShield VN â€” Provider, Streaming STT, Context Architecture, E2E, and WebRTC Feasibility Suite",
   "scripts": {
     "check:creds": "tsx benchmarks/common/check_credentials.ts",
     "data:generate": "tsx datasets/feasibility/generate_datasets.ts",
@@ -31,7 +31,7 @@
     "livekit-client": "^2.9.0",
     "livekit-server-sdk": "^2.9.0",
     "ws": "^8.18.0",
-    "zod": "^3.24.2"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.13.0",

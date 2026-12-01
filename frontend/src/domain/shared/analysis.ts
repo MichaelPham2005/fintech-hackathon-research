@@ -5,6 +5,7 @@ export type AssertionType =
 export type StageStatus =
   'waiting' | 'active' | 'complete' | 'degraded' | 'failed' | 'skipped';
 export interface TranscriptUtterance {
+  revision?: number;
   id: string;
   runId: string;
   speakerId: string;
@@ -15,6 +16,11 @@ export interface TranscriptUtterance {
   isFinal: boolean;
   confidence?: number;
   assertionType?: AssertionType;
+  assertionClauses?: {
+    start: number;
+    end: number;
+    assertionType: AssertionType;
+  }[];
   revisionOfId?: string;
   retractedAt?: string;
 }

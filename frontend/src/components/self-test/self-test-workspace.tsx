@@ -23,6 +23,8 @@ import {
 
 import { ProtectedPhoneSurface } from './workspace/protected-phone-surface';
 import { PlaybackController } from './workspace/playback-controller';
+import { ReplyControls } from './workspace/reply-controls';
+import { RunUnavailable } from './run-unavailable';
 import {
   TranscriptTimeline,
   EvidencePanel,
@@ -53,6 +55,9 @@ export function SelfTestWorkspace({
     restored,
     snapshotAvailable,
     hasSnapshot,
+    sendTurn,
+    sendAudio,
+    purge,
   } = useSelfTestRun(initialRun);
   const run = state.run;
   const [tab, setTab] = useState('call');
@@ -114,6 +119,13 @@ export function SelfTestWorkspace({
     window.addEventListener('hashchange', readHash);
     return () => window.removeEventListener('hashchange', readHash);
   }, [run.transcript]);
+  if (unavailable && run.mode === 'replay_real_pipeline')
+    return (
+      <RunUnavailable
+        scenarioId={scenario.id}
+        scenarioTitle={scenario.titleVi}
+      />
+    );
   if (inlineResult)
     return (
       <CapabilityReport
@@ -143,7 +155,11 @@ export function SelfTestWorkspace({
       <header className="ws-header">
         <div>
           <h1 tabIndex={-1}>{vi.workspace.title}</h1>
-          <p className="ws-subtitle">{vi.workspace.subtitle}</p>
+          <p className="ws-subtitle">
+            {run.mode === 'replay_real_pipeline'
+              ? vi.selfTestBackend.workspace
+              : vi.workspace.subtitle}
+          </p>
         </div>
         {['completed', 'stopped', 'failed'].includes(run.status) && (
           <div className="ws-header-mode">
@@ -266,13 +282,41 @@ export function SelfTestWorkspace({
           {policy?.level === 'critical' ? policy.summaryVi : ''}
         </div>
       )}
-      <PlaybackController
-        run={run}
-        onAction={(action) => void handleAction(action)}
-        pending={pending}
-        unavailable={unavailable || restored}
-        disabled={pending || !ready}
-      />
+      {run.mode === 'replay_real_pipeline' ? (
+        !['completed', 'stopped', 'failed'].includes(run.status) &&
+        !run.protectionStoppedAt && (
+          <ReplyControls
+            key={String(ready)}
+            disabled={pending}
+            ready={ready}
+            canAdvance={
+              run.transcript.filter((u) => u.speakerId === 'REMOTE_PARTICIPANT')
+                .length < (run.scriptTurnCount ?? 0)
+            }
+            onAdvance={() =>
+              void sendTurn({ type: 'advance', commandId: crypto.randomUUID() })
+            }
+            onText={(text) =>
+              sendTurn({ type: 'text', text, commandId: crypto.randomUUID() })
+            }
+            onAudio={sendAudio}
+            onFinish={() => void handleAction('end_and_verify')}
+            onPurge={async () => {
+              await purge();
+              router.replace('/self-test/' + scenario.id);
+              router.refresh();
+            }}
+          />
+        )
+      ) : (
+        <PlaybackController
+          run={run}
+          onAction={(action) => void handleAction(action)}
+          pending={pending}
+          unavailable={unavailable || restored}
+          disabled={pending || !ready}
+        />
+      )}
       <WarningDetailSheet
         run={run}
         open={alertOpen}

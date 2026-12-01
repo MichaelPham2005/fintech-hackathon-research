@@ -33,6 +33,7 @@ import {
   selectDegradedStages,
 } from '@/domain/self-test/selectors';
 import { browserRunSnapshots } from '@/infrastructure/self-test/run-snapshots';
+import { BackendSelfTestClient } from '@/infrastructure/self-test/backend-client';
 import { createSelfTestService } from '@/infrastructure/self-test/composition-root';
 import { ExecutionModeBadge } from '@/components/feedback/execution-mode-badge';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
@@ -75,6 +76,11 @@ export function CapabilityReport({
   const degradation = selectDegradationHistory(run);
   const partial = selectIsPartialReport(run);
   const lastChoice = run.userDecisions?.at(-1);
+  const lastPolicy = run.policyDecisions.at(-1);
+  const supportedDecision =
+    !run.degradation && lastPolicy && isPolicySupported(run, lastPolicy)
+      ? lastPolicy
+      : undefined;
   const backendProof =
     run.mode !== 'ui_simulation' && run.technicalProof?.source === 'backend'
       ? run.technicalProof
@@ -118,6 +124,19 @@ export function CapabilityReport({
       </header>
       {run.mode === 'ui_simulation' && (
         <p className="result-mode-notice">{vi.result.mockNotice}</p>
+      )}
+      {run.mode === 'replay_real_pipeline' && (
+        <section className="ws-card space-y-2">
+          <h2 className="ws-card-title">{vi.workspace.policy}</h2>
+          {supportedDecision ? (
+            <>
+              <strong>{supportedDecision.labelVi}</strong>
+              <p>{supportedDecision.summaryVi}</p>
+            </>
+          ) : (
+            <p>{run.degradation?.userImpactVi ?? vi.workspace.policyEmpty}</p>
+          )}
+        </section>
       )}
       <section className="ws-card result-capabilities">
         <h2 className="ws-card-title">
@@ -384,10 +403,14 @@ export function SelfTestResult({
   const [loading, setLoading] = useState(true);
   const [restarting, setRestarting] = useState(false);
   const [restartError, setRestartError] = useState(false);
+  const [purgeError, setPurgeError] = useState(false);
   const lock = useRef(false);
   const router = useRouter();
   useEffect(() => {
-    const saved = runId ? browserRunSnapshots().load(runId, scenario.id) : null;
+    const saved =
+      runId && !scenario.executionModes.includes('replay_real_pipeline')
+        ? browserRunSnapshots().load(runId, scenario.id)
+        : null;
     const fallback =
       initialRun && initialRun.status !== 'ready'
         ? createSelfTestState(initialRun)
@@ -396,7 +419,7 @@ export function SelfTestResult({
       setRecord(saved ?? fallback);
       setLoading(false);
     });
-  }, [runId, scenario.id, initialRun]);
+  }, [runId, scenario.id, scenario.executionModes, initialRun]);
   async function restart() {
     if (!record || lock.current) return;
     if (record.run.mode !== 'ui_simulation' || !initialRun) {
@@ -450,14 +473,36 @@ export function SelfTestResult({
       </section>
     );
   return (
-    <CapabilityReport
-      run={record.run}
-      scenario={scenario}
-      nextScenario={nextScenario}
-      liveEnabled={liveEnabled}
-      onRestart={() => void restart()}
-      restarting={restarting}
-      restartError={restartError}
-    />
+    <>
+      <CapabilityReport
+        run={record.run}
+        scenario={scenario}
+        nextScenario={nextScenario}
+        liveEnabled={liveEnabled}
+        onRestart={() => void restart()}
+        restarting={restarting}
+        restartError={restartError}
+      />
+      {record.run.mode === 'replay_real_pipeline' && (
+        <div className="result-actions">
+          <Button
+            variant="ghost"
+            onClick={async () => {
+              try {
+                await new BackendSelfTestClient(record.run.id).stop();
+                setRecord(null);
+                router.replace('/self-test/' + scenario.id);
+                router.refresh();
+              } catch {
+                setPurgeError(true);
+              }
+            }}
+          >
+            {vi.selfTestBackend.purge}
+          </Button>
+          {purgeError && <p role="alert">{vi.selfTestBackend.purgeFailed}</p>}
+        </div>
+      )}
+    </>
   );
 }

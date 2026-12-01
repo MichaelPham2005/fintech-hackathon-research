@@ -1,4 +1,4 @@
-name: Frontend
+name: CallShield checks
 on:
   pull_request:
   push:
@@ -27,6 +27,9 @@ jobs:
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      - run: npm --prefix ../backend ci
+      - run: npm --prefix ../backend test
+      - run: pnpm exec vitest run --config vitest.contract.config.ts
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check

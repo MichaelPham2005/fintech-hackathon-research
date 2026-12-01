@@ -436,3 +436,35 @@ describe('event boundary validation', () => {
       );
   });
 });
+it('uses a newer authoritative replay snapshot after missing service.restored', () => {
+  const healthy: SelfTestRun = {
+    ...initial,
+    mode: 'replay_real_pipeline',
+    status: 'playing',
+    protectionState: 'active',
+  };
+  const stale = createSelfTestState({
+    ...healthy,
+    status: 'degraded',
+    degradation: {
+      code: 'timeout',
+      messageVi: 'Timeout',
+      affectedStages: ['semantic_analysis'],
+      userImpactVi: 'Delayed',
+      canRetry: true,
+    },
+  });
+  const restored = selfTestReducer(
+    { ...stale, stateVersion: 4 },
+    {
+      type: 'run.snapshot',
+      runId: healthy.id,
+      run: healthy,
+      epoch: 0,
+      stateVersion: 9,
+      at,
+    },
+  );
+  expect(restored.run.degradation).toBeUndefined();
+  expect(restored.run.protectionState).toBe('active');
+});

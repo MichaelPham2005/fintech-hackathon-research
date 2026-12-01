@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import { sourceManifest as hashRuntimeSources } from '../common/source_manifest.js';
 import { execSync } from 'node:child_process';
 import path from 'node:path';
 import dotenv from 'dotenv';
@@ -364,7 +365,7 @@ async function main() {
       node: process.version, platform: process.platform,
       configurations: configs,
       datasetSha256: crypto.createHash('sha256').update(JSON.stringify(cases)).digest('hex'),
-      sourceSha256: Object.fromEntries(['prompts/feasibility/extractor_v2_1_compact.ts','prompts/feasibility/extractor_v2_compact.ts','benchmarks/common/validator.ts','benchmarks/common/policy_engine.ts','benchmarks/architecture/run_architecture_comparison.ts','benchmarks/ai_core/gemini_adapter.ts','benchmarks/llm/run_temporal_live_benchmark.ts'].map(f => [f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')])),
+      sourceSha256: hashRuntimeSources(['prompts/feasibility/extractor_v2_1_compact.ts','prompts/feasibility/extractor_v2_compact.ts','benchmarks/common/validator.ts','benchmarks/common/policy_engine.ts','benchmarks/architecture/run_architecture_comparison.ts','benchmarks/ai_core/gemini_adapter.ts','benchmarks/llm/run_temporal_live_benchmark.ts']),
       coldStartDefinition: 'First request per configuration in this process; provider cache/cold status unknown',
     },
     executedAt: new Date().toISOString(),

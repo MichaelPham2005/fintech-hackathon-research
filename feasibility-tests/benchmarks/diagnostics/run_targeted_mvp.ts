@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import crypto from 'node:crypto';
+import { sourceManifest as hashRuntimeSources } from '../common/source_manifest.js';
 import dotenv from 'dotenv';
 import { performance } from 'node:perf_hooks';
 import { GeminiCompactExtractorAdapter } from '../../src/ai-core/gemini_adapter.js';
@@ -10,8 +10,8 @@ import { InferenceSpanInput } from '../../src/ai-core/contracts.js';
 import { TemporalBenchmarkCaseSchema } from '../common/evaluation_contracts.js';
 dotenv.config({override:true});
 const cases=fs.readFileSync('datasets/eval/temporal_eval_cases.jsonl','utf8').trim().split(/\r?\n/).map(l=>TemporalBenchmarkCaseSchema.parse(JSON.parse(l))).filter(c=>['TEVAL_01_SC01_165S_SPACED_AUTHORITY','TEVAL_16_DELAYED_STT_REVISION_SCAM_REVEAL'].includes(c.caseId));
-const files=['benchmarks/diagnostics/run_targeted_mvp.ts',...fs.readdirSync('src/ai-core').filter(f=>f.endsWith('.ts')).map(f=>'src/ai-core/'+f)];
-const hash=()=>Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));const manifest=hash(),id=Date.now(),out=`reports/feasibility/raw/mvp_targeted_${id}`;
+const files=['benchmarks/diagnostics/run_targeted_mvp.ts'];
+const hash=()=>hashRuntimeSources(files);const manifest=hash(),id=Date.now(),out=`reports/feasibility/raw/mvp_targeted_${id}`;
 fs.writeFileSync(`${out}_manifest.json`,JSON.stringify({manifest,model:'gemini-3.1-flash-lite',thinking:'minimal',outputAllowance:1536,timeoutMs:1940,context:'last2+validatedState',plannedRequests:cases.reduce((n,c)=>n+c.segments.length,0),node:process.version},null,2));
 const records:unknown[]=[];const adapter=new GeminiCompactExtractorAdapter({apiKey:process.env.GEMINI_API_KEY??''});
 outer:for(const c of cases){const mgr=new AuthoritativeSessionStateManager(c.caseId,loadAndCompileKnowledgeBase('feasibility_seed'));const spans=new Map<string,InferenceSpanInput>();

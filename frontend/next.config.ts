@@ -19,6 +19,8 @@ const csp = [
   "form-action 'self'",
 ].join('; ');
 const config: NextConfig = {
+  output:
+    process.env.CALLSHIELD_STANDALONE === 'true' ? 'standalone' : undefined,
   poweredByHeader: false,
   async headers() {
     return [
