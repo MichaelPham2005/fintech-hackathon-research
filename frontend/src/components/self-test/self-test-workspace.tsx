@@ -28,11 +28,12 @@ import {
 
 import { ProtectedPhoneSurface } from './workspace/protected-phone-surface';
 import { PlaybackController } from './workspace/playback-controller';
+import { LiveTurnBar } from './workspace/live-turn-bar';
 import {
   TranscriptTimeline,
   EvidencePanel,
 } from './workspace/transcript-timeline';
-import { AiPanels } from './workspace/ai-panels';
+import { AiPanels, ProcessingStageRail } from './workspace/ai-panels';
 import './workspace/workspace.css';
 
 type WorkspaceProps = {
@@ -96,6 +97,9 @@ function WorkspaceSession({
   const run = state.run;
   const live = run.mode === 'replay_real_pipeline';
   const terminal = ['completed', 'stopped', 'failed'].includes(run.status);
+  const remoteTurns = run.transcript.filter(
+    (item) => item.speakerId === 'REMOTE_PARTICIPANT',
+  ).length;
   const advance = useCallback(
     () => sendTurn({ type: 'advance', commandId: crypto.randomUUID() }),
     [sendTurn],
@@ -103,16 +107,14 @@ function WorkspaceSession({
   const runtime = useContinuousCall({
     runId: run.id,
     scenarioId: scenario.id,
-    remoteTurns: run.transcript.filter(
-      (item) => item.speakerId === 'REMOTE_PARTICIPANT',
-    ).length,
+    remoteTurns,
     accessible:
       live && ready && !unavailable && !terminal && !run.protectionStoppedAt,
     onAdvance: advance,
   });
   const interrupted =
     live &&
-    (!ready ||
+    ((!ready && run.status !== 'ready') ||
       (['playing', 'processing', 'degraded', 'paused'].includes(run.status) &&
         ['idle', 'stopped'].includes(runtime.phase)));
   const displayRun: SelfTestRun =
@@ -145,21 +147,33 @@ function WorkspaceSession({
     (live && ['starting', 'stopping'].includes(runtime.phase));
   const actionError =
     error || localError || (live && runtime.phase === 'error');
+  const initialConnecting = live && run.status === 'ready' && !ready;
   const liveStatus =
     run.degradation?.messageVi ??
     (!ready
-      ? vi.selfTestLive.reconnecting
+      ? run.status === 'ready'
+        ? vi.selfTestLive.connecting
+        : vi.selfTestLive.reconnecting
       : unavailable || runtime.phase === 'error'
         ? vi.selfTestLive.error
         : runtime.phase === 'starting'
           ? vi.selfTestLive.starting
           : runtime.phase === 'stopping'
             ? vi.selfTestLive.stopping
-            : runtime.phase === 'running'
-              ? vi.selfTestLive.running
-              : runtime.phase === 'stopped'
-                ? vi.selfTestLive.stopped
-                : vi.selfTestLive.ready);
+          : runtime.phase === 'running'
+            ? vi.selfTestLive.callerSpeaking(
+                runtime.callerTurn,
+                run.scriptTurnCount ?? 1,
+              )
+            : runtime.phase === 'waiting-user'
+              ? vi.selfTestLive.waitingUser
+              : runtime.phase === 'user-speaking'
+                ? vi.selfTestLive.userSpeaking
+                : runtime.phase === 'finished'
+                  ? vi.selfTestLive.finished
+                  : runtime.phase === 'stopped'
+                    ? vi.selfTestLive.stopped
+                    : vi.selfTestLive.ready);
 
   const policy = selectActivePolicy(run);
   const [tabState, setTabState] = useState({
@@ -298,6 +312,20 @@ function WorkspaceSession({
           </div>
         )}
       </header>
+      {live && !terminal && (
+        <LiveTurnBar
+          phase={runtime.phase}
+          connecting={initialConnecting}
+          callerTurn={runtime.callerTurn}
+          totalTurns={run.scriptTurnCount ?? 1}
+          disabled={commandPending || !ready || unavailable || terminal}
+          onStart={() => startCall()}
+          onContinue={runtime.continueTurn}
+          onFinish={() => void handleAction('end_and_verify')}
+          onRetry={() => startCall()}
+        />
+      )}
+      <ProcessingStageRail run={displayRun} />
       <Tabs value={tab} onValueChange={setTab} className="ws-layout">
         <TabsList className="ws-mobile-tabs" aria-label={vi.workspace.title}>
           <TabsTrigger value="call">{vi.workspace.call}</TabsTrigger>
@@ -315,6 +343,7 @@ function WorkspaceSession({
             onCloseWarning={closeWarning}
             onAction={handleAction}
             pending={commandPending}
+            loading={initialConnecting || runtime.phase === 'starting'}
             actionError={actionError}
             liveControls={
               live
@@ -325,6 +354,9 @@ function WorkspaceSession({
                     speakerMuted: runtime.speakerMuted,
                     toggleMic: runtime.toggleMic,
                     toggleSpeaker: runtime.toggleSpeaker,
+                    continueTurn: runtime.continueTurn,
+                    elapsedStartedAtMs: runtime.elapsedStartedAtMs,
+                    callerTurn: runtime.callerTurn,
                     status: liveStatus,
                     degraded:
                       !!run.degradation ||
@@ -381,13 +413,14 @@ function WorkspaceSession({
                   run={displayRun}
                   scenario={scenario}
                   onEvidence={selectUtterance}
+                  pending={initialConnecting || runtime.phase === 'starting'}
                 />
               </AccordionContent>
             </AccordionItem>
           </Accordion>
         </TabsContent>
       </Tabs>
-      {actionError && (
+      {actionError && (!(live && runtime.phase === 'error') || terminal) && (
         <div role="alert" className="ws-degraded">
           <p>
             {unavailable
@@ -437,21 +470,7 @@ function WorkspaceSession({
       >
         {policy?.level === 'critical' ? policy.summaryVi : ''}
       </div>
-      {live ? (
-        <p
-          className="ws-degraded"
-          role={
-            run.degradation ||
-            interrupted ||
-            unavailable ||
-            runtime.phase === 'error'
-              ? 'alert'
-              : 'status'
-          }
-        >
-          {liveStatus}
-        </p>
-      ) : (
+      {!live && (
         <PlaybackController
           run={run}
           onAction={(action) => void handleAction(action)}

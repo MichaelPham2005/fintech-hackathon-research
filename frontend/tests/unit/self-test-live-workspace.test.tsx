@@ -19,6 +19,9 @@ const mocks = vi.hoisted(() => ({
     speakerMuted: false,
     toggleMic: vi.fn(),
     toggleSpeaker: vi.fn(),
+    continueTurn: vi.fn(),
+    elapsedStartedAtMs: null as number | null,
+    callerTurn: 0,
   },
   execute: vi.fn(async () => true),
   sendTurn: vi.fn(async () => true),
@@ -69,15 +72,49 @@ async function click(name: string) {
 it('starts only on explicit intent and hides simulation controls', async () => {
   const view = render(
     <SelfTestWorkspace
-      initialRun={await seed()}
+      initialRun={{ ...(await seed()), status: 'ready' }}
       scenario={mockScenarioCatalogue[0]}
     />,
   );
   expect(mocks.runtime.start).not.toHaveBeenCalled();
+  expect(view.container.querySelector('.ws-live-turn-bar')).toBeInTheDocument();
   expect(view.container.querySelector('.ws-playback')).not.toBeInTheDocument();
-  await click(copy.workspace.startCall);
+  await click('Bắt đầu kiểm tra');
   expect(mocks.runtime.start).toHaveBeenCalledOnce();
   expect(mocks.execute).not.toHaveBeenCalled();
+});
+it('shows connection loading rather than a protection interruption before first connection', async () => {
+  mocks.ready = false;
+  const view = render(
+    <SelfTestWorkspace
+      initialRun={{ ...(await seed()), status: 'ready' }}
+      scenario={mockScenarioCatalogue[0]}
+    />,
+  );
+
+  expect(
+    view.container.querySelector('[data-protection="loading"]'),
+  ).toBeInTheDocument();
+  expect(screen.getAllByText(/Đang kết nối/).length).toBeGreaterThan(0);
+  expect(
+    screen.queryByText(copy.workspace.protection.degraded),
+  ).not.toBeInTheDocument();
+});
+it('places the processing timeline before the call and evidence panes', async () => {
+  const view = render(
+    <SelfTestWorkspace
+      initialRun={await seed()}
+      scenario={mockScenarioCatalogue[0]}
+    />,
+  );
+  const timeline = view.container.querySelector('.ws-stage-rail');
+  const panes = view.container.querySelector('.ws-layout');
+
+  expect(timeline).toBeInTheDocument();
+  expect(panes).toBeInTheDocument();
+  expect(
+    Boolean(timeline!.compareDocumentPosition(panes!) & Node.DOCUMENT_POSITION_FOLLOWING),
+  ).toBe(true);
 });
 it('uses real microphone, speaker and server completion controls', async () => {
   mocks.runtime.phase = 'running';

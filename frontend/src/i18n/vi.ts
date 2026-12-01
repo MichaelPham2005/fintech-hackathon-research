@@ -1,10 +1,26 @@
 export const vi = {
   selfTestLive: {
+    connecting: 'Đang kết nối…',
     reconnecting:
       'Đang kết nối lại. Micro đã tắt; chờ kết nối rồi bắt đầu lại cuộc gọi.',
     ready: 'Sẵn sàng. Bắt đầu cuộc gọi để mở micro.',
+    startTest: 'Bắt đầu kiểm tra',
+    liveTestTitle: 'Kiểm tra cuộc gọi trực tiếp',
+    turnProgress: 'Tiến trình lời thoại người gọi',
+    turnCountUnit: 'lượt',
+    turnCount: (current: number, total: number) => `${current}/${total} lượt`,
+    startingShort: 'Đang mở micro…',
+    connectingShort: 'Đang kết nối…',
     starting: 'Đang mở micro và kết nối cuộc gọi…',
     running: 'Micro đang truyền âm thanh; AI phân tích định kỳ.',
+    callerSpeaking: (turn: number, total: number) =>
+      `Người gọi đang nói · lượt ${turn}/${total}`,
+    waitingUser:
+      'Đến lượt bạn. Hãy trả lời tự nhiên; lời thoại tiếp theo sẽ phát khi bạn ngừng nói.',
+    userSpeaking: 'Đang nghe câu trả lời của bạn…',
+    nextTurn: 'Tôi đã nói xong',
+    finished: 'Đã hết lời thoại mẫu. Bạn có thể kết thúc cuộc gọi.',
+    finishTest: 'Kết thúc kiểm tra',
     stopping: 'Đang hoàn tất phân tích và lưu báo cáo…',
     stopped: 'Đã dừng thu âm.',
     error: 'Kết nối cuộc gọi bị gián đoạn. Chưa có đánh giá mới.',
@@ -28,7 +44,7 @@ export const vi = {
     continuousInterval: 'Chu kỳ phân tích',
     continuousSeconds: ' giây',
     continuousNotice:
-      'Dùng tai nghe để giọng người gọi không lọt vào micro. Micro mở một lần, truyền PCM liên tục tối đa 3 phút. Mỗi câu người gọi có khoảng nghỉ 4 giây để bạn trả lời.',
+      'Dùng tai nghe để giọng người gọi không lọt vào micro. Micro truyền liên tục tối đa 3 phút. Sau mỗi câu, hãy trả lời; lời thoại kế tiếp phát khi bạn ngừng nói. Có thể bấm “Tôi đã nói xong” để chuyển lượt thủ công.',
     diagnosticsConsent:
       'Tôi đồng ý lưu chẩn đoán chi tiết trong phiên: đầu vào model, phản hồi thô, validation, state và policy. Nội dung có thể chứa lời nói của tôi; chỉ dùng dữ liệu hư cấu.',
     diagnosticDetails: 'Chẩn đoán chi tiết của lần gọi',
@@ -401,7 +417,7 @@ export const vi = {
     interim: 'Đang nhận lời thoại',
     lowConfidence: 'Có thể đã nghe nhầm',
     corrected: 'Lời thoại đã được đính chính',
-    processing: 'Tiến trình xử lý',
+    processing: 'Các bước xử lý cuộc gọi',
     observations: 'Nhận định',
     observationsEmpty: 'Chưa có nhận định được kiểm tra.',
     policy: 'Quyết định cảnh báo',

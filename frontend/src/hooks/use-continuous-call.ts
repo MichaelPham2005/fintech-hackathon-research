@@ -8,6 +8,7 @@ import {
   startContinuousMicrophone,
   type ContinuousMicrophone,
 } from '@/infrastructure/self-test/continuous-microphone';
+import { VoiceActivityDetector } from '@/infrastructure/self-test/voice-activity-detector';
 
 type Session = {
   controller: AbortController;
@@ -20,10 +21,26 @@ type Session = {
   deadline?: ReturnType<typeof setTimeout>;
   activation?: Promise<void>;
   advance?: Promise<boolean>;
+  detector?: VoiceActivityDetector;
+  nextTurn?: () => void;
+  waitingForUser?: boolean;
+  userFinishedSpeaking?: boolean;
+  callerAdvanceReady?: boolean;
+  elapsedStartedAtMs?: number;
   stopping?: boolean;
   started: boolean;
   cancelled: boolean;
 };
+export type ContinuousCallPhase =
+  | 'idle'
+  | 'starting'
+  | 'running'
+  | 'waiting-user'
+  | 'user-speaking'
+  | 'finished'
+  | 'stopping'
+  | 'stopped'
+  | 'error';
 function releaseCapture(session: Session) {
   session.cancelled = true;
   session.captureController.abort();
@@ -53,12 +70,21 @@ export function useContinuousCall({
   accessible: boolean;
   onAdvance: () => Promise<boolean>;
 }) {
-  const [phase, setPhase] = useState<
-    'idle' | 'starting' | 'running' | 'stopping' | 'stopped' | 'error'
-  >('idle');
+  const [phase, setPhase] = useState<ContinuousCallPhase>('idle');
+  const [elapsedStartedAtMs, setElapsedStartedAtMs] = useState<number | null>(
+    null,
+  );
+  const [callerTurn, setCallerTurn] = useState(remoteTurns);
   const session = useRef<Session | null>(null);
   const mounted = useRef(true);
-  const busy = ['starting', 'running', 'stopping'].includes(phase);
+  const busy = [
+    'starting',
+    'running',
+    'waiting-user',
+    'user-speaking',
+    'finished',
+    'stopping',
+  ].includes(phase);
   const latest = useRef({
     runId,
     scenarioId,
@@ -86,6 +112,7 @@ export function useContinuousCall({
         .then(() => current.client.continuous({ type: 'stop' }))
         .catch(() => undefined);
     if (mounted.current) setPhase('idle');
+    setElapsedStartedAtMs(null);
   }, []);
   useEffect(() => {
     mounted.current = true;
@@ -122,12 +149,16 @@ export function useContinuousCall({
       current.controller.abort();
       current.publisher?.close();
       if (session.current === current) session.current = null;
+      setElapsedStartedAtMs(null);
     }
   }, []);
   const start = useCallback(
-    (options = { intervalMs: 4000, diagnostics: false }) => {
+    (options?: { intervalMs?: number; diagnostics?: boolean }) => {
       const { runId, scenarioId, remoteTurns, accessible } = latest.current;
-      const { intervalMs, diagnostics } = options;
+      const intervalMs =
+        typeof options?.intervalMs === 'number' ? options.intervalMs : 4000;
+      const diagnostics =
+        typeof options?.diagnostics === 'boolean' ? options.diagnostics : false;
       if (session.current || !accessible) return;
       const current: Session = {
         controller: new AbortController(),
@@ -137,6 +168,16 @@ export function useContinuousCall({
         cancelled: false,
       };
       session.current = current;
+      current.detector = new VoiceActivityDetector((speaking) => {
+        if (!valid() || !current.waitingForUser) return;
+        if (speaking) {
+          current.userFinishedSpeaking = false;
+          setPhase('user-speaking');
+        } else if (current.userFinishedSpeaking === false) {
+          current.userFinishedSpeaking = true;
+          current.nextTurn?.();
+        }
+      });
       setPhase('starting');
       const valid = () => session.current === current && !current.cancelled;
       const failed = () => {
@@ -192,7 +233,9 @@ export function useContinuousCall({
           if (!valid()) return;
           const mic = await startContinuousMicrophone(
             (pcm) => {
-              if (valid()) current.publisher!.send(pcm);
+              if (!valid()) return;
+              current.publisher!.send(pcm);
+              if (current.waitingForUser) current.detector?.process(pcm);
             },
             failed,
             current.captureController.signal,
@@ -203,16 +246,36 @@ export function useContinuousCall({
           }
           current.mic = mic;
           mic.setMuted?.(muted.current.mic);
+          current.elapsedStartedAtMs = performance.now();
+          setElapsedStartedAtMs(current.elapsedStartedAtMs);
           setPhase('running');
           current.deadline = setTimeout(() => void stop(), 180_000);
-          function play(index: number) {
+          const play = (index: number) => {
             if (!valid() || index >= clips.length) return;
+            setCallerTurn(index + 1);
             const audio = new Audio(clips[index].url);
             current.audio = audio;
             audio.muted = muted.current.speaker;
             audio.onerror = failed;
             audio.onended = () => {
               if (!valid()) return;
+              current.waitingForUser = true;
+              current.userFinishedSpeaking = undefined;
+              current.callerAdvanceReady = false;
+              current.nextTurn = () => {
+                if (!valid() || !current.waitingForUser) return;
+                current.userFinishedSpeaking = true;
+                if (!current.callerAdvanceReady) return;
+                current.waitingForUser = false;
+                current.detector?.reset();
+                if (index + 1 >= clips.length) {
+                  setPhase('finished');
+                  return;
+                }
+                setPhase('running');
+                current.gap = setTimeout(() => play(index + 1), 350);
+              };
+              setPhase('waiting-user');
               current.advance = latest.current.onAdvance();
               void current.advance
                 .then((ok) => {
@@ -220,13 +283,15 @@ export function useContinuousCall({
                     failed();
                     return;
                   }
-                  if (valid())
-                    current.gap = setTimeout(() => play(index + 1), 4000);
+                  if (!valid()) return;
+                  current.callerAdvanceReady = true;
+                  if (current.userFinishedSpeaking)
+                    current.nextTurn?.();
                 })
                 .catch(failed);
             };
             void audio.play().catch(failed);
-          }
+          };
           play(remoteTurns);
         } catch {
           if (valid()) {
@@ -247,6 +312,9 @@ export function useContinuousCall({
     },
     [stop],
   );
+  const continueTurn = useCallback(() => {
+    session.current?.nextTurn?.();
+  }, []);
   const toggleMic = useCallback(() => {
     muted.current.mic = !muted.current.mic;
     session.current?.mic?.setMuted?.(muted.current.mic);
@@ -268,5 +336,8 @@ export function useContinuousCall({
     speakerMuted,
     toggleMic,
     toggleSpeaker,
+    continueTurn,
+    elapsedStartedAtMs,
+    callerTurn,
   };
 }

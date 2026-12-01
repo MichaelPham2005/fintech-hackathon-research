@@ -90,7 +90,11 @@ export function PhoneWarningReport({
             ? policy.labelVi
             : vi.workspace.warningTitle}
         </h2>
-        <p>{policy ? policy.summaryVi : vi.warning.evidenceUnavailable}</p>
+        <p>
+          {policy
+            ? (policy.actionVi ?? policy.summaryVi)
+            : vi.warning.evidenceUnavailable}
+        </p>
       </div>
       <PhoneKeySigns observations={observations} />
       <div className="ws-warning-controls">

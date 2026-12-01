@@ -69,6 +69,7 @@ const policy = z.object({
   level: z.enum(['info', 'caution', 'warning', 'critical']),
   labelVi: id,
   summaryVi: id,
+  actionVi: id.optional(),
   reasonCodes: z.array(id),
   observationIds: z.array(id),
   policyVersion: id,

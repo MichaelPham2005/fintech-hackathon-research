@@ -169,3 +169,69 @@ it('starts one persistent mic, advances only after actual playback ends, and sto
   expect(mocks.startMic).toHaveBeenCalledOnce();
   expect(mocks.close).toHaveBeenCalledOnce();
 });
+it('waits for a spoken user turn and its end before playing the next caller clip', async () => {
+  mocks.startMic.mockResolvedValue({ stop: mocks.stopMic });
+  mocks.open.mockResolvedValue({ send: mocks.send, close: mocks.close });
+  mocks.continuous.mockResolvedValue(undefined);
+  mocks.turn.mockResolvedValue(true);
+  const audios: {
+    onended: null | (() => void);
+    play: ReturnType<typeof vi.fn>;
+    pause: ReturnType<typeof vi.fn>;
+  }[] = [];
+  vi.stubGlobal(
+    'Audio',
+    class {
+      onended = null;
+      onerror = null;
+      src = '';
+      play = vi.fn().mockResolvedValue(undefined);
+      pause = vi.fn();
+      constructor() {
+        audios.push(this);
+      }
+    },
+  );
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        clips: [
+          { scenarioId: 'otp-negation', index: 0, url: '/engine-test-audio/otp-negation-1.wav' },
+          { scenarioId: 'otp-negation', index: 1, url: '/engine-test-audio/otp-negation-2.wav' },
+        ],
+      }),
+    }),
+  );
+  render(
+    <ContinuousControls
+      runId="owned"
+      scenarioId="otp-negation"
+      remoteTurns={0}
+      disabled={false}
+      accessible
+      onAdvance={mocks.turn}
+      onBusyChange={vi.fn()}
+      registerCancel={vi.fn()}
+    />,
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu liên tục' }));
+  await waitFor(() => expect(audios).toHaveLength(1));
+  await act(async () => audios[0].onended?.());
+  await waitFor(() => expect(mocks.turn).toHaveBeenCalledOnce());
+  expect(audios).toHaveLength(1);
+  expect(screen.getByText(/Đến lượt bạn/)).toBeInTheDocument();
+
+  const onFrame = mocks.startMic.mock.calls[0][0] as (pcm: ArrayBuffer) => void;
+  const speech = new Int16Array(640);
+  speech.fill(20_000);
+  await act(async () => {
+    onFrame(speech.buffer);
+    onFrame(speech.buffer);
+    for (let i = 0; i < 20; i++) onFrame(new Int16Array(640).buffer);
+  });
+  await waitFor(() => expect(audios).toHaveLength(2));
+  expect(audios[1].play).toHaveBeenCalledOnce();
+});

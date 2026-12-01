@@ -84,6 +84,7 @@ function policy(
     summaryVi:
       d.reasonVi.replace(/\s*\(RULE_[A-Z0-9_]+(?:,\s*RULE_[A-Z0-9_]+)*\)/g, "") +
       " " + d.recommendedActionVi,
+    actionVi: d.recommendedActionVi,
     reasonCodes: d.reasonCodes,
     observationIds,
     policyVersion: d.policyVersion,

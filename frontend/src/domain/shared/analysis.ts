@@ -50,6 +50,7 @@ export interface PolicyDecision {
   level: 'info' | 'caution' | 'warning' | 'critical';
   labelVi: string;
   summaryVi: string;
+  actionVi?: string;
   reasonCodes: string[];
   observationIds: string[];
   policyVersion: string;

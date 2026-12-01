@@ -26,7 +26,7 @@ export function ContinuousControls({
   const copy = vi.engineTest;
   const [intervalMs, setIntervalMs] = useState(4000);
   const [diagnostics, setDiagnostics] = useState(false);
-  const { phase, busy, start, stop, cancel } = useContinuousCall({
+  const { phase, busy, start, stop, cancel, continueTurn } = useContinuousCall({
     runId,
     scenarioId,
     remoteTurns,
@@ -91,6 +91,20 @@ export function ContinuousControls({
         </Button>
       </div>
       {phase === 'running' && <p role="status">{copy.continuousRunning}</p>}
+      {phase === 'waiting-user' && (
+        <p role="status">{vi.selfTestLive.waitingUser}</p>
+      )}
+      {phase === 'user-speaking' && (
+        <p role="status">{vi.selfTestLive.userSpeaking}</p>
+      )}
+      {phase === 'finished' && (
+        <p role="status">{vi.selfTestLive.finished}</p>
+      )}
+      {['waiting-user', 'user-speaking'].includes(phase) && (
+        <Button variant="outline" onClick={continueTurn}>
+          {vi.selfTestLive.nextTurn}
+        </Button>
+      )}
       {phase === 'stopped' && <p role="status">{copy.continuousStopped}</p>}
       {phase === 'error' && <p role="alert">{copy.continuousFailure}</p>}
     </section>

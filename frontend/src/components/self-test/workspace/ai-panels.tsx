@@ -27,12 +27,16 @@ import { VerificationGuidance } from './phone-report';
 
 export function ProcessingStageRail({ run }: { run: SelfTestRun }) {
   return (
-    <section className="ws-card" aria-labelledby="processing-title">
+    <section
+      className="ws-card ws-stage-card"
+      aria-labelledby="processing-title"
+      data-stage-count={run.stages.length}
+    >
       <h2 id="processing-title" className="ws-card-title">
         <GitBranch size={17} aria-hidden="true" />
         {vi.workspace.processing}
       </h2>
-      <ol className="ws-stage-rail">
+      <ol className="ws-stage-rail" aria-label={vi.workspace.processing}>
         {run.stages.map((stage, index) => {
           const Icon =
             stage.status === 'complete'
@@ -51,6 +55,8 @@ export function ProcessingStageRail({ run }: { run: SelfTestRun }) {
                 <p className="font-medium">{stage.labelVi}</p>
                 <span className="text-caption text-muted-foreground">
                   {vi.workspace.stages[stage.status]}
+                  {stage.measuredLatencyMs !== undefined &&
+                    ' · ' + Math.round(stage.measuredLatencyMs) + ' ms'}
                 </span>
                 {stage.messageVi && (
                   <p className="text-caption">{stage.messageVi}</p>
@@ -125,11 +131,13 @@ export function ObservationCard({
 export function RiskAlertCard({
   run,
   compact = false,
+  pending = false,
   onEvidence,
   onDetails,
 }: {
   run: SelfTestRun;
   compact?: boolean;
+  pending?: boolean;
   onEvidence?: () => void;
   onDetails?: () => void;
 }) {
@@ -147,12 +155,13 @@ export function RiskAlertCard({
           {vi.workspace.policy}
         </h2>
       )}
-      <ProtectionStatus run={run} />
+      <ProtectionStatus run={run} pending={pending} />
       {policy?.level === 'info' && (
         <span className="ws-tag mt-2">{policy.labelVi}</span>
       )}
       <p className="mt-3 text-small leading-relaxed">
-        {policy?.summaryVi ??
+        {(compact ? policy?.actionVi : policy?.summaryVi) ??
+          policy?.summaryVi ??
           (latest ? vi.workspace.withdrawn : vi.workspace.policyEmpty)}
       </p>
       {onEvidence && policy && (
@@ -332,11 +341,13 @@ export function AiPanels({
   onEvidence,
   scenario,
   onWarning,
+  pending = false,
 }: {
   run: SelfTestRun;
   onEvidence: (id: string) => void;
   scenario?: ScenarioDefinition;
   onWarning?: () => void;
+  pending?: boolean;
 }) {
   return (
     <div className="ws-ai-stack">
@@ -352,13 +363,13 @@ export function AiPanels({
       )}
       <RiskAlertCard
         run={run}
+        pending={pending}
         onDetails={onWarning}
         onEvidence={() => {
           const item = selectPolicyFindings(run).evidence.at(-1);
           if (item) onEvidence(item.utteranceId);
         }}
       />
-      <ProcessingStageRail run={run} />
       <section className="ws-card">
         <h2 className="ws-card-title">
           <FileCheck2 size={17} aria-hidden="true" />

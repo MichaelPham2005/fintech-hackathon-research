@@ -19,7 +19,10 @@ import {
   PhoneWarningReport,
   PhoneCallReport,
 } from '@/components/self-test/workspace/phone-report';
-import { ProtectedPhoneSurface } from '@/components/self-test/workspace/protected-phone-surface';
+import {
+  PhoneFrame,
+  ProtectedPhoneSurface,
+} from '@/components/self-test/workspace/protected-phone-surface';
 import {
   CapabilityReport,
   SelfTestResult,
@@ -68,6 +71,27 @@ function WarningHarness({
   );
 }
 describe('warning evidence and keyboard boundaries', () => {
+  it('renders the current Ho Chi Minh time in the phone status bar', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-01T06:30:00.000Z'));
+    const view = render(<PhoneFrame title="Cuộc gọi">Nội dung</PhoneFrame>);
+
+    expect(view.container.querySelector('.ws-phone-system span')?.textContent).toBe(
+      '13:30',
+    );
+  });
+
+  it('shakes the phone once when a new warning decision arrives', async () => {
+    const safe = await scenarioState('police-impersonation', 15000);
+    const warning = await scenarioState('police-impersonation', 32000);
+    const view = render(<WarningHarness run={safe.run} />);
+    const phone = view.container.querySelector('.ws-phone-frame');
+
+    expect(phone).toHaveAttribute('data-shaking', 'false');
+    view.rerender(<WarningHarness run={warning.run} />);
+    await waitFor(() => expect(phone).toHaveAttribute('data-shaking', 'true'));
+  });
+
   it.each([
     ['otp-negation', 15000, 'info'],
     ['police-impersonation', 15000, 'caution'],
@@ -84,6 +108,30 @@ describe('warning evidence and keyboard boundaries', () => {
       );
     },
   );
+
+  it('shows the short deterministic action on the phone instead of the full policy explanation', async () => {
+    const state = await scenarioState('police-impersonation', 77000);
+    const latest = state.run.policyDecisions.at(-1)!;
+    const action = 'Ngắt cuộc gọi và tự gọi số chính thức để xác minh.';
+    const run = {
+      ...state.run,
+      policyDecisions: [
+        ...state.run.policyDecisions.slice(0, -1),
+        { ...latest, actionVi: action },
+      ],
+    };
+    render(
+      <PhoneWarningReport
+        run={run}
+        onClose={vi.fn()}
+        onAction={vi.fn(async () => true)}
+        pending={false}
+      />,
+    );
+
+    expect(screen.getByText(action)).toBeInTheDocument();
+    expect(screen.queryByText(latest.summaryVi)).not.toBeInTheDocument();
+  });
 
   it('keeps warning details inside the phone without a modal and restores focus on return', async () => {
     const state = await scenarioState('police-impersonation', 32000);
