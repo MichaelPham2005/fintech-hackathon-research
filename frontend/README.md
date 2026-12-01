@@ -20,7 +20,7 @@ Use the Node version in `.nvmrc` (22.23.2) and the pnpm version in the `packageM
 
 ```bash
 pnpm install --frozen-lockfile
-cp ../.env.example .env.local
+cp ../.env.example ../.env
 pnpm dev
 ```
 

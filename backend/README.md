@@ -8,24 +8,20 @@ The merged UI keeps warnings and the final summary inside the phone, with transc
 
 ## Local startup
 
-Use Node 22.12+ (22.x) or 24.x. Put the Gemini Developer API key in `backend/.env`, using `.env.example` as a template. The example and Compose deployment select the tested `gemini-3.5-flash-lite` with Compact v2.1. The standalone Node entry point retains the existing 3.1 adapter default when `GEMINI_MODEL` is omitted. Environment variables already set in the shell take priority over env-file values. Actual analyses consume provider quota.
+Use Node 22.12+ (22.x) or 24.x. Put the Gemini Developer API key in the repository-root `.env`, using `.env.example` as a template. The example and Compose deployment select the tested `gemini-3.5-flash-lite` with Compact v2.1. The standalone Node entry point retains the existing 3.1 adapter default when `GEMINI_MODEL` is omitted. Environment variables already set in the shell take priority over env-file values. Actual analyses consume provider quota.
 
 From the repository root, run this in one terminal:
 
 ```powershell
-if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
-# Set GEMINI_API_KEY in backend/.env before proceeding.
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+# Set GEMINI_API_KEY in .env before proceeding.
 npm --prefix backend ci
 npm --prefix backend run dev
 ```
 
-In a second terminal:
+In a second terminal (reads the same root `.env` automatically):
 
 ```powershell
-$env:NEXT_PUBLIC_DEFAULT_EXECUTION_MODE = 'replay_real_pipeline'
-$env:NEXT_PUBLIC_ENABLE_LIVE_TEST = 'false'
-$env:NEXT_PUBLIC_API_BASE_URL = 'http://localhost:4000'
-$env:NEXT_PUBLIC_WS_BASE_URL = 'ws://localhost:4000'
 pnpm --dir frontend install --frozen-lockfile
 pnpm --dir frontend dev
 ```
@@ -34,21 +30,21 @@ Open **http://localhost:3000/self-test**. The launch checkbox authorizes the run
 
 ## Deploy
 
-Build the services independently from the `frontend/` and `backend/` directories. For a local production build, set the key in the environment or the ignored backend env file, then run from the repository root:
+Build the services independently from the `frontend/` and `backend/` directories. For a local production build, set the key in the environment or the ignored root `.env` file, then run from the repository root:
 
 ```powershell
-docker compose --env-file backend/.env up --build
+docker compose up --build
 ```
 
 The Compose ports bind to loopback. The browser connects to the frontend at localhost:3000 and to the result socket at localhost:4000. Next sends HTTP commands to the backend using `CALLSHIELD_INTERNAL_API_URL`. On your host, set `NEXT_PUBLIC_API_BASE_URL=https://api.example.com` and `NEXT_PUBLIC_WS_BASE_URL=wss://api.example.com` **before building the frontend**. Set backend `FRONTEND_ORIGIN` to the exact public frontend origin. Configure TLS and WebSocket upgrades on the API ingress. Deploy the Next.js server (server actions and HttpOnly cookies are required), and run one long-lived backend replica. Put credentials in backend runtime secrets. Supply Google ADC through workload identity or a read-only credential mount inside the backend container; host ADC is not automatically available inside Docker.
 
 Runs expire after 30 minutes by default. Backend restarts invalidate runs. Finishing keeps a temporary owner-only report available until expiry; stopping and deleting a run invalidates access and removes private state. Limit public access to the intended testers and configure provider quotas for the deployment. The service accepts anonymous Self-Test creation and uses in-memory limits per process.
 
-To use local Windows ADC for voice through Docker Desktop, set the intended Google project in `backend/.env` and use the optional read-only mount:
+To use local Windows ADC for voice through Docker Desktop, set the intended Google project in `.env` and use the optional read-only mount:
 
 ```powershell
 $env:CALLSHIELD_ADC_FILE = (Resolve-Path "$env:APPDATA/gcloud/application_default_credentials.json").Path
-docker compose --env-file backend/.env -f compose.yaml -f compose.local-adc.yaml up --build
+docker compose -f compose.yaml -f compose.local-adc.yaml up --build
 ```
 
 ## Wire contract
@@ -120,5 +116,5 @@ This check exercises real HTTP, WebSockets, audio capture/encoding, the producti
 To reproduce the optional live comparison, keep the same frontend running, release port 4000, and use the following command. It caps the trial at five Gemini requests and one STT upload of synthetic audio. Set `SELF_TEST_REPORT` to a new file path to capture the source hashes, timings and outcomes. [Measured results](verification/README.md)
 
 ```powershell
-node --env-file=backend/.env frontend/tests/self-test-provider-smoke.mjs --live-google
+node --env-file=.env frontend/tests/self-test-provider-smoke.mjs --live-google
 ```

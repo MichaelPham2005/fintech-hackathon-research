@@ -1,0 +1,16 @@
+.git
+.github
+.env*
+secrets/
+**/node_modules
+backend/dist
+backend/test
+backend/verification
+frontend/.next
+frontend/.cache
+frontend/tests
+frontend/docs
+frontend/poc
+frontend/*.tsbuildinfo
+feasibility-tests
+docs
