@@ -36,8 +36,20 @@ const modelId = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 const vertexLocation = process.env.GEMINI_VERTEX_LOCATION?.trim() || 'global';
 const vertexModelId = process.env.GEMINI_VERTEX_MODEL?.trim() || modelId;
 const fallbackProvider = (rawFallback || undefined) as 'gemini' | 'vertex' | 'none' | undefined;
+function concurrencyEnv(name: string): number | undefined {
+  const value = process.env[name];
+  if (value === undefined) return undefined;
+  if (!/^\d+$/.test(value.trim())) throw new Error(name + ' must be an integer');
+  return Number(value);
+}
 const backend = createSelfTestServer({
   allowedOrigin, modelId,
+  concurrency: {
+    aiMaxConcurrent: concurrencyEnv('AI_MAX_CONCURRENT'),
+    aiMaxQueued: concurrencyEnv('AI_MAX_QUEUED'),
+    sttMaxStreams: concurrencyEnv('STT_MAX_STREAMS'),
+    sttMaxUploads: concurrencyEnv('STT_MAX_UPLOADS'),
+  },
   knowledge: loadAndCompileKnowledgeBase('strict_release'),
   extractor: new GeminiCompactExtractorAdapter({
     apiKey,

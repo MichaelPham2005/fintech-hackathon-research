@@ -26,31 +26,32 @@ export function LiveTurnBar({
   onFinish: () => void;
   onRetry: () => void;
 }) {
-  const status =
-    connecting
-      ? vi.selfTestLive.connecting
-      : reconnecting
+  const status = connecting
+    ? vi.selfTestLive.connecting
+    : reconnecting
       ? vi.selfTestLive.reconnecting
-      : phase === 'idle'
-      ? vi.selfTestLive.ready
-      : phase === 'starting'
-        ? vi.selfTestLive.starting
-        : phase === 'waiting-user'
-          ? vi.selfTestLive.waitingUser
-          : phase === 'user-speaking'
-            ? vi.selfTestLive.userSpeaking
-            : phase === 'finished'
-              ? vi.selfTestLive.finished
-              : phase === 'error'
-                ? vi.selfTestLive.error
-                : phase === 'stopping'
-                  ? vi.selfTestLive.stopping
-                  : phase === 'stopped'
-                    ? vi.selfTestLive.stopped
-                    : vi.selfTestLive.callerSpeaking(
-                        callerTurn,
-                        totalTurns,
-                      );
+      : phase === 'busy'
+        ? vi.selfTestLive.serverBusy
+        : phase === 'idle'
+          ? vi.selfTestLive.ready
+          : phase === 'starting'
+            ? vi.selfTestLive.starting
+            : phase === 'waiting-user'
+              ? vi.selfTestLive.waitingUser
+              : phase === 'user-speaking'
+                ? vi.selfTestLive.userSpeaking
+                : phase === 'finished'
+                  ? vi.selfTestLive.finished
+                  : phase === 'error'
+                    ? vi.selfTestLive.error
+                    : phase === 'stopping'
+                      ? vi.selfTestLive.stopping
+                      : phase === 'stopped'
+                        ? vi.selfTestLive.stopped
+                        : vi.selfTestLive.callerSpeaking(
+                            callerTurn,
+                            totalTurns,
+                          );
   const progress = totalTurns > 0 ? (callerTurn / totalTurns) * 100 : 0;
   const canContinue = ['waiting-user', 'user-speaking'].includes(phase);
 
@@ -93,7 +94,11 @@ export function LiveTurnBar({
       </div>
       {connecting && (
         <Button disabled>
-          <LoaderCircle size={17} className="ws-live-spinner" aria-hidden="true" />
+          <LoaderCircle
+            size={17}
+            className="ws-live-spinner"
+            aria-hidden="true"
+          />
           {vi.selfTestLive.connectingShort}
         </Button>
       )}
@@ -105,7 +110,11 @@ export function LiveTurnBar({
       )}
       {phase === 'starting' && (
         <Button disabled>
-          <LoaderCircle size={17} className="ws-live-spinner" aria-hidden="true" />
+          <LoaderCircle
+            size={17}
+            className="ws-live-spinner"
+            aria-hidden="true"
+          />
           {vi.selfTestLive.startingShort}
         </Button>
       )}
@@ -120,7 +129,7 @@ export function LiveTurnBar({
           {vi.selfTestLive.finishTest}
         </Button>
       )}
-      {(phase === 'error' || phase === 'stopped') && (
+      {['error', 'stopped', 'busy'].includes(phase) && (
         <Button variant="outline" onClick={onRetry} disabled={disabled}>
           {vi.workspace.retry}
         </Button>

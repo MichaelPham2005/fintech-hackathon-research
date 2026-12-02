@@ -105,15 +105,14 @@ export function ContinuousControls({
       {phase === 'user-speaking' && (
         <p role="status">{vi.selfTestLive.userSpeaking}</p>
       )}
-      {phase === 'finished' && (
-        <p role="status">{vi.selfTestLive.finished}</p>
-      )}
+      {phase === 'finished' && <p role="status">{vi.selfTestLive.finished}</p>}
       {['waiting-user', 'user-speaking'].includes(phase) && (
         <Button variant="outline" onClick={continueTurn} disabled={!connected}>
           {vi.selfTestLive.nextTurn}
         </Button>
       )}
       {phase === 'stopped' && <p role="status">{copy.continuousStopped}</p>}
+      {phase === 'busy' && <p role="alert">{vi.selfTestLive.serverBusy}</p>}
       {phase === 'error' && <p role="alert">{copy.continuousFailure}</p>}
     </section>
   );

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   BackendSelfTestClient,
+  RunServerBusy,
   type AudioPublisher,
 } from '@/infrastructure/self-test/backend-client';
 import {
@@ -21,6 +22,7 @@ type Session = {
   gap?: ReturnType<typeof setTimeout>;
   deadline?: ReturnType<typeof setTimeout>;
   activation?: Promise<void>;
+  admissionRejected?: boolean;
   advance?: Promise<boolean>;
   pendingCaller?: () => void;
   detector?: VoiceActivityDetector;
@@ -36,6 +38,7 @@ type Session = {
 };
 export type ContinuousCallPhase =
   | 'idle'
+  | 'busy'
   | 'starting'
   | 'running'
   | 'waiting-user'
@@ -133,7 +136,11 @@ export function useContinuousCall({
                 '[self-test] Activation failed during cancellation; reconciling backend stop',
               );
             })
-            .then(() => current.client.continuous({ type: 'stop' })));
+            .then(() =>
+              current.admissionRejected
+                ? undefined
+                : current.client.continuous({ type: 'stop' }),
+            ));
     if (task) {
       cleanup.current = { runId: current.runId, task };
       void task
@@ -189,7 +196,11 @@ export function useContinuousCall({
         return !failed && session.current === current;
       } catch {
         console.warn('[self-test] Failed to complete continuous session stop');
-        if (current.activation && !current.started) {
+        if (
+          current.activation &&
+          !current.started &&
+          !current.admissionRejected
+        ) {
           try {
             await current.client.continuous({ type: 'stop' });
           } catch {
@@ -305,6 +316,11 @@ export function useContinuousCall({
             })
             .then(() => {
               current.started = true;
+            })
+            .catch((error: unknown) => {
+              if (error instanceof RunServerBusy)
+                current.admissionRejected = true;
+              throw error;
             });
           await current.activation;
           if (!valid()) return;
@@ -393,9 +409,18 @@ export function useContinuousCall({
               .catch(failed);
           };
           play(remoteTurns);
-        } catch {
+        } catch (error) {
           if (valid()) {
-            await stop(true);
+            if (error instanceof RunServerBusy) {
+              releaseCapture(current);
+              current.controller.abort();
+              current.publisher?.close();
+              session.current = null;
+              setElapsedStartedAtMs(null);
+              setPhase('busy');
+            } else {
+              await stop(true);
+            }
           }
         }
       })();

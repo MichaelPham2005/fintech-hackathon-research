@@ -2,7 +2,41 @@ import { expect, it, vi } from 'vitest';
 import {
   BackendSelfTestClient,
   RunControllerConflict,
+  RunServerBusy,
 } from '@/infrastructure/self-test/backend-client';
+
+it('distinguishes STT admission rejection from an ambiguous backend failure', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi
+      .fn()
+      .mockResolvedValueOnce(
+        Response.json({ code: 'stt_capacity_unavailable' }, { status: 503 }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({ error: 'backend_unavailable' }, { status: 503 }),
+      ),
+  );
+  const client = new BackendSelfTestClient('owned');
+  try {
+    await expect(
+      client.continuous({
+        type: 'start',
+        intervalMs: 4000,
+        diagnostics: false,
+      }),
+    ).rejects.toBeInstanceOf(RunServerBusy);
+    await expect(
+      client.continuous({
+        type: 'start',
+        intervalMs: 4000,
+        diagnostics: false,
+      }),
+    ).rejects.not.toBeInstanceOf(RunServerBusy);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 it('uses a separate audio ticket socket, waits for authentication, and fails closed on backpressure', async () => {
   const http = vi.fn().mockResolvedValue({

@@ -255,6 +255,7 @@ export class StatefulHybridSessionCoordinator {
     let providerDiagnostic: unknown = null;
 
     let providerLatencyMs = 0;
+    let admissionWaitMs = 0;
     let usedDegradedFallback = false;
     let droppedByBackpressure = false;
     let rawCanonicalJson: string;
@@ -309,6 +310,9 @@ export class StatefulHybridSessionCoordinator {
         return;
       }
       if (this.cfg.captureSyntheticDiagnostics) providerDiagnostic = llmRes;
+      admissionWaitMs = llmRes?.admissionWaitMs ?? 0;
+      droppedByBackpressure = llmRes?.errorCode === "AI_CAPACITY_EXCEEDED" ||
+        llmRes?.errorCode === "AI_QUEUE_TIMEOUT";
       providerLatencyMs = llmRes?.providerLatencyMs ?? remainingForLlmMs;
 
       if (
@@ -390,8 +394,8 @@ export class StatefulHybridSessionCoordinator {
       spanReadyAtMonoMs: Number(batch.firstArrivalMonoMs.toFixed(2)),
       dispatchedAtMonoMs: Number(dispatchMono.toFixed(2)),
       completedAtMonoMs: Number(completedMono.toFixed(2)),
-      queueAndCoalesceWaitMs: Number(queueWaitMs.toFixed(2)),
-      allocatedLlmBudgetMs: Number(Math.max(0, remainingForLlmMs).toFixed(2)),
+      queueAndCoalesceWaitMs: Number((queueWaitMs + admissionWaitMs).toFixed(2)),
+      allocatedLlmBudgetMs: Number(Math.max(0, remainingForLlmMs - admissionWaitMs).toFixed(2)),
       providerLatencyMs: Number(providerLatencyMs.toFixed(2)),
       validateReducePolicyMs: Number(validateReducePolicyMs.toFixed(3)),
       totalDecisionPathMs: Number(totalDecisionPathMs.toFixed(2)),

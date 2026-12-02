@@ -18,7 +18,7 @@ Continuous start is idempotent for the same interval/diagnostics configuration; 
 
 Use Node 22.12+ (22.x) or 24.x. Put the Gemini Developer API key in the repository-root `.env`, using `.env.example` as a template. The example and Compose deployment select the tested `gemini-3.5-flash-lite` with Compact v2.1. The standalone Node entry point retains the existing 3.1 adapter default when `GEMINI_MODEL` is omitted. Environment variables already set in the shell take priority over env-file values. Actual analyses consume provider quota.
 
-For the existing Vertex AI path, set backend `GEMINI_PROVIDER=vertex`, `GOOGLE_CLOUD_PROJECT`, and the intended `GEMINI_VERTEX_MODEL` (defaults to `GEMINI_MODEL`). `GEMINI_VERTEX_LOCATION` defaults to `global`. This implementation authenticates Vertex through Google ADC/workload identity, not a Vertex API key pasted into `GEMINI_API_KEY`. Enable billing, the Vertex AI API and the required model permissions in that project. Set `GEMINI_FALLBACK_PROVIDER=none` to prevent automatic fallback to the Developer API if both providers are configured. Paid access is not unlimited capacity: Vertex and Speech can still return quota/capacity errors, including 429. Global AI/STT admission control and multi-judge load testing remain separate follow-up work.
+For the existing Vertex AI path, set backend `GEMINI_PROVIDER=vertex`, `GOOGLE_CLOUD_PROJECT`, and the intended `GEMINI_VERTEX_MODEL` (defaults to `GEMINI_MODEL`). `GEMINI_VERTEX_LOCATION` defaults to `global`. This implementation authenticates Vertex through Google ADC/workload identity, not a Vertex API key pasted into `GEMINI_API_KEY`. Enable billing, the Vertex AI API and the required model permissions in that project. Set `GEMINI_FALLBACK_PROVIDER=none` to prevent automatic fallback to the Developer API if both providers are configured. Paid access is not unlimited capacity: Vertex and Speech can still return quota/capacity errors, including 429. The admission controls below bound local work, not provider requests/tokens per minute; real-provider multi-judge load testing is still needed.
 
 From the repository root, run this in one terminal:
 
@@ -51,6 +51,25 @@ The Compose ports bind to loopback. The browser connects to the frontend at loca
 Runs expire 30 minutes after creation by default. An unstarted run expires after 5 minutes, even if its event socket is connected. Up to 32 nonterminal runs (including unstarted reservations) can coexist. Completed and protection-stopped runs do not consume those active slots: up to 128 owner-only reports are retained separately, subject to the original expiry. When report capacity is reached, the oldest retained report is purged, not an active call. These defaults are controlled by `createSelfTestServer` options `maxRuns`, `maxRetainedRuns`, `readyTtlMs` and `ttlMs`. A separate bounded creation-key history can still reject excessive create/delete churn.
 
 Backend restarts invalidate all runs. Explicitly deleting a run invalidates access and removes private state immediately. Limit public access to the intended testers and configure provider quotas for the deployment. The service accepts anonymous Self-Test creation and uses in-memory limits per process.
+
+### Shared AI and Speech admission
+
+The backend shares these limits across all Self-Test runs, including internal engine tests. Defaults target a small 2-3-judge demo, not a measured capacity guarantee. Set these **backend runtime environment variables** to tune them, or pass the corresponding `concurrency` options to `createSelfTestServer`:
+
+| Environment variable | Option | Default |
+| --- | --- | --- |
+| `AI_MAX_CONCURRENT` | `aiMaxConcurrent` | 3 |
+| `AI_MAX_QUEUED` | `aiMaxQueued` | 6 |
+| `STT_MAX_STREAMS` | `sttMaxStreams` | 3 |
+| `STT_MAX_UPLOADS` | `sttMaxUploads` | 2 |
+
+Values must be positive safe integers, except the AI queue may be zero to disable waiting. Invalid configuration prevents startup. Custom containers/Compose deployments must explicitly pass overrides into the backend environment.
+
+- **AI:** one bounded FIFO shared by all runs wraps the provider adapter, including its configured fallback. Queueing consumes the original two-second decision budget; dispatch deducts elapsed queue time and requires at least 350 ms remaining for the provider. Full queues and expired waits do not call the provider. They produce explicit `AI_CAPACITY_EXCEEDED` / `AI_QUEUE_TIMEOUT` traces and the existing degraded-protection state, not a fabricated safe verdict. Revocation removes queued work. A timed-out/aborted active provider still occupies its slot until its promise settles, even if it ignores abort; a stuck provider therefore reduces capacity rather than allowing unlimited background work. There are no automatic overload retries.
+- **Live STT:** start reserves a stream slot before returning acceptance, so the main Self-Test workspace does not open the microphone when full. Overload returns HTTP 503 with `{ "code": "stt_capacity_unavailable" }`. The UI explains the busy state and permits an explicit retry on the same unstarted run. Duplicate accepted starts do not reserve twice. Stop, revoke, expiry, provider/socket failure and duration limits release reservations; stop holds the slot through STT finalization. A start without audio still has the existing three-minute bound. A provider whose synchronous `close()` throws is logged and conservatively keeps its slot.
+- **Uploaded STT:** a separate fail-fast pool bounds recognizer operations, with the same explicit 503 code and no queued PCM. Retry preserves the command/PCM hash; accepted replays do not call the recognizer again. Cancellation does not release a still-running recognizer's slot before its promise settles. The existing per-run upload/body limits continue to apply.
+
+These are **per-process**, not distributed limits. Keep one backend replica while run ownership and reports remain in memory. They do not reserve Vertex capacity or implement a provider quota circuit breaker. Run a small real-provider rehearsal with 2-3 simultaneous judges before the demo; increasing limits alone cannot establish latency or quota guarantees.
 
 To use local Windows ADC for voice through Docker Desktop, set the intended Google project in `.env` and use the optional read-only mount:
 

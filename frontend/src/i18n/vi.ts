@@ -24,6 +24,8 @@ export const vi = {
     stopping: 'Đang hoàn tất phân tích và lưu báo cáo…',
     stopped: 'Đã dừng thu âm.',
     error: 'Kết nối cuộc gọi bị gián đoạn. Chưa có đánh giá mới.',
+    serverBusy:
+      'Máy chủ đang đủ số cuộc gọi đồng thời. Micro chưa bật. Vui lòng thử lại sau khi một cuộc gọi kết thúc.',
     muteMic: 'Tắt micro',
     unmuteMic: 'Bật micro',
     muteSpeaker: 'Tắt âm thanh người gọi',

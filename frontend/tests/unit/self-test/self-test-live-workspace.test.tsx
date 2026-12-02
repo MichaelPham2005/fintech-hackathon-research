@@ -108,6 +108,21 @@ it('keeps a second tab read-only without marking a healthy remote call as interr
   );
   expect(mocks.runtime.start).not.toHaveBeenCalled();
 });
+it('explains capacity rejection in the main workspace and permits an explicit retry', async () => {
+  mocks.runtime.phase = 'busy';
+  render(
+    <SelfTestWorkspace
+      initialRun={{ ...(await seed()), status: 'ready' }}
+      scenario={mockScenarioCatalogue[0]}
+    />,
+  );
+  expect(
+    screen.getAllByText(copy.selfTestLive.serverBusy).length,
+  ).toBeGreaterThan(0);
+  await click(copy.workspace.retry);
+  expect(mocks.runtime.start).toHaveBeenCalledOnce();
+  expect(mocks.restart).not.toHaveBeenCalled();
+});
 it('shows connection loading rather than a protection interruption before first connection', async () => {
   mocks.ready = false;
   const view = render(

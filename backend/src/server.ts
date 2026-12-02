@@ -8,6 +8,7 @@ import type { CompiledKnowledgeBase } from './ai-core/kb_compiler.js';
 import { SelfTestRunEngine } from './self-test/run.js';
 import { validateRunEvent } from './self-test/output.js';
 import type { StreamingSpeech } from './streaming-speech.js';
+import { ConcurrencyGate, concurrencyLimitsSchema, limitSemanticExtractor, type ConcurrencyLimits } from './concurrency.js';
 
 type Options = {
   knowledge: CompiledKnowledgeBase;
@@ -20,6 +21,7 @@ type Options = {
   maxRuns?: number;
   maxRetainedRuns?: number;
   readyTtlMs?: number;
+  concurrency?: ConcurrencyLimits;
 };
 const id = z.string().uuid();
 const createRequest = z.object({
@@ -57,6 +59,7 @@ type OwnedRun = {
   controller?: { id: string; expires: number; sockets: Set<WebSocket> };
   audioSocket?: WebSocket;
   streaming?: { session: ReturnType<StreamingSpeech['open']>; epoch: number; started: number; frames: number };
+  releaseSpeech?: () => void;
   continuousTimer?: ReturnType<typeof setTimeout>;
   audioEnding?: boolean;
   continuousConfig?: string;
@@ -137,6 +140,10 @@ function send(socket: WebSocket, value: unknown) {
   catch { socket.close(1011, 'Invalid event'); }
 }
 export function createSelfTestServer(options: Options) {
+  const limits = concurrencyLimitsSchema.parse(options.concurrency ?? {});
+  const extractor = limitSemanticExtractor(options.extractor, new ConcurrencyGate(limits.aiMaxConcurrent, limits.aiMaxQueued));
+  const speechStreams = new ConcurrencyGate(limits.sttMaxStreams);
+  const speechUploads = new ConcurrencyGate(limits.sttMaxUploads);
   const runs = new Map<string, OwnedRun>();
   const creates = new Map<string, OwnedRun>();
   const retainedRuns = new Map<string, OwnedRun>();
@@ -176,9 +183,11 @@ export function createSelfTestServer(options: Options) {
     run.continuousTimer = undefined;
     const streaming = run.streaming;
     run.streaming = undefined;
+    const release = run.releaseSpeech;
+    run.releaseSpeech = undefined;
     const socket = run.audioSocket;
     run.audioSocket = undefined;
-    try { streaming?.session.close(); }
+    try { streaming?.session.close(); release?.(); }
     catch { console.warn('[self-test] Failed to close streaming speech session'); }
     finally { socket?.close(1000, 'Audio ended'); }
   }
@@ -260,7 +269,7 @@ export function createSelfTestServer(options: Options) {
     const sockets = new Set<WebSocket>();
     const engine = new SelfTestRunEngine({
       id: runId, scenarioId: input.scenarioId, selfTestConsent: true,
-      knowledge: options.knowledge, extractor: options.extractor, modelId: options.modelId,
+      knowledge: options.knowledge, extractor, modelId: options.modelId,
       emit(event) {
         const owner = runs.get(runId);
         if (owner?.streaming && (owner.streaming.epoch !== engine.epoch || !engine.continuousActive)) closeAudio(owner);
@@ -323,6 +332,11 @@ export function createSelfTestServer(options: Options) {
       const result: AudioReceipt = receipt ?? { hash };
       result.error = undefined;
       run.audioReceipts.set(commandId.data, result);
+      const release = speechUploads.tryAcquire();
+      if (!release) {
+        result.error = new ApiError(503, 'stt_capacity_unavailable');
+        throw result.error;
+      }
       const begin = performance.now();
       try {
         if (!options.transcribe) throw new Error('STT is not configured');
@@ -337,6 +351,8 @@ export function createSelfTestServer(options: Options) {
         if (!(e instanceof ApiError)) run.engine.voiceFailed();
         result.error = e instanceof ApiError ? e : new ApiError(503, 'stt_unavailable');
         throw result.error;
+      } finally {
+        release();
       }
     } finally {
       clearTimeout(expiryTimer);
@@ -416,7 +432,15 @@ export function createSelfTestServer(options: Options) {
             return;
           }
           if (run.upload) throw new ApiError(409, 'audio_busy');
-          try { run.engine.startContinuous(cmd); } catch { throw new ApiError(409, 'turn_rejected'); }
+          const release = speechStreams.tryAcquire();
+          if (!release) throw new ApiError(503, 'stt_capacity_unavailable');
+          run.releaseSpeech = release;
+          try { run.engine.startContinuous(cmd); }
+          catch {
+            run.releaseSpeech = undefined;
+            release();
+            throw new ApiError(409, 'turn_rejected');
+          }
           run.continuousConfig = config;
           run.continuousTimer = setTimeout(() => {
             closeAudio(run);
@@ -481,6 +505,7 @@ export function createSelfTestServer(options: Options) {
             ws.close(1008); return;
           }
           const run = owner;
+          if (!run.releaseSpeech) { failAudio(run, 'stt_reservation_missing'); return; }
           if (!run.streaming) {
             const epoch = run.engine.epoch;
             try {

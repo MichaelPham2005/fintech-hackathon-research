@@ -1,6 +1,7 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useContinuousCall } from '@/hooks/use-continuous-call';
+import { RunServerBusy } from '@/infrastructure/self-test/backend-client';
 
 const mocks = vi.hoisted(() => ({
   continuous: vi.fn(),
@@ -13,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   advance: vi.fn(),
 }));
 vi.mock('@/infrastructure/self-test/backend-client', () => ({
+  RunServerBusy: class extends Error {},
   BackendSelfTestClient: class {
     continuous = mocks.continuous;
     openAudioStream = mocks.open;
@@ -106,6 +108,38 @@ const options = {
   connected: true,
   onAdvance: mocks.advance,
 };
+
+it('rejects admission before opening the mic and retries the same run without stopping it', async () => {
+  mocks.continuous.mockRejectedValueOnce(new RunServerBusy());
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  await waitFor(() => expect(result.current.phase).toBe('busy'));
+  expect(result.current.busy).toBe(false);
+  expect(mocks.startMic).not.toHaveBeenCalled();
+  expect(mocks.advance).not.toHaveBeenCalled();
+  expect(mocks.close).toHaveBeenCalledOnce();
+  expect(mocks.continuous.mock.calls.map(([cmd]) => cmd.type)).toEqual([
+    'start',
+  ]);
+  await act(async () => result.current.start());
+  await waitFor(() => expect(result.current.phase).toBe('running'));
+  expect(mocks.startMic).toHaveBeenCalledOnce();
+});
+
+it('does not terminate an unstarted run when admission rejects during cancellation', async () => {
+  const admission = Promise.withResolvers<void>();
+  mocks.continuous.mockReturnValueOnce(admission.promise);
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  expect(mocks.continuous).toHaveBeenCalledOnce();
+  act(() => result.current.cancel());
+  await act(async () => admission.reject(new RunServerBusy()));
+  await waitFor(() => expect(result.current.phase).toBe('idle'));
+  expect(mocks.continuous.mock.calls.map(([cmd]) => cmd.type)).toEqual([
+    'start',
+  ]);
+  expect(mocks.startMic).not.toHaveBeenCalled();
+});
 
 it('keeps capture during a short event reconnect without resubmitting an ended caller clip', async () => {
   vi.useFakeTimers();

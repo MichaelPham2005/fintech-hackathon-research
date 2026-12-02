@@ -8,7 +8,7 @@ import { createSelfTestServer } from '../dist/server.js';
 import { loadAndCompileKnowledgeBase } from '../dist/ai-core/kb_compiler.js';
 
 const controllerId = randomUUID();
-async function setup(t, enabled = true, ttlMs = 30_000) {
+async function setup(t, enabled = true, ttlMs = 30_000, options = {}) {
   const streams = [];
   const app = createSelfTestServer({ allowedOrigin: 'https://frontend.example', ttlMs,
     knowledge: loadAndCompileKnowledgeBase(),
@@ -19,6 +19,7 @@ async function setup(t, enabled = true, ttlMs = 30_000) {
         close() { this.closed = true; } };
       streams.push(stream); return stream;
     } } : undefined,
+    ...options,
   });
   app.server.listen(0, '127.0.0.1'); await once(app.server, 'listening');
   t.after(() => app.close());
@@ -38,6 +39,44 @@ async function setup(t, enabled = true, ttlMs = 30_000) {
 }
 const start = { type: 'start', intervalMs: 3000, diagnostics: false };
 const tick = () => new Promise(resolve => setTimeout(resolve, 30));
+
+test('stream admission is global, reserves before PCM, and permits retry after an unused reservation stops', async t => {
+  const ctx = await setup(t, true, 30_000, { concurrency: { sttMaxStreams: 1 } });
+  const other = await (await ctx.post('/v1/self-test/runs', {
+    scenarioId: 'otp-negation', consentAccepted: true, idempotencyKey: randomUUID(),
+  })).json();
+  const command = () => ctx.post('/v1/self-test/runs/' + other.run.id + '/continuous', start, other.accessToken);
+  const responses = await Promise.all([ctx.command(start), command()]);
+  assert.deepEqual(responses.map(res => res.status).sort(), [202, 503]);
+  const acceptedFirst = responses[0].status === 202;
+  const busy = responses[acceptedFirst ? 1 : 0];
+  assert.equal((await busy.json()).code, 'stt_capacity_unavailable');
+  assert.equal(ctx.streams.length, 0);
+  const accepted = acceptedFirst ? ctx.owner : other;
+  assert.equal((await ctx.post('/v1/self-test/runs/' + accepted.run.id + '/continuous', start, accepted.accessToken)).status, 202);
+  assert.equal((await ctx.post('/v1/self-test/runs/' + accepted.run.id + '/continuous', { type: 'stop' }, accepted.accessToken)).status, 202);
+  assert.equal((await (acceptedFirst ? command() : ctx.command(start))).status, 202);
+});
+
+for (const cause of ['socket', 'provider', 'revoke', 'stop_protection']) {
+  test('stream admission is reclaimed after ' + cause, async t => {
+    const ctx = await setup(t, true, 30_000, { concurrency: { sttMaxStreams: 1 } });
+    const ws = await ctx.connect();
+    assert.equal((await ctx.command(start)).status, 202);
+    ws.send(Buffer.alloc(1280));
+    await tick();
+    if (cause === 'socket') ws.close();
+    if (cause === 'provider') ctx.streams[0].error(new Error('offline'));
+    if (cause === 'revoke') await ctx.post(ctx.prefix + '/stop', {}, ctx.owner.accessToken);
+    if (cause === 'stop_protection') assert.equal((await ctx.post(ctx.prefix + '/turns', { type: 'stop_protection', commandId: randomUUID() }, ctx.owner.accessToken)).status, 202);
+    await tick();
+    assert.equal(ctx.streams[0].closed, true);
+    const other = await (await ctx.post('/v1/self-test/runs', {
+      scenarioId: 'otp-negation', consentAccepted: true, idempotencyKey: randomUUID(),
+    })).json();
+    assert.equal((await ctx.post('/v1/self-test/runs/' + other.run.id + '/continuous', start, other.accessToken)).status, 202);
+  });
+}
 
 test('legacy bodyless POST ticket defaults to the event channel', async t => {
   const ctx = await setup(t);
@@ -125,7 +164,7 @@ test('audio before continuous start never reaches provider', async t => {
 });
 
 test('continuous duration deadline closes provider at the fixed three-minute bound', async t => {
-  const ctx = await setup(t, true, 300_000);
+  const ctx = await setup(t, true, 300_000, { concurrency: { sttMaxStreams: 1 } });
   const ws = await ctx.connect();
   const original = globalThis.setTimeout;
   let deadline;
@@ -140,10 +179,14 @@ test('continuous duration deadline closes provider at the fixed three-minute bou
   assert.equal(typeof deadline, 'function');
   deadline();
   assert.equal(ctx.streams[0].closed, true);
+  const other = await (await ctx.post('/v1/self-test/runs', {
+    scenarioId: 'otp-negation', consentAccepted: true, idempotencyKey: randomUUID(),
+  })).json();
+  assert.equal((await ctx.post('/v1/self-test/runs/' + other.run.id + '/continuous', start, other.accessToken)).status, 202);
 });
 
 test('owner expiry immediately closes the provider and suppresses late results', async t => {
-  const ctx = await setup(t, true, 250);
+  const ctx = await setup(t, true, 250, { concurrency: { sttMaxStreams: 1 } });
   const ws = await ctx.connect(); await ctx.command(start);
   ws.send(Buffer.alloc(1280)); await tick();
   const provider = ctx.streams[0]; assert.ok(provider);
@@ -151,7 +194,34 @@ test('owner expiry immediately closes the provider and suppresses late results',
   assert.equal(provider.closed, true);
   provider.transcript({ spanId: 'late', revision: 1, startMs: 0, endMs: 40, text: 'late', isFinal: true });
   assert.equal((await ctx.command(start)).status, 401);
+  const other = await (await ctx.post('/v1/self-test/runs', {
+    scenarioId: 'otp-negation', consentAccepted: true, idempotencyKey: randomUUID(),
+  })).json();
+  assert.equal((await ctx.post('/v1/self-test/runs/' + other.run.id + '/continuous', start, other.accessToken)).status, 202);
 });
+
+for (const outcome of ['resolve', 'reject']) {
+  test('stream reservation survives finalization until it will ' + outcome, async t => {
+    const ctx = await setup(t, true, 30_000, { concurrency: { sttMaxStreams: 1 } });
+    const ws = await ctx.connect();
+    await ctx.command(start);
+    ws.send(Buffer.alloc(1280));
+    await tick();
+    const finishing = Promise.withResolvers(), completed = Promise.withResolvers();
+    ctx.streams[0].finish = () => { finishing.resolve(); return completed.promise; };
+    const stopping = ctx.command({ type: 'stop' });
+    await finishing.promise;
+    const other = await (await ctx.post('/v1/self-test/runs', {
+      scenarioId: 'otp-negation', consentAccepted: true, idempotencyKey: randomUUID(),
+    })).json();
+    const activate = () => ctx.post('/v1/self-test/runs/' + other.run.id + '/continuous', start, other.accessToken);
+    assert.equal((await activate()).status, 503);
+    if (outcome === 'resolve') completed.resolve();
+    else completed.reject(new Error('test finalization failure'));
+    assert.equal((await stopping).status, 202);
+    assert.equal((await activate()).status, 202);
+  });
+}
 
 test('normal stop waits for the half-closed provider final before engine flush', async t => {
   const ctx = await setup(t);

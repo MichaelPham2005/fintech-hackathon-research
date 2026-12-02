@@ -37,6 +37,68 @@ async function setup(t, options = {}) {
   return { base, post, create, connect, server: app.server };
 }
 
+test('upload admission is shared across runs and holds cancelled work until the provider settles', async t => {
+  const entered = Promise.withResolvers(), completion = Promise.withResolvers();
+  let calls = 0;
+  const { base, post, create } = await setup(t, {
+    concurrency: { sttMaxUploads: 1 },
+    transcribe: async () => {
+      calls++;
+      if (calls === 1) { entered.resolve(); await completion.promise; }
+      return 'Xin chào';
+    },
+  });
+  t.after(() => completion.resolve());
+  const [first, second] = await Promise.all([create(), create()]);
+  const path = owner => '/v1/self-test/runs/' + owner.run.id;
+  const commandId = randomUUID();
+  const upload = owner => fetch(base + path(owner) + '/audio', {
+    method: 'POST', headers: {
+      Authorization: 'Bearer ' + owner.accessToken, 'X-Self-Test-Controller': controllerId,
+      'Content-Type': 'application/octet-stream', 'Idempotency-Key': commandId,
+    }, body: Buffer.alloc(3200),
+  });
+  const pending = upload(first);
+  await entered.promise;
+  const denied = await upload(second);
+  assert.equal(denied.status, 503);
+  assert.equal((await denied.json()).code, 'stt_capacity_unavailable');
+  assert.equal(calls, 1);
+  await post(path(first) + '/stop', {}, first.accessToken);
+  assert.equal((await upload(second)).status, 503, 'revocation cannot free a still-running provider');
+  completion.resolve();
+  assert.equal((await pending).status, 409);
+  assert.equal((await upload(second)).status, 202, 'overload retries the same command and PCM');
+  assert.equal((await upload(second)).status, 202);
+  assert.equal(calls, 2, 'successful upload replay does not consume another provider call');
+});
+
+test('AI admission is shared by independent HTTP runs, not recreated for each engine', { timeout: 5000 }, async t => {
+  let active = 0, peak = 0, completed = 0;
+  const done = Promise.withResolvers();
+  const { post, create } = await setup(t, {
+    concurrency: { aiMaxConcurrent: 2, aiMaxQueued: 2 },
+    extractor: {
+      adapterId: 'test', promptVersion: 'test',
+      async extract() {
+        peak = Math.max(peak, ++active);
+        await new Promise(resolve => setTimeout(resolve, 100));
+        active--;
+        if (++completed === 4) done.resolve();
+        throw new Error('test provider offline');
+      },
+    },
+  });
+  const owners = await Promise.all(Array.from({ length: 4 }, () => create()));
+  const replies = await Promise.all(owners.map(owner =>
+    post('/v1/self-test/runs/' + owner.run.id + '/turns',
+      { type: 'text', commandId: randomUUID(), text: 'Xin chào' }, owner.accessToken)));
+  assert.deepEqual(replies.map(res => res.status), [202, 202, 202, 202]);
+  await done.promise;
+  assert.equal(peak, 2);
+  assert.equal(active, 0);
+});
+
 test('create is idempotent, snapshots require the matching owner, and consent is explicit', async t => {
   const { base, post, create } = await setup(t);
   const key = randomUUID();

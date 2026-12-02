@@ -12,6 +12,7 @@ export type TurnCommand =
 
 class RunAccessEnded extends Error {}
 export class RunControllerConflict extends Error {}
+export class RunServerBusy extends Error {}
 let tabControllerId: string | undefined;
 
 export interface AudioPublisher {
@@ -42,6 +43,16 @@ export class BackendSelfTestClient {
     );
     if ([401, 403, 404, 410].includes(response.status))
       throw new RunAccessEnded();
+    if (response.status === 503) {
+      const body: unknown = await response.clone().json();
+      if (
+        body &&
+        typeof body === 'object' &&
+        'code' in body &&
+        body.code === 'stt_capacity_unavailable'
+      )
+        throw new RunServerBusy('Self-Test speech capacity is full');
+    }
     if (response.status === 409) {
       const body: unknown = await response.clone().json();
       if (

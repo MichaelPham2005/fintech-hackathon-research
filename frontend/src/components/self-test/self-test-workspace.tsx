@@ -156,7 +156,9 @@ function WorkspaceSession({
     error || localError || (live && runtime.phase === 'error');
   const initialConnecting = live && run.status === 'ready' && !ready;
   const liveStatus =
-    run.degradation?.messageVi ??
+    (runtime.phase === 'busy'
+      ? vi.selfTestLive.serverBusy
+      : run.degradation?.messageVi) ??
     (!ready
       ? run.status === 'ready'
         ? vi.selfTestLive.connecting
