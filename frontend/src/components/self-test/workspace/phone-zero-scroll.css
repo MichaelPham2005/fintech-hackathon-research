@@ -160,6 +160,25 @@
 .ws-critical-signs {
   padding-left: 16px;
   list-style: disc;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.45;
+  display: grid;
+  gap: 4px;
+}
+.ws-warning-action-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border-left: 3px solid var(--phone-report-color);
+  background: var(--surface-accent);
+  display: grid;
+  gap: 3px;
+}
+.ws-warning-action-box strong {
+  font-size: 11px;
+  color: var(--brand-navy);
+}
+.ws-phone-column[data-phone-view] .ws-phone-signs h3 {
+  font-size: 11px;
+  margin-bottom: 4px;
 }

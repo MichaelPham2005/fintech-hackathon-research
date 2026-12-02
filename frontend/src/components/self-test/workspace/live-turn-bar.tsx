@@ -62,9 +62,6 @@ export function LiveTurnBar({
           >
             <span style={{ width: progress + '%' }} />
           </div>
-          <span className="ws-live-turn-count">
-            {vi.selfTestLive.turnCount(callerTurn, totalTurns)}
-          </span>
         </div>
       </div>
       {!completed && connecting && (

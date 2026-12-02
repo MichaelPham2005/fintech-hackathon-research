@@ -368,10 +368,30 @@ export function evaluateDeterministicPolicy(params: {
     uncertainties.push(`Trạng thái bảo vệ bị suy giảm (${analysisStatus}); không chứng nhận cuộc gọi an toàn.`);
   }
 
+  const lookupLabelVi = (f: (typeof findings)[number]): string | undefined => {
+    const registry =
+      f.kind === 'CLAIM' ? kb.claims : f.kind === 'TACTIC' ? kb.tactics : kb.actions;
+    return registry.find((item) => item.id === f.taxonomyId)?.labelVi;
+  };
+  const prioritized = activeDirectRemote.length > 0 ? activeDirectRemote : contributing;
+  const signalLabels: string[] = [];
+  for (const f of prioritized) {
+    const label = lookupLabelVi(f);
+    if (!label) continue;
+    const lowered = label.charAt(0).toLowerCase() + label.slice(1);
+    if (!signalLabels.includes(lowered)) signalLabels.push(lowered);
+    if (signalLabels.length >= 3) break;
+  }
+  const sampleQuote = evidenceRefs.at(-1)?.quote?.trim();
+  const shortQuote =
+    sampleQuote && sampleQuote.length > 64 ? `${sampleQuote.slice(0, 61)}…` : sampleQuote;
+
   const reasonVi =
     riskLevel === 'INFO'
       ? 'Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.'
-      : `${playbook.headlineVi}: phát hiện tổ hợp tín hiệu (${reasonCodes.join(', ')}) từ nội dung hội thoại.`;
+      : signalLabels.length > 0
+        ? `${playbook.headlineVi}: phát hiện ${signalLabels.join(', ')}${shortQuote ? ` (ví dụ: "${shortQuote}")` : ''}.`
+        : `${playbook.headlineVi}: phát hiện dấu hiệu rủi ro từ nội dung hội thoại.`;
 
   return {
     decisionId: `dec_${callId}_v${stateVersion}`,

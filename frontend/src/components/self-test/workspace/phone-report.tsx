@@ -94,18 +94,26 @@ export function PhoneWarningReport({
             ? policy.labelVi
             : vi.workspace.warningTitle}
         </h2>
-        <p>
-          {policy
-            ? (policy.actionVi ?? policy.summaryVi)
-            : vi.warning.evidenceUnavailable}
-        </p>
+        <div className="ws-warning-action-box">
+          <strong>{vi.workspace.dangerAction}</strong>
+          <p>
+            {policy
+              ? (policy.actionVi ?? policy.summaryVi)
+              : vi.warning.evidenceUnavailable}
+          </p>
+        </div>
       </div>
       {compact ? (
-        <ul className="ws-critical-signs">
-          {observations.slice(-2).map((item) => (
-            <li key={item.id}>{item.labelVi}</li>
-          ))}
-        </ul>
+        observations.length > 0 && (
+          <section className="ws-phone-signs">
+            <h3>{vi.warning.keySigns}</h3>
+            <ul className="ws-critical-signs">
+              {observations.slice(-2).map((item) => (
+                <li key={item.id}>{item.labelVi}</li>
+              ))}
+            </ul>
+          </section>
+        )
       ) : (
         <PhoneKeySigns observations={observations} />
       )}
