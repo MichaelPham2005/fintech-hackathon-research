@@ -100,21 +100,21 @@ it('shows connection loading rather than a protection interruption before first 
     screen.queryByText(copy.workspace.protection.degraded),
   ).not.toBeInTheDocument();
 });
-it('places the processing timeline before the call and evidence panes', async () => {
+it('keeps agent processing details collapsed until requested', async () => {
   const view = render(
     <SelfTestWorkspace
       initialRun={await seed()}
       scenario={mockScenarioCatalogue[0]}
     />,
   );
-  const timeline = view.container.querySelector('.ws-stage-rail');
-  const panes = view.container.querySelector('.ws-layout');
-
-  expect(timeline).toBeInTheDocument();
-  expect(panes).toBeInTheDocument();
   expect(
-    Boolean(timeline!.compareDocumentPosition(panes!) & Node.DOCUMENT_POSITION_FOLLOWING),
-  ).toBe(true);
+    view.container.querySelector('.ws-stage-rail'),
+  ).not.toBeInTheDocument();
+  await click(copy.workspace.agentDetails);
+  expect(view.container.querySelector('.ws-stage-rail')).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: copy.workspace.agentDetails }),
+  ).toHaveAttribute('aria-expanded', 'true');
 });
 it('uses real microphone, speaker and server completion controls', async () => {
   mocks.runtime.phase = 'running';
@@ -141,6 +141,11 @@ it('routes warning completion through the continuous session', async () => {
   render(
     <SelfTestWorkspace initialRun={run} scenario={mockScenarioCatalogue[0]} />,
   );
+  await act(async () =>
+    fireEvent.click(
+      screen.getAllByRole('button', { name: copy.warning.open })[0],
+    ),
+  );
   await click(copy.warning.end);
   expect(mocks.runtime.stop).toHaveBeenCalledOnce();
   expect(mocks.execute).not.toHaveBeenCalled();
@@ -152,7 +157,7 @@ it('restarts a new owned run and starts the newly mounted session', async () => 
   render(
     <SelfTestWorkspace initialRun={run} scenario={mockScenarioCatalogue[0]} />,
   );
-  await click(copy.workspace.restartCall);
+  await click(copy.selfTestLive.replay);
   expect(mocks.restart).toHaveBeenCalledWith(run.id);
   expect(mocks.runtime.start).toHaveBeenCalledOnce();
   expect(mocks.replace).toHaveBeenCalledWith(
@@ -219,6 +224,11 @@ it('cancels capture before sending the privacy revocation action', async () => {
       scenario={mockScenarioCatalogue[0]}
     />,
   );
+  await act(async () =>
+    fireEvent.click(
+      screen.getAllByRole('button', { name: copy.warning.open })[0],
+    ),
+  );
   await click(copy.warning.stop);
   expect(mocks.runtime.cancel).toHaveBeenCalledOnce();
   expect(mocks.execute).toHaveBeenCalledWith('stop_protection');
@@ -234,7 +244,7 @@ it('keeps a completed report when a fresh-session restart fails', async () => {
       scenario={mockScenarioCatalogue[0]}
     />,
   );
-  await click(copy.workspace.restartCall);
+  await click(copy.selfTestLive.replay);
   expect(
     screen.getByRole('region', { name: copy.result.phoneTitle }),
   ).toBeInTheDocument();
@@ -327,7 +337,7 @@ it('retries a terminal transport failure with a fresh session', async () => {
       scenario={mockScenarioCatalogue[0]}
     />,
   );
-  await click(copy.workspace.retry);
+  await click(copy.selfTestLive.replay);
   expect(mocks.restart).toHaveBeenCalledOnce();
   expect(mocks.runtime.start).not.toHaveBeenCalled();
 });
@@ -342,7 +352,7 @@ it('keeps the restarted controller through server navigation and restores prior 
       scenario={mockScenarioCatalogue[0]}
     />,
   );
-  await click(copy.workspace.restartCall);
+  await click(copy.selfTestLive.replay);
   expect(mocks.runtime.start).toHaveBeenCalledOnce();
   const phone = view.container.querySelector('.ws-phone-screen');
   view.rerender(
@@ -380,7 +390,7 @@ it('abandons a late restart result after navigation unmounts the workspace', asy
     />,
   );
   fireEvent.click(
-    screen.getByRole('button', { name: copy.workspace.restartCall }),
+    screen.getByRole('button', { name: copy.selfTestLive.replay }),
   );
   expect(mocks.restart).toHaveBeenCalledOnce();
   view.unmount();

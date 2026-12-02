@@ -17,7 +17,8 @@ import {
   Volume2,
   VolumeX,
   Wifi,
-  Quote,
+  X,
+  ShieldAlert,
 } from 'lucide-react';
 import type { ScenarioDefinition } from '@/domain/self-test/scenario';
 import type { SelfTestRun, UserAction } from '@/domain/self-test/run';
@@ -25,12 +26,18 @@ import {
   selectCanPause,
   selectActivePolicy,
   selectTranscriptProgressMs,
-  selectValidatedObservations,
 } from '@/domain/self-test/selectors';
 import { formatDuration } from '@/lib/format-duration';
 import { vi } from '@/i18n/vi';
-import { PolicyDecisionCard } from './ai-panels';
-import { PhoneCallReport, PhoneWarningReport } from './phone-report';
+import { ProtectionStatus } from './protection-status';
+import { Button } from '@/components/ui/button';
+import {
+  PhoneCallReport,
+  PhoneWarningReport,
+  PhoneWarningActions,
+} from './phone-report';
+import { TurnCue } from './turn-cue';
+import './phone-zero-scroll.css';
 import type { ContinuousCallPhase } from '@/hooks/use-continuous-call';
 
 function phoneClock() {
@@ -185,7 +192,7 @@ export function ProtectedPhoneSurface({
     liveControls?.elapsedStartedAtMs && now > 0
       ? Math.max(0, now - liveControls.elapsedStartedAtMs)
       : 0;
-  const observation = selectValidatedObservations(run).at(-1);
+  const [minimizedPolicyId, setMinimizedPolicyId] = useState<string>();
   const policy = selectActivePolicy(run);
   const policyId = policy?.id;
   const policyLevel = policy?.level;
@@ -241,18 +248,23 @@ export function ProtectedPhoneSurface({
       const target =
         opener.current?.isConnected && !opener.current.matches(':disabled')
           ? opener.current
-          : body.current?.querySelector<HTMLElement>('.ws-phone-alert button');
+          : body.current?.parentElement?.querySelector<HTMLElement>(
+              '.ws-phone-headsup > button',
+            );
       target?.focus({ preventScroll: true });
     }
     previousView.current = view;
   }, [view]);
   return (
-    <section className="ws-phone-column" aria-label={vi.workspace.call}>
+    <section
+      className="ws-phone-column"
+      aria-label={vi.workspace.call}
+      data-phone-view={view}
+    >
       <PhoneFrame
         shaking={shake}
         liveIndicator={
-          !liveControls ||
-          (liveControls.busy && !liveControls.degraded)
+          !liveControls || (liveControls.busy && !liveControls.degraded)
         }
         title={
           view === 'result'
@@ -263,7 +275,7 @@ export function ProtectedPhoneSurface({
         }
         onBack={view === 'warning' ? onCloseWarning : undefined}
       >
-        <div className="ws-phone-content" ref={body}>
+        <div className="ws-phone-content" ref={body} data-view={view}>
           {view === 'result' ? (
             <PhoneCallReport run={run} actionError={actionError} />
           ) : view === 'warning' ? (
@@ -274,22 +286,26 @@ export function ProtectedPhoneSurface({
               onAction={onAction}
               pending={pending}
               actionError={actionError}
+              hideActions
+              compact
             />
           ) : (
             <>
               {liveControls && (
-                <p
-                  className="ws-passive-cue ws-phone-instruction"
-                  role={liveControls.degraded ? 'alert' : 'status'}
-                >
-                  {liveControls.status}
-                </p>
+                <TurnCue
+                  phase={liveControls.phase}
+                  micMuted={liveControls.micMuted}
+                  callerTurn={liveControls.callerTurn}
+                  totalTurns={run.scriptTurnCount ?? 1}
+                  visualOnly
+                />
               )}
+
               <div className="ws-caller-avatar">
                 <UserRound size={46} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h2 className="ws-phone-title">{scenario.titleVi}</h2>
-              <p className="ws-caller-notice">{vi.workspace.callerNotice}</p>
+
               <p className="ws-phone-time" aria-label={vi.workspace.progress}>
                 {formatDuration(
                   liveControls ? liveElapsed : selectTranscriptProgressMs(run),
@@ -310,22 +326,64 @@ export function ProtectedPhoneSurface({
                     : run
                 }
               />
-              {observation && (
-                <p className="ws-passive-cue">
-                  <Quote size={16} aria-hidden="true" />
-                  {observation.labelVi}
-                </p>
-              )}
-              <PolicyDecisionCard
-                run={run}
-                compact
-                pending={loading}
-                onDetails={onWarning}
-              />
+              <div className="ws-monitoring-pill">
+                <ProtectionStatus run={run} pending={loading} />
+              </div>
             </>
           )}
         </div>
-        {view !== 'warning' && (
+        {view === 'call' &&
+          policy &&
+          ['caution', 'warning', 'critical'].includes(policy.level) && (
+            <aside
+              className="ws-phone-headsup"
+              data-level={policy.level}
+              aria-label={vi.workspace.policy}
+            >
+              <div className="ws-headsup-title">
+                <ShieldAlert size={16} aria-hidden="true" />
+                <strong>{policy.labelVi}</strong>
+                <button
+                  type="button"
+                  aria-label={
+                    minimizedPolicyId === policy.id
+                      ? vi.selfTestLive.expandAlert
+                      : vi.selfTestLive.minimizeAlert
+                  }
+                  aria-expanded={minimizedPolicyId !== policy.id}
+                  onClick={() =>
+                    setMinimizedPolicyId(
+                      minimizedPolicyId === policy.id ? undefined : policy.id,
+                    )
+                  }
+                >
+                  {minimizedPolicyId === policy.id ? (
+                    '+'
+                  ) : (
+                    <X size={16} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+              {minimizedPolicyId !== policy.id && (
+                <>
+                  <p>{policy.actionVi ?? policy.summaryVi}</p>
+                  <Button variant="outline" onClick={onWarning}>
+                    {vi.warning.open}
+                  </Button>
+                </>
+              )}
+            </aside>
+          )}
+        {view === 'warning' && (
+          <PhoneWarningActions
+            run={run}
+            onClose={onCloseWarning}
+            onAction={onAction}
+            pending={pending}
+            actionError={actionError}
+          />
+        )}
+        {view !== 'warning' && !(terminal && liveControls) && (
           <div className="ws-call-footer">
             <div className="ws-call-controls">
               <button
@@ -354,7 +412,8 @@ export function ProtectedPhoneSurface({
                   className="ws-hangup"
                   onClick={callAction}
                   disabled={
-                    disabled && !(liveControls?.phase === 'starting' && !terminal)
+                    disabled &&
+                    !(liveControls?.phase === 'starting' && !terminal)
                   }
                   aria-label={callActionLabel}
                 >

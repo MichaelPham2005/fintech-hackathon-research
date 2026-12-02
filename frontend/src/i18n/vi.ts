@@ -1,5 +1,17 @@
 export const vi = {
   selfTestLive: {
+    minimizeAlert: 'Thu gọn cảnh báo',
+    expandAlert: 'Mở rộng cảnh báo',
+    phoneReady: 'Sẵn sàng',
+    phoneYourTurn: 'Đến lượt bạn nói · Micro đang mở',
+    phoneListening: 'Đang nghe bạn nói…',
+    phoneMuted: 'Micro đang tắt',
+    micMuted: 'Micro đang tắt · Bật micro để trả lời',
+    completed: 'Cuộc gọi đã kết thúc',
+    replay: 'Thử lại',
+    chooseScenario: 'Chọn tình huống khác',
+    enableReplyMic: 'Bật micro để trả lời',
+    pauseReplyMic: 'Tạm tắt micro',
     connecting: 'Đang kết nối…',
     reconnecting:
       'Đang kết nối lại. Micro đã tắt; chờ kết nối rồi bắt đầu lại cuộc gọi.',
@@ -142,10 +154,10 @@ export const vi = {
     errorColumn: 'Lỗi',
   },
   selfTestBackend: {
-    consentTitle: 'Cho phép phân tích lượt thử',
+    consentTitle: 'Cho phép phân tích cuộc gọi',
     consentNotice:
       'Khi bắt đầu cuộc gọi, micro truyền âm thanh liên tục đến Google Speech-to-Text; Gemini phân tích lời thoại định kỳ. Chỉ dùng dữ liệu hư cấu, không nói thông tin cá nhân.',
-    consentLabel: 'Tôi đồng ý gửi lời thoại để phân tích trong lượt thử này.',
+    consentLabel: 'Tôi đồng ý gửi lời thoại để phân tích trong cuộc gọi này.',
     intro:
       'Âm thanh người gọi được tạo sẵn theo kịch bản cố định. Bắt đầu cuộc gọi để trả lời bằng micro và nhận phân tích định kỳ.',
     limitation:
@@ -167,11 +179,11 @@ export const vi = {
     sending: 'Đang chép lời…',
     hold: 'Giữ để ghi âm',
     finish: 'Kết thúc và xem kết quả',
-    purge: 'Dừng và xóa lượt thử',
+    purge: 'Dừng và xóa phiên',
     micFailed: 'Không thể mở mic. Bạn có thể nhập lời đáp.',
     sttFailed:
       'Không nhận được bản chép lời. Hãy nhập lời đáp hoặc ghi âm lại.',
-    purgeFailed: 'Chưa dừng được lượt thử. Vui lòng thử lại.',
+    purgeFailed: 'Chưa dừng được phiên. Vui lòng thử lại.',
     script: 'Kịch bản văn bản',
   },
   app: {
@@ -373,11 +385,12 @@ export const vi = {
     },
   },
   workspace: {
+    agentDetails: 'Chi tiết agent',
     restored:
-      'Đã khôi phục dữ liệu lượt thử. Chọn Chạy lại để bắt đầu tiến trình mới.',
+      'Đã khôi phục dữ liệu cuộc gọi. Chọn Thử lại để bắt đầu cuộc gọi mới.',
     snapshotUnavailable:
-      'Trình duyệt không lưu được lượt thử. Bạn có thể xem kết quả trong phiên này; nếu tải lại, hãy tạo lượt thử mới.',
-    viewResult: 'Xem kết quả lượt thử',
+      'Trình duyệt không lưu được dữ liệu cuộc gọi. Bạn có thể xem kết quả trong phiên này; nếu tải lại, hãy bắt đầu cuộc gọi mới.',
+    viewResult: 'Xem kết quả cuộc gọi',
     warningTitle: 'Cần dừng lại để kiểm tra',
     moreEvidence: 'Xem thêm bằng chứng liên quan',
     observedSigns: 'Dấu hiệu quan sát được',
@@ -445,7 +458,7 @@ export const vi = {
     resume: 'Tiếp tục',
     reset: 'Chạy lại',
     step: 'Bước tiếp',
-    end: 'Kết thúc lượt thử',
+    end: 'Kết thúc cuộc gọi',
     startCall: 'Bắt đầu cuộc gọi',
     restartCall: 'Gọi lại',
     busy: 'Đang xử lý thao tác…',
@@ -475,10 +488,10 @@ export const vi = {
       playing: 'Đang phát mô phỏng',
       paused: 'Đã tạm dừng',
       processing: 'Đang xử lý',
-      completed: 'Đã hoàn tất lượt thử',
+      completed: 'Cuộc gọi đã kết thúc',
       stopped: 'Đã dừng phân tích',
       degraded: 'Đang gián đoạn',
-      failed: 'Lượt thử gặp lỗi',
+      failed: 'Cuộc gọi gặp lỗi',
     },
     assertions: {
       direct: 'Yêu cầu trực tiếp',
@@ -543,19 +556,22 @@ export const vi = {
     },
   },
   result: {
+    aiAnalyzed: 'Đã phân tích bằng AI',
+    sttVerified: 'Đã nhận dạng giọng nói',
+    keyEvidence: 'Dấu hiệu và lời thoại chính',
     phoneTitle: 'Báo cáo cuộc gọi',
     noConclusion: 'Chưa đủ cơ sở kết luận',
-    breadcrumb: 'Kết quả lượt thử',
+    breadcrumb: 'Kết quả cuộc gọi',
     milliseconds: ' ms',
     noPrecomputedVerdict: 'Không dùng verdict tính sẵn',
     title: 'Bạn vừa kiểm tra các khả năng',
-    subtitle: 'Báo cáo dựa trên dữ liệu đã nhận trong lượt thử này.',
+    subtitle: 'Báo cáo dựa trên dữ liệu đã nhận trong cuộc gọi này.',
     loading: 'Đang khôi phục báo cáo…',
     missing: 'Chưa có kết quả để hiển thị',
     missingDescription:
-      'Không tìm thấy snapshot hợp lệ của lượt thử trong trình duyệt này. Bạn có thể quay lại để bắt đầu một lượt mới.',
+      'Không tìm thấy dữ liệu cuộc gọi hợp lệ trong trình duyệt này. Bạn có thể quay lại để bắt đầu cuộc gọi mới.',
     partial: 'Báo cáo một phần',
-    completed: 'Lượt thử đã hoàn tất',
+    completed: 'Cuộc gọi đã kết thúc',
     mockNotice:
       'Các bước, bằng chứng và cảnh báo được mô phỏng bằng dữ liệu chuẩn bị trước. Báo cáo này không phải kết quả AI thật.',
     pipeline: 'Tiến trình đã được thể hiện',
@@ -591,7 +607,7 @@ export const vi = {
     retracted: 'Bằng chứng đã rút lại / hết hiệu lực',
     policyVersion: 'Phiên bản chính sách',
     unknown: 'Chưa có dữ liệu được xác nhận',
-    audit: 'Lịch sử của lượt thử',
+    audit: 'Lịch sử cuộc gọi',
     noDecision: 'Chưa có quyết định của người dùng được ghi nhận.',
     degradation: 'Gián đoạn và xử lý thay thế',
     restored: 'Dịch vụ đã được khôi phục',
@@ -601,7 +617,8 @@ export const vi = {
     live: 'Tạo cuộc gọi trực tiếp',
     soon: 'Sắp có',
     restart: 'Chạy lại',
-    restartFailed: 'Không thể chạy lại lượt thử. Hãy mở tình huống để thử lại.',
+    restartFailed:
+      'Không thể bắt đầu cuộc gọi mới. Hãy mở tình huống để thử lại.',
     returnToScenario: 'Quay lại tình huống',
   },
   disclosure: {
@@ -612,11 +629,11 @@ export const vi = {
       'Lời thoại, nhận định và cảnh báo được chuẩn bị trước. Bản này không chạy AI thật hoặc sử dụng mic.',
     consentTitle: 'Chỉ phân tích hội thoại thật khi các bên đã đồng thuận',
     consentDescription:
-      'Bạn có thể dừng bất cứ lúc nào. Lượt thử này chỉ dùng dữ liệu mô phỏng.',
+      'Bạn có thể dừng bất cứ lúc nào. Phiên này chỉ dùng dữ liệu mô phỏng.',
     consentLabel:
-      'Tôi đồng ý thử bằng dữ liệu mô phỏng và hiểu rằng lượt thử không thu âm.',
+      'Tôi đồng ý trải nghiệm bằng dữ liệu mô phỏng và hiểu rằng phiên này không thu âm.',
     limitationShort:
-      'Chưa phát âm thanh hoặc nhận câu trả lời qua mic. Lượt thử không xác nhận cuộc gọi an toàn.',
+      'Chưa phát âm thanh hoặc nhận câu trả lời qua mic. Phiên mô phỏng không xác nhận cuộc gọi an toàn.',
     loading: 'Đang tải trải nghiệm…',
     fixtureTitle: 'Lời thoại mẫu',
     caller: 'Người gọi ảo',
@@ -634,15 +651,15 @@ export const vi = {
     dataTitle: 'Thông tin được sử dụng',
     limitationTitle: 'Giới hạn của trải nghiệm',
     start: 'Bắt đầu chạy tình huống',
-    starting: 'Đang tạo lượt thử…',
+    starting: 'Đang chuẩn bị cuộc gọi…',
     back: 'Về danh sách tình huống',
-    launchFailed: 'Không thể tạo lượt thử. Vui lòng thử lại.',
-    retry: 'Thử tạo lượt thử lại',
+    launchFailed: 'Không thể chuẩn bị cuộc gọi. Vui lòng thử lại.',
+    retry: 'Thử kết nối lại',
     launchUnavailable:
       'Tình huống hiện không khả dụng. Vui lòng chọn tình huống khác.',
-    runUnavailable: 'Không thể mở lượt thử',
+    runUnavailable: 'Không thể mở cuộc gọi',
     runUnavailableDescription:
-      'Lượt thử không tồn tại, đã hết hạn hoặc không thuộc tình huống này. Bạn có thể quay lại để tạo lượt thử mới.',
+      'Phiên cuộc gọi không tồn tại, đã hết hạn hoặc không thuộc tình huống này. Bạn có thể quay lại để bắt đầu cuộc gọi mới.',
     backToDisclosure: 'Quay lại tình huống',
     excerpts: {
       'police-impersonation': [
@@ -690,8 +707,8 @@ export const vi = {
   },
   mockEngine: {
     caller: 'Người gọi mẫu',
-    expired: 'Lượt thử mô phỏng đã hết hạn.',
-    failed: 'Không thể tiếp tục lượt thử mô phỏng.',
+    expired: 'Phiên mô phỏng đã hết hạn.',
+    failed: 'Không thể tiếp tục phiên mô phỏng.',
     police: {
       utterances: [
         'Tôi là cán bộ công an, cần xác minh tài khoản của bạn.',

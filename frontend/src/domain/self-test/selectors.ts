@@ -24,6 +24,40 @@ export function selectLatestPolicy(
 ): PolicyDecision | undefined {
   return run.policyDecisions.at(-1);
 }
+/** A completed call retains its latest supported assessment, not active protection. */
+export function selectHistoricalPolicy(
+  run: SelfTestRun,
+): PolicyDecision | undefined {
+  const latest = selectLatestPolicy(run);
+  return latest && isPolicySupported(run, latest) ? latest : undefined;
+}
+
+export function selectHistoricalFindings(run: SelfTestRun) {
+  const policy = selectHistoricalPolicy(run);
+  const observations = selectValidatedObservations(run).filter((item) =>
+    policy?.observationIds.includes(item.id),
+  );
+  const evidenceIds = new Set(observations.flatMap((item) => item.evidenceIds));
+  const grouped = new Map<
+    string,
+    { quote: string; utteranceId: string; labels: string[] }
+  >();
+  for (const evidence of selectValidatedEvidence(run).filter((item) =>
+    evidenceIds.has(item.id),
+  )) {
+    const key = JSON.stringify([evidence.utteranceId, evidence.quote]);
+    const labels = observations
+      .filter((item) => item.evidenceIds.includes(evidence.id))
+      .map((item) => item.labelVi);
+    const previous = grouped.get(key);
+    grouped.set(key, {
+      quote: evidence.quote,
+      utteranceId: evidence.utteranceId,
+      labels: [...new Set([...(previous?.labels ?? []), ...labels])],
+    });
+  }
+  return { policy, observations, evidence: [...grouped.values()] };
+}
 export function selectDegradedStages(run: SelfTestRun) {
   return run.stages.filter(
     (stage) => stage.status === 'degraded' || stage.status === 'failed',

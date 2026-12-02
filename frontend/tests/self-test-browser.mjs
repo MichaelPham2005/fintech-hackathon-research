@@ -231,10 +231,10 @@ try {
   await expect.poll(() => page.url(), { timeout: 15000 }).not.toBe(firstRunUrl);
   await expect.poll(() => streamsOpened, { timeout: 10000 }).toBe(2);
   await expect(
-    page.getByRole('button', { name: 'Kết thúc lượt thử', exact: true }),
+    page.getByRole('button', { name: 'Kết thúc cuộc gọi', exact: true }),
   ).toBeEnabled();
   await page
-    .getByRole('button', { name: 'Kết thúc lượt thử', exact: true })
+    .getByRole('button', { name: 'Kết thúc cuộc gọi', exact: true })
     .click();
   await expect(
     page.getByRole('button', { name: 'Gọi lại', exact: true }),
@@ -275,7 +275,7 @@ try {
     fullPage: true,
   });
   await page
-    .getByRole('button', { name: 'Kết thúc lượt thử', exact: true })
+    .getByRole('button', { name: 'Kết thúc cuộc gọi', exact: true })
     .click();
   await expect(
     page.getByRole('button', { name: 'Gọi lại', exact: true }),
@@ -338,7 +338,7 @@ try {
     ]),
   );
   assert.ok(!stored.includes(reply));
-  await page.getByRole('button', { name: 'Dừng và xóa lượt thử' }).click();
+  await page.getByRole('button', { name: 'Dừng và xóa phiên' }).click();
   await page.waitForURL((url) => url.href !== runUrl);
   await page.goto(runUrl);
   await expect(

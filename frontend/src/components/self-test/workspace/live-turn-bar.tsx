@@ -1,11 +1,14 @@
-import { ArrowRight, Check, LoaderCircle, Mic, Phone } from 'lucide-react';
+import { ArrowRight, LoaderCircle, Phone } from 'lucide-react';
 import type { ContinuousCallPhase } from '@/hooks/use-continuous-call';
 import { vi } from '@/i18n/vi';
 import { Button } from '@/components/ui/button';
+import { TurnCue } from './turn-cue';
 
 export function LiveTurnBar({
   phase,
   connecting = false,
+  micMuted = false,
+  completed = false,
   callerTurn,
   totalTurns,
   disabled,
@@ -13,9 +16,12 @@ export function LiveTurnBar({
   onContinue,
   onFinish,
   onRetry,
+  onToggleMic,
 }: {
   phase: ContinuousCallPhase;
   connecting?: boolean;
+  micMuted?: boolean;
+  completed?: boolean;
   callerTurn: number;
   totalTurns: number;
   disabled: boolean;
@@ -23,55 +29,29 @@ export function LiveTurnBar({
   onContinue: () => void;
   onFinish: () => void;
   onRetry: () => void;
+  onToggleMic?: () => void;
 }) {
-  const status =
-    connecting
-      ? vi.selfTestLive.connecting
-      : phase === 'idle'
-      ? vi.selfTestLive.ready
-      : phase === 'starting'
-        ? vi.selfTestLive.starting
-        : phase === 'waiting-user'
-          ? vi.selfTestLive.waitingUser
-          : phase === 'user-speaking'
-            ? vi.selfTestLive.userSpeaking
-            : phase === 'finished'
-              ? vi.selfTestLive.finished
-              : phase === 'error'
-                ? vi.selfTestLive.error
-                : phase === 'stopping'
-                  ? vi.selfTestLive.stopping
-                  : phase === 'stopped'
-                    ? vi.selfTestLive.stopped
-                    : vi.selfTestLive.callerSpeaking(
-                        callerTurn,
-                        totalTurns,
-                      );
   const progress = totalTurns > 0 ? (callerTurn / totalTurns) * 100 : 0;
-  const canContinue = ['waiting-user', 'user-speaking'].includes(phase);
+  const canContinue =
+    !completed && ['waiting-user', 'user-speaking'].includes(phase);
 
   return (
     <section
       className="ws-live-turn-bar"
       aria-label={vi.selfTestLive.liveTestTitle}
-      aria-live="polite"
       data-phase={phase}
     >
       <div className="ws-live-turn-copy">
-        <div className="ws-live-turn-icon" aria-hidden="true">
-          {connecting || phase === 'starting' || phase === 'stopping' ? (
-            <LoaderCircle size={20} className="ws-live-spinner" />
-          ) : phase === 'user-speaking' ? (
-            <Mic size={20} />
-          ) : phase === 'finished' ? (
-            <Check size={20} />
-          ) : (
-            <Phone size={20} />
-          )}
-        </div>
         <div className="ws-live-turn-text">
           <strong>{vi.selfTestLive.liveTestTitle}</strong>
-          <p>{status}</p>
+          <TurnCue
+            phase={phase}
+            micMuted={micMuted}
+            connecting={connecting}
+            completed={completed}
+            callerTurn={callerTurn}
+            totalTurns={totalTurns}
+          />
           <div
             className="ws-live-turn-progress"
             role="progressbar"
@@ -87,38 +67,57 @@ export function LiveTurnBar({
           </span>
         </div>
       </div>
-      {connecting && (
+      {!completed && connecting && (
         <Button disabled>
-          <LoaderCircle size={17} className="ws-live-spinner" aria-hidden="true" />
+          <LoaderCircle
+            size={17}
+            className="ws-live-spinner"
+            aria-hidden="true"
+          />
           {vi.selfTestLive.connectingShort}
         </Button>
       )}
-      {!connecting && phase === 'idle' && (
+      {!completed && !connecting && phase === 'idle' && (
         <Button onClick={onStart} disabled={disabled}>
           <Phone size={17} aria-hidden="true" />
           {vi.selfTestLive.startTest}
         </Button>
       )}
-      {phase === 'starting' && (
+      {!completed && phase === 'starting' && (
         <Button disabled>
-          <LoaderCircle size={17} className="ws-live-spinner" aria-hidden="true" />
+          <LoaderCircle
+            size={17}
+            className="ws-live-spinner"
+            aria-hidden="true"
+          />
           {vi.selfTestLive.startingShort}
         </Button>
       )}
       {canContinue && (
-        <Button variant="outline" onClick={onContinue}>
+        <Button
+          variant="outline"
+          onClick={onToggleMic}
+          disabled={disabled || !onToggleMic}
+        >
+          {micMuted
+            ? vi.selfTestLive.enableReplyMic
+            : vi.selfTestLive.pauseReplyMic}
+        </Button>
+      )}
+      {canContinue && (
+        <Button variant="outline" onClick={onContinue} disabled={disabled}>
           <ArrowRight size={17} aria-hidden="true" />
           {vi.selfTestLive.nextTurn}
         </Button>
       )}
-      {phase === 'finished' && (
+      {!completed && phase === 'finished' && (
         <Button variant="destructive" onClick={onFinish}>
           {vi.selfTestLive.finishTest}
         </Button>
       )}
-      {(phase === 'error' || phase === 'stopped') && (
+      {(completed || phase === 'error' || phase === 'stopped') && (
         <Button variant="outline" onClick={onRetry} disabled={disabled}>
-          {vi.workspace.retry}
+          {completed ? vi.selfTestLive.replay : vi.workspace.retry}
         </Button>
       )}
     </section>

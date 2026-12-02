@@ -424,7 +424,7 @@ test('launch creates one run, navigates with its ID and restores the Workspace b
     (element as HTMLButtonElement).click();
   });
   await expect(
-    page.getByRole('button', { name: 'Đang tạo lượt thử…' }),
+    page.getByRole('button', { name: 'Đang chuẩn bị cuộc gọi…' }),
   ).toBeDisabled();
   await expect.poll(() => posts).toBe(1);
   release();
@@ -446,11 +446,11 @@ test('launch creates one run, navigates with its ID and restores the Workspace b
   const run = new URL(url).searchParams.get('run');
   await page.goto('/self-test/otp-negation?run=' + run);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Không thể mở lượt thử',
+    'Không thể mở cuộc gọi',
   );
   await page.goto('/self-test/police-impersonation?run=missing');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Không thể mở lượt thử',
+    'Không thể mở cuộc gọi',
   );
 });
 
@@ -476,10 +476,10 @@ test('launch transport failure stays on disclosure and can be retried', async ({
   await expect(
     page
       .getByRole('alert')
-      .filter({ hasText: 'Không thể tạo lượt thử. Vui lòng thử lại.' }),
-  ).toHaveText('Không thể tạo lượt thử. Vui lòng thử lại.');
+      .filter({ hasText: 'Không thể chuẩn bị cuộc gọi. Vui lòng thử lại.' }),
+  ).toHaveText('Không thể chuẩn bị cuộc gọi. Vui lòng thử lại.');
   await expect(page).toHaveURL(/\/self-test\/police-impersonation$/);
-  await page.getByRole('button', { name: 'Thử tạo lượt thử lại' }).click();
+  await page.getByRole('button', { name: 'Thử kết nối lại' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Không gian trải nghiệm',
   );

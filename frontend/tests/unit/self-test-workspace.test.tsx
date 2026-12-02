@@ -112,12 +112,13 @@ describe('Self-Test Workspace', () => {
     await click('Phát tình huống');
     await act(async () => vi.advanceTimersByTimeAsync(32000));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await click('Xem chi tiết cảnh báo');
     const report = screen.getByRole('region', { name: 'Chi tiết cảnh báo' });
     expect(report.closest('.ws-phone-screen')).not.toBeNull();
     expect(
       view.container.querySelectorAll('[data-protection="warning"]'),
     ).toHaveLength(1);
-    expect(report.querySelectorAll('.ws-phone-signs li')).toHaveLength(2);
+    expect(report.querySelectorAll('.ws-critical-signs li')).toHaveLength(2);
     expect(report.querySelectorAll('.ws-warning-quote')).toHaveLength(0);
     expect(
       within(report).queryByRole('button', { name: 'Tiếp tục với bảo vệ' }),
@@ -130,7 +131,9 @@ describe('Self-Test Workspace', () => {
     ).toBeInTheDocument();
     await click('Quay lại cuộc gọi');
     await act(async () => vi.advanceTimersByTimeAsync(0));
-    expect(screen.getByRole('button', { name: 'Tạm dừng' })).toHaveFocus();
+    expect(
+      screen.getByRole('button', { name: 'Xem chi tiết cảnh báo' }),
+    ).toHaveFocus();
     await act(async () => vi.advanceTimersByTimeAsync(7000));
     expect(
       screen.getByRole('region', { name: 'Chi tiết cảnh báo' }),
@@ -164,7 +167,7 @@ describe('Self-Test Workspace', () => {
       view.container.querySelector<HTMLElement>('.ws-phone-screen')!;
     await act(async () =>
       fireEvent.click(
-        within(phone).getByRole('button', { name: 'Kết thúc lượt thử' }),
+        within(phone).getByRole('button', { name: 'Kết thúc cuộc gọi' }),
       ),
     );
     expect(
@@ -204,7 +207,7 @@ describe('Self-Test Workspace', () => {
       view.container.querySelector<HTMLElement>('.ws-phone-screen')!;
     await act(async () =>
       fireEvent.click(
-        within(phone).getByRole('button', { name: 'Kết thúc lượt thử' }),
+        within(phone).getByRole('button', { name: 'Kết thúc cuộc gọi' }),
       ),
     );
     reset.mockRejectedValueOnce(new Error('Reset failed'));

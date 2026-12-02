@@ -1,0 +1,87 @@
+/* Keep consent and launch primary; optional scenario metadata follows the action. */
+.disclosure-focus .disclosure-header {
+  margin-bottom: 18px;
+}
+.disclosure-focus-content {
+  max-width: 820px;
+  margin-inline: auto;
+}
+.disclosure-focus .disclosure-summary {
+  padding: 24px;
+}
+.disclosure-scenario-title {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brand-navy);
+}
+.disclosure-scenario-summary {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.disclosure-focus .disclosure-intro {
+  margin: 10px 0 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.disclosure-focus .disclosure-consent {
+  margin-top: 0;
+  padding: 16px;
+}
+.disclosure-focus .disclosure-warning {
+  margin-block: 12px;
+  padding: 12px 14px;
+}
+.disclosure-focus .disclosure-warning h2 {
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+.disclosure-focus .disclosure-warning [data-slot] {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.disclosure-focus .disclosure-actions {
+  padding-top: 12px;
+}
+.disclosure-extra {
+  margin-top: 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--surface-card);
+}
+.disclosure-extra > summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  min-height: 48px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.disclosure-extra > summary:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 2px;
+}
+.disclosure-extra-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: 24px;
+  padding: 0 20px 20px;
+  align-items: start;
+}
+.disclosure-extra-facts {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .disclosure-focus .disclosure-summary {
+    padding: 18px;
+  }
+  .disclosure-extra-content {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 16px;
+  }
+  .disclosure-focus .disclosure-consent {
+    gap: 10px;
+    padding: 14px;
+  }
+}

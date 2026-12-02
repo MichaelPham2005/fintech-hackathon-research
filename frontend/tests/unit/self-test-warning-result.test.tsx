@@ -71,14 +71,50 @@ function WarningHarness({
   );
 }
 describe('warning evidence and keyboard boundaries', () => {
+  it('uses a compact monitoring pill without a warning-details action for informational speech', async () => {
+    const state = await scenarioState('otp-negation', 32000);
+    const view = render(<WarningHarness run={state.run} />);
+    expect(
+      view.container.querySelector('.ws-monitoring-pill'),
+    ).toBeInTheDocument();
+    expect(
+      view.container.querySelector('.ws-phone-headsup'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: texts.warning.open }),
+    ).not.toBeInTheDocument();
+  });
+  it('minimizes a heads-up warning without retracting the risk or hiding call controls', async () => {
+    const state = await scenarioState('police-impersonation', 32000);
+    const view = render(<WarningHarness run={state.run} />);
+    const collapse = screen.getByRole('button', {
+      name: texts.selfTestLive.minimizeAlert,
+    });
+    expect(collapse).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(collapse);
+    expect(
+      screen.getByRole('button', { name: texts.selfTestLive.expandAlert }),
+    ).toHaveAttribute('aria-expanded', 'false');
+    expect(view.container.querySelector('.ws-phone-headsup')).toHaveAttribute(
+      'data-level',
+      'warning',
+    );
+    expect(view.container.querySelector('.ws-call-footer')).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: texts.selfTestLive.expandAlert }),
+    );
+    expect(
+      screen.getByRole('button', { name: texts.warning.open }),
+    ).toBeInTheDocument();
+  });
   it('renders the current Ho Chi Minh time in the phone status bar', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-01T06:30:00.000Z'));
     const view = render(<PhoneFrame title="Cuộc gọi">Nội dung</PhoneFrame>);
 
-    expect(view.container.querySelector('.ws-phone-system span')?.textContent).toBe(
-      '13:30',
-    );
+    expect(
+      view.container.querySelector('.ws-phone-system span')?.textContent,
+    ).toBe('13:30');
   });
 
   it('shakes the phone once when a new warning decision arrives', async () => {
@@ -170,9 +206,13 @@ describe('warning evidence and keyboard boundaries', () => {
     const report = screen.getByRole('region', {
       name: texts.warning.reportTitle,
     });
-    expect(report.querySelectorAll('.ws-phone-signs li')).toHaveLength(2);
+    expect(report.querySelectorAll('.ws-critical-signs li')).toHaveLength(2);
     expect(report.querySelectorAll('.ws-warning-quote')).toHaveLength(0);
-    expect(within(report).getAllByRole('button')).toHaveLength(2);
+    const controls = report
+      .closest('.ws-phone-screen')!
+      .querySelector('.ws-warning-controls') as HTMLElement;
+    expect(within(controls).getAllByRole('button')).toHaveLength(2);
+    expect(report.contains(controls)).toBe(false);
     expect(
       within(report).queryByRole('button', { name: texts.warning.continue }),
     ).not.toBeInTheDocument();

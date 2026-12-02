@@ -14,6 +14,7 @@ import { ScenarioCapabilities } from '../scenario-capabilities';
 import {
   isObservationSupported,
   selectActivePolicy,
+  selectHistoricalPolicy,
   selectIsDegraded,
   selectLatestPolicy,
   selectPolicyFindings,
@@ -131,17 +132,22 @@ export function ObservationCard({
 export function RiskAlertCard({
   run,
   compact = false,
+  concise = false,
   pending = false,
   onEvidence,
   onDetails,
 }: {
   run: SelfTestRun;
   compact?: boolean;
+  concise?: boolean;
   pending?: boolean;
   onEvidence?: () => void;
   onDetails?: () => void;
 }) {
-  const policy = selectActivePolicy(run);
+  const historical = ['completed', 'stopped', 'failed'].includes(run.status);
+  const policy = historical
+    ? selectHistoricalPolicy(run)
+    : selectActivePolicy(run);
   const latest = selectLatestPolicy(run);
   return (
     <section
@@ -155,16 +161,29 @@ export function RiskAlertCard({
           {vi.workspace.policy}
         </h2>
       )}
-      <ProtectionStatus run={run} pending={pending} />
+      {historical ? (
+        <strong>{policy?.labelVi ?? vi.result.noConclusion}</strong>
+      ) : (
+        <ProtectionStatus run={run} pending={pending} />
+      )}
+      {run.degradation && (
+        <p role="status" className="ws-risk-interruption">
+          {run.degradation.messageVi} {run.degradation.userImpactVi}
+        </p>
+      )}
       {policy?.level === 'info' && (
         <span className="ws-tag mt-2">{policy.labelVi}</span>
       )}
-      {compact && policy && <strong>{vi.workspace.dangerWhy}</strong>}
+      {(compact || concise) && policy && policy.level !== 'info' && (
+        <strong>{vi.workspace.dangerWhy}</strong>
+      )}
       <p className="mt-3 text-small leading-relaxed">
-        {(compact && policy?.actionVi ? policy.summaryVi.replace(policy.actionVi, '').trim() : policy?.summaryVi) ??
+        {((compact || concise) && policy?.actionVi
+          ? policy.summaryVi.replace(policy.actionVi, '').trim()
+          : policy?.summaryVi) ??
           (latest ? vi.workspace.withdrawn : vi.workspace.policyEmpty)}
       </p>
-      {compact && policy?.actionVi && (
+      {(compact || concise) && policy?.actionVi && policy.level !== 'info' && (
         <div className="ws-immediate-action">
           <strong>{vi.workspace.dangerAction}</strong>
           <p>{policy.actionVi}</p>
@@ -188,7 +207,7 @@ export function RiskAlertCard({
           {vi.warning.open}
         </Button>
       )}
-      {!compact && run.policyDecisions.length > 0 && (
+      {!compact && !concise && run.policyDecisions.length > 0 && (
         <details className="ws-decision-details">
           <summary>{vi.workspace.decisionDetails}</summary>
           {policy && (
@@ -348,7 +367,9 @@ export function AiPanels({
   scenario,
   onWarning,
   pending = false,
+  hideRisk = false,
 }: {
+  hideRisk?: boolean;
   run: SelfTestRun;
   onEvidence: (id: string) => void;
   scenario?: ScenarioDefinition;
@@ -367,15 +388,17 @@ export function AiPanels({
           </div>
         </div>
       )}
-      <RiskAlertCard
-        run={run}
-        pending={pending}
-        onDetails={onWarning}
-        onEvidence={() => {
-          const item = selectPolicyFindings(run).evidence.at(-1);
-          if (item) onEvidence(item.utteranceId);
-        }}
-      />
+      {!hideRisk && (
+        <RiskAlertCard
+          run={run}
+          pending={pending}
+          onDetails={onWarning}
+          onEvidence={() => {
+            const item = selectPolicyFindings(run).evidence.at(-1);
+            if (item) onEvidence(item.utteranceId);
+          }}
+        />
+      )}
       <section className="ws-card">
         <h2 className="ws-card-title">
           <FileCheck2 size={17} aria-hidden="true" />

@@ -33,8 +33,13 @@ import {
   TranscriptTimeline,
   EvidencePanel,
 } from './workspace/transcript-timeline';
-import { AiPanels, ProcessingStageRail } from './workspace/ai-panels';
+import {
+  AiPanels,
+  ProcessingStageRail,
+  RiskAlertCard,
+} from './workspace/ai-panels';
 import './workspace/workspace.css';
+import './workspace/focus-layout.css';
 
 type WorkspaceProps = {
   scenario: ScenarioDefinition;
@@ -160,20 +165,20 @@ function WorkspaceSession({
           ? vi.selfTestLive.starting
           : runtime.phase === 'stopping'
             ? vi.selfTestLive.stopping
-          : runtime.phase === 'running'
-            ? vi.selfTestLive.callerSpeaking(
-                runtime.callerTurn,
-                run.scriptTurnCount ?? 1,
-              )
-            : runtime.phase === 'waiting-user'
-              ? vi.selfTestLive.waitingUser
-              : runtime.phase === 'user-speaking'
-                ? vi.selfTestLive.userSpeaking
-                : runtime.phase === 'finished'
-                  ? vi.selfTestLive.finished
-                  : runtime.phase === 'stopped'
-                    ? vi.selfTestLive.stopped
-                    : vi.selfTestLive.ready);
+            : runtime.phase === 'running'
+              ? vi.selfTestLive.callerSpeaking(
+                  runtime.callerTurn,
+                  run.scriptTurnCount ?? 1,
+                )
+              : runtime.phase === 'waiting-user'
+                ? vi.selfTestLive.waitingUser
+                : runtime.phase === 'user-speaking'
+                  ? vi.selfTestLive.userSpeaking
+                  : runtime.phase === 'finished'
+                    ? vi.selfTestLive.finished
+                    : runtime.phase === 'stopped'
+                      ? vi.selfTestLive.stopped
+                      : vi.selfTestLive.ready);
 
   const policy = selectActivePolicy(run);
   const [tabState, setTabState] = useState({
@@ -198,8 +203,7 @@ function WorkspaceSession({
   const alertOpen =
     !!policy &&
     (manualPolicy === policy.id ||
-      (['warning', 'critical'].includes(policy.level) &&
-        dismissedAlert !== policy.id));
+      (policy.level === 'critical' && dismissedAlert !== policy.id));
   const selectUtterance = (id: string) => {
     setTab('evidence');
     setSelectedId(id);
@@ -290,7 +294,7 @@ function WorkspaceSession({
     return () => window.removeEventListener('hashchange', readHash);
   }, [run.transcript, setTab]);
   return (
-    <div className="ws-root">
+    <div className={live ? 'ws-root ws-focus' : 'ws-root'}>
       <Breadcrumbs
         items={[
           { label: vi.navigation.home, href: '/' },
@@ -322,19 +326,33 @@ function WorkspaceSession({
                 : runtime.phase
           }
           connecting={initialConnecting}
+          micMuted={runtime.micMuted}
+          completed={run.status === 'completed'}
           callerTurn={runtime.callerTurn}
           totalTurns={run.scriptTurnCount ?? 1}
           disabled={commandPending || (!terminal && (!ready || unavailable))}
           onStart={() => startCall()}
           onContinue={runtime.continueTurn}
+          onToggleMic={runtime.toggleMic}
           onFinish={() => void handleAction('end_and_verify')}
           onRetry={() =>
             terminal ? void handleAction('restart') : startCall()
           }
         />
       )}
-      <ProcessingStageRail run={displayRun} />
-      <Tabs value={tab} onValueChange={setTab} className="ws-layout">
+      {live &&
+        !terminal &&
+        (interrupted || unavailable || runtime.phase === 'error') && (
+          <p className="ws-degraded" role="alert">
+            {liveStatus}
+          </p>
+        )}
+      {!live && <ProcessingStageRail run={displayRun} />}
+      <Tabs
+        value={tab}
+        onValueChange={setTab}
+        className={live ? 'ws-layout ws-focus-layout' : 'ws-layout'}
+      >
         <TabsList className="ws-mobile-tabs" aria-label={vi.workspace.title}>
           <TabsTrigger value="call">{vi.workspace.call}</TabsTrigger>
           <TabsTrigger value="evidence">{vi.workspace.evidence}</TabsTrigger>
@@ -393,12 +411,21 @@ function WorkspaceSession({
             selectedId={selectedId}
             onSelect={selectUtterance}
           />
-          <EvidencePanel
-            run={run}
-            selectedId={selectedId}
-            onSelect={selectUtterance}
-            onClear={() => setSelectedId(undefined)}
-          />
+          {live ? (
+            <RiskAlertCard
+              concise
+              run={displayRun}
+              pending={initialConnecting || runtime.phase === 'starting'}
+              onDetails={terminal ? undefined : openWarning}
+            />
+          ) : (
+            <EvidencePanel
+              run={run}
+              selectedId={selectedId}
+              onSelect={selectUtterance}
+              onClear={() => setSelectedId(undefined)}
+            />
+          )}
         </TabsContent>
         <TabsContent
           value="ai"
@@ -413,11 +440,30 @@ function WorkspaceSession({
             onValueChange={(value) => setAiOpen(value === 'ai')}
           >
             <AccordionItem value="ai" className="border-0">
-              <AccordionTrigger className="ws-tablet-ai-trigger">
-                {vi.workspace.ai}
+              <AccordionTrigger
+                className={
+                  live ? 'ws-agent-details-trigger' : 'ws-tablet-ai-trigger'
+                }
+              >
+                {live ? vi.workspace.agentDetails : vi.workspace.ai}
               </AccordionTrigger>
-              <AccordionContent forceMount className="ws-ai-content">
+              <AccordionContent
+                forceMount={live ? undefined : true}
+                className="ws-ai-content"
+              >
+                {live && (
+                  <>
+                    <ProcessingStageRail run={displayRun} />
+                    <EvidencePanel
+                      run={run}
+                      selectedId={selectedId}
+                      onSelect={selectUtterance}
+                      onClear={() => setSelectedId(undefined)}
+                    />
+                  </>
+                )}
                 <AiPanels
+                  hideRisk={live}
                   run={displayRun}
                   scenario={scenario}
                   onEvidence={selectUtterance}
@@ -428,6 +474,21 @@ function WorkspaceSession({
           </Accordion>
         </TabsContent>
       </Tabs>
+      {live && terminal && (
+        <div className="ws-completed-actions">
+          {run.status !== 'completed' && (
+            <Button
+              onClick={() => void handleAction('restart')}
+              disabled={commandPending}
+            >
+              {vi.selfTestLive.replay}
+            </Button>
+          )}
+          <Button asChild variant="outline">
+            <Link href="/self-test">{vi.selfTestLive.chooseScenario}</Link>
+          </Button>
+        </div>
+      )}
       {actionError && !(live && (runtime.phase === 'error' || terminal)) && (
         <div role="alert" className="ws-degraded">
           <p>

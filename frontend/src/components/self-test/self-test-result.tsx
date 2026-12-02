@@ -31,7 +31,9 @@ import {
   selectValidatedEvidence,
   isPolicySupported,
   selectDegradedStages,
+  selectHistoricalFindings,
 } from '@/domain/self-test/selectors';
+import { selectExecutionFacts } from '@/domain/self-test/execution-facts';
 import { browserRunSnapshots } from '@/infrastructure/self-test/run-snapshots';
 import { BackendSelfTestClient } from '@/infrastructure/self-test/backend-client';
 import { createSelfTestService } from '@/infrastructure/self-test/composition-root';
@@ -76,11 +78,9 @@ export function CapabilityReport({
   const degradation = selectDegradationHistory(run);
   const partial = selectIsPartialReport(run);
   const lastChoice = run.userDecisions?.at(-1);
-  const lastPolicy = run.policyDecisions.at(-1);
-  const supportedDecision =
-    !run.degradation && lastPolicy && isPolicySupported(run, lastPolicy)
-      ? lastPolicy
-      : undefined;
+  const { policy: supportedDecision, evidence: keyEvidence } =
+    selectHistoricalFindings(run);
+  const executionFacts = selectExecutionFacts(run);
   const backendProof =
     run.mode !== 'ui_simulation' && run.technicalProof?.source === 'backend'
       ? run.technicalProof
@@ -120,76 +120,56 @@ export function CapabilityReport({
             {scenario.titleVi + vi.workspace.separator + vi.result.subtitle}
           </p>
         </div>
-        <ExecutionModeBadge mode={run.mode} verification={verification} />
+        {executionFacts.semanticSucceeded ? (
+          <span className="ws-tag">
+            {vi.result.aiAnalyzed}
+            {executionFacts.speechSucceeded
+              ? vi.workspace.separator + vi.result.sttVerified
+              : ''}
+          </span>
+        ) : (
+          <ExecutionModeBadge mode={run.mode} verification={verification} />
+        )}
       </header>
       {run.mode === 'ui_simulation' && (
         <p className="result-mode-notice">{vi.result.mockNotice}</p>
       )}
-      {run.mode === 'replay_real_pipeline' && (
+      {run.mode !== 'ui_simulation' && (
         <section className="ws-card space-y-2">
           <h2 className="ws-card-title">{vi.workspace.policy}</h2>
           {supportedDecision ? (
             <>
               <strong>{supportedDecision.labelVi}</strong>
-              <p>{supportedDecision.summaryVi}</p>
+              <p>
+                {supportedDecision.actionVi
+                  ? supportedDecision.summaryVi
+                      .replace(supportedDecision.actionVi, '')
+                      .trim()
+                  : supportedDecision.summaryVi}
+              </p>
+              {supportedDecision.actionVi && (
+                <p className="ws-immediate-action">
+                  {supportedDecision.actionVi}
+                </p>
+              )}
             </>
           ) : (
             <p>{run.degradation?.userImpactVi ?? vi.workspace.policyEmpty}</p>
           )}
         </section>
       )}
-      <section className="ws-card result-capabilities">
-        <h2 className="ws-card-title">
-          <FileCheck2 size={20} aria-hidden="true" />
-          {vi.disclosure.capabilities}
-        </h2>
-        <ul>
-          {capabilities.map((item) => {
-            const Icon =
-              item.status === 'completed'
-                ? Check
-                : item.status === 'degraded'
-                  ? TriangleAlert
-                  : Circle;
-            return (
-              <li key={item.id} data-status={item.status}>
-                <Icon size={20} aria-hidden="true" />
-                <span>{vi.result.capabilities[item.id]}</span>
-                <strong>{vi.result.statuses[item.status]}</strong>
+      {keyEvidence.length > 0 && (
+        <section className="ws-card">
+          <h2 className="ws-card-title">{vi.result.keyEvidence}</h2>
+          <ul className="space-y-4">
+            {keyEvidence.slice(0, 3).map((item) => (
+              <li key={JSON.stringify([item.utteranceId, item.quote])}>
+                <strong>{item.labels.join(vi.workspace.separator)}</strong>
+                <blockquote>{item.quote}</blockquote>
               </li>
-            );
-          })}
-        </ul>
-      </section>
-      <section className="ws-card">
-        <h2 className="ws-card-title">{vi.result.pipeline}</h2>
-        <ol className="result-pipeline">
-          {selectReportPipeline(run).map((item, index) => (
-            <li key={item.id} data-status={item.status}>
-              <span className="result-step">{index + 1}</span>
-              <div>
-                <strong>{vi.result.steps[item.id]}</strong>
-                <p>{vi.result.statuses[item.status]}</p>
-              </div>
-              {index < 3 && <ArrowRight size={16} aria-hidden="true" />}
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="ws-card">
-        <h2 className="ws-card-title">{vi.warning.userChoice}</h2>
-        <p>
-          {lastChoice
-            ? vi.warning.actions[lastChoice.action]
-            : vi.result.noDecision}
-        </p>
-      </section>
-      {lastChoice?.action === 'end_and_verify' && (
-        <div className="ws-card">
-          <VerificationGuidance
-            emergency={scenario.id === 'family-emergency'}
-          />
-        </div>
+            ))}
+          </ul>
+        </section>
       )}
       {(degradation.length > 0 || selectDegradedStages(run).length > 0) && (
         <section className="ws-card result-degraded">
@@ -230,6 +210,59 @@ export function CapabilityReport({
             {vi.result.proof}
           </AccordionTrigger>
           <AccordionContent>
+            <section className="ws-card result-capabilities">
+              <h2 className="ws-card-title">
+                <FileCheck2 size={20} aria-hidden="true" />
+                {vi.disclosure.capabilities}
+              </h2>
+              <ul>
+                {capabilities.map((item) => {
+                  const Icon =
+                    item.status === 'completed'
+                      ? Check
+                      : item.status === 'degraded'
+                        ? TriangleAlert
+                        : Circle;
+                  return (
+                    <li key={item.id} data-status={item.status}>
+                      <Icon size={20} aria-hidden="true" />
+                      <span>{vi.result.capabilities[item.id]}</span>
+                      <strong>{vi.result.statuses[item.status]}</strong>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+            <section className="ws-card">
+              <h2 className="ws-card-title">{vi.result.pipeline}</h2>
+              <ol className="result-pipeline">
+                {selectReportPipeline(run).map((item, index) => (
+                  <li key={item.id} data-status={item.status}>
+                    <span className="result-step">{index + 1}</span>
+                    <div>
+                      <strong>{vi.result.steps[item.id]}</strong>
+                      <p>{vi.result.statuses[item.status]}</p>
+                    </div>
+                    {index < 3 && <ArrowRight size={16} aria-hidden="true" />}
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section className="ws-card">
+              <h2 className="ws-card-title">{vi.warning.userChoice}</h2>
+              <p>
+                {lastChoice
+                  ? vi.warning.actions[lastChoice.action]
+                  : vi.result.noDecision}
+              </p>
+            </section>
+            {lastChoice?.action === 'end_and_verify' && (
+              <div className="ws-card">
+                <VerificationGuidance
+                  emergency={scenario.id === 'family-emergency'}
+                />
+              </div>
+            )}
             <dl className="result-proof">
               <div>
                 <dt>{vi.result.mode}</dt>

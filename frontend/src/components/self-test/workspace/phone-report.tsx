@@ -8,7 +8,7 @@ import type {
 } from '@/domain/self-test/run';
 import {
   selectActivePolicy,
-  isPolicySupported,
+  selectHistoricalPolicy,
   selectValidatedObservations,
   selectPolicyFindings,
 } from '@/domain/self-test/selectors';
@@ -60,12 +60,16 @@ export function PhoneWarningReport({
   onAction,
   pending,
   actionError = false,
+  hideActions = false,
+  compact = false,
 }: {
   run: SelfTestRun;
   onClose: () => void;
   onAction: (action: UserAction) => Promise<boolean>;
   pending: boolean;
   actionError?: boolean;
+  hideActions?: boolean;
+  compact?: boolean;
 }) {
   const policy = selectActivePolicy(run);
   const { observations } = selectPolicyFindings(run);
@@ -96,29 +100,63 @@ export function PhoneWarningReport({
             : vi.warning.evidenceUnavailable}
         </p>
       </div>
-      <PhoneKeySigns observations={observations} />
-      <div className="ws-warning-controls">
-        {actionError && <p role="alert">{vi.workspace.commandFailed}</p>}
-        <Button
-          variant="destructive"
-          disabled={pending}
-          onClick={async () => {
-            if (await onAction('end_and_verify')) onClose();
-          }}
-        >
-          {vi.warning.end}
-        </Button>
-        <Button
-          variant="ghost"
-          disabled={pending || !!run.protectionStoppedAt}
-          onClick={async () => {
-            if (await onAction('stop_protection')) onClose();
-          }}
-        >
-          {vi.warning.stop}
-        </Button>
-      </div>
+      {compact ? (
+        <ul className="ws-critical-signs">
+          {observations.slice(-2).map((item) => (
+            <li key={item.id}>{item.labelVi}</li>
+          ))}
+        </ul>
+      ) : (
+        <PhoneKeySigns observations={observations} />
+      )}
+      {!hideActions && (
+        <PhoneWarningActions
+          run={run}
+          onClose={onClose}
+          onAction={onAction}
+          pending={pending}
+          actionError={actionError}
+        />
+      )}
     </section>
+  );
+}
+
+export function PhoneWarningActions({
+  run,
+  onClose,
+  onAction,
+  pending,
+  actionError = false,
+}: {
+  run: SelfTestRun;
+  onClose: () => void;
+  onAction: (action: UserAction) => Promise<boolean>;
+  pending: boolean;
+  actionError?: boolean;
+}) {
+  return (
+    <div className="ws-warning-controls">
+      {actionError && <p role="alert">{vi.workspace.commandFailed}</p>}
+      <Button
+        variant="destructive"
+        disabled={pending}
+        onClick={async () => {
+          if (await onAction('end_and_verify')) onClose();
+        }}
+      >
+        {vi.warning.end}
+      </Button>
+      <Button
+        variant="ghost"
+        disabled={pending || !!run.protectionStoppedAt}
+        onClick={async () => {
+          if (await onAction('stop_protection')) onClose();
+        }}
+      >
+        {vi.warning.stop}
+      </Button>
+    </div>
   );
 }
 
@@ -129,8 +167,7 @@ export function PhoneCallReport({
   run: SelfTestRun;
   actionError: boolean;
 }) {
-  const latest = run.policyDecisions.at(-1);
-  const policy = latest && isPolicySupported(run, latest) ? latest : undefined;
+  const policy = selectHistoricalPolicy(run);
   const observations = selectValidatedObservations(run).filter((item) =>
     policy?.observationIds.includes(item.id),
   );
@@ -153,8 +190,19 @@ export function PhoneCallReport({
       <section className="ws-card ws-phone-summary" data-level={policy?.level}>
         <h3>{policy?.labelVi ?? vi.result.noConclusion}</h3>
         {policy && <strong>{vi.workspace.dangerWhy}</strong>}
-        <p>{policy ? (policy.actionVi ? policy.summaryVi.replace(policy.actionVi, '').trim() : policy.summaryVi) : vi.workspace.evidenceEmpty}</p>
-        {policy?.actionVi && <><strong>{vi.workspace.dangerAction}</strong><p className="ws-immediate-action">{policy.actionVi}</p></>}
+        <p>
+          {policy
+            ? policy.actionVi
+              ? policy.summaryVi.replace(policy.actionVi, '').trim()
+              : policy.summaryVi
+            : vi.workspace.evidenceEmpty}
+        </p>
+        {policy?.actionVi && (
+          <>
+            <strong>{vi.workspace.dangerAction}</strong>
+            <p className="ws-immediate-action">{policy.actionVi}</p>
+          </>
+        )}
       </section>
       {(run.degradation || run.status === 'failed') && (
         <p role="alert" className="ws-degraded">

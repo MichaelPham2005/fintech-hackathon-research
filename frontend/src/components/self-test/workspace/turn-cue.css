@@ -1,0 +1,41 @@
+.ws-turn-cue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  line-height: 1.4;
+}
+.ws-turn-cue svg {
+  flex: 0 0 auto;
+}
+.ws-turn-cue[data-turn-state='waiting-user'],
+.ws-turn-cue[data-turn-state='user-speaking'] {
+  color: var(--brand-navy);
+  background: var(--surface-accent);
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 700;
+}
+.ws-turn-cue[data-turn-state='user-speaking'] svg {
+  animation: ws-turn-listening 1.2s ease-in-out infinite;
+}
+.ws-turn-cue[data-turn-state='muted'] {
+  padding: 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.ws-live-turn-text .ws-turn-cue {
+  grid-column: 1;
+}
+@keyframes ws-turn-listening {
+  50% {
+    transform: scale(1.15);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-turn-cue[data-turn-state='user-speaking'] svg {
+    animation: none;
+  }
+}

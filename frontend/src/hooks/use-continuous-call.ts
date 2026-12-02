@@ -169,7 +169,7 @@ export function useContinuousCall({
       };
       session.current = current;
       current.detector = new VoiceActivityDetector((speaking) => {
-        if (!valid() || !current.waitingForUser) return;
+        if (!valid() || !current.waitingForUser || muted.current.mic) return;
         if (speaking) {
           current.userFinishedSpeaking = false;
           setPhase('user-speaking');
@@ -235,7 +235,8 @@ export function useContinuousCall({
             (pcm) => {
               if (!valid()) return;
               current.publisher!.send(pcm);
-              if (current.waitingForUser) current.detector?.process(pcm);
+              if (current.waitingForUser && !muted.current.mic)
+                current.detector?.process(pcm);
             },
             failed,
             current.captureController.signal,
@@ -327,7 +328,13 @@ export function useContinuousCall({
   }, []);
   const toggleMic = useCallback(() => {
     muted.current.mic = !muted.current.mic;
-    session.current?.mic?.setMuted?.(muted.current.mic);
+    const current = session.current;
+    current?.detector?.reset();
+    if (current?.waitingForUser) {
+      current.userFinishedSpeaking = undefined;
+      setPhase('waiting-user');
+    }
+    current?.mic?.setMuted?.(muted.current.mic);
     setMicMuted(muted.current.mic);
   }, []);
   const toggleSpeaker = useCallback(() => {

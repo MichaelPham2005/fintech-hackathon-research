@@ -231,7 +231,7 @@ describe('disclosure and launch UI', () => {
     });
     expect(createRun).toHaveBeenCalledTimes(1);
     expect(
-      screen.getByRole('button', { name: 'Đang tạo lượt thử…' }),
+      screen.getByRole('button', { name: 'Đang chuẩn bị cuộc gọi…' }),
     ).toBeDisabled();
     expect(push).not.toHaveBeenCalled();
     await act(async () => {
@@ -251,11 +251,11 @@ describe('disclosure and launch UI', () => {
       screen.getByRole('button', { name: 'Bắt đầu chạy tình huống' }),
     );
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Không thể tạo lượt thử. Vui lòng thử lại.',
+      'Không thể chuẩn bị cuộc gọi. Vui lòng thử lại.',
     );
     expect(push).not.toHaveBeenCalled();
     await userEvent.click(
-      screen.getByRole('button', { name: 'Thử tạo lượt thử lại' }),
+      screen.getByRole('button', { name: 'Thử kết nối lại' }),
     );
     await waitFor(() => expect(push).toHaveBeenCalled());
     expect(createRun.mock.calls[1][0].idempotencyKey).toBe(
