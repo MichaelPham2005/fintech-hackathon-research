@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useContinuousCall } from '@/hooks/use-continuous-call';
 import { restartSelfTestRun } from '@/app/self-test/[scenarioId]/actions';
-import { ShieldAlert } from 'lucide-react';
+import { Eye, ShieldAlert } from 'lucide-react';
 import type { SelfTestRun } from '@/domain/self-test/run';
 import type { ScenarioDefinition } from '@/domain/self-test/scenario';
 import { selectActivePolicy } from '@/domain/self-test/selectors';
@@ -87,6 +87,7 @@ function WorkspaceSession({
     execute,
     pending,
     ready,
+    canControl,
     error,
     retry,
     unavailable,
@@ -109,11 +110,17 @@ function WorkspaceSession({
     scenarioId: scenario.id,
     remoteTurns,
     accessible:
-      live && ready && !unavailable && !terminal && !run.protectionStoppedAt,
+      live &&
+      canControl &&
+      !unavailable &&
+      !terminal &&
+      !run.protectionStoppedAt,
+    connected: ready,
     onAdvance: advance,
   });
   const interrupted =
     live &&
+    canControl &&
     ((!ready && run.status !== 'ready') ||
       (['playing', 'processing', 'degraded', 'paused'].includes(run.status) &&
         ['idle', 'stopped'].includes(runtime.phase)));
@@ -136,11 +143,11 @@ function WorkspaceSession({
     };
   }, []);
   useEffect(() => {
-    if (restartIntent.current && ready && !unavailable) {
+    if (restartIntent.current && ready && canControl && !unavailable) {
       restartIntent.current = false;
       startCall();
     }
-  }, [ready, unavailable, startCall]);
+  }, [ready, canControl, unavailable, startCall]);
   const commandPending =
     pending ||
     restartPending ||
@@ -160,20 +167,20 @@ function WorkspaceSession({
           ? vi.selfTestLive.starting
           : runtime.phase === 'stopping'
             ? vi.selfTestLive.stopping
-          : runtime.phase === 'running'
-            ? vi.selfTestLive.callerSpeaking(
-                runtime.callerTurn,
-                run.scriptTurnCount ?? 1,
-              )
-            : runtime.phase === 'waiting-user'
-              ? vi.selfTestLive.waitingUser
-              : runtime.phase === 'user-speaking'
-                ? vi.selfTestLive.userSpeaking
-                : runtime.phase === 'finished'
-                  ? vi.selfTestLive.finished
-                  : runtime.phase === 'stopped'
-                    ? vi.selfTestLive.stopped
-                    : vi.selfTestLive.ready);
+            : runtime.phase === 'running'
+              ? vi.selfTestLive.callerSpeaking(
+                  runtime.callerTurn,
+                  run.scriptTurnCount ?? 1,
+                )
+              : runtime.phase === 'waiting-user'
+                ? vi.selfTestLive.waitingUser
+                : runtime.phase === 'user-speaking'
+                  ? vi.selfTestLive.userSpeaking
+                  : runtime.phase === 'finished'
+                    ? vi.selfTestLive.finished
+                    : runtime.phase === 'stopped'
+                      ? vi.selfTestLive.stopped
+                      : vi.selfTestLive.ready);
 
   const policy = selectActivePolicy(run);
   const [tabState, setTabState] = useState({
@@ -219,6 +226,7 @@ function WorkspaceSession({
   const resultUrl =
     '/self-test/' + scenario.id + '/result?run=' + encodeURIComponent(run.id);
   async function handleAction(action: Parameters<typeof execute>[0]) {
+    if (live && !canControl) return false;
     if (action === 'reset' || action === 'restart') {
       setSelectedId(undefined);
       setDismissedAlert(undefined);
@@ -312,6 +320,25 @@ function WorkspaceSession({
           </div>
         )}
       </header>
+      {live && ready && !canControl && (
+        <aside
+          className="ws-view-only"
+          role="note"
+          aria-label={vi.selfTestBackend.readOnlyTitle}
+        >
+          <span className="ws-view-only-icon" aria-hidden="true">
+            <Eye size={18} />
+          </span>
+          <div>
+            <p className="ws-view-only-title">
+              {vi.selfTestBackend.readOnlyTitle}
+            </p>
+            <p className="ws-view-only-description">
+              {vi.selfTestBackend.readOnlyDescription}
+            </p>
+          </div>
+        </aside>
+      )}
       {live && (
         <LiveTurnBar
           phase={
@@ -322,9 +349,14 @@ function WorkspaceSession({
                 : runtime.phase
           }
           connecting={initialConnecting}
+          reconnecting={!ready && !initialConnecting}
           callerTurn={runtime.callerTurn}
           totalTurns={run.scriptTurnCount ?? 1}
-          disabled={commandPending || (!terminal && (!ready || unavailable))}
+          disabled={
+            !canControl ||
+            commandPending ||
+            (!terminal && (!ready || unavailable))
+          }
           onStart={() => startCall()}
           onContinue={runtime.continueTurn}
           onFinish={() => void handleAction('end_and_verify')}
@@ -350,7 +382,7 @@ function WorkspaceSession({
             warningOpen={alertOpen}
             onCloseWarning={closeWarning}
             onAction={handleAction}
-            pending={commandPending}
+            pending={commandPending || (live && !canControl)}
             loading={initialConnecting || runtime.phase === 'starting'}
             actionError={actionError}
             liveControls={
@@ -377,7 +409,8 @@ function WorkspaceSession({
             onRestart={() => void handleAction('restart')}
             disabled={
               commandPending ||
-              !ready ||
+              (live && !canControl) ||
+              (!ready && !runtime.busy) ||
               (run.status === 'ready' && unavailable)
             }
           />

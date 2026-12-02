@@ -2,12 +2,13 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { SelfTestWorkspace } from '@/components/self-test/self-test-workspace';
 import { mockScenarioCatalogue } from '@/mocks/scenario-catalogue';
-import { scenarioState } from './self-test-fixture';
+import { scenarioState } from './fixtures';
 import { vi as copy } from '@/i18n/vi';
 const mocks = vi.hoisted(() => ({
   replace: vi.fn(),
   options: vi.fn(),
   ready: true,
+  canControl: true,
   pending: false,
   runtime: {
     phase: 'idle',
@@ -45,6 +46,7 @@ vi.mock('@/hooks/use-self-test-run', () => ({
     execute: mocks.execute,
     sendTurn: mocks.sendTurn,
     ready: mocks.ready,
+    canControl: mocks.canControl,
     pending: mocks.pending,
     error: false,
     unavailable: false,
@@ -55,6 +57,7 @@ vi.mock('@/hooks/use-self-test-run', () => ({
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.ready = true;
+  mocks.canControl = true;
   mocks.pending = false;
   mocks.runtime.phase = 'idle';
   mocks.runtime.busy = false;
@@ -82,6 +85,28 @@ it('starts only on explicit intent and hides simulation controls', async () => {
   await click('Bắt đầu kiểm tra');
   expect(mocks.runtime.start).toHaveBeenCalledOnce();
   expect(mocks.execute).not.toHaveBeenCalled();
+});
+
+it('keeps a second tab read-only without marking a healthy remote call as interrupted', async () => {
+  mocks.canControl = false;
+  render(
+    <SelfTestWorkspace
+      initialRun={{ ...(await seed()), status: 'playing' }}
+      scenario={mockScenarioCatalogue[0]}
+    />,
+  );
+  const notice = screen.getByRole('note', {
+    name: copy.selfTestBackend.readOnlyTitle,
+  });
+  expect(notice).toHaveTextContent(copy.selfTestBackend.readOnlyDescription);
+  expect(notice.closest('.ws-phone-frame')).toBeNull();
+  expect(
+    screen.getByRole('button', { name: copy.selfTestLive.startTest }),
+  ).toBeDisabled();
+  expect(mocks.options).toHaveBeenLastCalledWith(
+    expect.objectContaining({ accessible: false }),
+  );
+  expect(mocks.runtime.start).not.toHaveBeenCalled();
 });
 it('shows connection loading rather than a protection interruption before first connection', async () => {
   mocks.ready = false;
@@ -113,7 +138,10 @@ it('places the processing timeline before the call and evidence panes', async ()
   expect(timeline).toBeInTheDocument();
   expect(panes).toBeInTheDocument();
   expect(
-    Boolean(timeline!.compareDocumentPosition(panes!) & Node.DOCUMENT_POSITION_FOLLOWING),
+    Boolean(
+      timeline!.compareDocumentPosition(panes!) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    ),
   ).toBe(true);
 });
 it('uses real microphone, speaker and server completion controls', async () => {
@@ -293,8 +321,10 @@ it('keeps primary control disabled for ordinary pending commands', async () => {
     screen.getByRole('button', { name: copy.workspace.end }),
   ).toBeDisabled();
 });
-it('shows disconnected prior evidence as degraded and never resumes microphone on reconnect', async () => {
+it('shows disconnected prior evidence as degraded without revoking access or restarting capture', async () => {
   mocks.ready = false;
+  mocks.runtime.phase = 'running';
+  mocks.runtime.busy = true;
   const run = {
     ...(await seed()),
     status: 'playing' as const,
@@ -307,11 +337,14 @@ it('shows disconnected prior evidence as degraded and never resumes microphone o
     0,
   );
   expect(mocks.options).toHaveBeenLastCalledWith(
-    expect.objectContaining({ accessible: false }),
+    expect.objectContaining({ accessible: true, connected: false }),
   );
   expect(
     screen.getAllByText(copy.selfTestLive.reconnecting).length,
   ).toBeGreaterThan(0);
+  expect(
+    screen.getByRole('button', { name: copy.workspace.end }),
+  ).toBeEnabled();
   mocks.ready = true;
   view.rerender(
     <SelfTestWorkspace initialRun={run} scenario={mockScenarioCatalogue[0]} />,

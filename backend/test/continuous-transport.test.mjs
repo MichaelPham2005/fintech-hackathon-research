@@ -7,6 +7,7 @@ import { WebSocket } from 'ws';
 import { createSelfTestServer } from '../dist/server.js';
 import { loadAndCompileKnowledgeBase } from '../dist/ai-core/kb_compiler.js';
 
+const controllerId = randomUUID();
 async function setup(t, enabled = true, ttlMs = 30_000) {
   const streams = [];
   const app = createSelfTestServer({ allowedOrigin: 'https://frontend.example', ttlMs,
@@ -23,7 +24,7 @@ async function setup(t, enabled = true, ttlMs = 30_000) {
   t.after(() => app.close());
   const base = 'http://127.0.0.1:' + app.server.address().port;
   const post = (path, body, token) => fetch(base + path, { method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) });
+    headers: { 'Content-Type': 'application/json', 'X-Self-Test-Controller': controllerId, ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) });
   const owner = await (await post('/v1/self-test/runs', { scenarioId: 'otp-negation', consentAccepted: true, idempotencyKey: randomUUID() })).json();
   const prefix = '/v1/self-test/runs/' + owner.run.id;
   const command = body => post(prefix + '/continuous', body, owner.accessToken);
@@ -166,4 +167,29 @@ test('normal stop waits for the half-closed provider final before engine flush',
   assert.equal(provider.closed, true);
   const response = await fetch(ctx.base + ctx.prefix, { headers: { Authorization: 'Bearer ' + ctx.owner.accessToken } });
   assert.ok((await response.json()).run.transcript.some(span => span.text === 'Final before flush'));
+});
+
+test('duplicate starts preserve the stream and concurrent stops share a single final flush', async t => {
+  const ctx = await setup(t);
+  const ws = await ctx.connect();
+  assert.equal((await ctx.command(start)).status, 202);
+  assert.equal((await ctx.command(start)).status, 202);
+  assert.equal((await ctx.command({ ...start, intervalMs: 4000 })).status, 409);
+  ws.send(Buffer.alloc(1280));
+  await tick();
+  assert.equal(ctx.streams.length, 1);
+  const provider = ctx.streams[0];
+  let release, finishes = 0;
+  provider.finish = () => {
+    finishes++;
+    return new Promise(resolve => { release = resolve; });
+  };
+  const stops = [ctx.command({ type: 'stop' }), ctx.command({ type: 'stop' })];
+  await tick();
+  assert.equal(finishes, 1);
+  assert.equal((await ctx.command(start)).status, 409);
+  release();
+  assert.deepEqual((await Promise.all(stops)).map(res => res.status), [202, 202]);
+  assert.equal((await ctx.command({ type: 'stop' })).status, 202);
+  assert.equal((await ctx.command(start)).status, 409);
 });

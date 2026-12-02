@@ -11,6 +11,7 @@ import {
 import { VoiceActivityDetector } from '@/infrastructure/self-test/voice-activity-detector';
 
 type Session = {
+  runId: string;
   controller: AbortController;
   captureController: AbortController;
   client: BackendSelfTestClient;
@@ -21,6 +22,7 @@ type Session = {
   deadline?: ReturnType<typeof setTimeout>;
   activation?: Promise<void>;
   advance?: Promise<boolean>;
+  pendingCaller?: () => void;
   detector?: VoiceActivityDetector;
   nextTurn?: () => void;
   waitingForUser?: boolean;
@@ -28,6 +30,7 @@ type Session = {
   callerAdvanceReady?: boolean;
   elapsedStartedAtMs?: number;
   stopping?: boolean;
+  stopTask?: Promise<boolean>;
   started: boolean;
   cancelled: boolean;
 };
@@ -48,6 +51,7 @@ function releaseCapture(session: Session) {
   session.mic = undefined;
   clearTimeout(session.gap);
   clearTimeout(session.deadline);
+  session.pendingCaller = undefined;
   if (session.audio) {
     session.audio.onended = null;
     session.audio.onerror = null;
@@ -62,12 +66,14 @@ export function useContinuousCall({
   scenarioId,
   remoteTurns,
   accessible,
+  connected,
   onAdvance,
 }: {
   runId: string;
   scenarioId: string;
   remoteTurns: number;
   accessible: boolean;
+  connected: boolean;
   onAdvance: () => Promise<boolean>;
 }) {
   const [phase, setPhase] = useState<ContinuousCallPhase>('idle');
@@ -76,6 +82,9 @@ export function useContinuousCall({
   );
   const [callerTurn, setCallerTurn] = useState(remoteTurns);
   const session = useRef<Session | null>(null);
+  const cleanup = useRef<{ runId: string; task: Promise<unknown> } | null>(
+    null,
+  );
   const mounted = useRef(true);
   const busy = [
     'starting',
@@ -90,29 +99,63 @@ export function useContinuousCall({
     scenarioId,
     remoteTurns,
     accessible,
+    connected,
     onAdvance,
   });
   const [micMuted, setMicMuted] = useState(false);
   const [speakerMuted, setSpeakerMuted] = useState(false);
   const muted = useRef({ mic: false, speaker: false });
   useEffect(() => {
-    latest.current = { runId, scenarioId, remoteTurns, accessible, onAdvance };
+    latest.current = {
+      runId,
+      scenarioId,
+      remoteTurns,
+      accessible,
+      connected,
+      onAdvance,
+    };
   });
   const cancel = useCallback(() => {
     const current = session.current;
     if (!current) return;
-    releaseCapture(current);
+    if (!current.cancelled) releaseCapture(current);
     current.controller.abort();
     current.publisher?.close();
+    current.publisher = undefined;
     session.current = null;
-    if (current.started && !current.stopping)
-      void current.client.continuous({ type: 'stop' }).catch(() => undefined);
-    else if (current.activation && !current.stopping)
-      void current.activation
-        .then(() => current.client.continuous({ type: 'stop' }))
-        .catch(() => undefined);
-    if (mounted.current) setPhase('idle');
-    setElapsedStartedAtMs(null);
+    const task =
+      current.stopTask ??
+      (current.started
+        ? current.client.continuous({ type: 'stop' })
+        : current.activation
+            ?.catch(() => {
+              console.warn(
+                '[self-test] Activation failed during cancellation; reconciling backend stop',
+              );
+            })
+            .then(() => current.client.continuous({ type: 'stop' })));
+    if (task) {
+      cleanup.current = { runId: current.runId, task };
+      void task
+        .catch(() => {
+          console.warn(
+            '[self-test] Failed to stop cancelled continuous session',
+          );
+        })
+        .finally(() => {
+          if (cleanup.current?.task === task) cleanup.current = null;
+          if (
+            mounted.current &&
+            !session.current &&
+            latest.current.runId === current.runId
+          )
+            setPhase('idle');
+        });
+    }
+    if (mounted.current) {
+      setPhase(task ? 'stopping' : 'idle');
+      setElapsedStartedAtMs(null);
+    }
   }, []);
   useEffect(() => {
     mounted.current = true;
@@ -128,39 +171,73 @@ export function useContinuousCall({
   }, [accessible, cancel]);
   useEffect(() => () => cancel(), [runId, scenarioId, cancel]);
 
-  const stop = useCallback(async (failed = false): Promise<boolean> => {
+  const stop = useCallback((failed = false): Promise<boolean> => {
     const current = session.current;
-    if (!current || current.cancelled) return false;
+    if (current?.stopTask) return current.stopTask;
+    if (!current || current.cancelled) return Promise.resolve(false);
     current.stopping = true;
     releaseCapture(current);
     if (!current.started) current.controller.abort();
     setPhase('stopping');
-    try {
-      await current.activation;
-      await current.advance;
-      if (current.started) await current.client.continuous({ type: 'stop' });
-      if (mounted.current && session.current === current)
-        setPhase(failed ? 'error' : 'stopped');
-      return current.started && !failed && session.current === current;
-    } catch {
-      if (mounted.current && session.current === current) setPhase('error');
-      return false;
-    } finally {
-      current.controller.abort();
-      current.publisher?.close();
-      if (session.current === current) session.current = null;
-      setElapsedStartedAtMs(null);
-    }
+    current.stopTask = (async () => {
+      try {
+        await current.activation;
+        await current.advance;
+        if (current.started) await current.client.continuous({ type: 'stop' });
+        if (mounted.current && session.current === current)
+          setPhase(failed ? 'error' : 'stopped');
+        return !failed && session.current === current;
+      } catch {
+        console.warn('[self-test] Failed to complete continuous session stop');
+        if (current.activation && !current.started) {
+          try {
+            await current.client.continuous({ type: 'stop' });
+          } catch {
+            console.warn(
+              '[self-test] Failed to reconcile interrupted activation',
+            );
+          }
+        }
+        if (mounted.current && session.current === current) setPhase('error');
+        return false;
+      } finally {
+        current.controller.abort();
+        current.publisher?.close();
+        current.publisher = undefined;
+        if (session.current === current) {
+          session.current = null;
+          if (mounted.current) setElapsedStartedAtMs(null);
+        }
+      }
+    })();
+    return current.stopTask;
   }, []);
+  useEffect(() => {
+    const current = session.current;
+    if (!current || current.cancelled || !accessible) return;
+    if (connected) {
+      const resume = current.pendingCaller;
+      current.pendingCaller = undefined;
+      resume?.();
+      if (current.waitingForUser && current.userFinishedSpeaking)
+        current.nextTurn?.();
+      return;
+    }
+    const timer = setTimeout(() => void stop(true), 10_000);
+    return () => clearTimeout(timer);
+  }, [accessible, connected, runId, scenarioId, stop]);
   const start = useCallback(
     (options?: { intervalMs?: number; diagnostics?: boolean }) => {
-      const { runId, scenarioId, remoteTurns, accessible } = latest.current;
+      const { runId, scenarioId, remoteTurns, accessible, connected } =
+        latest.current;
       const intervalMs =
         typeof options?.intervalMs === 'number' ? options.intervalMs : 4000;
       const diagnostics =
         typeof options?.diagnostics === 'boolean' ? options.diagnostics : false;
-      if (session.current || !accessible) return;
+      if (session.current || !accessible || !connected) return;
+      if (cleanup.current?.runId === runId) return;
       const current: Session = {
+        runId,
         controller: new AbortController(),
         captureController: new AbortController(),
         client: new BackendSelfTestClient(runId),
@@ -252,6 +329,10 @@ export function useContinuousCall({
           current.deadline = setTimeout(() => void stop(), 180_000);
           const play = (index: number) => {
             if (!valid() || index >= clips.length) return;
+            if (!latest.current.connected) {
+              current.pendingCaller = () => play(index);
+              return;
+            }
             setCallerTurn(index + 1);
             current.callerAdvanceReady = false;
             const audio = new Audio(clips[index].url);
@@ -268,7 +349,8 @@ export function useContinuousCall({
               current.nextTurn = () => {
                 if (!valid() || !current.waitingForUser) return;
                 current.userFinishedSpeaking = true;
-                if (!current.callerAdvanceReady) return;
+                if (!current.callerAdvanceReady || !latest.current.connected)
+                  return;
                 current.waitingForUser = false;
                 current.detector?.reset();
                 if (index + 1 >= clips.length) {
@@ -286,36 +368,34 @@ export function useContinuousCall({
                 if (!valid()) return;
                 // Record the caller's script bubble as soon as they start speaking
                 // so any overlapping or subsequent user speech stays below it.
-                current.advance = latest.current.onAdvance();
-                void current.advance
-                  .then((ok) => {
-                    if (!ok) {
-                      failed();
-                      return;
-                    }
-                    if (!valid()) return;
-                    current.callerAdvanceReady = true;
-                    if (current.waitingForUser && current.userFinishedSpeaking)
-                      current.nextTurn?.();
-                  })
-                  .catch(failed);
+                const advance = () => {
+                  if (!valid()) return;
+                  current.advance = latest.current.onAdvance();
+                  void current.advance
+                    .then((ok) => {
+                      if (!ok) {
+                        failed();
+                        return;
+                      }
+                      if (!valid()) return;
+                      current.callerAdvanceReady = true;
+                      if (
+                        current.waitingForUser &&
+                        current.userFinishedSpeaking
+                      )
+                        current.nextTurn?.();
+                    })
+                    .catch(failed);
+                };
+                if (latest.current.connected) advance();
+                else current.pendingCaller = advance;
               })
               .catch(failed);
           };
           play(remoteTurns);
         } catch {
           if (valid()) {
-            releaseCapture(current);
-            current.controller.abort();
-            current.publisher?.close();
-            session.current = null;
-            if (current.started)
-              void current.client
-                .continuous({ type: 'stop' })
-                .catch(() => undefined);
-            if (mounted.current) {
-              setPhase('error');
-            }
+            await stop(true);
           }
         }
       })();
@@ -323,7 +403,7 @@ export function useContinuousCall({
     [stop],
   );
   const continueTurn = useCallback(() => {
-    session.current?.nextTurn?.();
+    if (latest.current.connected) session.current?.nextTurn?.();
   }, []);
   const toggleMic = useCallback(() => {
     muted.current.mic = !muted.current.mic;

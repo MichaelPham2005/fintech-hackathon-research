@@ -4,12 +4,15 @@ import { parseSelfTestEvent } from './event-validation';
 
 export type TurnCommand =
   | {
-      type: 'advance' | 'finish' | 'continue_protected' | 'stop_protection';
+      type: 'finish' | 'continue_protected' | 'stop_protection';
       commandId: string;
     }
+  | { type: 'advance'; commandId: string; expectedPosition?: number }
   | { type: 'text'; text: string; commandId: string };
 
 class RunAccessEnded extends Error {}
+export class RunControllerConflict extends Error {}
+let tabControllerId: string | undefined;
 
 export interface AudioPublisher {
   send(pcm: ArrayBuffer): void;
@@ -19,10 +22,18 @@ export interface AudioPublisher {
 export class BackendSelfTestClient {
   constructor(private readonly runId: string) {}
   private async post(operation: string, init: RequestInit = {}) {
+    tabControllerId ??= crypto.randomUUID();
+    const headers = new Headers(init.headers);
+    headers.set('X-Self-Test-Controller', tabControllerId);
     const response = await fetch(
       '/api/self-test/' + encodeURIComponent(this.runId) + '/' + operation,
       {
         ...init,
+        headers,
+        signal: AbortSignal.any([
+          ...(init.signal ? [init.signal] : []),
+          AbortSignal.timeout(operation === 'audio' ? 30_000 : 15_000),
+        ]),
         method: 'POST',
         cache: 'no-store',
         credentials: 'same-origin',
@@ -31,6 +42,18 @@ export class BackendSelfTestClient {
     );
     if ([401, 403, 404, 410].includes(response.status))
       throw new RunAccessEnded();
+    if (response.status === 409) {
+      const body: unknown = await response.clone().json();
+      if (
+        body &&
+        typeof body === 'object' &&
+        'code' in body &&
+        ['controller_conflict', 'controller_required'].includes(
+          String(body.code),
+        )
+      )
+        throw new RunControllerConflict('Run is controlled by another tab');
+    }
     if (!response.ok) throw new Error('Self-Test service unavailable');
     return response;
   }
@@ -141,6 +164,7 @@ export class BackendSelfTestClient {
     onEvent: (event: SelfTestEvent) => void,
     onReady: (ready: boolean) => void,
     onAccessEnded: () => void,
+    onControl: (control: boolean) => void = () => {},
   ) {
     let closed = false;
     let active: WebSocket | undefined;
@@ -156,8 +180,9 @@ export class BackendSelfTestClient {
     };
     const connect = async () => {
       try {
-        const { ticket } = await (await this.post('ticket')).json();
+        const { ticket, control } = await (await this.post('ticket')).json();
         if (closed) return;
+        onControl(control === true);
         if (typeof ticket !== 'string' || !ticket)
           throw new Error('Invalid socket ticket');
         const url = new URL(

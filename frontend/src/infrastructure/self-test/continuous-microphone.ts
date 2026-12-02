@@ -32,7 +32,9 @@ export async function startContinuousMicrophone(
       worklet.disconnect();
     }
     source?.disconnect();
-    void context?.close().catch(() => undefined);
+    void context?.close().catch(() => {
+      console.warn('[self-test] Failed to close microphone AudioContext');
+    });
   };
   try {
     // Permission cannot be cancelled by getUserMedia itself. A late grant must

@@ -103,8 +103,123 @@ const options = {
   scenarioId: 'otp-negation',
   remoteTurns: 0,
   accessible: true,
+  connected: true,
   onAdvance: mocks.advance,
 };
+
+it('keeps capture during a short event reconnect without resubmitting an ended caller clip', async () => {
+  vi.useFakeTimers();
+  const { result, rerender } = renderHook((props) => useContinuousCall(props), {
+    initialProps: options,
+  });
+  await act(async () => result.current.start());
+  expect(result.current.phase).toBe('running');
+  rerender({ ...options, connected: false });
+  await act(async () => audio.onended?.(new Event('ended')));
+  expect(mocks.advance).toHaveBeenCalledOnce();
+  act(() => mocks.startMic.mock.calls[0][0](new ArrayBuffer(1280)));
+  expect(mocks.send).toHaveBeenCalledOnce();
+  await act(async () => vi.advanceTimersByTimeAsync(5000));
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+  rerender(options);
+  await act(async () => {});
+  expect(mocks.advance).toHaveBeenCalledOnce();
+  expect(mocks.startMic).toHaveBeenCalledOnce();
+  expect(audio.play).toHaveBeenCalledOnce();
+  await act(async () => vi.advanceTimersByTimeAsync(6000));
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+});
+
+it('defers a late playback-start acknowledgement until events reconnect and records it only once', async () => {
+  let playing = () => {};
+  const PreviousAudio = Audio;
+  vi.stubGlobal(
+    'Audio',
+    class extends PreviousAudio {
+      play = vi.fn(
+        () =>
+          new Promise<void>((resolve) => {
+            playing = resolve;
+          }),
+      );
+    },
+  );
+  const { result, rerender } = renderHook((props) => useContinuousCall(props), {
+    initialProps: options,
+  });
+  await act(async () => result.current.start());
+  expect(mocks.advance).not.toHaveBeenCalled();
+  rerender({ ...options, connected: false });
+  await act(async () => playing());
+  expect(mocks.advance).not.toHaveBeenCalled();
+  await act(async () => rerender(options));
+  expect(mocks.advance).toHaveBeenCalledOnce();
+  expect(audio.play).toHaveBeenCalledOnce();
+  expect(mocks.startMic).toHaveBeenCalledOnce();
+});
+
+it('stops capture after ten seconds without event recovery and never restarts it automatically', async () => {
+  vi.useFakeTimers();
+  const { result, rerender } = renderHook((props) => useContinuousCall(props), {
+    initialProps: options,
+  });
+  await act(async () => result.current.start());
+  rerender({ ...options, connected: false });
+  await act(async () => vi.advanceTimersByTimeAsync(9999));
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+  await act(async () => vi.advanceTimersByTimeAsync(1));
+  expect(mocks.stopMic).toHaveBeenCalledOnce();
+  expect(mocks.close).toHaveBeenCalledOnce();
+  expect(mocks.continuous).toHaveBeenCalledWith({ type: 'stop' });
+  expect(result.current.phase).toBe('error');
+  rerender(options);
+  expect(mocks.startMic).toHaveBeenCalledOnce();
+});
+
+it('defers a scheduled next clip until reconnect without replaying the previous clip', async () => {
+  vi.useFakeTimers();
+  vi.mocked(fetch).mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      clips: [0, 1].map((index) => ({
+        scenarioId: 'otp-negation',
+        index,
+        url: `/engine-test-audio/otp-negation-${index + 1}.wav`,
+      })),
+    }),
+  } as Response);
+  const { result, rerender } = renderHook((props) => useContinuousCall(props), {
+    initialProps: options,
+  });
+  await act(async () => result.current.start());
+  const first = audio;
+  await act(async () => audio.onended?.(new Event('ended')));
+  act(() => result.current.continueTurn());
+  rerender({ ...options, connected: false });
+  await act(async () => vi.advanceTimersByTimeAsync(350));
+  expect(audio).toBe(first);
+  expect(mocks.advance).toHaveBeenCalledOnce();
+  await act(async () => rerender(options));
+  expect(audio).not.toBe(first);
+  expect(first.play).toHaveBeenCalledOnce();
+  expect(audio.play).toHaveBeenCalledOnce();
+  expect(mocks.advance).toHaveBeenCalledTimes(2);
+});
+
+it('does not start while disconnected and still stops immediately if audio fails during reconnect', async () => {
+  const { result, rerender } = renderHook((props) => useContinuousCall(props), {
+    initialProps: { ...options, connected: false },
+  });
+  await act(async () => result.current.start());
+  expect(mocks.open).not.toHaveBeenCalled();
+  rerender(options);
+  act(() => result.current.start());
+  await waitFor(() => expect(result.current.phase).toBe('running'));
+  rerender({ ...options, connected: false });
+  await act(async () => mocks.open.mock.calls[0][0]());
+  expect(mocks.stopMic).toHaveBeenCalledOnce();
+  expect(result.current.phase).toBe('error');
+});
 
 it('starts one capture, keeps it across callback renders, and applies microphone and speaker mute without replay', async () => {
   const { result, rerender, unmount } = renderHook(
@@ -181,6 +296,7 @@ it('reports backend stop failure and immediately cancels on accessibility revoca
   await waitFor(() => expect(result.current.phase).toBe('running'));
   rerender({ ...options, accessible: false });
   expect(mocks.stopMic).toHaveBeenCalledTimes(2);
+  await act(async () => {});
   expect(result.current.busy).toBe(false);
 });
 
@@ -249,4 +365,86 @@ it('closes a publisher that opens after cancellation', async () => {
   await act(async () => opened());
   expect(mocks.close).toHaveBeenCalledOnce();
   expect(mocks.continuous).not.toHaveBeenCalled();
+});
+
+it('coalesces repeated stops until the same backend flush completes', async () => {
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  let finish = () => {};
+  mocks.continuous.mockImplementationOnce(
+    () =>
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  let first: Promise<boolean>, second: Promise<boolean>;
+  act(() => {
+    first = result.current.stop();
+    second = result.current.stop();
+  });
+  await act(async () => {});
+  expect(
+    mocks.continuous.mock.calls.filter(([cmd]) => cmd.type === 'stop'),
+  ).toHaveLength(1);
+  await act(async () => {
+    finish();
+    expect(await first!).toBe(true);
+    expect(await second!).toBe(true);
+  });
+  expect(mocks.stopMic).toHaveBeenCalledOnce();
+});
+
+it('does not clear the new run clock when an old run stop settles late', async () => {
+  const { result, rerender } = renderHook((props) => useContinuousCall(props), {
+    initialProps: options,
+  });
+  await act(async () => result.current.start());
+  let finish = () => {};
+  mocks.continuous.mockImplementationOnce(
+    () =>
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  act(() => {
+    void result.current.stop();
+  });
+  await act(async () => {});
+  rerender({ ...options, runId: 'new-owned-run' });
+  await act(async () => result.current.start());
+  const clock = result.current.elapsedStartedAtMs;
+  expect(clock).not.toBeNull();
+  await act(async () => finish());
+  expect(result.current.phase).toBe('running');
+  expect(result.current.elapsedStartedAtMs).toBe(clock);
+  expect(mocks.stopMic).toHaveBeenCalledOnce();
+});
+
+it('waits for activation before reconciling a rapid stop and never starts a late microphone', async () => {
+  let activate = () => {};
+  mocks.continuous.mockImplementationOnce(
+    () =>
+      new Promise<void>((resolve) => {
+        activate = resolve;
+      }),
+  );
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  expect(result.current.phase).toBe('starting');
+  let stopped: Promise<boolean>;
+  act(() => {
+    stopped = result.current.stop();
+  });
+  expect(result.current.phase).toBe('stopping');
+  await act(async () => {
+    activate();
+    expect(await stopped!).toBe(true);
+  });
+  expect(mocks.continuous.mock.calls.map(([cmd]) => cmd.type)).toEqual([
+    'start',
+    'stop',
+  ]);
+  expect(mocks.startMic).not.toHaveBeenCalled();
+  expect(mocks.close).toHaveBeenCalledOnce();
+  expect(result.current.phase).toBe('stopped');
 });

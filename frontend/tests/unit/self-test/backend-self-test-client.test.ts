@@ -1,5 +1,8 @@
 import { expect, it, vi } from 'vitest';
-import { BackendSelfTestClient } from '@/infrastructure/self-test/backend-client';
+import {
+  BackendSelfTestClient,
+  RunControllerConflict,
+} from '@/infrastructure/self-test/backend-client';
 
 it('uses a separate audio ticket socket, waits for authentication, and fails closed on backpressure', async () => {
   const http = vi.fn().mockResolvedValue({
@@ -79,6 +82,45 @@ it('ends a disconnected subscription when the private run has expired', async ()
     expect(http).toHaveBeenCalledOnce();
   } finally {
     unsubscribe();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});
+
+it('shares a tab controller across run clients and reports a read-only subscription', async () => {
+  vi.useFakeTimers();
+  const http = vi
+    .fn()
+    .mockResolvedValue(Response.json({ ticket: 'ticket', control: false }));
+  vi.stubGlobal('fetch', http);
+  vi.stubGlobal(
+    'WebSocket',
+    class {
+      close = vi.fn();
+    },
+  );
+  const control = vi.fn();
+  const client = new BackendSelfTestClient('owned');
+  const unsubscribe = client.subscribe(vi.fn(), vi.fn(), vi.fn(), control);
+  try {
+    await vi.advanceTimersByTimeAsync(0);
+    expect(control).toHaveBeenCalledWith(false);
+    const header = new Headers(http.mock.calls[0][1].headers).get(
+      'x-self-test-controller',
+    );
+    expect(header).toMatch(/^[a-f0-9-]{36}$/);
+    http.mockResolvedValue(
+      Response.json({ code: 'controller_conflict' }, { status: 409 }),
+    );
+    await expect(
+      new BackendSelfTestClient('owned').continuous({ type: 'stop' }),
+    ).rejects.toBeInstanceOf(RunControllerConflict);
+    expect(
+      new Headers(http.mock.calls[1][1].headers).get('x-self-test-controller'),
+    ).toBe(header);
+  } finally {
+    unsubscribe();
+    vi.clearAllTimers();
     vi.unstubAllGlobals();
     vi.useRealTimers();
   }

@@ -142,6 +142,12 @@ export const vi = {
     errorColumn: 'Lỗi',
   },
   selfTestBackend: {
+    readOnlyTitle: 'Chế độ chỉ xem',
+    readOnlyDescription:
+      'Tab khác đang điều khiển phiên này. Bạn vẫn có thể theo dõi lời thoại và báo cáo, hoặc tạo phiên riêng để kiểm thử.',
+    readOnly:
+      'Chỉ xem: phiên đang được điều khiển ở tab khác. Bạn vẫn xem được transcript và báo cáo. Hãy tạo phiên riêng để kiểm thử.',
+    retryAudio: 'Thử gửi lại bản ghi',
     consentTitle: 'Cho phép phân tích lượt thử',
     consentNotice:
       'Khi bắt đầu cuộc gọi, micro truyền âm thanh liên tục đến Google Speech-to-Text; Gemini phân tích lời thoại định kỳ. Chỉ dùng dữ liệu hư cấu, không nói thông tin cá nhân.',
@@ -170,7 +176,7 @@ export const vi = {
     purge: 'Dừng và xóa lượt thử',
     micFailed: 'Không thể mở mic. Bạn có thể nhập lời đáp.',
     sttFailed:
-      'Không nhận được bản chép lời. Hãy nhập lời đáp hoặc ghi âm lại.',
+      'Chưa xác nhận được bản chép lời. Bạn có thể gửi lại bản ghi, nhập lời đáp hoặc ghi âm lại.',
     purgeFailed: 'Chưa dừng được lượt thử. Vui lòng thử lại.',
     script: 'Kịch bản văn bản',
   },

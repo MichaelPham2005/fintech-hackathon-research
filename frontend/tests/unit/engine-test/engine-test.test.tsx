@@ -38,6 +38,7 @@ function hook(run = seed) {
     execute: vi.fn(),
     pending: false,
     ready: true,
+    canControl: true,
     error: false,
     unavailable: false,
     restored: false,

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 export function LiveTurnBar({
   phase,
   connecting = false,
+  reconnecting = false,
   callerTurn,
   totalTurns,
   disabled,
@@ -16,6 +17,7 @@ export function LiveTurnBar({
 }: {
   phase: ContinuousCallPhase;
   connecting?: boolean;
+  reconnecting?: boolean;
   callerTurn: number;
   totalTurns: number;
   disabled: boolean;
@@ -27,6 +29,8 @@ export function LiveTurnBar({
   const status =
     connecting
       ? vi.selfTestLive.connecting
+      : reconnecting
+      ? vi.selfTestLive.reconnecting
       : phase === 'idle'
       ? vi.selfTestLive.ready
       : phase === 'starting'
@@ -106,7 +110,7 @@ export function LiveTurnBar({
         </Button>
       )}
       {canContinue && (
-        <Button variant="outline" onClick={onContinue}>
+        <Button variant="outline" onClick={onContinue} disabled={disabled}>
           <ArrowRight size={17} aria-hidden="true" />
           {vi.selfTestLive.nextTurn}
         </Button>

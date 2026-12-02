@@ -14,6 +14,7 @@ import { createSelfTestService } from '@/infrastructure/self-test/composition-ro
 import { browserRunSnapshots } from '@/infrastructure/self-test/run-snapshots';
 import {
   BackendSelfTestClient,
+  RunControllerConflict,
   type TurnCommand,
 } from '@/infrastructure/self-test/backend-client';
 
@@ -40,17 +41,32 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
   const lastAction = useRef<PlaybackAction>('play');
   const [pending, setPending] = useState(false);
   const [ready, setReady] = useState(false);
+  const [canControl, setCanControl] = useState(
+    seed.mode !== 'replay_real_pipeline',
+  );
+  const remotePosition = useRef(0);
   const [error, setError] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [restored, setRestored] = useState(false);
   const [snapshotAvailable, setSnapshotAvailable] = useState(true);
   const snapshotSaved = useRef(true);
   useEffect(() => {
+    remotePosition.current = Math.max(
+      remotePosition.current,
+      state.run.transcript.filter(
+        (item) => item.speakerId === 'REMOTE_PARTICIPANT',
+      ).length,
+    );
+  }, [state.run.transcript]);
+  useEffect(() => {
     if (seed.mode === 'replay_real_pipeline') {
       const client = new BackendSelfTestClient(seed.id);
       backend.current = client;
-      const unsubscribe = client.subscribe(dispatch, setReady, () =>
-        setUnavailable(true),
+      const unsubscribe = client.subscribe(
+        dispatch,
+        setReady,
+        () => setUnavailable(true),
+        setCanControl,
       );
       return () => {
         unsubscribe();
@@ -92,29 +108,53 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
       void adapter.stopRun(seed.id).catch(() => undefined);
     };
   }, [seed]);
-  const sendTurn = useCallback(async (command: TurnCommand) => {
-    const client = backend.current;
-    if (!client || inFlight.current) return false;
-    inFlight.current = true;
-    setPending(true);
-    setError(false);
-    retryCommand.current = command;
-    try {
-      await client.turn(command);
-      retryCommand.current = null;
-      return true;
-    } catch {
-      if (backend.current === client) setError(true);
-      return false;
-    } finally {
-      inFlight.current = false;
-      if (backend.current === client) setPending(false);
-    }
-  }, []);
+  const sendTurn = useCallback(
+    async (input: TurnCommand) => {
+      const client = backend.current;
+      if (!client || !canControl || inFlight.current) return false;
+      const command: TurnCommand =
+        input.type === 'advance'
+          ? {
+              ...input,
+              expectedPosition:
+                input.expectedPosition ?? remotePosition.current,
+            }
+          : input;
+      inFlight.current = true;
+      setPending(true);
+      setError(false);
+      retryCommand.current = command;
+      try {
+        await client.turn(command);
+        if (command.type === 'advance')
+          remotePosition.current = Math.max(
+            remotePosition.current,
+            command.expectedPosition! + 1,
+          );
+        retryCommand.current = null;
+        return true;
+      } catch (error) {
+        if (backend.current === client) {
+          if (error instanceof RunControllerConflict) setCanControl(false);
+          setError(true);
+        }
+        return false;
+      } finally {
+        inFlight.current = false;
+        if (backend.current === client) setPending(false);
+      }
+    },
+    [canControl],
+  );
   const sendAudio = async (pcm: Uint8Array<ArrayBuffer>, key: string) => {
     const client = backend.current;
-    if (!client) throw new Error('Session unavailable');
-    await client.audio(pcm, key);
+    if (!client || !canControl) throw new Error('Session is read-only');
+    try {
+      await client.audio(pcm, key);
+    } catch (error) {
+      if (error instanceof RunControllerConflict) setCanControl(false);
+      throw error;
+    }
   };
   const execute = useCallback(
     async (action: PlaybackAction): Promise<boolean> => {
@@ -176,6 +216,7 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
     execute,
     pending,
     ready,
+    canControl,
     error,
     unavailable,
     restored,
@@ -189,7 +230,7 @@ export function useSelfTestRun(initialRun: SelfTestRun) {
     sendAudio,
     purge: async () => {
       const client = backend.current;
-      if (!client) throw new Error('Session unavailable');
+      if (!client || !canControl) throw new Error('Session is read-only');
       await client.stop();
     },
   };

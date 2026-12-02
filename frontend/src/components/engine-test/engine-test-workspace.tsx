@@ -33,6 +33,7 @@ export function EngineTestWorkspace({
     sendAudio,
     purge,
     ready,
+    canControl,
     pending,
     error,
     unavailable,
@@ -87,12 +88,15 @@ export function EngineTestWorkspace({
         </p>
         <p className="text-sm text-muted-foreground">{copy.modeNotice}</p>
         {unavailable && <p role="alert">{copy.accessEnded}</p>}
+        {ready && !canControl && (
+          <p role="status">{vi.selfTestBackend.readOnly}</p>
+        )}
         {(error || state.failure) && (
           <div role="alert">
             <p>{state.failure?.messageVi ?? copy.commandFailed}</p>
             <Button
               variant="outline"
-              disabled={pending || unavailable}
+              disabled={!canControl || pending || unavailable}
               onClick={() => void retry()}
             >
               {copy.retry}
@@ -104,22 +108,25 @@ export function EngineTestWorkspace({
             {run.degradation.messageVi} {run.degradation.userImpactVi}
           </p>
         )}
-        <ContinuousControls
-          runId={run.id}
-          scenarioId={run.scenarioId}
-          remoteTurns={
-            run.transcript.filter(
-              (item) => item.speakerId === 'REMOTE_PARTICIPANT',
-            ).length
-          }
-          disabled={!ready || pending || deleting || terminal}
-          accessible={!deleted && !unavailable && !terminal}
-          onAdvance={() =>
-            sendTurn({ type: 'advance', commandId: crypto.randomUUID() })
-          }
-          onBusyChange={setContinuousBusy}
-          registerCancel={registerCancel}
-        />
+        {canControl && (
+          <ContinuousControls
+            runId={run.id}
+            scenarioId={run.scenarioId}
+            remoteTurns={
+              run.transcript.filter(
+                (item) => item.speakerId === 'REMOTE_PARTICIPANT',
+              ).length
+            }
+            disabled={!ready || pending || deleting || terminal}
+            accessible={!deleted && !unavailable && !terminal}
+            connected={ready}
+            onAdvance={() =>
+              sendTurn({ type: 'advance', commandId: crypto.randomUUID() })
+            }
+            onBusyChange={setContinuousBusy}
+            registerCancel={registerCancel}
+          />
+        )}
         {continuousBusy && (
           <Button
             variant="outline"
@@ -129,7 +136,7 @@ export function EngineTestWorkspace({
             {copy.purge}
           </Button>
         )}
-        {!terminal && !unavailable && !run.protectionStoppedAt ? (
+        {canControl && !terminal && !unavailable && !run.protectionStoppedAt ? (
           <ReplyControls
             key={String(ready)}
             disabled={pending || deleting || continuousBusy}
@@ -162,7 +169,7 @@ export function EngineTestWorkspace({
             </Button>
             <Button
               variant="outline"
-              disabled={deleting || unavailable}
+              disabled={!canControl || deleting || unavailable}
               onClick={() => void deleteRun().catch(() => undefined)}
             >
               {copy.purge}

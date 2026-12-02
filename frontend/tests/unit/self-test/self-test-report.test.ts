@@ -7,7 +7,7 @@ import {
 } from '@/domain/self-test/report';
 import { selfTestReducer } from '@/domain/self-test/reducer';
 import { BrowserRunSnapshotRepository } from '@/infrastructure/self-test/run-snapshots';
-import { scenarioState, decide } from './self-test-fixture';
+import { scenarioState, decide } from './fixtures';
 import { selectActivePolicy } from '@/domain/self-test/selectors';
 
 beforeEach(() => sessionStorage.clear());

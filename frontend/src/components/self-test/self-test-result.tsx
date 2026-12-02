@@ -404,8 +404,18 @@ export function SelfTestResult({
   const [restarting, setRestarting] = useState(false);
   const [restartError, setRestartError] = useState(false);
   const [purgeError, setPurgeError] = useState(false);
+  const [control, setControl] = useState<boolean | null>(null);
   const lock = useRef(false);
   const router = useRouter();
+  useEffect(() => {
+    if (initialRun?.mode !== 'replay_real_pipeline') return;
+    return new BackendSelfTestClient(initialRun.id).subscribe(
+      () => {},
+      () => {},
+      () => setControl(false),
+      setControl,
+    );
+  }, [initialRun]);
   useEffect(() => {
     const saved =
       runId && !scenario.executionModes.includes('replay_real_pipeline')
@@ -485,8 +495,12 @@ export function SelfTestResult({
       />
       {record.run.mode === 'replay_real_pipeline' && (
         <div className="result-actions">
+          {control === false && (
+            <p role="status">{vi.selfTestBackend.readOnly}</p>
+          )}
           <Button
             variant="ghost"
+            disabled={control !== true}
             onClick={async () => {
               try {
                 await new BackendSelfTestClient(record.run.id).stop();
