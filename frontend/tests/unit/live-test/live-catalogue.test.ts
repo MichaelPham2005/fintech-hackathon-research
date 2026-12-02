@@ -5,11 +5,20 @@ vi.mock('@/infrastructure/config/env', () => ({
 import { mockScenarioCatalogue } from '@/mocks/scenario-catalogue';
 import { parseScenarioCatalogue } from '@/infrastructure/self-test/scenario-schema';
 
-it('live configuration only launches scenarios with real scripts and backend support', () => {
+it('live configuration launches all eight scenarios with backend support', () => {
   const scenarios = parseScenarioCatalogue(mockScenarioCatalogue);
   expect(
     scenarios.filter((item) => item.enabled).map((item) => item.id),
-  ).toEqual(['police-impersonation', 'otp-negation']);
+  ).toEqual([
+    'police-impersonation',
+    'family-emergency',
+    'scholarship-fee',
+    'otp-negation',
+    'reported-scam',
+    'speaker-correction',
+    'insufficient-evidence',
+    'ai-degraded',
+  ]);
   expect(
     scenarios
       .filter((item) => item.enabled)

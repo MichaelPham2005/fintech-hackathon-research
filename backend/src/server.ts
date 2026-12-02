@@ -29,7 +29,16 @@ type Options = {
 };
 const id = z.string().uuid();
 const createRequest = z.object({
-  scenarioId: z.enum(['police-impersonation', 'otp-negation']),
+  scenarioId: z.enum([
+    'police-impersonation',
+    'family-emergency',
+    'scholarship-fee',
+    'otp-negation',
+    'reported-scam',
+    'speaker-correction',
+    'insufficient-evidence',
+    'ai-degraded',
+  ]),
   consentAccepted: z.literal(true),
   idempotencyKey: id,
 }).strict();
@@ -501,7 +510,9 @@ export function createSelfTestServer(options: Options) {
           if (!current(run) || run.engine.epoch !== epoch || !run.engine.acceptsInput) {
             throw new ApiError(409, 'turn_rejected');
           }
-          const voiceName = run.engine.scenario === 'otp-negation' ? 'vi-VN-Wavenet-A' : 'vi-VN-Wavenet-D';
+          const voiceName = ['otp-negation', 'reported-scam', 'speaker-correction'].includes(run.engine.scenario)
+            ? 'vi-VN-Wavenet-A'
+            : 'vi-VN-Wavenet-D';
           const audioOut = await options.synthesizeSpeech(text, {
             voiceName,
             signal: controller.signal,

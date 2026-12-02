@@ -10,7 +10,16 @@ const base =
     process.env.CALLSHIELD_INTERNAL_API_URL ?? env.NEXT_PUBLIC_API_BASE_URL
   ).replace(/\/$/, '') + '/v1/self-test/runs';
 const launch = z.object({
-  scenarioId: z.enum(['police-impersonation', 'otp-negation']),
+  scenarioId: z.enum([
+    'police-impersonation',
+    'family-emergency',
+    'scholarship-fee',
+    'otp-negation',
+    'reported-scam',
+    'speaker-correction',
+    'insufficient-evidence',
+    'ai-degraded',
+  ]),
   mode: z.literal('replay_real_pipeline'),
   consentAccepted: z.literal(true),
   idempotencyKey: z.uuid(),

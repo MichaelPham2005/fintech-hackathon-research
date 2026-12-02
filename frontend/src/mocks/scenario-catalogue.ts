@@ -69,9 +69,7 @@ export const mockScenarioCatalogue: ScenarioDefinition[] = metadata.map(
     const copy = vi.lab.scenarios[entry.id];
     const live =
       env.NEXT_PUBLIC_DEFAULT_EXECUTION_MODE === 'replay_real_pipeline';
-    const supported = ['police-impersonation', 'otp-negation'].includes(
-      entry.id,
-    );
+    const supported = true;
     return {
       ...entry,
       slug: entry.id,
