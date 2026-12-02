@@ -87,43 +87,78 @@ export function ObservationCard({
   const evidence = run.evidence.filter((item) =>
     observation.evidenceIds.includes(item.id),
   );
+  const isNegated = evidence.some((e) => e.assertionType === 'negated');
+  const obsTone = isNegated
+    ? 'safe'
+    : /transfer|otp|coerc|threat|secrecy|app|remote|password|pin/i.test(
+          observation.code,
+        )
+      ? 'critical'
+      : supported
+        ? 'caution'
+        : 'neutral';
+  const obsBadge = isNegated
+    ? vi.workspace.assertions.negated
+    : obsTone === 'critical'
+      ? 'Nguy cơ cao'
+      : obsTone === 'caution'
+        ? 'Cần kiểm chứng'
+        : vi.workspace.entityStatus[observation.status];
   return (
-    <article className="ws-observation" data-supported={supported}>
-      <div className="flex items-start gap-2">
-        <FileCheck2
-          className="mt-1 shrink-0 text-primary"
-          size={17}
-          aria-hidden="true"
-        />
-        <h3 className="font-semibold">{observation.labelVi}</h3>
+    <article
+      className="ws-observation"
+      data-supported={supported}
+      data-risk={obsTone}
+    >
+      <div className="ws-observation-top">
+        <div className="flex items-center gap-2">
+          <FileCheck2
+            className="shrink-0 text-primary"
+            size={16}
+            aria-hidden="true"
+          />
+          <h3 className="font-semibold">{observation.labelVi}</h3>
+        </div>
+        <span
+          className="ws-risk-pill"
+          data-level={
+            obsTone === 'critical'
+              ? 'critical'
+              : obsTone === 'caution'
+                ? 'caution'
+                : 'info'
+          }
+        >
+          {obsBadge}
+        </span>
       </div>
-      <span className="ws-tag mt-2">
-        {vi.workspace.entityStatus[observation.status]}
-      </span>
-      <p className="mt-2 text-small text-muted-foreground">
+      <blockquote className="ws-observation-quote">
         {observation.summaryVi}
-      </p>
+      </blockquote>
       {observation.uncertaintyVi && (
         <p className="mt-2 text-caption">{observation.uncertaintyVi}</p>
       )}
-      <div className="mt-3 flex flex-wrap gap-2">
-        {evidence.map((item, index) => (
-          <button
-            className="ws-evidence-link"
-            key={item.id}
-            onClick={() => onEvidence(item.utteranceId)}
-          >
-            {vi.workspace.evidence +
-              vi.workspace.space +
-              (index + 1) +
-              vi.workspace.separator}
-            {formatDuration(
-              run.transcript.find(
-                (utterance) => utterance.id === item.utteranceId,
-              )?.startedAtMs ?? 0,
-            )}
-          </button>
-        ))}
+      <div className="mt-2 flex flex-wrap gap-2">
+        {evidence.map((item) => {
+          const globalIndex = run.evidence.findIndex((e) => e.id === item.id);
+          return (
+            <button
+              className="ws-evidence-link"
+              key={item.id}
+              onClick={() => onEvidence(item.utteranceId)}
+            >
+              {vi.workspace.evidence +
+                ' #' +
+                (globalIndex >= 0 ? globalIndex + 1 : 1) +
+                vi.workspace.separator}
+              {formatDuration(
+                run.transcript.find(
+                  (utterance) => utterance.id === item.utteranceId,
+                )?.startedAtMs ?? 0,
+              )}
+            </button>
+          );
+        })}
       </div>
     </article>
   );
@@ -149,6 +184,32 @@ export function RiskAlertCard({
     ? selectHistoricalPolicy(run)
     : selectActivePolicy(run);
   const latest = selectLatestPolicy(run);
+  const tacticLabels = policy
+    ? [
+        ...new Set([
+          ...policy.reasonCodes
+            .map(
+              (code) =>
+                run.observations.find((item) => item.code === code)?.labelVi,
+            )
+            .filter((label): label is string => Boolean(label)),
+          ...run.observations
+            .filter((o) =>
+              run.evidence.some(
+                (e) =>
+                  o.evidenceIds.includes(e.id) &&
+                  e.assertionType !== 'negated',
+              ),
+            )
+            .map((o) => o.labelVi),
+        ]),
+      ]
+    : [];
+  const reasonText =
+    ((compact || concise) && policy?.actionVi
+      ? policy.summaryVi.replace(policy.actionVi, '').trim()
+      : policy?.summaryVi) ??
+    (latest ? vi.workspace.withdrawn : vi.workspace.policyEmpty);
   return (
     <section
       className={compact ? 'ws-phone-alert' : 'ws-card ws-policy'}
@@ -156,13 +217,22 @@ export function RiskAlertCard({
       aria-label={vi.workspace.policy}
     >
       {!compact && (
-        <h2 className="ws-card-title">
-          <Scale size={20} aria-hidden="true" />
-          {vi.workspace.policy}
-        </h2>
+        <div className="ws-policy-header">
+          <h2 className="ws-card-title">
+            <Scale size={20} aria-hidden="true" />
+            {vi.workspace.policy}
+          </h2>
+          {policy && (
+            <span className="ws-risk-pill" data-level={policy.level}>
+              {policy.labelVi}
+            </span>
+          )}
+        </div>
       )}
       {historical ? (
-        <strong>{policy?.labelVi ?? vi.result.noConclusion}</strong>
+        !compact && policy ? null : (
+          <strong>{policy?.labelVi ?? vi.result.noConclusion}</strong>
+        )
       ) : (
         <ProtectionStatus run={run} pending={pending} />
       )}
@@ -171,20 +241,21 @@ export function RiskAlertCard({
           {run.degradation.messageVi} {run.degradation.userImpactVi}
         </p>
       )}
-      {policy?.level === 'info' && (
-        <span className="ws-tag mt-2">{policy.labelVi}</span>
+      {!compact && tacticLabels.length > 0 && policy?.level !== 'info' && (
+        <div className="ws-policy-tactics">
+          {tacticLabels.map((label) => (
+            <span className="ws-tactic-chip" key={label} data-level={policy?.level}>
+              {label}
+            </span>
+          ))}
+        </div>
       )}
       {(compact || concise) && policy && policy.level !== 'info' && (
-        <strong>{vi.workspace.dangerWhy}</strong>
+        <p className="ws-policy-section-label">{vi.workspace.dangerWhy}</p>
       )}
-      <p className="mt-3 text-small leading-relaxed">
-        {((compact || concise) && policy?.actionVi
-          ? policy.summaryVi.replace(policy.actionVi, '').trim()
-          : policy?.summaryVi) ??
-          (latest ? vi.workspace.withdrawn : vi.workspace.policyEmpty)}
-      </p>
+      <p className="ws-policy-reason">{reasonText}</p>
       {(compact || concise) && policy?.actionVi && policy.level !== 'info' && (
-        <div className="ws-immediate-action">
+        <div className="ws-immediate-action" data-level={policy.level}>
           <strong>{vi.workspace.dangerAction}</strong>
           <p>{policy.actionVi}</p>
         </div>

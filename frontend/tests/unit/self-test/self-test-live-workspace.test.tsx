@@ -140,18 +140,17 @@ it('shows connection loading rather than a protection interruption before first 
     screen.queryByText(copy.workspace.protection.degraded),
   ).not.toBeInTheDocument();
 });
-it('keeps agent processing details collapsed until requested', async () => {
+it('shows processing pipeline at top and keeps agent evidence collapsed until requested', async () => {
   const view = render(
     <SelfTestWorkspace
       initialRun={await seed()}
       scenario={mockScenarioCatalogue[0]}
     />,
   );
-  expect(
-    view.container.querySelector('.ws-stage-rail'),
-  ).not.toBeInTheDocument();
-  await click(copy.workspace.agentDetails);
   expect(view.container.querySelector('.ws-stage-rail')).toBeInTheDocument();
+  expect(view.container.querySelector('#evidence-title')).not.toBeInTheDocument();
+  await click(copy.workspace.agentDetails);
+  expect(view.container.querySelector('#evidence-title')).toBeInTheDocument();
   expect(
     screen.getByRole('button', { name: copy.workspace.agentDetails }),
   ).toHaveAttribute('aria-expanded', 'true');

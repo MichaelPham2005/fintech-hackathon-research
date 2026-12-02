@@ -217,7 +217,7 @@ export function EvidencePanel({
         )}
       </div>
       {findings.evidence.length ? (
-        <div className="space-y-3">
+        <div className="ws-evidence-grid">
           {findings.evidence.map((item) => (
             <EvidenceQuoteCard
               key={item.id}

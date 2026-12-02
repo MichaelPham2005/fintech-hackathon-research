@@ -34,14 +34,38 @@ export function EvidenceQuoteCard({
     evidence.status === 'validated' && !grounded
       ? 'candidate'
       : evidence.status;
-  const notes = run.observations
-    .filter((item) => item.evidenceIds.includes(evidence.id))
-    .flatMap((item) => (item.uncertaintyVi ? [item.uncertaintyVi] : []));
+  const linkedObservations = run.observations.filter((item) =>
+    item.evidenceIds.includes(evidence.id),
+  );
+  const notes = linkedObservations.flatMap((item) =>
+    item.uncertaintyVi ? [item.uncertaintyVi] : [],
+  );
+  const riskTone =
+    evidence.assertionType === 'negated'
+      ? 'safe'
+      : linkedObservations.some((o) =>
+            /transfer|otp|coerc|threat|secrecy|app|remote|password|pin/i.test(
+              o.code,
+            ),
+          )
+        ? 'critical'
+        : linkedObservations.length > 0
+          ? 'caution'
+          : 'neutral';
+  const riskLabel =
+    riskTone === 'safe'
+      ? vi.workspace.assertions.negated
+      : riskTone === 'critical'
+        ? 'Nguy cơ cao'
+        : riskTone === 'caution'
+          ? 'Cần kiểm chứng'
+          : vi.workspace.entityStatus[status];
   return (
     <button
       type="button"
       className={cn('ws-evidence-card', className)}
       data-status={status}
+      data-risk={riskTone}
       onClick={() => onSelect(evidence.utteranceId)}
       disabled={!utterance}
       aria-label={
@@ -54,15 +78,39 @@ export function EvidenceQuoteCard({
         evidence.quote
       }
     >
-      <span className="ws-evidence-meta">
-        {(utterance?.speakerLabelVi ?? vi.disclosure.caller) +
-          vi.workspace.separator +
-          formatDuration(utterance?.startedAtMs ?? 0)}
+      <span className="ws-evidence-top">
+        <span className="ws-evidence-meta">
+          {(utterance?.speakerLabelVi ?? vi.disclosure.caller) +
+            vi.workspace.separator +
+            formatDuration(utterance?.startedAtMs ?? 0)}
+        </span>
+        <span className="ws-risk-pill" data-level={riskTone === 'critical' ? 'critical' : riskTone === 'caution' ? 'caution' : 'info'}>
+          {riskLabel}
+        </span>
       </span>
-      <span className="ws-tag">{vi.workspace.entityStatus[status]}</span>
-      <q className="ws-evidence-quote">{evidence.quote}</q>
-      <span className="ws-warning-tags">
-        <AssertionBadge assertion={evidence.assertionType} />
+      <q className="ws-evidence-quote">
+        <mark className="ws-evidence-mark" data-risk={riskTone}>
+          {evidence.quote}
+        </mark>
+      </q>
+      <span className="ws-evidence-footer">
+        <span className="ws-warning-tags">
+          {linkedObservations.map((obs) => (
+            <span
+              className="ws-tactic-chip"
+              key={obs.id}
+              data-level={riskTone === 'critical' ? 'critical' : riskTone === 'caution' ? 'caution' : 'info'}
+            >
+              {obs.labelVi}
+            </span>
+          ))}
+          <AssertionBadge assertion={evidence.assertionType} />
+        </span>
+        {utterance && (
+          <span className="ws-evidence-target">
+            {vi.warning.viewUtterance + vi.workspace.arrow}
+          </span>
+        )}
       </span>
       {utterance?.confidence !== undefined && utterance.confidence < 0.8 && (
         <span className="ws-evidence-uncertainty">
@@ -85,11 +133,6 @@ export function EvidenceQuoteCard({
         </span>
       ))}
       {!utterance && <span role="alert">{vi.warning.evidenceUnavailable}</span>}
-      {utterance && (
-        <span className="ws-evidence-target">
-          {vi.warning.viewUtterance + vi.workspace.arrow}
-        </span>
-      )}
     </button>
   );
 }

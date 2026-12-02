@@ -382,7 +382,7 @@ function WorkspaceSession({
             {liveStatus}
           </p>
         )}
-      {!live && <ProcessingStageRail run={displayRun} />}
+      <ProcessingStageRail run={displayRun} />
       <Tabs
         value={tab}
         onValueChange={setTab}
@@ -488,15 +488,12 @@ function WorkspaceSession({
                 className="ws-ai-content"
               >
                 {live && (
-                  <>
-                    <ProcessingStageRail run={displayRun} />
-                    <EvidencePanel
-                      run={run}
-                      selectedId={selectedId}
-                      onSelect={selectUtterance}
-                      onClear={() => setSelectedId(undefined)}
-                    />
-                  </>
+                  <EvidencePanel
+                    run={run}
+                    selectedId={selectedId}
+                    onSelect={selectUtterance}
+                    onClear={() => setSelectedId(undefined)}
+                  />
                 )}
                 <AiPanels
                   hideRisk={live}
