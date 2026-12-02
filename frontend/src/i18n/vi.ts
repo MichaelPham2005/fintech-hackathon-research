@@ -227,7 +227,7 @@ export const vi = {
     momoFintechHackathon2026: 'MoMo FinTech Hackathon 2026',
     beforeMoneyMovesWordsDo: 'Before money moves, words do.',
     nhanRaThaoTungTaiChinhNgayTrongHoi:
-      'Nhận ra thao túng tài chính ngay trong hội thoại tiếng Việt.',
+      'Nhận ra thao túng tài chính ngay trong cuộc gọi của bạn.',
     callshieldChiRaCauNoiDangChuYGiai:
       'CallShield chỉ ra câu nói đáng chú ý, giải thích dấu hiệu và giúp bạn xác minh trước khi hành động — trong cuộc gọi được hỗ trợ, có đồng thuận.',
     goiThuTrenHaiThietBi: 'Gọi thử trên hai thiết bị',
