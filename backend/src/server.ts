@@ -8,6 +8,8 @@ import type { CompiledKnowledgeBase } from './ai-core/kb_compiler.js';
 import { SelfTestRunEngine } from './self-test/run.js';
 import { validateRunEvent } from './self-test/output.js';
 import type { StreamingSpeech } from './streaming-speech.js';
+import type { CallerAgent } from './self-test/caller-agent.js';
+import type { GoogleTts } from './tts.js';
 
 type Options = {
   knowledge: CompiledKnowledgeBase;
@@ -15,6 +17,8 @@ type Options = {
   modelId?: string;
   transcribe?: (pcm: Buffer, signal: AbortSignal) => Promise<string>;
   streamingSpeech?: StreamingSpeech;
+  callerAgent?: CallerAgent;
+  synthesizeSpeech?: GoogleTts;
   allowedOrigin: string;
   ttlMs?: number;
   maxRuns?: number;
@@ -35,6 +39,8 @@ const continuousRequest = z.union([
   z.object({ type: z.literal('stop') }).strict(),
 ]);
 const ticketRequest = z.object({ channel: z.enum(['events', 'audio']).default('events') }).strict();
+const callerReplyRequest = z.object({ commandId: id }).strict();
+const maxAgentTurns = 6;
 const maxAudioBytes = 20 * 16_000 * 2;
 
 class ApiError extends Error {
@@ -286,7 +292,7 @@ export function createSelfTestServer(options: Options) {
       json(res, 201, { run: snapshot(owner).run, accessToken: owner.access });
       return;
     }
-    const path = /^\/v1\/self-test\/runs\/([\w-]+)(?:\/(turns|ticket|audio|stop|traces|continuous))?$/.exec(req.url ?? '');
+    const path = /^\/v1\/self-test\/runs\/([\w-]+)(?:\/(turns|ticket|audio|stop|traces|continuous|caller-reply))?$/.exec(req.url ?? '');
     if (!path) throw new ApiError(404, 'not_found');
     const run = runs.get(path[1]);
     if (!run || !current(run) || req.headers.authorization !== 'Bearer ' + run.access)
@@ -357,6 +363,54 @@ export function createSelfTestServer(options: Options) {
         await audio(req, run);
         json(res, 202, { accepted: true });
         return;
+      case 'caller-reply': {
+        if (!options.callerAgent || !options.synthesizeSpeech) {
+          throw new ApiError(503, 'caller_agent_unavailable');
+        }
+        const cmd = await readJson(req, callerReplyRequest);
+        if (!current(run) || !run.engine.acceptsInput) throw new ApiError(401, 'unauthorized');
+        const usedTurns = run.engine.remoteTurnCount();
+        if (usedTurns >= maxAgentTurns) throw new ApiError(409, 'turn_limit_reached');
+        const nextTurn = usedTurns + 1;
+        const epoch = run.engine.epoch;
+        const controller = new AbortController();
+        const abortOnClose = () => controller.abort();
+        req.on('close', abortOnClose);
+        try {
+          const text = await options.callerAgent.generateReply({
+            scenarioId: run.engine.scenario,
+            history: run.engine.conversationHistory(),
+            turnNumber: nextTurn,
+            maxTurns: maxAgentTurns,
+            signal: controller.signal,
+          });
+          if (!current(run) || run.engine.epoch !== epoch || !run.engine.acceptsInput) {
+            throw new ApiError(409, 'turn_rejected');
+          }
+          const voiceName = run.engine.scenario === 'otp-negation' ? 'vi-VN-Wavenet-A' : 'vi-VN-Wavenet-D';
+          const audioOut = await options.synthesizeSpeech(text, {
+            voiceName,
+            signal: controller.signal,
+          });
+          if (!current(run) || run.engine.epoch !== epoch || !run.engine.acceptsInput) {
+            throw new ApiError(409, 'turn_rejected');
+          }
+          run.engine.recordAgentCallerTurn(text, cmd.commandId);
+          json(res, 200, {
+            text,
+            audioBase64: audioOut.audioBase64,
+            mimeType: audioOut.mimeType,
+            turnNumber: nextTurn,
+            maxTurns: maxAgentTurns,
+          });
+        } catch (err) {
+          if (err instanceof ApiError) throw err;
+          throw new ApiError(503, 'caller_agent_unavailable');
+        } finally {
+          req.off('close', abortOnClose);
+        }
+        return;
+      }
       default:
         throw new ApiError(404, 'not_found');
     }

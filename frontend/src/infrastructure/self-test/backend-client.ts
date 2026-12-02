@@ -63,6 +63,22 @@ export class BackendSelfTestClient {
       body: JSON.stringify(command),
     });
   }
+  async callerReply(commandId: string, signal?: AbortSignal): Promise<{
+    text: string;
+    audioBase64: string;
+    mimeType: string;
+    turnNumber: number;
+    maxTurns: number;
+  }> {
+    const response = await this.post('caller-reply', {
+      signal: signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(25_000)])
+        : AbortSignal.timeout(25_000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ commandId }),
+    });
+    return response.json();
+  }
   async openAudioStream(
     onFailure: () => void,
     signal?: AbortSignal,

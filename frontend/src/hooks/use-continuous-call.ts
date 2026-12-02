@@ -63,12 +63,14 @@ export function useContinuousCall({
   remoteTurns,
   accessible,
   onAdvance,
+  interactiveAgent = false,
 }: {
   runId: string;
   scenarioId: string;
   remoteTurns: number;
   accessible: boolean;
   onAdvance: () => Promise<boolean>;
+  interactiveAgent?: boolean;
 }) {
   const [phase, setPhase] = useState<ContinuousCallPhase>('idle');
   const [elapsedStartedAtMs, setElapsedStartedAtMs] = useState<number | null>(
@@ -185,33 +187,36 @@ export function useContinuousCall({
       };
       void (async () => {
         try {
-          // Only local asset metadata is read here; no script text is submitted ahead of playback.
-          const response = await fetch('/engine-test-audio/manifest.json', {
-            signal: current.controller.signal,
-            cache: 'force-cache',
-          });
-          if (!response.ok) throw new Error('Audio manifest unavailable');
-          const manifest: {
-            clips: { scenarioId: string; index: number; url: string }[];
-          } = await response.json();
-          const clips = manifest.clips
-            .filter((clip) => clip.scenarioId === scenarioId)
-            .sort((a, b) => a.index - b.index);
-          if (
-            !clips.length ||
-            clips.length > 3 ||
-            clips.some(
-              (clip, index) =>
-                clip.index !== index ||
-                clip.url !==
-                  '/engine-test-audio/' +
-                    scenarioId +
-                    '-' +
-                    (index + 1) +
-                    '.wav',
+          let clips: { scenarioId: string; index: number; url: string }[] = [];
+          if (!interactiveAgent) {
+            // Only local asset metadata is read here; no script text is submitted ahead of playback.
+            const response = await fetch('/engine-test-audio/manifest.json', {
+              signal: current.controller.signal,
+              cache: 'force-cache',
+            });
+            if (!response.ok) throw new Error('Audio manifest unavailable');
+            const manifest: {
+              clips: { scenarioId: string; index: number; url: string }[];
+            } = await response.json();
+            clips = manifest.clips
+              .filter((clip) => clip.scenarioId === scenarioId)
+              .sort((a, b) => a.index - b.index);
+            if (
+              !clips.length ||
+              clips.length > 3 ||
+              clips.some(
+                (clip, index) =>
+                  clip.index !== index ||
+                  clip.url !==
+                    '/engine-test-audio/' +
+                      scenarioId +
+                      '-' +
+                      (index + 1) +
+                      '.wav',
+              )
             )
-          )
-            throw new Error('Invalid audio manifest');
+              throw new Error('Invalid audio manifest');
+          }
           current.publisher = await current.client.openAudioStream(
             failed,
             current.controller.signal,
@@ -251,6 +256,54 @@ export function useContinuousCall({
           setElapsedStartedAtMs(current.elapsedStartedAtMs);
           setPhase('running');
           current.deadline = setTimeout(() => void stop(), 180_000);
+          const playAgentTurn = async () => {
+            if (!valid()) return;
+            try {
+              current.callerAdvanceReady = false;
+              const reply = await current.client.callerReply(
+                crypto.randomUUID(),
+                current.controller.signal,
+              );
+              if (!valid()) return;
+              setCallerTurn(reply.turnNumber);
+              current.callerAdvanceReady = true;
+              const bytes = Uint8Array.from(atob(reply.audioBase64), (c) =>
+                c.charCodeAt(0),
+              );
+              const blobUrl = URL.createObjectURL(
+                new Blob([bytes], { type: reply.mimeType }),
+              );
+              const audio = new Audio(blobUrl);
+              current.audio = audio;
+              audio.muted = muted.current.speaker;
+              audio.onerror = () => {
+                URL.revokeObjectURL(blobUrl);
+                failed();
+              };
+              audio.onended = () => {
+                URL.revokeObjectURL(blobUrl);
+                if (!valid()) return;
+                if (reply.turnNumber >= reply.maxTurns) {
+                  setPhase('finished');
+                  return;
+                }
+                current.detector?.reset();
+                current.waitingForUser = true;
+                current.userFinishedSpeaking = undefined;
+                current.nextTurn = () => {
+                  if (!valid() || !current.waitingForUser) return;
+                  current.waitingForUser = false;
+                  current.detector?.reset();
+                  setPhase('running');
+                  current.gap = setTimeout(() => void playAgentTurn(), 250);
+                };
+                setPhase('waiting-user');
+              };
+              void audio.play().catch(failed);
+            } catch {
+              failed();
+            }
+          };
           const play = (index: number) => {
             if (!valid() || index >= clips.length) return;
             setCallerTurn(index + 1);
@@ -303,7 +356,8 @@ export function useContinuousCall({
               })
               .catch(failed);
           };
-          play(remoteTurns);
+          if (interactiveAgent) void playAgentTurn();
+          else play(remoteTurns);
         } catch {
           if (valid()) {
             releaseCapture(current);
@@ -321,7 +375,7 @@ export function useContinuousCall({
         }
       })();
     },
-    [stop],
+    [stop, interactiveAgent],
   );
   const continueTurn = useCallback(() => {
     session.current?.nextTurn?.();

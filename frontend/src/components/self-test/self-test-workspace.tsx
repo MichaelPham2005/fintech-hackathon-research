@@ -116,6 +116,7 @@ function WorkspaceSession({
     accessible:
       live && ready && !unavailable && !terminal && !run.protectionStoppedAt,
     onAdvance: advance,
+    interactiveAgent: true,
   });
   const interrupted =
     live &&
@@ -329,7 +330,7 @@ function WorkspaceSession({
           micMuted={runtime.micMuted}
           completed={run.status === 'completed'}
           callerTurn={runtime.callerTurn}
-          totalTurns={run.scriptTurnCount ?? 1}
+          totalTurns={6}
           disabled={commandPending || (!terminal && (!ready || unavailable))}
           onStart={() => startCall()}
           onContinue={runtime.continueTurn}

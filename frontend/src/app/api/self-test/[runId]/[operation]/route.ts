@@ -35,6 +35,7 @@ export async function POST(
     operation !== 'ticket' &&
     operation !== 'audio' &&
     operation !== 'continuous' &&
+    operation !== 'caller-reply' &&
     operation !== 'stop'
   )
     return new Response(null, { status: 404 });
@@ -45,7 +46,9 @@ export async function POST(
   const type = request.headers.get('content-type')?.split(';')[0];
   if (
     (operation === 'audio' && type !== 'application/octet-stream') ||
-    ((operation === 'turns' || operation === 'continuous') &&
+    ((operation === 'turns' ||
+      operation === 'continuous' ||
+      operation === 'caller-reply') &&
       type !== 'application/json') ||
     (operation === 'ticket' &&
       type !== undefined &&
@@ -60,11 +63,20 @@ export async function POST(
     const upstream = await requestOwnedRun(
       runId,
       ('/' + operation) as
-        '/turns' | '/ticket' | '/audio' | '/stop' | '/continuous',
+        | '/turns'
+        | '/ticket'
+        | '/audio'
+        | '/stop'
+        | '/continuous'
+        | '/caller-reply',
       () => {
         const signal = AbortSignal.any([
           request.signal,
-          AbortSignal.timeout(operation === 'audio' ? 25_000 : 12_000),
+          AbortSignal.timeout(
+            operation === 'audio' || operation === 'caller-reply'
+              ? 25_000
+              : 12_000,
+          ),
         ]);
         // The backend authenticates the bearer and checks the live consent epoch
         // before consuming this stream. Avoid accumulating a second PCM buffer.

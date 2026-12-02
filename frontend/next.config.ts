@@ -12,6 +12,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data:",
+  "media-src 'self' data: blob:",
   "connect-src 'self' " +
     new URL(env.NEXT_PUBLIC_API_BASE_URL).origin +
     ' ' +

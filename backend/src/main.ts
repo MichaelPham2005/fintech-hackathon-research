@@ -4,6 +4,8 @@ import { GeminiCompactExtractorAdapter, loadAndCompileKnowledgeBase } from './ai
 import { createSelfTestServer } from './server.js';
 import { createGoogleTranscriber } from './speech.js';
 import { createGoogleStreamingSpeech } from './streaming-speech.js';
+import { createCallerAgent } from './self-test/caller-agent.js';
+import { createGoogleTts } from './tts.js';
 
 const credsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim();
 if (!credsPath) {
@@ -50,6 +52,16 @@ const backend = createSelfTestServer({
   }),
   transcribe: project ? createGoogleTranscriber(project) : undefined,
   streamingSpeech: project ? createGoogleStreamingSpeech(project) : undefined,
+  callerAgent: createCallerAgent({
+    apiKey,
+    modelId,
+    provider: rawProvider,
+    vertexProject: project,
+    vertexLocation,
+    vertexModelId,
+    fallbackProvider,
+  }),
+  synthesizeSpeech: project ? createGoogleTts(project) : undefined,
 });
 backend.server.listen(port, '0.0.0.0', () =>
   console.info('Self-Test backend listening on port %d (provider=%s, fallback=%s)', port, rawProvider, fallbackProvider ?? 'auto'),

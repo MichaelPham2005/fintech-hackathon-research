@@ -1,7 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { FileText, Quote } from 'lucide-react';
 import type { SelfTestRun, TranscriptUtterance } from '@/domain/self-test/run';
-import { selectActivePolicy, selectUtteranceFindings } from '@/domain/self-test/selectors';
+import {
+  selectActivePolicy,
+  selectHistoricalPolicy,
+  selectUtteranceFindings,
+} from '@/domain/self-test/selectors';
 import { vi } from '@/i18n/vi';
 import { formatDuration } from '@/lib/format-duration';
 import { ObservationCard } from './ai-panels';
@@ -99,7 +103,10 @@ export function TranscriptTimeline({
   onSelect: (id: string) => void;
   selectionVersion?: number;
 }) {
-  const policy = selectActivePolicy(run);
+  const terminal = ['completed', 'stopped', 'failed'].includes(run.status);
+  const policy =
+    selectActivePolicy(run) ??
+    (terminal ? selectHistoricalPolicy(run) : undefined);
   const riskEvidenceIds = new Set(policy && policy.level !== 'info'
     ? run.observations.filter(o => o.status === 'validated' && policy.observationIds.includes(o.id)).flatMap(o => o.evidenceIds)
     : []);

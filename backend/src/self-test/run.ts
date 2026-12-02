@@ -377,8 +377,27 @@ export class SelfTestRunEngine {
   get epoch() {
     return this.generation;
   }
+  get scenario() {
+    return this.opts.scenarioId;
+  }
   get acceptsInput() {
     return this.status !== "stopped" && this.status !== "completed";
+  }
+  remoteTurnCount() {
+    return this.analysis.transcript.filter(
+      (t) => t.speakerId === "REMOTE_PARTICIPANT",
+    ).length;
+  }
+  conversationHistory() {
+    return this.analysis.transcript
+      .filter(
+        (t): t is typeof t & { speakerId: "REMOTE_PARTICIPANT" | "PROTECTED_USER" } =>
+          t.speakerId === "REMOTE_PARTICIPANT" || t.speakerId === "PROTECTED_USER",
+      )
+      .map((t) => ({ speaker: t.speakerId, text: t.text }));
+  }
+  recordAgentCallerTurn(text: string, commandId: string) {
+    this.runOnce(commandId, "agent", text, () => this.ingest(text, "script"));
   }
 
   snapshot() {

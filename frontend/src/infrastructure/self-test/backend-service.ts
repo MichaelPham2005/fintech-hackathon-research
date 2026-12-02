@@ -61,7 +61,14 @@ export async function launchBackendRun(input: unknown): Promise<LaunchResult> {
 export async function requestOwnedRun(
   id: string,
   suffix:
-    '' | '/audio' | '/turns' | '/ticket' | '/stop' | '/traces' | '/continuous',
+    | ''
+    | '/audio'
+    | '/turns'
+    | '/ticket'
+    | '/stop'
+    | '/traces'
+    | '/continuous'
+    | '/caller-reply',
   prepareRequest: () => RequestInit & { duplex?: 'half' } = () => ({}),
 ) {
   if (!enabled() || !z.uuid().safeParse(id).success)
