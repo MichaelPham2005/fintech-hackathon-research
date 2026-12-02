@@ -227,7 +227,11 @@ export function createSelfTestServer(options: Options) {
       if (!current(run)) throw new ApiError(401, 'unauthorized');
       if (run.engine.continuousActive) await run.engine.stopContinuous();
       else if (run.engine.acceptsInput) run.engine.stop();
-    })();
+    })().catch((err) => {
+      run.continuousStop = undefined;
+      run.audioEnding = false;
+      throw err;
+    });
     return run.continuousStop;
   }
   function failAudio(run: OwnedRun, reason = 'unknown') {
@@ -282,9 +286,19 @@ export function createSelfTestServer(options: Options) {
       throw new ApiError(429, 'capacity_unavailable');
     const runId = randomUUID();
     const sockets = new Set<WebSocket>();
+    const runExtractor =
+      input.scenarioId === 'ai-degraded'
+        ? {
+            adapterId: extractor.adapterId,
+            promptVersion: extractor.promptVersion,
+            extract: async () => {
+              throw new Error('Simulated AI provider interruption for ai-degraded scenario');
+            },
+          }
+        : extractor;
     const engine = new SelfTestRunEngine({
       id: runId, scenarioId: input.scenarioId, selfTestConsent: true,
-      knowledge: options.knowledge, extractor, modelId: options.modelId,
+      knowledge: options.knowledge, extractor: runExtractor, modelId: options.modelId,
       emit(event) {
         const owner = runs.get(runId);
         if (owner?.streaming && (owner.streaming.epoch !== engine.epoch || !engine.continuousActive)) closeAudio(owner);

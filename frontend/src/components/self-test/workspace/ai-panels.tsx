@@ -454,8 +454,10 @@ export function AiPanels({
           <TriangleAlert size={18} aria-hidden="true" />
           <div>
             <strong>{vi.workspace.protection.degraded}</strong>
-            <p>{run.degradation?.messageVi}</p>
-            <p>{run.degradation?.userImpactVi}</p>
+            {run.degradation?.messageVi && <p>{run.degradation.messageVi}</p>}
+            {run.degradation?.userImpactVi && (
+              <p>{run.degradation.userImpactVi}</p>
+            )}
           </div>
         </div>
       )}

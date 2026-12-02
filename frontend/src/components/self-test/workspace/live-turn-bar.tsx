@@ -111,7 +111,7 @@ export function LiveTurnBar({
         </Button>
       )}
       {!completed && phase === 'finished' && (
-        <Button variant="destructive" onClick={onFinish}>
+        <Button variant="destructive" onClick={onFinish} disabled={disabled}>
           {vi.selfTestLive.finishTest}
         </Button>
       )}

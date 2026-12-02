@@ -31,9 +31,9 @@ export class ConcurrencyGate {
 
   async acquire(signal: AbortSignal | undefined, waitMs: number): Promise<() => void> {
     signal?.throwIfAborted();
-    if (!Number.isFinite(waitMs) || waitMs <= 0) throw new AdmissionError('QUEUE_TIMEOUT');
     const release = this.tryAcquire();
     if (release) return release;
+    if (!Number.isFinite(waitMs) || waitMs <= 0) throw new AdmissionError('QUEUE_TIMEOUT');
     if (this.pending.length >= this.maxQueued) throw new AdmissionError('CAPACITY_EXCEEDED');
     const deadline = performance.now() + waitMs;
     return new Promise((resolve, reject) => {

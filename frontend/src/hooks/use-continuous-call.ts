@@ -19,6 +19,7 @@ type Session = {
   mic?: ContinuousMicrophone;
   publisher?: AudioPublisher;
   audio?: HTMLAudioElement;
+  blobUrl?: string;
   gap?: ReturnType<typeof setTimeout>;
   deadline?: ReturnType<typeof setTimeout>;
   activation?: Promise<void>;
@@ -61,6 +62,10 @@ function releaseCapture(session: Session) {
     session.audio.pause();
     session.audio.src = '';
     session.audio = undefined;
+  }
+  if (session.blobUrl) {
+    URL.revokeObjectURL(session.blobUrl);
+    session.blobUrl = undefined;
   }
 }
 
@@ -351,6 +356,10 @@ export function useContinuousCall({
           current.deadline = setTimeout(() => void stop(), 180_000);
           const playAgentTurn = async () => {
             if (!valid()) return;
+            if (!latest.current.connected) {
+              current.pendingCaller = () => void playAgentTurn();
+              return;
+            }
             try {
               current.callerAdvanceReady = false;
               const reply = await current.client.callerReply(
@@ -366,14 +375,18 @@ export function useContinuousCall({
               const blobUrl = URL.createObjectURL(
                 new Blob([bytes], { type: reply.mimeType }),
               );
+              if (current.blobUrl) URL.revokeObjectURL(current.blobUrl);
+              current.blobUrl = blobUrl;
               const audio = new Audio(blobUrl);
               current.audio = audio;
               audio.muted = muted.current.speaker;
               audio.onerror = () => {
+                if (current.blobUrl === blobUrl) current.blobUrl = undefined;
                 URL.revokeObjectURL(blobUrl);
                 failed();
               };
               audio.onended = () => {
+                if (current.blobUrl === blobUrl) current.blobUrl = undefined;
                 URL.revokeObjectURL(blobUrl);
                 if (!valid()) return;
                 if (reply.turnNumber >= reply.maxTurns) {
@@ -386,6 +399,7 @@ export function useContinuousCall({
                 current.nextTurn = () => {
                   if (!valid() || !current.waitingForUser) return;
                   current.waitingForUser = false;
+                  current.userFinishedSpeaking = true;
                   current.detector?.reset();
                   setPhase('running');
                   current.gap = setTimeout(() => void playAgentTurn(), 250);

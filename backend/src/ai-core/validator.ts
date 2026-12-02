@@ -123,7 +123,7 @@ function inspectLocalWindowPolarity(
   // reported anecdote must not suppress a new current request.
   const matchingSentences = normSource.split(/(?<=[.!?;])\s+/u)
     .filter(sentence => normalizeForQuoteCheck(sentence).includes(normalizeForQuoteCheck(normQuote)));
-  if (matchingSentences.length !== 1) return {adjustedAssertion:'UNCERTAIN', adjusted:true};
+  if (matchingSentences.length === 0) return {adjustedAssertion:'UNCERTAIN', adjusted:true};
   normSource = matchingSentences[0];
   normSource = normalizeForQuoteCheck(normSource);
   normQuote = normalizeForQuoteCheck(normQuote);

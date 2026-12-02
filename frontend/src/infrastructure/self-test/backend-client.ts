@@ -44,7 +44,12 @@ export class BackendSelfTestClient {
     if ([401, 403, 404, 410].includes(response.status))
       throw new RunAccessEnded();
     if (response.status === 503) {
-      const body: unknown = await response.clone().json();
+      let body: unknown = null;
+      try {
+        body = await response.clone().json();
+      } catch {
+        /* Non-JSON 503 response falls through to generic error. */
+      }
       if (
         body &&
         typeof body === 'object' &&
@@ -54,7 +59,12 @@ export class BackendSelfTestClient {
         throw new RunServerBusy('Self-Test speech capacity is full');
     }
     if (response.status === 409) {
-      const body: unknown = await response.clone().json();
+      let body: unknown = null;
+      try {
+        body = await response.clone().json();
+      } catch {
+        /* Non-JSON 409 response falls through to generic error. */
+      }
       if (
         body &&
         typeof body === 'object' &&
