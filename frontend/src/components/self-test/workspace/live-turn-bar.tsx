@@ -116,7 +116,7 @@ export function LiveTurnBar({
           {vi.selfTestLive.finishTest}
         </Button>
       )}
-      {phase === 'error' && (
+      {(phase === 'error' || phase === 'stopped') && (
         <Button variant="outline" onClick={onRetry} disabled={disabled}>
           {vi.workspace.retry}
         </Button>

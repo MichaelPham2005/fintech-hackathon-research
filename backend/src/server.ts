@@ -409,7 +409,7 @@ export function createSelfTestServer(options: Options) {
             // ws has already bounded this message; forward one frame without a queue.
             const frame = Buffer.isBuffer(raw) ? raw : Buffer.from(raw as ArrayBuffer);
             run.streaming.frames++;
-            if (run.streaming.frames > 4500 || run.streaming.frames > 10 + Math.floor((performance.now() - run.streaming.started) / 40)) {
+            if (run.streaming.frames > 4500 || run.streaming.frames > 50 + Math.floor((performance.now() - run.streaming.started) / 40)) {
               failAudio(run, `frame_rate_limit:${run.streaming.frames}`); return;
             }
             if (!run.streaming.session.write(frame)) failAudio(run, 'stt_write_backpressure');

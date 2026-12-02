@@ -312,17 +312,25 @@ function WorkspaceSession({
           </div>
         )}
       </header>
-      {live && !terminal && (
+      {live && (
         <LiveTurnBar
-          phase={runtime.phase}
+          phase={
+            terminal && (runtime.phase === 'error' || !!run.degradation)
+              ? 'error'
+              : terminal
+                ? 'stopped'
+                : runtime.phase
+          }
           connecting={initialConnecting}
           callerTurn={runtime.callerTurn}
           totalTurns={run.scriptTurnCount ?? 1}
-          disabled={commandPending || !ready || unavailable || terminal}
+          disabled={commandPending || (!terminal && (!ready || unavailable))}
           onStart={() => startCall()}
           onContinue={runtime.continueTurn}
           onFinish={() => void handleAction('end_and_verify')}
-          onRetry={() => startCall()}
+          onRetry={() =>
+            terminal ? void handleAction('restart') : startCall()
+          }
         />
       )}
       <ProcessingStageRail run={displayRun} />
@@ -420,7 +428,7 @@ function WorkspaceSession({
           </Accordion>
         </TabsContent>
       </Tabs>
-      {actionError && (!(live && runtime.phase === 'error') || terminal) && (
+      {actionError && !(live && (runtime.phase === 'error' || terminal)) && (
         <div role="alert" className="ws-degraded">
           <p>
             {unavailable

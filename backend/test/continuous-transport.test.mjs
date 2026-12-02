@@ -112,7 +112,7 @@ for (const cause of ['socket', 'revoke', 'wrong_frame', 'backpressure', 'rate'])
     if (cause === 'revoke') await ctx.post(ctx.prefix + '/stop', {}, ctx.owner.accessToken);
     if (cause === 'wrong_frame') ws.send(Buffer.alloc(1278));
     if (cause === 'backpressure') { provider.writable = false; ws.send(Buffer.alloc(1280)); }
-    if (cause === 'rate') for (let n = 0; n < 15; n++) ws.send(Buffer.alloc(1280));
+    if (cause === 'rate') for (let n = 0; n < 55; n++) ws.send(Buffer.alloc(1280));
     await tick(); assert.equal(provider.closed, true);
   });
 }
