@@ -560,7 +560,7 @@ for (const width of [390, 768, 1280, 1440]) {
         .click();
       await expect(
         page
-          .locator('.ws-phone-alert')
+          .locator('.ws-phone-screen')
           .getByText('Đã dừng phân tích', { exact: true }),
       ).toBeVisible();
       await page.getByRole('button', { name: 'Chạy lại', exact: true }).click();
@@ -588,15 +588,16 @@ for (const width of [390, 1440]) {
         'Không gian trải nghiệm',
       );
       const step = page.getByRole('button', { name: 'Bước tiếp', exact: true });
-      for (let index = 0; index < 20; index++) await step.click();
+      for (let index = 0; index < 27; index++) await step.click();
       const report = page
         .locator('.ws-phone-screen')
         .getByRole('region', { name: 'Chi tiết cảnh báo', exact: true });
       await expect(report).toBeVisible();
       await expect(page.getByRole('dialog')).toHaveCount(0);
-      await expect(report.getByRole('button')).toHaveCount(2);
+      const controls = page.locator('.ws-phone-screen .ws-warning-controls');
+      await expect(controls.getByRole('button')).toHaveCount(2);
       await expect(
-        report.getByRole('button', {
+        controls.getByRole('button', {
           name: 'Tiếp tục với bảo vệ',
           exact: true,
         }),
@@ -607,7 +608,7 @@ for (const width of [390, 1440]) {
       await expect(report).toHaveCount(0);
       await expect(step).toBeFocused();
       await page
-        .locator('.ws-phone-alert')
+        .locator('.ws-phone-headsup')
         .getByRole('button', { name: 'Xem chi tiết cảnh báo', exact: true })
         .click();
       await expect(report.locator('.ws-warning-quote')).toHaveCount(0);
@@ -637,7 +638,8 @@ for (const width of [390, 1440]) {
       ).toBeVisible();
       if (width === 390)
         await page.getByRole('tab', { name: 'Cuộc gọi', exact: true }).click();
-      await report
+      await page
+        .locator('.ws-phone-screen')
         .getByRole('button', { name: 'Kết thúc và xác minh', exact: true })
         .click();
       await expect(page).toHaveURL(/\/self-test\/police-impersonation\?run=/);
@@ -654,6 +656,9 @@ for (const width of [390, 1440]) {
       await expect(page).toHaveURL(
         /\/self-test\/police-impersonation\/result\?run=/,
       );
+      await page
+        .getByRole('button', { name: 'Bằng chứng kỹ thuật', exact: true })
+        .click();
       expect(
         await page
           .locator('.result-capabilities li[data-status="partial"]')
