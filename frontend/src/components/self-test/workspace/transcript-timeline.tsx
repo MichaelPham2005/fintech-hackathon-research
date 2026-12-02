@@ -13,10 +13,12 @@ import { AssertionBadge, EvidenceQuoteCard } from './evidence-quote-card';
 export { AssertionBadge } from './evidence-quote-card';
 
 function highlightEvidence(text: string, quotes: string[]) {
-  const ranges = quotes.flatMap(quote => {
-    const index = quote ? text.indexOf(quote) : -1;
-    return index < 0 ? [] : [[index, index + quote.length]];
-  }).sort((a, b) => a[0] - b[0]);
+  const ranges = quotes
+    .flatMap((quote) => {
+      const index = quote ? text.indexOf(quote) : -1;
+      return index < 0 ? [] : [[index, index + quote.length]];
+    })
+    .sort((a, b) => a[0] - b[0]);
   const merged: number[][] = [];
   for (const range of ranges) {
     const last = merged.at(-1);
@@ -26,7 +28,10 @@ function highlightEvidence(text: string, quotes: string[]) {
   let offset = 0;
   const parts = [];
   for (const [start, end] of merged) {
-    parts.push(text.slice(offset, start), <mark key={start}>{text.slice(start, end)}</mark>);
+    parts.push(
+      text.slice(offset, start),
+      <mark key={start}>{text.slice(start, end)}</mark>,
+    );
     offset = end;
   }
   return [...parts, text.slice(offset)];
@@ -55,7 +60,12 @@ export function TranscriptUtteranceRow({
   rowRef: (node: HTMLButtonElement | null) => void;
 }) {
   return (
-    <li className="ws-utterance" data-selected={selected} data-speaker={utterance.speakerId} data-flagged={quotes.length > 0}>
+    <li
+      className="ws-utterance"
+      data-selected={selected}
+      data-speaker={utterance.speakerId}
+      data-flagged={quotes.length > 0}
+    >
       <button
         ref={rowRef}
         id={'utterance-' + utterance.id}
@@ -68,7 +78,9 @@ export function TranscriptUtteranceRow({
           <strong>{utterance.speakerLabelVi}</strong>
           <span>{formatDuration(utterance.startedAtMs)}</span>
         </span>
-        <span className="ws-utterance-text">{highlightEvidence(utterance.text, quotes)}</span>
+        <span className="ws-utterance-text">
+          {highlightEvidence(utterance.text, quotes)}
+        </span>
         <span className="ws-utterance-footer">
           <span>
             {utterance.isFinal ? vi.workspace.final : vi.workspace.interim}
@@ -107,10 +119,22 @@ export function TranscriptTimeline({
   const policy =
     selectActivePolicy(run) ??
     (terminal ? selectHistoricalPolicy(run) : undefined);
-  const riskEvidenceIds = new Set(policy && policy.level !== 'info'
-    ? run.observations.filter(o => o.status === 'validated' && policy.observationIds.includes(o.id)).flatMap(o => o.evidenceIds)
-    : []);
-  const riskEvidence = run.evidence.filter(e => e.status === 'validated' && e.assertionType === 'direct' && riskEvidenceIds.has(e.id));
+  const riskEvidenceIds = new Set(
+    policy && policy.level !== 'info'
+      ? run.observations
+          .filter(
+            (o) =>
+              o.status === 'validated' && policy.observationIds.includes(o.id),
+          )
+          .flatMap((o) => o.evidenceIds)
+      : [],
+  );
+  const riskEvidence = run.evidence.filter(
+    (e) =>
+      e.status === 'validated' &&
+      e.assertionType === 'direct' &&
+      riskEvidenceIds.has(e.id),
+  );
   const scroll = useRef<HTMLDivElement>(null);
   const nearBottom = useRef(true);
   const rows = useRef(new Map<string, HTMLButtonElement>());
@@ -161,24 +185,28 @@ export function TranscriptTimeline({
       >
         {run.transcript.length ? (
           <ol className="space-y-4">
-            {[...run.transcript].sort((a, b) => a.startedAtMs - b.startedAtMs).map((item) => (
-              <TranscriptUtteranceRow
-                key={item.id}
-                utterance={item}
-                quotes={riskEvidence.filter(e => e.utteranceId === item.id).map(e => e.quote)}
-                selected={selectedId === item.id}
-                evidenceCount={
-                  run.evidence.filter(
-                    (evidence) => evidence.utteranceId === item.id,
-                  ).length
-                }
-                onSelect={() => onSelect(item.id)}
-                rowRef={(node) => {
-                  if (node) rows.current.set(item.id, node);
-                  else rows.current.delete(item.id);
-                }}
-              />
-            ))}
+            {[...run.transcript]
+              .sort((a, b) => a.startedAtMs - b.startedAtMs)
+              .map((item) => (
+                <TranscriptUtteranceRow
+                  key={item.id}
+                  utterance={item}
+                  quotes={riskEvidence
+                    .filter((e) => e.utteranceId === item.id)
+                    .map((e) => e.quote)}
+                  selected={selectedId === item.id}
+                  evidenceCount={
+                    run.evidence.filter(
+                      (evidence) => evidence.utteranceId === item.id,
+                    ).length
+                  }
+                  onSelect={() => onSelect(item.id)}
+                  rowRef={(node) => {
+                    if (node) rows.current.set(item.id, node);
+                    else rows.current.delete(item.id);
+                  }}
+                />
+              ))}
           </ol>
         ) : (
           <div className="ws-transcript-placeholder">

@@ -200,8 +200,16 @@ it('waits for a spoken user turn and its end before playing the next caller clip
       ok: true,
       json: async () => ({
         clips: [
-          { scenarioId: 'otp-negation', index: 0, url: '/engine-test-audio/otp-negation-1.wav' },
-          { scenarioId: 'otp-negation', index: 1, url: '/engine-test-audio/otp-negation-2.wav' },
+          {
+            scenarioId: 'otp-negation',
+            index: 0,
+            url: '/engine-test-audio/otp-negation-1.wav',
+          },
+          {
+            scenarioId: 'otp-negation',
+            index: 1,
+            url: '/engine-test-audio/otp-negation-2.wav',
+          },
         ],
       }),
     }),

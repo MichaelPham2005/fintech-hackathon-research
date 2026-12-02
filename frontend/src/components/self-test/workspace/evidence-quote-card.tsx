@@ -84,7 +84,16 @@ export function EvidenceQuoteCard({
             vi.workspace.separator +
             formatDuration(utterance?.startedAtMs ?? 0)}
         </span>
-        <span className="ws-risk-pill" data-level={riskTone === 'critical' ? 'critical' : riskTone === 'caution' ? 'caution' : 'info'}>
+        <span
+          className="ws-risk-pill"
+          data-level={
+            riskTone === 'critical'
+              ? 'critical'
+              : riskTone === 'caution'
+                ? 'caution'
+                : 'info'
+          }
+        >
           {riskLabel}
         </span>
       </span>
@@ -99,7 +108,13 @@ export function EvidenceQuoteCard({
             <span
               className="ws-tactic-chip"
               key={obs.id}
-              data-level={riskTone === 'critical' ? 'critical' : riskTone === 'caution' ? 'caution' : 'info'}
+              data-level={
+                riskTone === 'critical'
+                  ? 'critical'
+                  : riskTone === 'caution'
+                    ? 'caution'
+                    : 'info'
+              }
             >
               {obs.labelVi}
             </span>

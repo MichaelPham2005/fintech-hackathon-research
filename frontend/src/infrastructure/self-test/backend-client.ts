@@ -107,7 +107,10 @@ export class BackendSelfTestClient {
       body: JSON.stringify(command),
     });
   }
-  async callerReply(commandId: string, signal?: AbortSignal): Promise<{
+  async callerReply(
+    commandId: string,
+    signal?: AbortSignal,
+  ): Promise<{
     text: string;
     audioBase64: string;
     mimeType: string;

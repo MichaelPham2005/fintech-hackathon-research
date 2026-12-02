@@ -831,12 +831,25 @@
   animation: ws-phone-shake 650ms ease-in-out;
 }
 @keyframes ws-phone-shake {
-  0%, 100% { transform: translateX(0) rotate(0); }
-  15% { transform: translateX(-7px) rotate(-0.7deg); }
-  30% { transform: translateX(7px) rotate(0.7deg); }
-  45% { transform: translateX(-6px) rotate(-0.5deg); }
-  60% { transform: translateX(5px) rotate(0.5deg); }
-  75% { transform: translateX(-3px) rotate(-0.2deg); }
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  15% {
+    transform: translateX(-7px) rotate(-0.7deg);
+  }
+  30% {
+    transform: translateX(7px) rotate(0.7deg);
+  }
+  45% {
+    transform: translateX(-6px) rotate(-0.5deg);
+  }
+  60% {
+    transform: translateX(5px) rotate(0.5deg);
+  }
+  75% {
+    transform: translateX(-3px) rotate(-0.2deg);
+  }
 }
 .ws-phone-column .ws-phone-screen {
   height: 100%;
@@ -1771,14 +1784,35 @@
 }
 
 /* Conversation sides reflect participants; highlights cite actual evidence. */
-.ws-phone-frame { border: 3px solid #111; background: #111; }
-.ws-utterance { width: 88%; margin-right: auto; }
-.ws-utterance[data-speaker='PROTECTED_USER'] { margin-left: auto; margin-right: 0; }
-.ws-utterance[data-speaker='PROTECTED_USER'] .ws-utterance-button { background: var(--surface-accent); }
-.ws-utterance[data-flagged='true'] .ws-utterance-button { border-left: 3px solid var(--status-caution); }
-.ws-utterance mark { background: #fff0a8; color: #362900; border-radius: 3px; }
+.ws-phone-frame {
+  border: 3px solid #111;
+  background: #111;
+}
+.ws-utterance {
+  width: 88%;
+  margin-right: auto;
+}
+.ws-utterance[data-speaker='PROTECTED_USER'] {
+  margin-left: auto;
+  margin-right: 0;
+}
+.ws-utterance[data-speaker='PROTECTED_USER'] .ws-utterance-button {
+  background: var(--surface-accent);
+}
+.ws-utterance[data-flagged='true'] .ws-utterance-button {
+  border-left: 3px solid var(--status-caution);
+}
+.ws-utterance mark {
+  background: #fff0a8;
+  color: #362900;
+  border-radius: 3px;
+}
 
-.ws-phone-summary > strong { display: block; margin-top: 12px; font-size: 12px; }
+.ws-phone-summary > strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+}
 .ws-policy-header {
   display: flex;
   flex-wrap: wrap;
@@ -1875,7 +1909,9 @@
   border-left: 4px solid var(--brand-teal);
   background: var(--surface-card);
   overflow-wrap: anywhere;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 .ws-evidence-card[data-risk='critical'] {
   border-left-color: var(--status-critical);

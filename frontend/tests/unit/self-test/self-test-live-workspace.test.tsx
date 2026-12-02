@@ -148,7 +148,9 @@ it('shows processing pipeline at top and keeps agent evidence collapsed until re
     />,
   );
   expect(view.container.querySelector('.ws-stage-rail')).toBeInTheDocument();
-  expect(view.container.querySelector('#evidence-title')).not.toBeInTheDocument();
+  expect(
+    view.container.querySelector('#evidence-title'),
+  ).not.toBeInTheDocument();
   await click(copy.workspace.agentDetails);
   expect(view.container.querySelector('#evidence-title')).toBeInTheDocument();
   expect(

@@ -76,7 +76,10 @@ export function TurnCue(props: TurnCueProps) {
   const Icon =
     completed || phase === 'finished'
       ? Check
-      : connecting || reconnecting || phase === 'starting' || phase === 'stopping'
+      : connecting ||
+          reconnecting ||
+          phase === 'starting' ||
+          phase === 'stopping'
         ? LoaderCircle
         : replying && micMuted
           ? MicOff

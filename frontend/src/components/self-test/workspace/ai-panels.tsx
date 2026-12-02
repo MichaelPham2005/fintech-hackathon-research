@@ -197,8 +197,7 @@ export function RiskAlertCard({
             .filter((o) =>
               run.evidence.some(
                 (e) =>
-                  o.evidenceIds.includes(e.id) &&
-                  e.assertionType !== 'negated',
+                  o.evidenceIds.includes(e.id) && e.assertionType !== 'negated',
               ),
             )
             .map((o) => o.labelVi),
@@ -244,7 +243,11 @@ export function RiskAlertCard({
       {!compact && tacticLabels.length > 0 && policy?.level !== 'info' && (
         <div className="ws-policy-tactics">
           {tacticLabels.map((label) => (
-            <span className="ws-tactic-chip" key={label} data-level={policy?.level}>
+            <span
+              className="ws-tactic-chip"
+              key={label}
+              data-level={policy?.level}
+            >
               {label}
             </span>
           ))}

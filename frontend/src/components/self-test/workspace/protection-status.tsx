@@ -13,7 +13,11 @@ export function ProtectionStatus({
   if (pending) {
     return (
       <div className="ws-protection" data-protection="loading" role="status">
-        <LoaderCircle size={18} className="ws-live-spinner" aria-hidden="true" />
+        <LoaderCircle
+          size={18}
+          className="ws-live-spinner"
+          aria-hidden="true"
+        />
         <span>{vi.selfTestLive.connecting}</span>
       </div>
     );
