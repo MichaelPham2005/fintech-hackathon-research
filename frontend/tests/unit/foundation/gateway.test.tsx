@@ -116,7 +116,11 @@ describe('gateway availability', () => {
         }}
       />,
     );
-    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: 'Khám phá tình huống' }),
+    ).not.toBeInTheDocument();
+    expect(document.querySelector('a[href^="/self-test"]')).toBeNull();
+    expect(document.querySelector('a[href="/live"]')).toBeNull();
     expect(
       screen.getByText(
         'Các chế độ trải nghiệm hiện tạm thời không khả dụng. Vui lòng thử lại sau.',
@@ -135,7 +139,7 @@ describe('gateway availability', () => {
       screen.getByRole('link', { name: 'Khám phá tình huống' }),
     ).toHaveFocus();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Nhận ra dấu hiệu thao túng tài chính ngay trong cuộc gọi',
+      'Before money moves, words do.',
     );
     expect(
       screen.getByText(
@@ -162,8 +166,8 @@ describe('gateway availability', () => {
       screen.getByRole('list', { name: 'Minh họa cách CallShield hỗ trợ' }),
     ).toBeVisible();
     expect(
-      screen.queryByText(/WebRTC|microphone|pipeline/i),
-    ).not.toBeInTheDocument();
+      screen.getByText('Minh họa tương tác · không phải kết quả AI trực tiếp'),
+    ).toBeVisible();
     expect(screen.queryByText('Xử lý qua AI thật')).not.toBeInTheDocument();
   });
   it('does not let a disabled service affect reported health', () => {
@@ -173,6 +177,41 @@ describe('gateway availability', () => {
         { selfTest: 'ready', liveTest: 'unavailable', demoStage: 'degraded' },
       ),
     ).toBe('ready');
+  });
+  it('switches grounded examples and keeps benign outcomes qualified', async () => {
+    render(<ProductGateway flags={allEnabled} health={unknown} />);
+    await userEvent.click(
+      screen.getByRole('tab', { name: 'Nhắc bảo mật ngân hàng' }),
+    );
+    expect(
+      screen.getByText('NO ALERT · Không có yêu cầu đáng ngờ trong câu này'),
+    ).toBeVisible();
+    expect(
+      screen.getAllByText('Tuyệt đối không đưa mã OTP cho bất kỳ ai.'),
+    ).toHaveLength(2);
+    await userEvent.click(screen.getByRole('tab', { name: 'Lời kể quá khứ' }));
+    expect(screen.getByText(/REPORTED · Lời kể lại/)).toBeVisible();
+    expect(screen.getByText(/3.53 s và 4.75 s/)).toBeInTheDocument();
+  });
+  it('gates all eight deep links with Self-Test availability', () => {
+    const { rerender } = render(
+      <ProductGateway flags={allEnabled} health={unknown} />,
+    );
+    expect(document.querySelectorAll('a[href^="/self-test/"]')).toHaveLength(8);
+    rerender(
+      <ProductGateway
+        flags={{ ...allEnabled, selfTest: false }}
+        health={unknown}
+      />,
+    );
+    expect(document.querySelectorAll('a[href^="/self-test/"]')).toHaveLength(0);
+    rerender(
+      <ProductGateway
+        flags={allEnabled}
+        health={{ ...unknown, selfTest: 'unavailable' }}
+      />,
+    );
+    expect(document.querySelectorAll('a[href^="/self-test/"]')).toHaveLength(0);
   });
   it('does not promote incomplete health information to ready', () => {
     expect(

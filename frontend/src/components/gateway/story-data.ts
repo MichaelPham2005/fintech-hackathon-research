@@ -1,0 +1,124 @@
+import { vi } from '@/i18n/vi';
+// Public references checked 2 December 2026. Benchmarks are historical, 29 Nov.
+export const references = vi.landing.references;
+
+export const pipeline = vi.landing.pipeline;
+
+export const labGroups = vi.landing.labGroups;
+
+export const nodeFlowData = {
+  title: 'Kiến trúc xử lý theo thời gian thực',
+  subtitle: 'Từ luồng âm thanh tách kênh đến cảnh báo có trích dẫn nguyên văn',
+  inputs: [
+    { label: 'GIẢ DANH CÔNG AN', packet: 'AUDIO 40ms', y: 46 },
+    { label: 'CẤP CỨU GIẢ', packet: 'STT v2', y: 98 },
+    { label: 'PHÍ HỌC BỔNG', packet: 'REDACT PII', y: 150 },
+    { label: 'NHẮC MÃ OTP', packet: 'NEGATION', y: 202 },
+    { label: 'KỂ LẠI LỪA ĐẢO', packet: 'CONTEXT', y: 254 },
+  ],
+  hubDiamonds: [
+    { label: 'STT v2', pos: 'top' },
+    { label: 'GEMINI', pos: 'left' },
+    { label: 'GUARD', pos: 'right' },
+    { label: 'POLICY', pos: 'bottom' },
+  ],
+  outputs: [
+    { label: 'CẢNH BÁO NGHIÊM TRỌNG', packet: 'CRITICAL', y: 58 },
+    { label: 'TRÍCH DẪN NGUYÊN VĂN', packet: 'QUOTE 100%', y: 118 },
+    { label: 'HƯỚNG DẪN XÁC MINH', packet: 'PLAYBOOK', y: 178 },
+    { label: 'BỎ QUA AN TOÀN', packet: 'NO ALERT', y: 238 },
+  ],
+} as const;
+
+export const marketVisualData = {
+  callBadge: 'CUỘC GỌI ĐẾN · ĐANG PHÂN TÍCH',
+  callerName: 'Số lạ · Tự xưng Cán bộ điều tra',
+  callQuote:
+    '“Tài khoản của anh liên quan rửa tiền, phải chuyển ngay vào tài khoản tạm giữ và tuyệt đối không nói với ai.”',
+  callAlert: 'CẢNH BÁO · SỨC ÉP + CHUYỂN TIỀN',
+  callCaption:
+    'Mô phỏng kịch bản lừa đảo trực tiếp trên CallShield VN (/self-test/police-impersonation)',
+  statCards: [
+    {
+      value: 8,
+      decimals: 0,
+      prefix: '₫',
+      suffix: ' nghìn tỷ+',
+      highlight: true,
+      label: 'thiệt hại lừa đảo trực tuyến tại Việt Nam năm 2025',
+      source: 'Nguồn: Bộ Công an / VnEconomy [R1]',
+    },
+    {
+      value: 84.2,
+      decimals: 1,
+      prefix: '',
+      suffix: '%',
+      highlight: false,
+      label: 'critical recall (16/19) khi chỉ dùng luật từ khóa cứng',
+      source: 'Nguồn: Benchmark CallShield (60 hội thoại mẫu)',
+    },
+    {
+      value: 5.71,
+      decimals: 2,
+      prefix: '',
+      suffix: '%',
+      highlight: false,
+      label: 'báo động giả (2/35) trên lời nhắc OTP hoặc kể lại',
+      source: 'Nguồn: Benchmark CallShield (rules-only baseline)',
+    },
+    {
+      value: 1.58,
+      decimals: 2,
+      prefix: '',
+      suffix: ' s',
+      highlight: true,
+      label: 'độ trễ trung vị từ âm thanh đến cảnh báo (mục tiêu < 3.0 s)',
+      source: 'Nguồn: Đo thực tế 6 luồng live E2E (T0 → T3)',
+    },
+  ],
+  bothSidesHeader: 'BẢO VỆ CẢ HAI PHÍA CUỘC GỌI',
+  bothSidesNote: 'Số liệu benchmark nội bộ & phạm vi thiết kế',
+  leftSideTitle: 'NGƯỜI NGHE CUỘC GỌI',
+  leftSideStats: [
+    { num: '1.58 s', desc: 'nhận cảnh báo kịp lúc trước khi mở ví' },
+    { num: '100%', desc: 'trích dẫn nguyên văn để tự kiểm chứng' },
+  ],
+  rightSideTitle: 'TỔ CHỨC HỢP PHÁP',
+  rightSideStats: [
+    { num: '0/2', desc: 'báo động giả trên luồng test an toàn live' },
+    { num: '6.22%', desc: 'WER tiếng Việt khi tách kênh người nói' },
+  ],
+} as const;
+
+export const principlesData = {
+  eyebrow: 'NGUYÊN LÝ THIẾT KẾ',
+  heading: 'Tự do hiểu ngữ cảnh. Kỷ luật ở mọi quyết định.',
+  cards: [
+    {
+      index: '01',
+      title: 'Hiểu ngữ cảnh, không bắt chữ',
+      body: 'Phân biệt tức thì giữa yêu cầu đọc OTP, lời nhắc bảo mật và câu chuyện kể lại.',
+      kind: 'timeline' as const,
+      steps: ['Cuộc gọi', 'Nhắc OTP', 'Phủ định', 'An toàn'],
+      footLeft: 'tuyệt đối không đưa',
+      footRight: 'NO ALERT',
+    },
+    {
+      index: '02',
+      title: 'Vạch ranh giới cứng cho AI',
+      body: 'LLM chỉ trích xuất tín hiệu có trích dẫn. Quy tắc xác định giữ quyền phát cảnh báo.',
+      kind: 'split' as const,
+      leftPills: ['Ẩn số OTP / TK', 'Trích xuất ý định', 'Khớp nguyên văn'],
+      rightPills: ['CRITICAL', 'Cần kiểm chứng', 'Degraded an toàn'],
+    },
+    {
+      index: '03',
+      title: 'Chứng minh bằng đo lường',
+      body: 'Tối ưu schema từ 1,760 xuống 305 tokens để giữ tổng độ trễ dưới ngưỡng 2 giây.',
+      kind: 'sparkline' as const,
+      metricNum: 6,
+      metricSuffix: '/6',
+      metricLabel: 'độ chính xác E2E trên âm thanh live',
+    },
+  ],
+} as const;

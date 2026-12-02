@@ -21,10 +21,12 @@ export function ProductModeCard({
   mode,
   enabled,
   health = 'unknown',
+  actionLabel,
 }: {
   mode: FeatureId;
   enabled: boolean;
   health?: ServiceHealth;
+  actionLabel?: string;
 }) {
   const copy = vi.gateway[mode];
   const featured = mode === 'selfTest';
@@ -40,7 +42,7 @@ export function ProductModeCard({
       )}
     >
       <Link href={featureRoutes[mode].href}>
-        {copy.cta}
+        {actionLabel ?? copy.cta}
         <ArrowRight aria-hidden="true" />
       </Link>
     </Button>

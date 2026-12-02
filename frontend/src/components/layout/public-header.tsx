@@ -44,7 +44,12 @@ export function PublicHeader({
   const linkClass =
     'inline-flex min-h-11 min-w-11 items-center rounded-sm px-4 py-2 text-small font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-brand-navy';
   return (
-    <header className="relative z-10 border-b bg-card/95">
+    <header
+      className={cn(
+        'z-20 border-b bg-card/95',
+        pathname === '/' ? 'sticky top-0 backdrop-blur-sm' : 'relative',
+      )}
+    >
       <PageContainer className="flex min-h-20 items-center justify-between gap-4 py-3">
         <Link
           href="/"
