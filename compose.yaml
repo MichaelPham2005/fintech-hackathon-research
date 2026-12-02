@@ -5,8 +5,12 @@ services:
       dockerfile: Dockerfile
       target: backend
     environment:
-      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY}
+      GEMINI_PROVIDER: ${GEMINI_PROVIDER:-gemini}
+      GEMINI_FALLBACK_PROVIDER: ${GEMINI_FALLBACK_PROVIDER:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_VERTEX_LOCATION: ${GEMINI_VERTEX_LOCATION:-global}
+      GEMINI_VERTEX_MODEL: ${GEMINI_VERTEX_MODEL:-}
       GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
       PORT: 4000

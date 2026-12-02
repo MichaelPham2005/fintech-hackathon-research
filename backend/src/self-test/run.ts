@@ -85,6 +85,30 @@ type RunOptions = {
 const maxTurns = 64;
 const maxCommands = maxTurns * 2;
 
+function normalizeWord(word: string): string {
+  return word.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+function stripSealedPrefix(sealedText: string, incomingText: string): string {
+  const sealedWords = sealedText
+    .trim()
+    .split(/\s+/)
+    .map(normalizeWord)
+    .filter(Boolean);
+  const incomingTokens = incomingText.trim().split(/\s+/).filter(Boolean);
+  if (!sealedWords.length) return incomingText.trim();
+  let matched = 0;
+  for (let i = 0; i < incomingTokens.length && matched < sealedWords.length; i++) {
+    if (normalizeWord(incomingTokens[i]!) === sealedWords[matched]) {
+      matched++;
+    } else {
+      break;
+    }
+  }
+  if (matched === 0) return incomingText.trim();
+  return incomingTokens.slice(matched).join(" ").trim();
+}
+
 export class SelfTestRunEngine {
   private readonly extractionTraces = new LocalExtractionTraces();
   private readonly script: readonly string[];
@@ -104,7 +128,7 @@ export class SelfTestRunEngine {
     info: typeof degradation;
     restoredAt?: string;
   }[] = [];
-  private readonly clockStart = performance.now();
+  private clockStart = performance.now();
   private version = 0;
   private generation = 0;
   private scriptPosition = 0;
@@ -122,6 +146,10 @@ export class SelfTestRunEngine {
   private queuedAt?: number;
   private readonly queuedSpans = new Map<string, InferenceSpanInput>();
   private readonly streamRevisions = new Map<string, number>();
+  private readonly rawSpanRevisions = new Map<string, number>();
+  private readonly sealedSttPrefixes = new Map<string, string>();
+  private readonly sttFirstSeenMs = new Map<string, number>();
+  private sttSegment = 0;
   private readonly tasks = new Set<Promise<void>>();
 
   get continuousActive() {
@@ -171,6 +199,13 @@ export class SelfTestRunEngine {
     this.publish({ type: "run.completed" });
   }
 
+  beginAudioTimeline() {
+    if (!this.continuousActive || !this.acceptsInput) throw new Error("Continuous run inactive");
+    // The STT clock starts with the first PCM frame, after microphone permission.
+    if (this.turnCount === 0) this.clockStart = performance.now();
+    this.continuousOriginMs = Math.round(performance.now() - this.clockStart);
+  }
+
   streamTranscript(input: {
     spanId: string;
     revision: number;
@@ -200,24 +235,48 @@ export class SelfTestRunEngine {
       input.text.length > 2000
     )
       throw new Error("Invalid transcript span");
-    const id = "stt-" + input.spanId;
-    const previous = this.streamRevisions.get(id);
-    if (previous !== undefined && input.revision <= previous)
+    const rawId = input.spanId;
+    const prevRawRev = this.rawSpanRevisions.get(rawId);
+    if (prevRawRev !== undefined && input.revision <= prevRawRev)
       throw new Error("Stale transcript revision");
+    this.rawSpanRevisions.set(rawId, input.revision);
+
+    const normalizedText = redactAndNormalizeVietnamese(input.text).textRedacted;
+    let displayText = normalizedText;
+    let id = "stt-" + rawId;
+    const sealedPrefix = this.sealedSttPrefixes.get(rawId);
+    if (sealedPrefix !== undefined) {
+      displayText = stripSealedPrefix(sealedPrefix, normalizedText);
+      if (!displayText) return;
+      id = `stt-${rawId}_s${this.sttSegment}`;
+    }
+
+    const previous = this.streamRevisions.get(id);
     if (previous === undefined && this.turnCount >= maxTurns)
       throw new Error("Run turn limit reached");
     if (previous === undefined) this.turnCount++;
-    this.streamRevisions.set(id, input.revision);
+    const revision = (previous ?? 0) + 1;
+    this.streamRevisions.set(id, revision);
     this.usedVoice = true;
     this.setStage("audio_ingestion", "complete");
     this.setStage("speech_to_text", input.isFinal ? "complete" : "active");
+    let startMs = this.continuousOriginMs + input.startMs;
+    if (sealedPrefix !== undefined || input.startMs === 0) {
+      const firstSeen =
+        this.sttFirstSeenMs.get(id) ??
+        Math.max(this.lastTurnEnd, Math.round(performance.now() - this.clockStart));
+      this.sttFirstSeenMs.set(id, firstSeen);
+      startMs = firstSeen;
+    }
+    const endMs = Math.max(startMs, this.continuousOriginMs + input.endMs);
+    this.lastTurnEnd = Math.max(this.lastTurnEnd, endMs);
     const span: InferenceSpanInput = {
       spanId: id,
-      revision: input.revision,
+      revision,
       speaker: "PROTECTED_USER",
-      startMs: this.continuousOriginMs + input.startMs,
-      endMs: this.continuousOriginMs + input.endMs,
-      textRedacted: redactAndNormalizeVietnamese(input.text).textRedacted,
+      startMs,
+      endMs,
+      textRedacted: displayText,
     };
     const entry = {
       ...utterance(this.opts.id, span, "voice"),
@@ -485,6 +544,7 @@ export class SelfTestRunEngine {
 
   private start() {
     if (this.startedAt) return;
+    this.clockStart = performance.now();
     this.startedAt = new Date().toISOString();
     this.status = "playing";
     this.publish({ type: "run.started", fixtureVersion: scriptVersion });
@@ -504,6 +564,27 @@ export class SelfTestRunEngine {
       throw new Error("Invalid turn");
     const text = redactAndNormalizeVietnamese(raw).textRedacted;
     this.start();
+    if (source === "script") {
+      // Seal any still-open user STT box from the previous turn so speech during/after
+      // this new scammer turn always appears in a new box below the scammer.
+      this.sttSegment++;
+      for (const item of this.analysis.transcript) {
+        if (
+          item.speakerId === "PROTECTED_USER" &&
+          item.id.startsWith("stt-") &&
+          !item.isFinal
+        ) {
+          const baseRawId = item.id.slice(4).replace(/_s\d+$/, "");
+          const existingPrefix = this.sealedSttPrefixes.get(baseRawId);
+          this.sealedSttPrefixes.set(
+            baseRawId,
+            existingPrefix ? `${existingPrefix} ${item.text}` : item.text,
+          );
+          item.isFinal = true;
+          this.publish({ type: "transcript.upserted", utterance: item });
+        }
+      }
+    }
     if (source === "voice") {
       this.usedVoice = true;
       this.setStage("audio_ingestion", "complete");
@@ -583,6 +664,10 @@ export class SelfTestRunEngine {
     this.queuedSpans.clear();
     this.queuedAt = undefined;
     this.streamRevisions.clear();
+    this.rawSpanRevisions.clear();
+    this.sealedSttPrefixes.clear();
+    this.sttFirstSeenMs.clear();
+    this.sttSegment = 0;
     this.extractionTraces.clear();
     this.coordinator.revokeConsent();
     this.analysis.clear();

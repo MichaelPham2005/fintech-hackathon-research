@@ -11,7 +11,7 @@ export type StreamingSpeech = {
     close(): void;
   };
 };
-type Response = { results?: { alternatives?: { transcript?: string | null }[] | null;
+type Response = { results?: { alternatives?: { transcript?: string | null; words?: { word?: string | null; startOffset?: { seconds?: unknown; nanos?: number | null }; endOffset?: { seconds?: unknown; nanos?: number | null } }[] }[] | null;
   isFinal?: boolean | null; stability?: number | null; resultEndOffset?: { seconds?: unknown; nanos?: number | null } | null }[] | null };
 type Transport = {
   stream: { on(name: string, callback: (...args: any[]) => void): unknown;
@@ -31,6 +31,8 @@ export function createGoogleStreamingSpeech(project: string, transport?: () => T
     let finished: Promise<void> | undefined, settleFinish: (() => void) | undefined;
     let finishTimer: ReturnType<typeof setTimeout> | undefined;
     const prefix = randomUUID();
+    const offsetMs = (offset: { seconds?: unknown; nanos?: number | null } | undefined) =>
+      Number(offset?.seconds ?? 0) * 1000 + Number(offset?.nanos ?? 0) / 1e6;
     const close = () => {
       if (closed) return;
       closed = true;
@@ -61,6 +63,30 @@ export function createGoogleStreamingSpeech(project: string, transport?: () => T
         if (!text) continue;
         const endMs = Number(result.resultEndOffset?.seconds ?? 0) * 1000 + Number(result.resultEndOffset?.nanos ?? 0) / 1e6;
         if (!Number.isFinite(endMs) || endMs < startMs || endMs < interimEnd || text.length > 2000) { fail(); return; }
+        const words = result.alternatives?.[0]?.words;
+        // Word offsets preserve real silence and split speech separated by a pause,
+        // even when the provider revises one recognition result across caller turns.
+        if (result.isFinal && words?.length && words.every(w => w.word && w.startOffset && w.endOffset)) {
+          flushInterim();
+          const groups: typeof words[] = [];
+          for (const word of words) {
+            const previous = groups.at(-1)?.at(-1);
+            if (!previous || offsetMs(word.startOffset) - offsetMs(previous.endOffset) >= 800) groups.push([]);
+            groups.at(-1)!.push(word);
+          }
+          for (const [groupIndex, group] of groups.entries()) {
+            const begin = offsetMs(group[0].startOffset), end = offsetMs(group.at(-1)!.endOffset);
+            const content = groups.length === 1 ? text : group.map(w => w.word).join(' ');
+            if (!Number.isFinite(begin) || !Number.isFinite(end) || begin < 0 || end < begin || content.length > 2000) { fail(); return; }
+            const id = groupIndex === 0 ? `${prefix}_${index}` : `${prefix}_${index}_w${Math.round(begin)}`;
+            const nextRevision = groupIndex === 0 ? ++revision : 1;
+            onTranscript({ spanId: id, revision: nextRevision, startMs: begin, endMs: end, text: content,
+              isFinal: !!result.isFinal, stability: result.stability ?? undefined });
+          }
+          if (result.isFinal) { index++; revision = 0; startMs = endMs; }
+          interimEnd = endMs;
+          continue;
+        }
         if (result.isFinal) {
           flushInterim();
           if (closed) return;
@@ -80,7 +106,7 @@ export function createGoogleStreamingSpeech(project: string, transport?: () => T
         recognizer: `projects/${project}/locations/global/recognizers/_`,
         streamingConfig: {
           config: { explicitDecodingConfig: { encoding: 'LINEAR16', sampleRateHertz: 16000, audioChannelCount: 1 },
-            languageCodes: ['vi-VN'], model: 'long', features: { enableAutomaticPunctuation: true } },
+            languageCodes: ['vi-VN'], model: 'long', features: { enableAutomaticPunctuation: true, enableWordTimeOffsets: true } },
           streamingFeatures: { interimResults: true },
         },
       })) { close(); throw new Error('stt_backpressure'); }

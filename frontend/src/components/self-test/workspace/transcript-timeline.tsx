@@ -1,13 +1,32 @@
 import { useEffect, useRef } from 'react';
 import { FileText, Quote } from 'lucide-react';
 import type { SelfTestRun, TranscriptUtterance } from '@/domain/self-test/run';
-import { selectUtteranceFindings } from '@/domain/self-test/selectors';
+import { selectActivePolicy, selectUtteranceFindings } from '@/domain/self-test/selectors';
 import { vi } from '@/i18n/vi';
 import { formatDuration } from '@/lib/format-duration';
 import { ObservationCard } from './ai-panels';
 import { AssertionBadge, EvidenceQuoteCard } from './evidence-quote-card';
 export { AssertionBadge } from './evidence-quote-card';
 
+function highlightEvidence(text: string, quotes: string[]) {
+  const ranges = quotes.flatMap(quote => {
+    const index = quote ? text.indexOf(quote) : -1;
+    return index < 0 ? [] : [[index, index + quote.length]];
+  }).sort((a, b) => a[0] - b[0]);
+  const merged: number[][] = [];
+  for (const range of ranges) {
+    const last = merged.at(-1);
+    if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
+    else merged.push([...range]);
+  }
+  let offset = 0;
+  const parts = [];
+  for (const [start, end] of merged) {
+    parts.push(text.slice(offset, start), <mark key={start}>{text.slice(start, end)}</mark>);
+    offset = end;
+  }
+  return [...parts, text.slice(offset)];
+}
 export function EvidenceMarker({ count }: { count: number }) {
   return count > 0 ? (
     <span className="ws-cited">
@@ -22,15 +41,17 @@ export function TranscriptUtteranceRow({
   evidenceCount,
   onSelect,
   rowRef,
+  quotes = [],
 }: {
   utterance: TranscriptUtterance;
   selected: boolean;
   evidenceCount: number;
+  quotes?: string[];
   onSelect: () => void;
   rowRef: (node: HTMLButtonElement | null) => void;
 }) {
   return (
-    <li className="ws-utterance" data-selected={selected}>
+    <li className="ws-utterance" data-selected={selected} data-speaker={utterance.speakerId} data-flagged={quotes.length > 0}>
       <button
         ref={rowRef}
         id={'utterance-' + utterance.id}
@@ -43,7 +64,7 @@ export function TranscriptUtteranceRow({
           <strong>{utterance.speakerLabelVi}</strong>
           <span>{formatDuration(utterance.startedAtMs)}</span>
         </span>
-        <span className="ws-utterance-text">{utterance.text}</span>
+        <span className="ws-utterance-text">{highlightEvidence(utterance.text, quotes)}</span>
         <span className="ws-utterance-footer">
           <span>
             {utterance.isFinal ? vi.workspace.final : vi.workspace.interim}
@@ -78,6 +99,11 @@ export function TranscriptTimeline({
   onSelect: (id: string) => void;
   selectionVersion?: number;
 }) {
+  const policy = selectActivePolicy(run);
+  const riskEvidenceIds = new Set(policy && policy.level !== 'info'
+    ? run.observations.filter(o => o.status === 'validated' && policy.observationIds.includes(o.id)).flatMap(o => o.evidenceIds)
+    : []);
+  const riskEvidence = run.evidence.filter(e => e.status === 'validated' && e.assertionType === 'direct' && riskEvidenceIds.has(e.id));
   const scroll = useRef<HTMLDivElement>(null);
   const nearBottom = useRef(true);
   const rows = useRef(new Map<string, HTMLButtonElement>());
@@ -128,10 +154,11 @@ export function TranscriptTimeline({
       >
         {run.transcript.length ? (
           <ol className="space-y-4">
-            {run.transcript.map((item) => (
+            {[...run.transcript].sort((a, b) => a.startedAtMs - b.startedAtMs).map((item) => (
               <TranscriptUtteranceRow
                 key={item.id}
                 utterance={item}
+                quotes={riskEvidence.filter(e => e.utteranceId === item.id).map(e => e.quote)}
                 selected={selectedId === item.id}
                 evidenceCount={
                   run.evidence.filter(

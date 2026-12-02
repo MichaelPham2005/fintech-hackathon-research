@@ -17,7 +17,7 @@ describe('VoiceActivityDetector', () => {
     detector.process(frame(0.08));
     expect(onChange).toHaveBeenLastCalledWith(true);
 
-    for (let i = 0; i < 19; i++) detector.process(frame(0));
+    for (let i = 0; i < 29; i++) detector.process(frame(0));
     expect(onChange).toHaveBeenCalledTimes(1);
     detector.process(frame(0));
     expect(onChange).toHaveBeenLastCalledWith(false);

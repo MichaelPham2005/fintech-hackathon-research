@@ -101,3 +101,20 @@ for (const bad of ['oversize', 'invalid_time', 'regressed_time', 'composite_over
     assert.equal(spans.length, before);
   });
 }
+
+
+test('word offsets preserve silence and separate a later spoken reply from the preceding box', () => {
+  const stream = new EventEmitter(); stream.write = () => true; stream.destroy = () => {};
+  const spans = [];
+  createGoogleStreamingSpeech('project', () => ({ stream, close: async () => {} }))
+    .open(span => spans.push(span), () => assert.fail('unexpected error'));
+  const word = (text, start, end) => ({word: text, startOffset: {seconds: start}, endOffset: {seconds: end}});
+  stream.emit('data', {results: [{alternatives: [{transcript: 'first', words: [word('first', 4, 5)]}], resultEndOffset: {seconds: 5}}]});
+  stream.emit('data', {results: [{alternatives: [{transcript: 'first second', words: [word('first', 4, 5), word('second', 9, 10)]}], isFinal: true, resultEndOffset: {seconds: 10}}]});
+  assert.equal(spans[1].startMs, 4000);
+  assert.equal(spans[0].spanId, spans[1].spanId);
+  assert.equal(spans[1].revision, 2);
+  assert.notEqual(spans[1].spanId, spans[2].spanId);
+  assert.equal(spans[2].startMs, 9000);
+  assert.equal(spans[2].text, 'second');
+});

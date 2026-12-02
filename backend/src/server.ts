@@ -150,7 +150,8 @@ export function createSelfTestServer(options: Options) {
     run.audioSocket = undefined;
     socket?.close(1000, 'Audio ended');
   }
-  function failAudio(run: OwnedRun) {
+  function failAudio(run: OwnedRun, reason = 'unknown') {
+    console.warn('[self-test] failAudio:', reason);
     const finishing = run.audioEnding;
     closeAudio(run);
     if (current(run) && run.engine.continuousActive) {
@@ -374,44 +375,45 @@ export function createSelfTestServer(options: Options) {
       let owner: OwnedRun | undefined;
       const timeout = setTimeout(() => ws.terminate(), 5000).unref();
       ws.on('error', () => ws.terminate());
-      ws.on('close', () => {
+      ws.on('close', (code) => {
         clearTimeout(timeout);
         owner?.sockets.delete(ws);
-        if (owner?.audioSocket === ws && !owner.audioEnding) failAudio(owner);
+        if (owner?.audioSocket === ws && !owner.audioEnding) failAudio(owner, `ws_close_${code}`);
       });
       ws.on('message', (raw, binary) => {
         if (owner) {
           if (owner.audioSocket === ws && owner.audioEnding) { ws.close(1008); return; }
           if (owner.audioSocket !== ws || !binary || (Array.isArray(raw) ? raw.reduce((n, chunk) => n + chunk.length, 0) : raw.byteLength) !== 1280 ||
             !current(owner) || !owner.engine.continuousActive || ws.bufferedAmount > 256 * 1024) {
-            if (owner.audioSocket === ws) failAudio(owner);
+            if (owner.audioSocket === ws) failAudio(owner, 'invalid_frame_or_state');
             ws.close(1008); return;
           }
           const run = owner;
           if (!run.streaming) {
             const epoch = run.engine.epoch;
             try {
+              run.engine.beginAudioTimeline();
               const session = options.streamingSpeech!.open(span => {
                 if (run.audioSocket !== ws || !current(run) || run.engine.epoch !== epoch || !run.engine.continuousActive) {
                   return;
                 }
-                try { run.engine.streamTranscript(span); } catch { failAudio(run); }
-              }, () => { if (run.audioSocket === ws) failAudio(run); });
+                try { run.engine.streamTranscript(span); } catch (err) { failAudio(run, `streamTranscript:${err instanceof Error ? err.message : String(err)}`); }
+              }, () => { if (run.audioSocket === ws) failAudio(run, 'stt_provider_error'); });
               if (run.audioSocket !== ws || !current(run) || run.engine.epoch !== epoch || !run.engine.continuousActive) {
                 session.close(); return;
               }
               run.streaming = { session, epoch, started: performance.now(), frames: 0 };
-            } catch { failAudio(run); return; }
+            } catch (err) { failAudio(run, `stt_open:${err instanceof Error ? err.message : String(err)}`); return; }
           }
           try {
             // ws has already bounded this message; forward one frame without a queue.
             const frame = Buffer.isBuffer(raw) ? raw : Buffer.from(raw as ArrayBuffer);
             run.streaming.frames++;
             if (run.streaming.frames > 4500 || run.streaming.frames > 10 + Math.floor((performance.now() - run.streaming.started) / 40)) {
-              failAudio(run); return;
+              failAudio(run, `frame_rate_limit:${run.streaming.frames}`); return;
             }
-            if (!run.streaming.session.write(frame)) failAudio(run);
-          } catch { failAudio(run); }
+            if (!run.streaming.session.write(frame)) failAudio(run, 'stt_write_backpressure');
+          } catch (err) { failAudio(run, `frame_write:${err instanceof Error ? err.message : String(err)}`); }
           return;
         }
         if (binary) { ws.close(1008); return; }

@@ -253,15 +253,18 @@ export function useContinuousCall({
           const play = (index: number) => {
             if (!valid() || index >= clips.length) return;
             setCallerTurn(index + 1);
+            current.callerAdvanceReady = false;
             const audio = new Audio(clips[index].url);
             current.audio = audio;
             audio.muted = muted.current.speaker;
             audio.onerror = failed;
             audio.onended = () => {
               if (!valid()) return;
+              // Reset VAD when caller finishes so speech during caller playback
+              // never cuts off the user's post-caller reply window.
+              current.detector?.reset();
               current.waitingForUser = true;
               current.userFinishedSpeaking = undefined;
-              current.callerAdvanceReady = false;
               current.nextTurn = () => {
                 if (!valid() || !current.waitingForUser) return;
                 current.userFinishedSpeaking = true;
@@ -276,21 +279,28 @@ export function useContinuousCall({
                 current.gap = setTimeout(() => play(index + 1), 350);
               };
               setPhase('waiting-user');
-              current.advance = latest.current.onAdvance();
-              void current.advance
-                .then((ok) => {
-                  if (!ok) {
-                    failed();
-                    return;
-                  }
-                  if (!valid()) return;
-                  current.callerAdvanceReady = true;
-                  if (current.userFinishedSpeaking)
-                    current.nextTurn?.();
-                })
-                .catch(failed);
             };
-            void audio.play().catch(failed);
+            void audio
+              .play()
+              .then(() => {
+                if (!valid()) return;
+                // Record the caller's script bubble as soon as they start speaking
+                // so any overlapping or subsequent user speech stays below it.
+                current.advance = latest.current.onAdvance();
+                void current.advance
+                  .then((ok) => {
+                    if (!ok) {
+                      failed();
+                      return;
+                    }
+                    if (!valid()) return;
+                    current.callerAdvanceReady = true;
+                    if (current.waitingForUser && current.userFinishedSpeaking)
+                      current.nextTurn?.();
+                  })
+                  .catch(failed);
+              })
+              .catch(failed);
           };
           play(remoteTurns);
         } catch {

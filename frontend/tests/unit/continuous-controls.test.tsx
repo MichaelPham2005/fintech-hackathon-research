@@ -80,7 +80,7 @@ it('stops while permission is pending and releases a microphone granted later', 
   await act(async () => grant({ stop: mocks.stopMic }));
   expect(mocks.stopMic).toHaveBeenCalledOnce();
 });
-it('starts one persistent mic, advances only after actual playback ends, and stops capture before flushing backend', async () => {
+it('starts one persistent mic, records the caller turn on playback start, and stops capture before flushing backend', async () => {
   const order: string[] = [];
   mocks.startMic.mockResolvedValue({
     stop: mocks.stopMic.mockImplementation(() => order.push('mic-stop')),
@@ -151,7 +151,7 @@ it('starts one persistent mic, advances only after actual playback ends, and sto
     intervalMs: 4000,
     diagnostics: false,
   });
-  expect(mocks.turn).not.toHaveBeenCalled();
+  await waitFor(() => expect(mocks.turn).toHaveBeenCalledOnce());
   await act(async () => {
     audio!.onended?.();
   });
@@ -230,7 +230,7 @@ it('waits for a spoken user turn and its end before playing the next caller clip
   await act(async () => {
     onFrame(speech.buffer);
     onFrame(speech.buffer);
-    for (let i = 0; i < 20; i++) onFrame(new Int16Array(640).buffer);
+    for (let i = 0; i < 30; i++) onFrame(new Int16Array(640).buffer);
   });
   await waitFor(() => expect(audios).toHaveLength(2));
   expect(audios[1].play).toHaveBeenCalledOnce();

@@ -152,7 +152,9 @@ export function PhoneCallReport({
       </div>
       <section className="ws-card ws-phone-summary" data-level={policy?.level}>
         <h3>{policy?.labelVi ?? vi.result.noConclusion}</h3>
-        <p>{policy?.summaryVi ?? vi.workspace.evidenceEmpty}</p>
+        {policy && <strong>{vi.workspace.dangerWhy}</strong>}
+        <p>{policy ? (policy.actionVi ? policy.summaryVi.replace(policy.actionVi, '').trim() : policy.summaryVi) : vi.workspace.evidenceEmpty}</p>
+        {policy?.actionVi && <><strong>{vi.workspace.dangerAction}</strong><p className="ws-immediate-action">{policy.actionVi}</p></>}
       </section>
       {(run.degradation || run.status === 'failed') && (
         <p role="alert" className="ws-degraded">

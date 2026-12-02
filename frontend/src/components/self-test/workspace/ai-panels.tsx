@@ -159,11 +159,17 @@ export function RiskAlertCard({
       {policy?.level === 'info' && (
         <span className="ws-tag mt-2">{policy.labelVi}</span>
       )}
+      {compact && policy && <strong>{vi.workspace.dangerWhy}</strong>}
       <p className="mt-3 text-small leading-relaxed">
-        {(compact ? policy?.actionVi : policy?.summaryVi) ??
-          policy?.summaryVi ??
+        {(compact && policy?.actionVi ? policy.summaryVi.replace(policy.actionVi, '').trim() : policy?.summaryVi) ??
           (latest ? vi.workspace.withdrawn : vi.workspace.policyEmpty)}
       </p>
+      {compact && policy?.actionVi && (
+        <div className="ws-immediate-action">
+          <strong>{vi.workspace.dangerAction}</strong>
+          <p>{policy.actionVi}</p>
+        </div>
+      )}
       {onEvidence && policy && (
         <Button
           variant="outline"
