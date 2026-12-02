@@ -23,6 +23,8 @@ export interface SemanticExtractionRequest {
 }
 
 export interface SemanticExtractionResponse {
+  /** Shared server admission time, included in the original decision deadline. */
+  admissionWaitMs?: number;
   /** False when numeric token counters are compatibility defaults, not reported usage. */
   usageAvailable?: boolean;
   diagnostic?: {

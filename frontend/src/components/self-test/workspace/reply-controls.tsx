@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { startReplyMicrophone } from '@/infrastructure/self-test/reply-microphone';
@@ -30,21 +30,37 @@ export function ReplyControls({
   >('idle');
   const [message, setMessage] = useState('');
   const [purging, setPurging] = useState(false);
+  const [canRetryAudio, setCanRetryAudio] = useState(false);
+  if ((disabled || !ready) && (phase !== 'idle' || canRetryAudio)) {
+    setPhase('idle');
+    setCanRetryAudio(false);
+  }
+  const pendingAudio = useRef<{
+    pcm: Uint8Array<ArrayBuffer>;
+    id: string;
+    sending: boolean;
+  } | null>(null);
   const capture = useRef<Recording | null>(null);
   const generation = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const held = useRef(false);
-  function cancel() {
+  const discardAudio = useCallback(() => {
+    pendingAudio.current?.pcm.fill(0);
+    pendingAudio.current = null;
+  }, []);
+  const cancel = useCallback(() => {
     generation.current++;
     held.current = false;
     clearTimeout(timer.current);
     capture.current?.cancel();
     capture.current = null;
-  }
+    discardAudio();
+  }, [discardAudio]);
   useEffect(() => {
     const abandon = () => {
       cancel();
       setPhase('idle');
+      setCanRetryAudio(false);
     };
     window.addEventListener('blur', abandon);
     function visibility() {
@@ -56,16 +72,18 @@ export function ReplyControls({
       document.removeEventListener('visibilitychange', visibility);
       cancel();
     };
-  }, []);
+  }, [cancel]);
   useEffect(() => {
     if (disabled || !ready) {
       cancel();
     }
-  }, [disabled, ready]);
+  }, [disabled, ready, cancel]);
   async function begin() {
     if (disabled || !ready || held.current || phase === 'sending' || purging)
       return;
     held.current = true;
+    discardAudio();
+    setCanRetryAudio(false);
     const version = ++generation.current;
     setPhase('permission');
     setMessage('');
@@ -100,12 +118,38 @@ export function ReplyControls({
     setPhase('sending');
     try {
       const pcm = await mic.finish();
-      if (version !== generation.current || pcm.byteLength === 0) return;
-      await onAudio(pcm, crypto.randomUUID());
+      if (version !== generation.current || pcm.byteLength === 0) {
+        pcm.fill(0);
+        return;
+      }
+      pendingAudio.current = { pcm, id: crypto.randomUUID(), sending: false };
+      await sendRecording(version);
     } catch {
       if (version === generation.current)
         setMessage(vi.selfTestBackend.sttFailed);
     } finally {
+      if (version === generation.current) setPhase('idle');
+    }
+  }
+  async function sendRecording(version: number) {
+    const recording = pendingAudio.current;
+    if (!recording || recording.sending || disabled || !ready) return;
+    recording.sending = true;
+    setPhase('sending');
+    setMessage('');
+    try {
+      await onAudio(recording.pcm, recording.id);
+      if (version === generation.current) {
+        discardAudio();
+        setCanRetryAudio(false);
+      }
+    } catch {
+      if (version === generation.current) {
+        setCanRetryAudio(true);
+        setMessage(vi.selfTestBackend.sttFailed);
+      }
+    } finally {
+      recording.sending = false;
       if (version === generation.current) setPhase('idle');
     }
   }
@@ -123,8 +167,12 @@ export function ReplyControls({
         className="flex flex-wrap items-end gap-2"
         onSubmit={async (event) => {
           event.preventDefault();
-          if (!busy && draft.trim() && (await onText(draft.trim())))
+          if (!busy && draft.trim() && (await onText(draft.trim()))) {
             setDraft('');
+            discardAudio();
+            setCanRetryAudio(false);
+            setMessage('');
+          }
         }}
       >
         <label className="flex min-w-52 flex-1 flex-col gap-1">
@@ -179,7 +227,24 @@ export function ReplyControls({
                 ? vi.selfTestBackend.sending
                 : vi.selfTestBackend.hold}
         </Button>
-        <Button variant="outline" disabled={busy} onClick={onFinish}>
+        {canRetryAudio && (
+          <Button
+            variant="outline"
+            disabled={busy}
+            onClick={() => void sendRecording(generation.current)}
+          >
+            {vi.selfTestBackend.retryAudio}
+          </Button>
+        )}
+        <Button
+          variant="outline"
+          disabled={busy}
+          onClick={() => {
+            cancel();
+            setCanRetryAudio(false);
+            onFinish();
+          }}
+        >
           {vi.selfTestBackend.finish}
         </Button>
         <Button
@@ -187,6 +252,7 @@ export function ReplyControls({
           disabled={purging}
           onClick={async () => {
             cancel();
+            setCanRetryAudio(false);
             setPhase('idle');
             setPurging(true);
             try {

@@ -58,6 +58,7 @@ export type TurnCommand = {
     "advance" | "text" | "finish" | "stop_protection" | "continue_protected";
   commandId: string;
   text?: string;
+  expectedPosition?: number;
 };
 type Lifecycle =
   | { type: "run.started"; fixtureVersion: string }
@@ -400,6 +401,10 @@ export class SelfTestRunEngine {
     this.runOnce(commandId, "agent", text, () => this.ingest(text, "script"));
   }
 
+  get hasStarted() {
+    return this.startedAt !== undefined;
+  }
+
   snapshot() {
     const { transcript, evidence, observations, policyDecisions } =
       this.analysis;
@@ -500,10 +505,12 @@ export class SelfTestRunEngine {
   }
 
   command(command: TurnCommand) {
-    const { commandId, type, text } = command;
-    this.runOnce(commandId, type, text ?? "", () => {
+    const { commandId, type, text, expectedPosition } = command;
+    this.runOnce(commandId, type, type === "advance" ? String(expectedPosition) : text ?? "", () => {
       switch (type) {
         case "advance": {
+          if (expectedPosition !== undefined && expectedPosition !== this.scriptPosition)
+            throw new Error("Stale caller position");
           const line = this.script[this.scriptPosition];
           if (!line) throw new Error("Script complete");
           this.ingest(line, "script");

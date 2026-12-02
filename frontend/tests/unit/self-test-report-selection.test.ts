@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { scenarioState } from './self-test-fixture';
+import { scenarioState } from './self-test/fixtures';
 import {
   selectActivePolicy,
   selectHistoricalPolicy,

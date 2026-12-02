@@ -7,6 +7,7 @@ type TurnCueProps = {
   phase: ContinuousCallPhase;
   micMuted?: boolean;
   connecting?: boolean;
+  reconnecting?: boolean;
   completed?: boolean;
   callerTurn: number;
   totalTurns: number;
@@ -18,6 +19,7 @@ export function describeTurnCue({
   phase,
   micMuted = false,
   connecting = false,
+  reconnecting = false,
   completed = false,
   callerTurn,
   totalTurns,
@@ -25,6 +27,7 @@ export function describeTurnCue({
   const replying = phase === 'waiting-user' || phase === 'user-speaking';
   if (completed) return vi.selfTestLive.completed;
   if (connecting) return vi.selfTestLive.connecting;
+  if (reconnecting) return vi.selfTestLive.reconnecting;
   if (replying && micMuted) return vi.selfTestLive.micMuted;
   switch (phase) {
     case 'idle':
@@ -39,6 +42,8 @@ export function describeTurnCue({
       return vi.selfTestLive.finished;
     case 'error':
       return vi.selfTestLive.error;
+    case 'busy':
+      return vi.selfTestLive.serverBusy;
     case 'stopping':
       return vi.selfTestLive.stopping;
     case 'stopped':
@@ -49,7 +54,8 @@ export function describeTurnCue({
 }
 
 export function TurnCue(props: TurnCueProps) {
-  const { phase, connecting, completed, micMuted, visualOnly } = props;
+  const { phase, connecting, reconnecting, completed, micMuted, visualOnly } =
+    props;
   const replying = phase === 'waiting-user' || phase === 'user-speaking';
   const label = !visualOnly
     ? describeTurnCue(props)
@@ -70,7 +76,7 @@ export function TurnCue(props: TurnCueProps) {
   const Icon =
     completed || phase === 'finished'
       ? Check
-      : connecting || phase === 'starting' || phase === 'stopping'
+      : connecting || reconnecting || phase === 'starting' || phase === 'stopping'
         ? LoaderCircle
         : replying && micMuted
           ? MicOff

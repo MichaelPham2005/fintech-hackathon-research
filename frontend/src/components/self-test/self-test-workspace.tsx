@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useContinuousCall } from '@/hooks/use-continuous-call';
 import { restartSelfTestRun } from '@/app/self-test/[scenarioId]/actions';
-import { ShieldAlert } from 'lucide-react';
+import { Eye, ShieldAlert } from 'lucide-react';
 import type { SelfTestRun } from '@/domain/self-test/run';
 import type { ScenarioDefinition } from '@/domain/self-test/scenario';
 import { selectActivePolicy } from '@/domain/self-test/selectors';
@@ -92,6 +92,7 @@ function WorkspaceSession({
     execute,
     pending,
     ready,
+    canControl,
     error,
     retry,
     unavailable,
@@ -114,12 +115,18 @@ function WorkspaceSession({
     scenarioId: scenario.id,
     remoteTurns,
     accessible:
-      live && ready && !unavailable && !terminal && !run.protectionStoppedAt,
+      live &&
+      canControl &&
+      !unavailable &&
+      !terminal &&
+      !run.protectionStoppedAt,
+    connected: ready,
     onAdvance: advance,
     interactiveAgent: true,
   });
   const interrupted =
     live &&
+    canControl &&
     ((!ready && run.status !== 'ready') ||
       (['playing', 'processing', 'degraded', 'paused'].includes(run.status) &&
         ['idle', 'stopped'].includes(runtime.phase)));
@@ -142,11 +149,11 @@ function WorkspaceSession({
     };
   }, []);
   useEffect(() => {
-    if (restartIntent.current && ready && !unavailable) {
+    if (restartIntent.current && ready && canControl && !unavailable) {
       restartIntent.current = false;
       startCall();
     }
-  }, [ready, unavailable, startCall]);
+  }, [ready, canControl, unavailable, startCall]);
   const commandPending =
     pending ||
     restartPending ||
@@ -155,7 +162,9 @@ function WorkspaceSession({
     error || localError || (live && runtime.phase === 'error');
   const initialConnecting = live && run.status === 'ready' && !ready;
   const liveStatus =
-    run.degradation?.messageVi ??
+    (runtime.phase === 'busy'
+      ? vi.selfTestLive.serverBusy
+      : run.degradation?.messageVi) ??
     (!ready
       ? run.status === 'ready'
         ? vi.selfTestLive.connecting
@@ -224,6 +233,7 @@ function WorkspaceSession({
   const resultUrl =
     '/self-test/' + scenario.id + '/result?run=' + encodeURIComponent(run.id);
   async function handleAction(action: Parameters<typeof execute>[0]) {
+    if (live && !canControl) return false;
     if (action === 'reset' || action === 'restart') {
       setSelectedId(undefined);
       setDismissedAlert(undefined);
@@ -317,6 +327,25 @@ function WorkspaceSession({
           </div>
         )}
       </header>
+      {live && ready && !canControl && (
+        <aside
+          className="ws-view-only"
+          role="note"
+          aria-label={vi.selfTestBackend.readOnlyTitle}
+        >
+          <span className="ws-view-only-icon" aria-hidden="true">
+            <Eye size={18} />
+          </span>
+          <div>
+            <p className="ws-view-only-title">
+              {vi.selfTestBackend.readOnlyTitle}
+            </p>
+            <p className="ws-view-only-description">
+              {vi.selfTestBackend.readOnlyDescription}
+            </p>
+          </div>
+        </aside>
+      )}
       {live && (
         <LiveTurnBar
           phase={
@@ -327,11 +356,16 @@ function WorkspaceSession({
                 : runtime.phase
           }
           connecting={initialConnecting}
+          reconnecting={!ready && !initialConnecting}
           micMuted={runtime.micMuted}
           completed={run.status === 'completed'}
           callerTurn={runtime.callerTurn}
           totalTurns={6}
-          disabled={commandPending || (!terminal && (!ready || unavailable))}
+          disabled={
+            !canControl ||
+            commandPending ||
+            (!terminal && (!ready || unavailable))
+          }
           onStart={() => startCall()}
           onContinue={runtime.continueTurn}
           onToggleMic={runtime.toggleMic}
@@ -369,7 +403,7 @@ function WorkspaceSession({
             warningOpen={alertOpen}
             onCloseWarning={closeWarning}
             onAction={handleAction}
-            pending={commandPending}
+            pending={commandPending || (live && !canControl)}
             loading={initialConnecting || runtime.phase === 'starting'}
             actionError={actionError}
             liveControls={
@@ -396,7 +430,8 @@ function WorkspaceSession({
             onRestart={() => void handleAction('restart')}
             disabled={
               commandPending ||
-              !ready ||
+              (live && !canControl) ||
+              (!ready && !runtime.busy) ||
               (run.status === 'ready' && unavailable)
             }
           />

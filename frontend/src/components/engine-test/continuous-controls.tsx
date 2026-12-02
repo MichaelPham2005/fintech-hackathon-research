@@ -10,6 +10,7 @@ export function ContinuousControls({
   remoteTurns,
   disabled,
   accessible,
+  connected,
   onAdvance,
   onBusyChange,
   registerCancel,
@@ -19,6 +20,7 @@ export function ContinuousControls({
   remoteTurns: number;
   disabled: boolean;
   accessible: boolean;
+  connected: boolean;
   onAdvance: () => Promise<boolean>;
   onBusyChange: (busy: boolean) => void;
   registerCancel: (cancel: () => void) => void;
@@ -31,6 +33,7 @@ export function ContinuousControls({
     scenarioId,
     remoteTurns,
     accessible,
+    connected,
     onAdvance,
   });
   const busyCallback = useRef(onBusyChange);
@@ -76,7 +79,9 @@ export function ContinuousControls({
       <div className="flex gap-3">
         <Button
           onClick={() => start({ intervalMs, diagnostics })}
-          disabled={disabled || busy || !accessible || phase === 'stopped'}
+          disabled={
+            disabled || busy || !accessible || !connected || phase === 'stopped'
+          }
         >
           {phase === 'starting'
             ? copy.continuousStarting
@@ -91,21 +96,23 @@ export function ContinuousControls({
         </Button>
       </div>
       {phase === 'running' && <p role="status">{copy.continuousRunning}</p>}
+      {!connected && busy && (
+        <p role="status">{vi.selfTestLive.reconnecting}</p>
+      )}
       {phase === 'waiting-user' && (
         <p role="status">{vi.selfTestLive.waitingUser}</p>
       )}
       {phase === 'user-speaking' && (
         <p role="status">{vi.selfTestLive.userSpeaking}</p>
       )}
-      {phase === 'finished' && (
-        <p role="status">{vi.selfTestLive.finished}</p>
-      )}
+      {phase === 'finished' && <p role="status">{vi.selfTestLive.finished}</p>}
       {['waiting-user', 'user-speaking'].includes(phase) && (
-        <Button variant="outline" onClick={continueTurn}>
+        <Button variant="outline" onClick={continueTurn} disabled={!connected}>
           {vi.selfTestLive.nextTurn}
         </Button>
       )}
       {phase === 'stopped' && <p role="status">{copy.continuousStopped}</p>}
+      {phase === 'busy' && <p role="alert">{vi.selfTestLive.serverBusy}</p>}
       {phase === 'error' && <p role="alert">{copy.continuousFailure}</p>}
     </section>
   );

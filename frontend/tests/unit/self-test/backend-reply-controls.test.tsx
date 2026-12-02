@@ -54,4 +54,31 @@ describe('single-user reply controls', () => {
     expect(cancel).toHaveBeenCalled();
     expect(props.onAudio).not.toHaveBeenCalled();
   });
+  it('retries the same recording and command ID, then wipes the PCM after acknowledgement', async () => {
+    const pcm = new Uint8Array([7, 0, 8, 0]);
+    vi.mocked(startReplyMicrophone).mockResolvedValueOnce({
+      cancel: vi.fn(),
+      finish: vi.fn().mockResolvedValue(pcm),
+    });
+    const { props } = setup();
+    props.onAudio
+      .mockRejectedValueOnce(new Error('temporary STT failure'))
+      .mockResolvedValue(undefined);
+    const hold = screen.getByRole('button', { name: 'Giữ để ghi âm' });
+    await act(async () => fireEvent.keyDown(hold, { key: ' ' }));
+    await act(async () => fireEvent.keyUp(hold, { key: ' ' }));
+    const id = props.onAudio.mock.calls[0][1];
+    expect([...pcm]).toEqual([7, 0, 8, 0]);
+    await act(async () =>
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Thử gửi lại bản ghi' }),
+      ),
+    );
+    expect(props.onAudio).toHaveBeenNthCalledWith(2, pcm, id);
+    expect([...pcm]).toEqual([0, 0, 0, 0]);
+    expect(
+      screen.queryByRole('button', { name: 'Thử gửi lại bản ghi' }),
+    ).not.toBeInTheDocument();
+    expect(startReplyMicrophone).toHaveBeenCalledOnce();
+  });
 });

@@ -130,6 +130,28 @@ tests/e2e/                   Foundation browser tests
   sequential highlights, input waves, scanning, and a brief reset. It has no
   playback controls and becomes completely static under reduced motion.
 
+## Unit test layout
+
+Group unit/component tests by feature rather than putting every file directly in
+`tests/unit/`:
+
+```text
+tests/unit/
+  foundation/    Gateway, navigation, shared UI, environment and design tokens
+  self-test/     Scenarios, playback, backend adapters, workspace and reports
+  audio/         Continuous calls, microphone capture and voice activity
+  engine-test/   Engine test page, traces and diagnostics UI
+  live-test/     Two-device live flows, domain and mock authority
+  media-device/ Device preflight and media-device services
+```
+
+Keep feature-specific fixtures beside their consumers, such as
+`tests/unit/self-test/fixtures.ts`. Only cross-feature setup belongs in
+`tests/setup.ts`. Vitest already discovers nested test files; no runner changes
+are needed. Run a focused group with `pnpm exec vitest run tests/unit/audio`, or
+run all groups with `pnpm test`. Tests use injected or mocked providers; this
+suite does not establish real provider or physical-device readiness.
+
 ## Dependencies and current limitations
 
 Live Test provides the two-device entry, session creation, QR/link/code invitations and interactive device/audio checking. Microphone permission and levels are simulated; output testing uses a local synthesized cue. The gateway labels it as UI simulation. A server process shares the in-memory mock authority for invite inspection across browsers; the second-device Join flow reserves the guest slot on explicit action, while calls and microphone access remain future work. See [the create-session notes](docs/live-test-create-session.md) for lifecycle and dependency details.

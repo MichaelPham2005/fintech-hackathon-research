@@ -7,6 +7,7 @@ import { TurnCue } from './turn-cue';
 export function LiveTurnBar({
   phase,
   connecting = false,
+  reconnecting = false,
   micMuted = false,
   completed = false,
   callerTurn,
@@ -20,6 +21,7 @@ export function LiveTurnBar({
 }: {
   phase: ContinuousCallPhase;
   connecting?: boolean;
+  reconnecting?: boolean;
   micMuted?: boolean;
   completed?: boolean;
   callerTurn: number;
@@ -48,6 +50,7 @@ export function LiveTurnBar({
             phase={phase}
             micMuted={micMuted}
             connecting={connecting}
+            reconnecting={reconnecting}
             completed={completed}
             callerTurn={callerTurn}
             totalTurns={totalTurns}
@@ -112,7 +115,7 @@ export function LiveTurnBar({
           {vi.selfTestLive.finishTest}
         </Button>
       )}
-      {(completed || phase === 'error' || phase === 'stopped') && (
+      {(completed || ['error', 'stopped', 'busy'].includes(phase)) && (
         <Button variant="outline" onClick={onRetry} disabled={disabled}>
           {completed ? vi.selfTestLive.replay : vi.workspace.retry}
         </Button>

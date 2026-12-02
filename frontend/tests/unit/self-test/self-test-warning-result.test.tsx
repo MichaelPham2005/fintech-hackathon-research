@@ -30,9 +30,10 @@ import {
 import { SelfTestWorkspace } from '@/components/self-test/self-test-workspace';
 import { BrowserRunSnapshotRepository } from '@/infrastructure/self-test/run-snapshots';
 import { MockSelfTestService } from '@/mocks/mock-self-test-service';
+import { BackendSelfTestClient } from '@/infrastructure/self-test/backend-client';
 import { mockScenarioCatalogue } from '@/mocks/scenario-catalogue';
 import type { SelfTestRun, UserAction } from '@/domain/self-test/run';
-import { scenarioState, decide } from './self-test-fixture';
+import { scenarioState, decide } from './fixtures';
 import { vi as texts } from '@/i18n/vi';
 
 const { push } = vi.hoisted(() => ({ push: vi.fn() }));
@@ -445,6 +446,42 @@ describe('Result report and recovery', () => {
     expect(
       screen.getByRole('link', { name: texts.result.returnToScenario }),
     ).toHaveAttribute('href', '/self-test/police-impersonation');
+  });
+  it('keeps an owned backend report read-only in a secondary tab', async () => {
+    const unsubscribe = vi.fn();
+    vi.spyOn(BackendSelfTestClient.prototype, 'subscribe').mockImplementation(
+      (_event, _ready, _ended, onControl) => {
+        onControl?.(false);
+        return unsubscribe;
+      },
+    );
+    const purge = vi.spyOn(BackendSelfTestClient.prototype, 'stop');
+    const state = await scenarioState('police-impersonation', 32000);
+    const run = {
+      ...state.run,
+      mode: 'replay_real_pipeline' as const,
+      status: 'completed' as const,
+    };
+    const view = render(
+      <SelfTestResult
+        runId={run.id}
+        scenario={mockScenarioCatalogue[0]}
+        nextScenario={null}
+        initialRun={run}
+        liveEnabled={false}
+      />,
+    );
+    expect(
+      await screen.findByText(texts.selfTestBackend.readOnly),
+    ).toBeInTheDocument();
+    const remove = screen.getByRole('button', {
+      name: texts.selfTestBackend.purge,
+    });
+    expect(remove).toBeDisabled();
+    fireEvent.click(remove);
+    expect(purge).not.toHaveBeenCalled();
+    view.unmount();
+    expect(unsubscribe).toHaveBeenCalledOnce();
   });
   it('keeps an in-session report usable when browser storage is blocked', async () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {

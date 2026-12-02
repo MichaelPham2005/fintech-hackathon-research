@@ -21,6 +21,7 @@ vi.mock('@/infrastructure/self-test/continuous-microphone', () => ({
   startContinuousMicrophone: mocks.mic,
 }));
 vi.mock('@/infrastructure/self-test/backend-client', () => ({
+  RunServerBusy: class extends Error {},
   BackendSelfTestClient: class {
     continuous = mocks.continuous;
     openAudioStream = vi.fn(async () => ({
@@ -76,6 +77,7 @@ function setup(onAdvance = vi.fn(async () => true)) {
         scenarioId: 'otp-negation',
         remoteTurns: 0,
         accessible,
+        connected: true,
         onAdvance,
       }),
     { initialProps: { accessible: true } },

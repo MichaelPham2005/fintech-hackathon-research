@@ -10,6 +10,7 @@ import { validateRunEvent } from './self-test/output.js';
 import type { StreamingSpeech } from './streaming-speech.js';
 import type { CallerAgent } from './self-test/caller-agent.js';
 import type { GoogleTts } from './tts.js';
+import { ConcurrencyGate, concurrencyLimitsSchema, limitSemanticExtractor, type ConcurrencyLimits } from './concurrency.js';
 
 type Options = {
   knowledge: CompiledKnowledgeBase;
@@ -22,6 +23,9 @@ type Options = {
   allowedOrigin: string;
   ttlMs?: number;
   maxRuns?: number;
+  maxRetainedRuns?: number;
+  readyTtlMs?: number;
+  concurrency?: ConcurrencyLimits;
 };
 const id = z.string().uuid();
 const createRequest = z.object({
@@ -31,7 +35,8 @@ const createRequest = z.object({
 }).strict();
 const commandRequest = z.union([
   z.object({ type: z.literal('text'), commandId: id, text: z.string().trim().min(1).max(2000) }).strict(),
-  z.object({ type: z.enum(['advance', 'finish', 'stop_protection', 'continue_protected']), commandId: id }).strict(),
+  z.object({ type: z.literal('advance'), commandId: id, expectedPosition: z.number().int().min(0).max(64) }).strict(),
+  z.object({ type: z.enum(['finish', 'stop_protection', 'continue_protected']), commandId: id }).strict(),
 ]);
 const root = '/v1/self-test/runs';
 const continuousRequest = z.union([
@@ -53,13 +58,18 @@ type OwnedRun = {
   scenarioId: string;
   access: string;
   expires: number;
+  readyExpires: number;
   engine: SelfTestRunEngine;
   sockets: Set<WebSocket>;
-  tickets: Map<string, { expires: number; channel: 'events' | 'audio' }>;
+  tickets: Map<string, { expires: number; channel: 'events' | 'audio'; controllerId?: string }>;
+  controller?: { id: string; expires: number; sockets: Set<WebSocket> };
   audioSocket?: WebSocket;
   streaming?: { session: ReturnType<StreamingSpeech['open']>; epoch: number; started: number; frames: number };
+  releaseSpeech?: () => void;
   continuousTimer?: ReturnType<typeof setTimeout>;
   audioEnding?: boolean;
+  continuousConfig?: string;
+  continuousStop?: Promise<void>;
   upload?: AbortController;
   audioReceipts: Map<string, AudioReceipt>;
 };
@@ -136,14 +146,42 @@ function send(socket: WebSocket, value: unknown) {
   catch { socket.close(1011, 'Invalid event'); }
 }
 export function createSelfTestServer(options: Options) {
+  const limits = concurrencyLimitsSchema.parse(options.concurrency ?? {});
+  const extractor = limitSemanticExtractor(options.extractor, new ConcurrencyGate(limits.aiMaxConcurrent, limits.aiMaxQueued));
+  const speechStreams = new ConcurrencyGate(limits.sttMaxStreams);
+  const speechUploads = new ConcurrencyGate(limits.sttMaxUploads);
   const runs = new Map<string, OwnedRun>();
   const creates = new Map<string, OwnedRun>();
+  const retainedRuns = new Map<string, OwnedRun>();
   // Keep only a creation nonce until its original expiry after deletion. A delayed
   // create retry must not resurrect an explicitly stopped run with its old consent.
   const retiredKeys = new Map<string, number>();
   const maxRuns = options.maxRuns ?? 32;
   const ttl = options.ttlMs ?? 30 * 60_000;
+  const maxRetainedRuns = options.maxRetainedRuns ?? 128;
+  const readyTtl = Math.min(ttl, options.readyTtlMs ?? 5 * 60_000);
+  if (!Number.isSafeInteger(maxRetainedRuns) || maxRetainedRuns < 1 ||
+      !Number.isFinite(readyTtl) || readyTtl <= 0) throw new Error('Invalid run retention limits');
   const wsServer = new WebSocketServer({ noServer: true, maxPayload: 2048, perMessageDeflate: false });
+
+  function controller(run: OwnedRun, req: IncomingMessage, required: boolean) {
+    const parsed = id.safeParse(req.headers['x-self-test-controller']);
+    if (!parsed.success) {
+      if (required) throw new ApiError(409, 'controller_required');
+      return false;
+    }
+    if (run.controller && run.controller.sockets.size === 0 &&
+        run.controller.expires <= Date.now() && !run.upload &&
+        !run.engine.continuousActive && !run.audioEnding) run.controller = undefined;
+    if (!run.controller)
+      run.controller = { id: parsed.data, expires: Date.now() + 15_000, sockets: new Set() };
+    if (run.controller.id !== parsed.data) {
+      if (required) throw new ApiError(409, 'controller_conflict');
+      return false;
+    }
+    run.controller.expires = Date.now() + 15_000;
+    return true;
+  }
 
   function closeAudio(run: OwnedRun) {
     run.audioEnding = false;
@@ -151,10 +189,37 @@ export function createSelfTestServer(options: Options) {
     run.continuousTimer = undefined;
     const streaming = run.streaming;
     run.streaming = undefined;
-    streaming?.session.close();
+    const release = run.releaseSpeech;
+    run.releaseSpeech = undefined;
     const socket = run.audioSocket;
     run.audioSocket = undefined;
-    socket?.close(1000, 'Audio ended');
+    try { streaming?.session.close(); release?.(); }
+    catch { console.warn('[self-test] Failed to close streaming speech session'); }
+    finally { socket?.close(1000, 'Audio ended'); }
+  }
+  function stopContinuous(run: OwnedRun, drain = true): Promise<void> {
+    if (run.continuousStop) return run.continuousStop;
+    run.audioEnding = true;
+    const session = run.streaming?.session;
+    run.continuousStop = (async () => {
+      let finishDeadline: ReturnType<typeof setTimeout> | undefined;
+      try {
+        if (drain && session?.finish) await Promise.race([
+          session.finish(),
+          new Promise<never>((_, reject) => {
+            finishDeadline = setTimeout(() => reject(new Error('STT finish timed out')), 1000).unref();
+          }),
+        ]);
+      } catch {
+        console.warn('[self-test] Streaming speech finalization failed or timed out');
+        if (current(run)) run.engine.voiceFailed();
+      } finally { clearTimeout(finishDeadline); }
+      closeAudio(run);
+      if (!current(run)) throw new ApiError(401, 'unauthorized');
+      if (run.engine.continuousActive) await run.engine.stopContinuous();
+      else if (run.engine.acceptsInput) run.engine.stop();
+    })();
+    return run.continuousStop;
   }
   function failAudio(run: OwnedRun, reason = 'unknown') {
     console.warn('[self-test] failAudio:', reason);
@@ -162,17 +227,21 @@ export function createSelfTestServer(options: Options) {
     closeAudio(run);
     if (current(run) && run.engine.continuousActive) {
       run.engine.voiceFailed();
-      if (!finishing) void run.engine.stopContinuous().catch(() => {});
+      if (!finishing) void stopContinuous(run, false).catch(() => {
+        console.warn('[self-test] Failed to stop run after audio failure');
+      });
     }
   }
 
   function remove(run: OwnedRun) {
     runs.delete(run.id);
+    retainedRuns.delete(run.id);
     creates.delete(run.creationKey);
     if (run.expires > Date.now()) retiredKeys.set(run.creationKey, run.expires);
     run.upload?.abort();
     closeAudio(run);
     run.tickets.clear();
+    run.controller = undefined;
     run.audioReceipts.clear();
     run.engine.stop();
     const cleared = snapshot(run);
@@ -183,7 +252,9 @@ export function createSelfTestServer(options: Options) {
   }
   function current(run: OwnedRun) {
     if (runs.get(run.id) !== run) return false;
-    if (run.expires > Date.now()) return true;
+    const now = Date.now();
+    if (run.expires > now && (run.engine.hasStarted || run.readyExpires > now ||
+        retainedRuns.has(run.id))) return true;
     remove(run);
     return false;
   }
@@ -195,23 +266,33 @@ export function createSelfTestServer(options: Options) {
       if (input.scenarioId !== existing.scenarioId) throw new ApiError(409, 'idempotency_conflict');
       return existing;
     }
+    if (retiredKeys.has(input.idempotencyKey)) throw new ApiError(410, 'run_ended');
     for (const run of runs.values()) current(run);
-    if (runs.size >= maxRuns || runs.size + retiredKeys.size >= maxRuns * 16)
+    const activeRuns = runs.size - retainedRuns.size;
+    if (activeRuns >= maxRuns || activeRuns + retiredKeys.size >= maxRuns * 16)
       throw new ApiError(429, 'capacity_unavailable');
     const runId = randomUUID();
     const sockets = new Set<WebSocket>();
     const engine = new SelfTestRunEngine({
       id: runId, scenarioId: input.scenarioId, selfTestConsent: true,
-      knowledge: options.knowledge, extractor: options.extractor, modelId: options.modelId,
+      knowledge: options.knowledge, extractor, modelId: options.modelId,
       emit(event) {
         const owner = runs.get(runId);
         if (owner?.streaming && (owner.streaming.epoch !== engine.epoch || !engine.continuousActive)) closeAudio(owner);
-        if (owner && current(owner)) for (const socket of sockets) send(socket, event);
+        if (owner && current(owner)) {
+          if (!engine.acceptsInput && !retainedRuns.has(runId)) {
+            retainedRuns.set(runId, owner);
+            while (retainedRuns.size > maxRetainedRuns)
+              remove(retainedRuns.values().next().value!);
+          }
+          for (const socket of sockets) send(socket, event);
+        }
       },
     });
     const run: OwnedRun = {
       id: runId, creationKey: input.idempotencyKey, scenarioId: input.scenarioId,
-      access: secret(), expires: Date.now() + ttl, sockets, engine, audioReceipts: new Map(), tickets: new Map(),
+      access: secret(), expires: Date.now() + ttl, readyExpires: Date.now() + readyTtl,
+      sockets, engine, audioReceipts: new Map(), tickets: new Map(),
     };
     creates.set(input.idempotencyKey, run);
     runs.set(runId, run);
@@ -230,7 +311,12 @@ export function createSelfTestServer(options: Options) {
     function assertActive() {
       if (!current(run) || epoch !== run.engine.epoch || !run.engine.acceptsInput || controller.signal.aborted)
         throw new ApiError(409, 'run_inactive');
+      assertController();
     }
+    const assertController = () => {
+      if (run.controller?.id !== req.headers['x-self-test-controller'])
+        throw new ApiError(409, 'controller_conflict');
+    };
     let pcm: Buffer | undefined;
     const wipePcm = () => { pcm?.fill(0); };
     controller.signal.addEventListener('abort', wipePcm, { once: true });
@@ -243,12 +329,20 @@ export function createSelfTestServer(options: Options) {
       const receipt = run.audioReceipts.get(commandId.data);
       if (receipt) {
         if (receipt.hash !== hash) throw new ApiError(409, 'idempotency_conflict');
-        if (receipt.error) throw receipt.error;
-        return;
+        if (receipt.error?.status !== 503) {
+          if (receipt.error) throw receipt.error;
+          return;
+        }
       }
-      if (run.audioReceipts.size >= 64) throw new ApiError(429, 'audio_limit');
-      const result: AudioReceipt = { hash };
+      if (!receipt && run.audioReceipts.size >= 64) throw new ApiError(429, 'audio_limit');
+      const result: AudioReceipt = receipt ?? { hash };
+      result.error = undefined;
       run.audioReceipts.set(commandId.data, result);
+      const release = speechUploads.tryAcquire();
+      if (!release) {
+        result.error = new ApiError(503, 'stt_capacity_unavailable');
+        throw result.error;
+      }
       const begin = performance.now();
       try {
         if (!options.transcribe) throw new Error('STT is not configured');
@@ -263,6 +357,8 @@ export function createSelfTestServer(options: Options) {
         if (!(e instanceof ApiError)) run.engine.voiceFailed();
         result.error = e instanceof ApiError ? e : new ApiError(503, 'stt_unavailable');
         throw result.error;
+      } finally {
+        release();
       }
     } finally {
       clearTimeout(expiryTimer);
@@ -282,7 +378,7 @@ export function createSelfTestServer(options: Options) {
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Authorization, Content-Type, Idempotency-Key',
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type, Idempotency-Key, X-Self-Test-Controller',
       }).end();
       return;
     }
@@ -300,6 +396,7 @@ export function createSelfTestServer(options: Options) {
     if (req.method === 'GET' && !path[2]) { json(res, 200, snapshot(run)); return; }
     if (req.method === 'GET' && path[2] === 'traces') { json(res, 200, run.engine.traces()); return; }
     if (req.method !== 'POST') throw new ApiError(405, 'method_not_allowed');
+    if (path[2] !== 'ticket') controller(run, req, true);
     switch (path[2]) {
       case 'stop':
         remove(run);
@@ -312,38 +409,53 @@ export function createSelfTestServer(options: Options) {
           channel = 'events';
         } else ({ channel } = await readJson(req, ticketRequest));
         if (!current(run)) throw new ApiError(401, 'unauthorized');
-        for (const [key, value] of run.tickets) if (value.expires <= Date.now() || value.channel === channel) run.tickets.delete(key);
+        const control = controller(run, req, channel === 'audio');
+        if (channel === 'audio' && (!run.engine.acceptsInput || run.continuousStop))
+          throw new ApiError(409, 'run_inactive');
+        if (channel === 'audio' && run.audioSocket) throw new ApiError(409, 'audio_busy');
+        for (const [key, value] of run.tickets)
+          if (value.expires <= Date.now() || (channel === 'audio' && value.channel === 'audio')) run.tickets.delete(key);
+        if (run.tickets.size >= 8) throw new ApiError(429, 'ticket_capacity');
         const ticket = secret();
-        run.tickets.set(ticket, { channel, expires: Math.min(run.expires, Date.now() + 30_000) });
-        json(res, 200, { ticket });
+        run.tickets.set(ticket, {
+          channel, expires: Math.min(run.expires, Date.now() + 30_000),
+          controllerId: control ? run.controller!.id : undefined,
+        });
+        json(res, 200, { ticket, control });
         return;
       }
       case 'continuous': {
         const cmd = await readJson(req, continuousRequest);
         if (!current(run)) throw new ApiError(401, 'unauthorized');
+        controller(run, req, true);
         if (cmd.type === 'start') {
           if (!options.streamingSpeech) throw new ApiError(503, 'stt_unavailable');
+          if (run.continuousStop || !run.engine.acceptsInput) throw new ApiError(409, 'run_inactive');
+          const config = JSON.stringify([cmd.intervalMs, cmd.diagnostics]);
+          if (run.engine.continuousActive) {
+            if (run.continuousConfig !== config) throw new ApiError(409, 'continuous_conflict');
+            json(res, 202, { accepted: true });
+            return;
+          }
           if (run.upload) throw new ApiError(409, 'audio_busy');
-          try { run.engine.startContinuous(cmd); } catch { throw new ApiError(409, 'turn_rejected'); }
+          const release = speechStreams.tryAcquire();
+          if (!release) throw new ApiError(503, 'stt_capacity_unavailable');
+          run.releaseSpeech = release;
+          try { run.engine.startContinuous(cmd); }
+          catch {
+            run.releaseSpeech = undefined;
+            release();
+            throw new ApiError(409, 'turn_rejected');
+          }
+          run.continuousConfig = config;
           run.continuousTimer = setTimeout(() => {
             closeAudio(run);
-            void run.engine.stopContinuous().catch(() => {});
+            void stopContinuous(run, false).catch(() => {
+              console.warn('[self-test] Failed to stop run at duration limit');
+            });
           }, Math.min(180_000, Math.max(0, run.expires - Date.now()))).unref();
         } else {
-          if (run.audioEnding) throw new ApiError(409, 'audio_busy');
-          run.audioEnding = true;
-          let finishDeadline: ReturnType<typeof setTimeout> | undefined;
-          try {
-            const session = run.streaming?.session;
-            if (session?.finish) await Promise.race([
-              session.finish(),
-              new Promise<void>(resolve => { finishDeadline = setTimeout(resolve, 1000).unref(); }),
-            ]);
-          } catch { run.engine.voiceFailed(); }
-          finally { clearTimeout(finishDeadline); }
-          closeAudio(run);
-          if (!current(run)) throw new ApiError(401, 'unauthorized');
-          try { await run.engine.stopContinuous(); } catch { throw new ApiError(409, 'turn_rejected'); }
+          await stopContinuous(run);
         }
         json(res, 202, { accepted: true });
         return;
@@ -351,6 +463,8 @@ export function createSelfTestServer(options: Options) {
       case 'turns': {
         const cmd = await readJson(req, commandRequest);
         if (!current(run)) throw new ApiError(401, 'unauthorized');
+        controller(run, req, true);
+        if (run.audioEnding || run.continuousStop) throw new ApiError(409, 'run_stopping');
         if (run.upload && (cmd.type === 'advance' || cmd.type === 'text')) throw new ApiError(409, 'audio_busy');
         try { run.engine.command(cmd); } catch { throw new ApiError(409, 'turn_rejected'); }
         if (cmd.type === 'finish' || cmd.type === 'stop_protection') run.upload?.abort();
@@ -424,7 +538,7 @@ export function createSelfTestServer(options: Options) {
   });
   server.on('upgrade', (req, socket, head) => {
     if (req.url !== '/v1/self-test/events' || req.headers.origin !== options.allowedOrigin ||
-        wsServer.clients.size >= maxRuns * 3 + 4) { socket.destroy(); return; }
+        wsServer.clients.size >= (maxRuns + maxRetainedRuns) * 5 + 4) { socket.destroy(); return; }
     wsServer.handleUpgrade(req, socket, head, ws => {
       let owner: OwnedRun | undefined;
       const timeout = setTimeout(() => ws.terminate(), 5000).unref();
@@ -432,6 +546,8 @@ export function createSelfTestServer(options: Options) {
       ws.on('close', (code) => {
         clearTimeout(timeout);
         owner?.sockets.delete(ws);
+        if (owner?.controller?.sockets.delete(ws) && owner.controller.sockets.size === 0)
+          owner.controller.expires = Date.now() + 15_000;
         if (owner?.audioSocket === ws && !owner.audioEnding) failAudio(owner, `ws_close_${code}`);
       });
       ws.on('message', (raw, binary) => {
@@ -443,6 +559,7 @@ export function createSelfTestServer(options: Options) {
             ws.close(1008); return;
           }
           const run = owner;
+          if (!run.releaseSpeech) { failAudio(run, 'stt_reservation_missing'); return; }
           if (!run.streaming) {
             const epoch = run.engine.epoch;
             try {
@@ -476,8 +593,11 @@ export function createSelfTestServer(options: Options) {
         if (typeof ticket !== 'string' || ticket.length !== 43) { ws.close(1008); return; }
         const run = Array.from(runs.values()).find(item => item.tickets.has(ticket as string));
         const claim = run?.tickets.get(ticket);
-        if (!run || !claim || claim.expires <= Date.now() || !current(run) || run.sockets.size >= 3 ||
-          (claim.channel === 'audio' && run.audioSocket)) {
+        const eventSockets = run ? run.sockets.size - (run.audioSocket ? 1 : 0) : 0;
+        if (!run || !claim || claim.expires <= Date.now() || !current(run) ||
+          (claim.controllerId && claim.controllerId !== run.controller?.id) ||
+          (claim.channel === 'events' && eventSockets >= 4) ||
+          (claim.channel === 'audio' && (run.audioSocket || !claim.controllerId || run.controller?.id !== claim.controllerId))) {
           ws.close(1008);
           return;
         }
@@ -486,6 +606,7 @@ export function createSelfTestServer(options: Options) {
         if (claim.channel === 'audio') run.audioSocket = ws;
         clearTimeout(timeout);
         run.sockets.add(ws);
+        if (claim.controllerId === run.controller?.id) run.controller?.sockets.add(ws);
         try { send(ws, snapshot(run)); }
         catch { ws.close(1011, 'Invalid event'); }
       });
@@ -494,7 +615,7 @@ export function createSelfTestServer(options: Options) {
   const sweeping = setInterval(() => {
     for (const run of runs.values()) current(run);
     for (const [key, expiry] of retiredKeys) if (expiry <= Date.now()) retiredKeys.delete(key);
-  }, Math.min(ttl, 5000)).unref();
+  }, Math.min(readyTtl, 5000)).unref();
   async function close() {
     clearInterval(sweeping);
     for (const run of runs.values()) remove(run);

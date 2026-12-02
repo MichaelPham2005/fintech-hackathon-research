@@ -67,8 +67,12 @@ it('forwards an empty untyped ticket stream emitted by Next.js without rejecting
 });
 it('forwards bounded continuous options and optional audio-channel ticket JSON', async () => {
   const bodies: unknown[] = [];
+  const controllerId = crypto.randomUUID();
   forward.mockImplementation(async (_id, _path, init) => {
     const options = typeof init === 'function' ? init() : init;
+    expect(new Headers(options.headers).get('x-self-test-controller')).toBe(
+      controllerId,
+    );
     bodies.push(await new Request(origin, options).json());
     return Response.json({ ok: true });
   });
@@ -83,6 +87,7 @@ it('forwards bounded continuous options and optional audio-channel ticket JSON',
           origin,
           host: 'localhost:3000',
           'content-type': 'application/json',
+          'x-self-test-controller': controllerId,
         },
         body: JSON.stringify(body),
       }),

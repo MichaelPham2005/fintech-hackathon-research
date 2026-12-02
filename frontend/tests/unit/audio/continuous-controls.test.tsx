@@ -61,6 +61,7 @@ it('stops while permission is pending and releases a microphone granted later', 
       remoteTurns={0}
       disabled={false}
       accessible
+      connected
       onAdvance={mocks.turn}
       onBusyChange={vi.fn()}
       registerCancel={vi.fn()}
@@ -137,6 +138,7 @@ it('starts one persistent mic, records the caller turn on playback start, and st
       remoteTurns={0}
       disabled={false}
       accessible
+      connected
       onAdvance={mocks.turn}
       onBusyChange={vi.fn()}
       registerCancel={vi.fn()}
@@ -211,6 +213,7 @@ it('waits for a spoken user turn and its end before playing the next caller clip
       remoteTurns={0}
       disabled={false}
       accessible
+      connected
       onAdvance={mocks.turn}
       onBusyChange={vi.fn()}
       registerCancel={vi.fn()}

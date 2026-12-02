@@ -60,6 +60,8 @@ export async function POST(
     if (type) headers.set('content-type', type);
     const key = request.headers.get('idempotency-key');
     if (key) headers.set('idempotency-key', key);
+    const controllerId = request.headers.get('x-self-test-controller');
+    if (controllerId) headers.set('x-self-test-controller', controllerId);
     const upstream = await requestOwnedRun(
       runId,
       ('/' + operation) as

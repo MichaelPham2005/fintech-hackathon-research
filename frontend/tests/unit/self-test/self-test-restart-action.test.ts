@@ -1,6 +1,6 @@
 ﻿import { beforeEach, expect, it, vi } from 'vitest';
 import { restartSelfTestRun } from '@/app/self-test/[scenarioId]/actions';
-import { scenarioState } from './self-test-fixture';
+import { scenarioState } from './fixtures';
 const backend = vi.hoisted(() => ({ get: vi.fn(), launch: vi.fn() }));
 vi.mock('@/infrastructure/self-test/backend-service', () => ({
   getBackendRun: backend.get,
