@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ProductGateway } from '@/components/gateway/product-gateway';
 import { getGatewayHealth, type ModeHealth } from '@/domain/shared/gateway';
@@ -183,14 +183,18 @@ describe('gateway availability', () => {
     await userEvent.click(
       screen.getByRole('tab', { name: 'Nhắc bảo mật ngân hàng' }),
     );
-    expect(
-      screen.getByText('NO ALERT · Không có yêu cầu đáng ngờ trong câu này'),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        screen.getByText('NO ALERT · Không có yêu cầu đáng ngờ trong câu này'),
+      ).toBeVisible(),
+    );
     expect(
       screen.getAllByText('Tuyệt đối không đưa mã OTP cho bất kỳ ai.'),
     ).toHaveLength(2);
     await userEvent.click(screen.getByRole('tab', { name: 'Lời kể quá khứ' }));
-    expect(screen.getByText(/REPORTED · Lời kể lại/)).toBeVisible();
+    await waitFor(() =>
+      expect(screen.getByText(/REPORTED · Lời kể lại/)).toBeVisible(),
+    );
     expect(screen.getByText(/3.53 s và 4.75 s/)).toBeInTheDocument();
   });
   it('gates all eight deep links with Self-Test availability', () => {
