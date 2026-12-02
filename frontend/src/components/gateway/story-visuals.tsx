@@ -37,9 +37,15 @@ export function StoryNodeFlow() {
             return (
               <g key={item.label}>
                 <path
+                  d={d}
+                  stroke="rgba(20,184,166,0.1)"
+                  strokeWidth="5"
+                  fill="none"
+                />
+                <path
                   id={pathId}
                   d={d}
-                  stroke="#cbd5e1"
+                  stroke="#b8cdd6"
                   strokeWidth="1.5"
                   fill="none"
                 />
@@ -47,6 +53,15 @@ export function StoryNodeFlow() {
                   <animateMotion
                     dur={`${2.6 + idx * 0.25}s`}
                     begin={`${idx * 0.35}s`}
+                    repeatCount="indefinite"
+                  >
+                    <mpath href={`#${pathId}`} />
+                  </animateMotion>
+                </circle>
+                <circle r="2" fill="#14b8a6" opacity="0.55">
+                  <animateMotion
+                    dur={`${2.6 + idx * 0.25}s`}
+                    begin={`${idx * 0.35 + 1.3}s`}
                     repeatCount="indefinite"
                   >
                     <mpath href={`#${pathId}`} />
@@ -62,9 +77,17 @@ export function StoryNodeFlow() {
             return (
               <g key={item.label}>
                 <path
+                  d={d}
+                  stroke={
+                    idx === 0 ? 'rgba(220,38,38,0.1)' : 'rgba(20,184,166,0.1)'
+                  }
+                  strokeWidth="5"
+                  fill="none"
+                />
+                <path
                   id={pathId}
                   d={d}
-                  stroke="#cbd5e1"
+                  stroke="#b8cdd6"
                   strokeWidth="1.5"
                   fill="none"
                 />
@@ -72,6 +95,19 @@ export function StoryNodeFlow() {
                   <animateMotion
                     dur={`${2.8 + idx * 0.2}s`}
                     begin={`${0.8 + idx * 0.3}s`}
+                    repeatCount="indefinite"
+                  >
+                    <mpath href={`#${pathId}`} />
+                  </animateMotion>
+                </circle>
+                <circle
+                  r="2"
+                  fill={idx === 0 ? '#f87171' : '#14b8a6'}
+                  opacity="0.55"
+                >
+                  <animateMotion
+                    dur={`${2.8 + idx * 0.2}s`}
+                    begin={`${0.8 + idx * 0.3 + 1.4}s`}
                     repeatCount="indefinite"
                   >
                     <mpath href={`#${pathId}`} />

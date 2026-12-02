@@ -10,11 +10,12 @@ export const nodeFlowData = {
   title: 'Kiến trúc xử lý theo thời gian thực',
   subtitle: 'Từ luồng âm thanh tách kênh đến cảnh báo có trích dẫn nguyên văn',
   inputs: [
-    { label: 'GIẢ DANH CÔNG AN', packet: 'AUDIO 40ms', y: 46 },
-    { label: 'CẤP CỨU GIẢ', packet: 'STT v2', y: 98 },
-    { label: 'PHÍ HỌC BỔNG', packet: 'REDACT PII', y: 150 },
-    { label: 'NHẮC MÃ OTP', packet: 'NEGATION', y: 202 },
-    { label: 'KỂ LẠI LỪA ĐẢO', packet: 'CONTEXT', y: 254 },
+    { label: 'AUDIO TRỰC TIẾP', packet: 'AUDIO 40ms', y: 20 },
+    { label: 'CALLER ID', packet: 'TRUST SCORE', y: 70 },
+    { label: 'PHIÊN ÂM TRỰC TIẾP', packet: 'STT v2', y: 120 },
+    { label: 'TỪ KHÓA RỦI RO', packet: 'LEXICAL', y: 170 },
+    { label: 'TÍN HIỆU GIỌNG NÓI', packet: 'PROSODY', y: 220 },
+    { label: 'NGỮ CẢNH CUỘC GỌI', packet: 'CONTEXT', y: 270 },
   ],
   hubDiamonds: [
     { label: 'STT v2', pos: 'top' },
@@ -23,10 +24,11 @@ export const nodeFlowData = {
     { label: 'POLICY', pos: 'bottom' },
   ],
   outputs: [
-    { label: 'CẢNH BÁO NGHIÊM TRỌNG', packet: 'CRITICAL', y: 58 },
-    { label: 'TRÍCH DẪN NGUYÊN VĂN', packet: 'QUOTE 100%', y: 118 },
-    { label: 'HƯỚNG DẪN XÁC MINH', packet: 'PLAYBOOK', y: 178 },
-    { label: 'BỎ QUA AN TOÀN', packet: 'NO ALERT', y: 238 },
+    { label: 'CẢNH BÁO KHẨN CẤP', packet: 'CRITICAL', y: 30 },
+    { label: 'ĐIỂM RỦI RO', packet: 'RISK 0–1', y: 90 },
+    { label: 'TRÍCH DẪN NGUYÊN VĂN', packet: 'QUOTE 100%', y: 150 },
+    { label: 'HÀNH ĐỘNG POLICY', packet: 'PLAYBOOK', y: 210 },
+    { label: 'NHẬT KÝ KIỂM TOÁN', packet: 'AUDIT LOG', y: 270 },
   ],
 } as const;
 

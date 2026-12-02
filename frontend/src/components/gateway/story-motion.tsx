@@ -49,6 +49,59 @@ export function RevealBlock({
   );
 }
 
+const staggerItemVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+  },
+} as const;
+
+export function StaggeredGroup({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  if (typeof IntersectionObserver === 'undefined') {
+    return <div className={className}>{children}</div>;
+  }
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: 0.09, delayChildren: 0.06 },
+        },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggeredItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  if (typeof IntersectionObserver === 'undefined') {
+    return <div className={className}>{children}</div>;
+  }
+  return (
+    <motion.div className={className} variants={staggerItemVariants}>
+      {children}
+    </motion.div>
+  );
+}
+
 export function AnimatedMetric({
   value,
   decimals = 0,

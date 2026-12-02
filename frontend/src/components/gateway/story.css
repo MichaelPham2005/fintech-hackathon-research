@@ -75,6 +75,11 @@
   gap: 2.5rem;
   align-items: center;
   padding-bottom: 2.5rem;
+  background: radial-gradient(
+    ellipse at 62% 12%,
+    rgba(0, 127, 137, 0.055) 0%,
+    transparent 55%
+  );
 }
 .hackathon-note {
   font-size: 0.8125rem;
@@ -89,7 +94,7 @@
   margin: 1.25rem 0;
   max-width: 11ch;
 }
-.hero-narrative > p {
+.hero-narrative p {
   max-width: 52ch;
 }
 .hero-narrative .hero-lead {
@@ -260,10 +265,10 @@
 }
 .telemetry-strip strong {
   display: block;
-  font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   color: var(--brand-teal);
 }
 .telemetry-disclosure {
@@ -833,7 +838,7 @@
 }
 .node-flow-stage {
   position: relative;
-  min-height: 290px;
+  min-height: 320px;
 }
 .node-flow-svg {
   display: none;
@@ -951,6 +956,18 @@
   color: #5eead4;
   box-shadow: 0 0 28px rgba(20, 184, 166, 0.25);
   z-index: 2;
+  animation: hubPulse 2.4s ease-in-out infinite;
+}
+@keyframes hubPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 28px rgba(20, 184, 166, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 52px rgba(20, 184, 166, 0.5),
+      0 0 96px rgba(20, 184, 166, 0.14);
+  }
 }
 .node-d-center svg {
   transform: rotate(-45deg);
@@ -1053,8 +1070,9 @@
   color: var(--story-ink);
 }
 .stat-quad-cell > strong.is-accent {
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
   color: var(--brand-teal);
-  background: linear-gradient(180deg, transparent 66%, #d1fae5 66%);
+  background: linear-gradient(180deg, transparent 60%, #ccfbf1 60%);
   padding: 0 0.2rem;
 }
 .stat-quad-cell > p {
@@ -1110,7 +1128,7 @@
 }
 .both-sides-metrics strong {
   display: block;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #ffffff;
@@ -1139,6 +1157,14 @@
   border-radius: 1rem;
   border: 1px solid var(--story-rule);
   background: #ffffff;
+  box-shadow: 0 1px 3px rgba(6, 35, 51, 0.05);
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+.principle-card:hover {
+  box-shadow: 0 6px 20px rgba(6, 35, 51, 0.1);
+  transform: translateY(-3px);
 }
 .principle-index {
   display: inline-block;

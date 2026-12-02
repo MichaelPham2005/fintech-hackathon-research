@@ -12,7 +12,13 @@ import {
   LandscapeStory,
   MarketStory,
 } from './story-sections';
-import { AnimatedMetric, RevealBlock, StoryMotionRoot } from './story-motion';
+import {
+  AnimatedMetric,
+  RevealBlock,
+  StaggeredGroup,
+  StaggeredItem,
+  StoryMotionRoot,
+} from './story-motion';
 import { StoryNodeFlow } from './story-visuals';
 import { labGroups, references } from './story-data';
 import './story.css';
@@ -41,39 +47,51 @@ export function ProductGateway({
           </Alert>
         )}
         <section className="story-hero" aria-labelledby="gateway-title">
-          <div className="hero-narrative">
-            <p className="hackathon-note">
-              {vi.landing.momoFintechHackathon2026}
-            </p>
-            <h1 id="gateway-title" lang="en">
-              {vi.landing.beforeMoneyMovesWordsDo}
-            </h1>
-            <p className="hero-lead">
-              {vi.landing.nhanRaThaoTungTaiChinhNgayTrongHoi}
-            </p>
-            <p>{vi.landing.callshieldChiRaCauNoiDangChuYGiai}</p>
-            <div className="hero-actions">
-              {selfTestAvailable ? (
-                <Button asChild className="min-h-12">
-                  <Link href="/self-test">{vi.gateway.selfTest.cta}</Link>
-                </Button>
-              ) : (
-                <Button disabled>
-                  {flags.selfTest
-                    ? vi.serviceHealth.unavailable
-                    : vi.gateway.comingSoon}
-                </Button>
-              )}
-              {liveAvailable && (
-                <Button asChild variant="outline" className="min-h-12">
-                  <Link href="/live">{vi.landing.goiThuTrenHaiThietBi}</Link>
-                </Button>
-              )}
-            </div>
-            <p className="story-caption">
-              {vi.landing.metric8TinhHuongDungMicKhiThuTrucTiep}
-            </p>
-          </div>
+          <StaggeredGroup className="hero-narrative">
+            <StaggeredItem>
+              <p className="hackathon-note">
+                {vi.landing.momoFintechHackathon2026}
+              </p>
+            </StaggeredItem>
+            <StaggeredItem>
+              <h1 id="gateway-title" lang="en">
+                {vi.landing.beforeMoneyMovesWordsDo}
+              </h1>
+            </StaggeredItem>
+            <StaggeredItem>
+              <p className="hero-lead">
+                {vi.landing.nhanRaThaoTungTaiChinhNgayTrongHoi}
+              </p>
+            </StaggeredItem>
+            <StaggeredItem>
+              <p>{vi.landing.callshieldChiRaCauNoiDangChuYGiai}</p>
+            </StaggeredItem>
+            <StaggeredItem>
+              <div className="hero-actions">
+                {selfTestAvailable ? (
+                  <Button asChild className="min-h-12">
+                    <Link href="/self-test">{vi.gateway.selfTest.cta}</Link>
+                  </Button>
+                ) : (
+                  <Button disabled>
+                    {flags.selfTest
+                      ? vi.serviceHealth.unavailable
+                      : vi.gateway.comingSoon}
+                  </Button>
+                )}
+                {liveAvailable && (
+                  <Button asChild variant="outline" className="min-h-12">
+                    <Link href="/live">{vi.landing.goiThuTrenHaiThietBi}</Link>
+                  </Button>
+                )}
+              </div>
+            </StaggeredItem>
+            <StaggeredItem>
+              <p className="story-caption">
+                {vi.landing.metric8TinhHuongDungMicKhiThuTrucTiep}
+              </p>
+            </StaggeredItem>
+          </StaggeredGroup>
           <ForensicsPreview />
         </section>
         <div
