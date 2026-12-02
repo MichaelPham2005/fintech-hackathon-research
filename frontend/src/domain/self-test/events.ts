@@ -15,6 +15,7 @@ export interface EventMetadata {
   at: string;
   eventId?: string;
   stateVersion?: number;
+  transcriptWatermark?: number;
 }
 export type SelfTestEvent = EventMetadata &
   (

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   BackendSelfTestClient,
   RunServerBusy,
+  RunCallerError,
   type AudioPublisher,
 } from '@/infrastructure/self-test/backend-client';
 import {
@@ -10,6 +11,7 @@ import {
   type ContinuousMicrophone,
 } from '@/infrastructure/self-test/continuous-microphone';
 import { VoiceActivityDetector } from '@/infrastructure/self-test/voice-activity-detector';
+import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
 
 type Session = {
   runId: string;
@@ -32,6 +34,15 @@ type Session = {
   userFinishedSpeaking?: boolean;
   callerAdvanceReady?: boolean;
   elapsedStartedAtMs?: number;
+  callerIntent?: { id: string; watermark: number };
+  callerTurnId?: string;
+  callerRequest?: Promise<void>;
+  retryCaller?: () => void;
+  simulatorFailed?: boolean;
+  audible?: boolean;
+  userSpoke?: boolean;
+  completingTurn?: boolean;
+  protectedUserWatermark?: number;
   stopping?: boolean;
   stopTask?: Promise<boolean>;
   started: boolean;
@@ -42,6 +53,8 @@ export type ContinuousCallPhase =
   | 'busy'
   | 'starting'
   | 'running'
+  | 'generating'
+  | 'simulator-error'
   | 'waiting-user'
   | 'user-speaking'
   | 'finished'
@@ -90,7 +103,7 @@ export function useContinuousCall({
   const [elapsedStartedAtMs, setElapsedStartedAtMs] = useState<number | null>(
     null,
   );
-  const [callerTurn, setCallerTurn] = useState(remoteTurns);
+  const [simulatorError, setSimulatorError] = useState<string | null>(null);
   const session = useRef<Session | null>(null);
   const cleanup = useRef<{ runId: string; task: Promise<unknown> } | null>(
     null,
@@ -99,6 +112,8 @@ export function useContinuousCall({
   const busy = [
     'starting',
     'running',
+    'generating',
+    'simulator-error',
     'waiting-user',
     'user-speaking',
     'finished',
@@ -135,19 +150,9 @@ export function useContinuousCall({
     session.current = null;
     const task =
       current.stopTask ??
-      (current.started
+      (current.started || current.activation
         ? current.client.continuous({ type: 'stop' })
-        : current.activation
-            ?.catch(() => {
-              console.warn(
-                '[self-test] Activation failed during cancellation; reconciling backend stop',
-              );
-            })
-            .then(() =>
-              current.admissionRejected
-                ? undefined
-                : current.client.continuous({ type: 'stop' }),
-            ));
+        : undefined);
     if (task) {
       cleanup.current = { runId: current.runId, task };
       void task
@@ -191,13 +196,12 @@ export function useContinuousCall({
     if (!current || current.cancelled) return Promise.resolve(false);
     current.stopping = true;
     releaseCapture(current);
-    if (!current.started) current.controller.abort();
+    current.controller.abort();
     setPhase('stopping');
     current.stopTask = (async () => {
       try {
-        await current.activation;
-        await current.advance;
-        if (current.started) await current.client.continuous({ type: 'stop' });
+        if (current.started || current.activation)
+          await current.client.continuous({ type: 'stop' });
         if (mounted.current && session.current === current)
           setPhase(failed ? 'error' : 'stopped');
         return !failed && session.current === current;
@@ -252,7 +256,11 @@ export function useContinuousCall({
         typeof options?.intervalMs === 'number' ? options.intervalMs : 4000;
       const diagnostics =
         typeof options?.diagnostics === 'boolean' ? options.diagnostics : false;
-      if (session.current || !accessible || !connected) return;
+      if (!accessible || !connected) return;
+      if (session.current) {
+        if (session.current.simulatorFailed) session.current.retryCaller?.();
+        return;
+      }
       if (cleanup.current?.runId === runId) return;
       const current: Session = {
         runId,
@@ -266,6 +274,7 @@ export function useContinuousCall({
       current.detector = new VoiceActivityDetector((speaking) => {
         if (!valid() || !current.waitingForUser || muted.current.mic) return;
         if (speaking) {
+          current.userSpoke = true;
           current.userFinishedSpeaking = false;
           setPhase('user-speaking');
         } else if (current.userFinishedSpeaking === false) {
@@ -273,6 +282,7 @@ export function useContinuousCall({
           current.nextTurn?.();
         }
       });
+      setSimulatorError(null);
       setPhase('starting');
       const valid = () => session.current === current && !current.cancelled;
       const failed = () => {
@@ -318,14 +328,30 @@ export function useContinuousCall({
             current.publisher.close();
             return;
           }
+          const activationStartedAt = performance.now();
           current.activation = current.client
-            .continuous({
-              type: 'start',
-              intervalMs,
-              diagnostics,
-            })
-            .then(() => {
+            .continuous(
+              {
+                type: 'start',
+                intervalMs,
+                diagnostics,
+              },
+              current.controller.signal,
+            )
+            .then((deadline) => {
               current.started = true;
+              if (!valid()) return;
+              const elapsed = performance.now() - activationStartedAt;
+              const remaining = Math.max(
+                0,
+                deadline
+                  ? deadline.deadlineAt - deadline.serverTime - elapsed
+                  : CONVERSATION_DURATION_MS - elapsed,
+              );
+              current.elapsedStartedAtMs =
+                performance.now() + remaining - CONVERSATION_DURATION_MS;
+              current.deadline = setTimeout(() => void stop(), remaining);
+              if (valid()) setElapsedStartedAtMs(current.elapsedStartedAtMs);
             })
             .catch((error: unknown) => {
               if (error instanceof RunServerBusy)
@@ -350,134 +376,205 @@ export function useContinuousCall({
           }
           current.mic = mic;
           mic.setMuted?.(muted.current.mic);
-          current.elapsedStartedAtMs = performance.now();
-          setElapsedStartedAtMs(current.elapsedStartedAtMs);
           setPhase('running');
-          current.deadline = setTimeout(() => void stop(), 180_000);
-          const playAgentTurn = async () => {
+          const simulatorFailed = (error: unknown) => {
             if (!valid()) return;
+            current.simulatorFailed = true;
+            if (current.audio) {
+              current.audio.onended = null;
+              current.audio.onerror = null;
+              current.audio.pause();
+              current.audio.src = '';
+              current.audio = undefined;
+            }
+            if (!current.completingTurn) {
+              current.waitingForUser = false;
+              current.nextTurn = undefined;
+            }
+            const code =
+              error instanceof RunCallerError
+                ? error.code
+                : 'transport_unavailable';
+            // Transport retries reuse the same intent and its cached provider result.
+            const reusable = [
+              'transport_unavailable',
+              'playback_failed',
+            ].includes(code);
+            if (!reusable) current.callerIntent = undefined;
+            if (current.callerTurnId && !reusable) {
+              void current.client
+                .callerPlayback(current.callerTurnId, 'cancel')
+                .catch(() => undefined);
+              current.callerTurnId = undefined;
+            }
+            setSimulatorError(code);
+            setPhase('simulator-error');
+          };
+          const playCaller = (index?: number) => {
+            if (!valid() || current.callerRequest) return;
+            current.retryCaller = () => playCaller(index);
             if (!latest.current.connected) {
-              current.pendingCaller = () => void playAgentTurn();
+              current.pendingCaller = () => playCaller(index);
               return;
             }
-            try {
-              current.callerAdvanceReady = false;
+            current.simulatorFailed = false;
+            setSimulatorError(null);
+            setPhase('generating');
+            current.callerRequest = (async () => {
+              if (!current.callerIntent) {
+                const waitUntil = performance.now() + 2000;
+                let context = await current.client.callerContext(
+                  current.controller.signal,
+                );
+                while (
+                  context.pendingTranscript ||
+                  (current.userSpoke &&
+                    context.protectedUserWatermark <=
+                      (current.protectedUserWatermark ?? 0))
+                ) {
+                  if (!valid()) return;
+                  if (performance.now() >= waitUntil)
+                    throw new RunCallerError('transcript_pending');
+                  await new Promise<void>((resolve) => {
+                    const done = () => {
+                      clearTimeout(current.gap);
+                      current.controller.signal.removeEventListener(
+                        'abort',
+                        done,
+                      );
+                      resolve();
+                    };
+                    current.gap = setTimeout(done, 100);
+                    current.controller.signal.addEventListener('abort', done, {
+                      once: true,
+                    });
+                  });
+                  if (!valid()) return;
+                  context = await current.client.callerContext(
+                    current.controller.signal,
+                  );
+                }
+                current.callerIntent = {
+                  id: crypto.randomUUID(),
+                  watermark: context.transcriptWatermark,
+                };
+                current.protectedUserWatermark = context.protectedUserWatermark;
+              }
               const reply = await current.client.callerReply(
-                crypto.randomUUID(),
+                current.callerIntent.id,
+                current.controller.signal,
+                current.callerIntent.watermark,
+                index,
+              );
+              if (!valid()) return;
+              current.callerTurnId = reply.turnId;
+              const authorization = await current.client.callerPlayback(
+                reply.turnId,
+                'play',
                 current.controller.signal,
               );
               if (!valid()) return;
-              setCallerTurn(reply.turnNumber);
-              current.callerAdvanceReady = true;
-              const bytes = Uint8Array.from(atob(reply.audioBase64), (c) =>
-                c.charCodeAt(0),
-              );
-              const blobUrl = URL.createObjectURL(
-                new Blob([bytes], { type: reply.mimeType }),
-              );
-              if (current.blobUrl) URL.revokeObjectURL(current.blobUrl);
-              current.blobUrl = blobUrl;
-              const audio = new Audio(blobUrl);
+              if (!['ready', 'playing'].includes(authorization.state))
+                throw new RunCallerError('caller_cancelled');
+              let url: string;
+              if (index !== undefined) {
+                url = clips[index].url;
+              } else {
+                const bytes = Uint8Array.from(atob(reply.audioBase64!), (c) =>
+                  c.charCodeAt(0),
+                );
+                if (current.blobUrl) URL.revokeObjectURL(current.blobUrl);
+                current.blobUrl = URL.createObjectURL(
+                  new Blob([bytes], { type: reply.mimeType }),
+                );
+                url = current.blobUrl;
+              }
+              const audio = new Audio(url);
               current.audio = audio;
               audio.muted = muted.current.speaker;
-              audio.onerror = () => {
-                if (current.blobUrl === blobUrl) current.blobUrl = undefined;
-                URL.revokeObjectURL(blobUrl);
-                failed();
-              };
+              current.audible = !audio.muted;
+              let started = false;
+              let ended = false;
+              audio.onerror = () =>
+                simulatorFailed(new RunCallerError('playback_failed'));
               audio.onended = () => {
-                if (current.blobUrl === blobUrl) current.blobUrl = undefined;
-                URL.revokeObjectURL(blobUrl);
-                if (!valid()) return;
-                if (reply.turnNumber >= reply.maxTurns) {
-                  setPhase('finished');
-                  return;
-                }
+                ended = true;
+                if (!valid() || !started) return;
+                audio.onended = null;
+                current.completingTurn = true;
+                const audibleAtEnd = current.audible === true;
+                current.userSpoke = false;
                 current.detector?.reset();
                 current.waitingForUser = true;
                 current.userFinishedSpeaking = undefined;
+                current.callerAdvanceReady = false;
+                setPhase('waiting-user');
                 current.nextTurn = () => {
                   if (!valid() || !current.waitingForUser) return;
-                  current.waitingForUser = false;
                   current.userFinishedSpeaking = true;
+                  if (!current.callerAdvanceReady) return;
+                  current.waitingForUser = false;
                   current.detector?.reset();
-                  setPhase('running');
-                  current.gap = setTimeout(() => void playAgentTurn(), 250);
+                  if (index !== undefined && index + 1 >= clips.length) {
+                    setPhase('finished');
+                    return;
+                  }
+                  setPhase('generating');
+                  current.gap = setTimeout(
+                    () =>
+                      playCaller(index === undefined ? undefined : index + 1),
+                    250,
+                  );
                 };
-                setPhase('waiting-user');
-              };
-              void audio.play().catch(failed);
-            } catch {
-              failed();
-            }
-          };
-          const play = (index: number) => {
-            if (!valid() || index >= clips.length) return;
-            if (!latest.current.connected) {
-              current.pendingCaller = () => play(index);
-              return;
-            }
-            setCallerTurn(index + 1);
-            current.callerAdvanceReady = false;
-            const audio = new Audio(clips[index].url);
-            current.audio = audio;
-            audio.muted = muted.current.speaker;
-            audio.onerror = failed;
-            audio.onended = () => {
-              if (!valid()) return;
-              // Reset VAD when caller finishes so speech during caller playback
-              // never cuts off the user's post-caller reply window.
-              current.detector?.reset();
-              current.waitingForUser = true;
-              current.userFinishedSpeaking = undefined;
-              current.nextTurn = () => {
-                if (!valid() || !current.waitingForUser) return;
-                current.userFinishedSpeaking = true;
-                if (!current.callerAdvanceReady || !latest.current.connected)
-                  return;
-                current.waitingForUser = false;
-                current.detector?.reset();
-                if (index + 1 >= clips.length) {
-                  setPhase('finished');
-                  return;
-                }
-                setPhase('running');
-                current.gap = setTimeout(() => play(index + 1), 350);
-              };
-              setPhase('waiting-user');
-            };
-            void audio
-              .play()
-              .then(() => {
-                if (!valid()) return;
-                // Record the caller's script bubble as soon as they start speaking
-                // so any overlapping or subsequent user speech stays below it.
-                const advance = () => {
-                  if (!valid()) return;
-                  current.advance = latest.current.onAdvance();
-                  void current.advance
-                    .then((ok) => {
-                      if (!ok) {
-                        failed();
-                        return;
-                      }
-                      if (!valid()) return;
+                const completePlayback = () => {
+                  current.simulatorFailed = false;
+                  setSimulatorError(null);
+                  current.advance = current.client
+                    .callerPlayback(
+                      reply.turnId,
+                      'complete',
+                      current.controller.signal,
+                      audibleAtEnd,
+                    )
+                    .then(() => {
+                      if (!valid()) return false;
+                      current.callerIntent = undefined;
+                      current.callerTurnId = undefined;
+                      current.completingTurn = false;
                       current.callerAdvanceReady = true;
-                      if (
-                        current.waitingForUser &&
-                        current.userFinishedSpeaking
-                      )
-                        current.nextTurn?.();
+                      setPhase('waiting-user');
+                      if (current.userFinishedSpeaking) current.nextTurn?.();
+                      return true;
                     })
-                    .catch(failed);
+                    .catch((error: unknown) => {
+                      simulatorFailed(error);
+                      return false;
+                    });
                 };
-                if (latest.current.connected) advance();
-                else current.pendingCaller = advance;
-              })
-              .catch(failed);
+                current.retryCaller = completePlayback;
+                completePlayback();
+              };
+              await audio.play();
+              if (!valid() || current.audio !== audio) {
+                audio.pause();
+                return;
+              }
+              await current.client.callerPlayback(
+                reply.turnId,
+                'started',
+                current.controller.signal,
+              );
+              if (!valid() || current.audio !== audio) return;
+              started = true;
+              setPhase('running');
+              if (ended) audio.onended?.(new Event('ended'));
+            })()
+              .catch(simulatorFailed)
+              .finally(() => {
+                current.callerRequest = undefined;
+              });
           };
-          if (interactiveAgent) void playAgentTurn();
-          else play(remoteTurns);
+          playCaller(interactiveAgent ? undefined : remoteTurns);
         } catch (error) {
           if (valid()) {
             if (error instanceof RunServerBusy) {
@@ -514,6 +611,8 @@ export function useContinuousCall({
     muted.current.speaker = !muted.current.speaker;
     if (session.current?.audio)
       session.current.audio.muted = muted.current.speaker;
+    if (session.current && muted.current.speaker)
+      session.current.audible = false;
     setSpeakerMuted(muted.current.speaker);
   }, []);
   return {
@@ -528,6 +627,6 @@ export function useContinuousCall({
     toggleSpeaker,
     continueTurn,
     elapsedStartedAtMs,
-    callerTurn,
+    simulatorError,
   };
 }

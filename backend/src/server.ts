@@ -9,6 +9,9 @@ import { SelfTestRunEngine } from './self-test/run.js';
 import { validateRunEvent } from './self-test/output.js';
 import type { StreamingSpeech } from './streaming-speech.js';
 import type { CallerAgent } from './self-test/caller-agent.js';
+import { callerScenarioIds } from './self-test/caller-prompts.js';
+import { CallerSession, CallerOperationError } from './self-test/caller-session.js';
+import { CONVERSATION_DURATION_MS } from './self-test/conversation.js';
 import type { GoogleTts } from './tts.js';
 import { ConcurrencyGate, concurrencyLimitsSchema, limitSemanticExtractor, type ConcurrencyLimits } from './concurrency.js';
 
@@ -29,16 +32,7 @@ type Options = {
 };
 const id = z.string().uuid();
 const createRequest = z.object({
-  scenarioId: z.enum([
-    'police-impersonation',
-    'family-emergency',
-    'scholarship-fee',
-    'otp-negation',
-    'reported-scam',
-    'speaker-correction',
-    'insufficient-evidence',
-    'ai-degraded',
-  ]),
+  scenarioId: z.enum(callerScenarioIds),
   consentAccepted: z.literal(true),
   idempotencyKey: id,
 }).strict();
@@ -53,8 +47,15 @@ const continuousRequest = z.union([
   z.object({ type: z.literal('stop') }).strict(),
 ]);
 const ticketRequest = z.object({ channel: z.enum(['events', 'audio']).default('events') }).strict();
-const callerReplyRequest = z.object({ commandId: id }).strict();
-const maxAgentTurns = 6;
+const watermark = z.number().int().nonnegative();
+const callerReplyRequest = z.union([
+  z.object({ type: z.literal('context') }).strict(),
+  z.object({ type: z.literal('generate').optional(), commandId: id, transcriptWatermark: watermark, scriptIndex: z.number().int().nonnegative().optional() }).strict(),
+  z.object({ type: z.literal('play'), turnId: id }).strict(),
+  z.object({ type: z.literal('started'), turnId: id }).strict(),
+  z.object({ type: z.literal('complete'), turnId: id, audible: z.boolean() }).strict(),
+  z.object({ type: z.literal('cancel'), turnId: id }).strict(),
+]);
 const maxAudioBytes = 20 * 16_000 * 2;
 
 class ApiError extends Error {
@@ -69,6 +70,7 @@ type OwnedRun = {
   expires: number;
   readyExpires: number;
   engine: SelfTestRunEngine;
+  caller: CallerSession;
   sockets: Set<WebSocket>;
   tickets: Map<string, { expires: number; channel: 'events' | 'audio'; controllerId?: string }>;
   controller?: { id: string; expires: number; sockets: Set<WebSocket> };
@@ -159,6 +161,9 @@ export function createSelfTestServer(options: Options) {
   const extractor = limitSemanticExtractor(options.extractor, new ConcurrencyGate(limits.aiMaxConcurrent, limits.aiMaxQueued));
   const speechStreams = new ConcurrencyGate(limits.sttMaxStreams);
   const speechUploads = new ConcurrencyGate(limits.sttMaxUploads);
+  const callerGate = new ConcurrencyGate(limits.callerMaxConcurrent);
+  const ttsGate = new ConcurrencyGate(limits.ttsMaxConcurrent);
+  const playbackGate = new ConcurrencyGate(limits.playbackMaxConcurrent);
   const runs = new Map<string, OwnedRun>();
   const creates = new Map<string, OwnedRun>();
   const retainedRuns = new Map<string, OwnedRun>();
@@ -208,6 +213,7 @@ export function createSelfTestServer(options: Options) {
   }
   function stopContinuous(run: OwnedRun, drain = true): Promise<void> {
     if (run.continuousStop) return run.continuousStop;
+    run.caller.stop();
     run.audioEnding = true;
     const session = run.streaming?.session;
     run.continuousStop = (async () => {
@@ -245,6 +251,12 @@ export function createSelfTestServer(options: Options) {
       });
     }
   }
+  function finishAtDeadline(run: OwnedRun) {
+    closeAudio(run);
+    void stopContinuous(run, false).catch(() => {
+      console.warn('[self-test] Failed to stop run at duration limit');
+    });
+  }
 
   function remove(run: OwnedRun) {
     runs.delete(run.id);
@@ -252,6 +264,7 @@ export function createSelfTestServer(options: Options) {
     creates.delete(run.creationKey);
     if (run.expires > Date.now()) retiredKeys.set(run.creationKey, run.expires);
     run.upload?.abort();
+    run.caller.stop();
     closeAudio(run);
     run.tickets.clear();
     run.controller = undefined;
@@ -312,10 +325,18 @@ export function createSelfTestServer(options: Options) {
         }
       },
     });
+    const caller = new CallerSession({
+      engine, caller: options.callerAgent, tts: options.synthesizeSpeech,
+      callerGate, ttsGate, playbackGate,
+      isActive: () => {
+        const owner = runs.get(runId);
+        return !!owner && current(owner) && !owner.audioEnding && !owner.continuousStop;
+      },
+    });
     const run: OwnedRun = {
       id: runId, creationKey: input.idempotencyKey, scenarioId: input.scenarioId,
       access: secret(), expires: Date.now() + ttl, readyExpires: Date.now() + readyTtl,
-      sockets, engine, audioReceipts: new Map(), tickets: new Map(),
+      sockets, engine, caller, audioReceipts: new Map(), tickets: new Map(),
     };
     creates.set(input.idempotencyKey, run);
     runs.set(runId, run);
@@ -457,30 +478,26 @@ export function createSelfTestServer(options: Options) {
           const config = JSON.stringify([cmd.intervalMs, cmd.diagnostics]);
           if (run.engine.continuousActive) {
             if (run.continuousConfig !== config) throw new ApiError(409, 'continuous_conflict');
-            json(res, 202, { accepted: true });
+            json(res, 202, { accepted: true, deadlineAt: run.engine.conversationDeadlineAt, serverTime: Date.now(), durationMs: CONVERSATION_DURATION_MS });
             return;
           }
           if (run.upload) throw new ApiError(409, 'audio_busy');
           const release = speechStreams.tryAcquire();
           if (!release) throw new ApiError(503, 'stt_capacity_unavailable');
           run.releaseSpeech = release;
-          try { run.engine.startContinuous(cmd); }
+          const deadlineAt = Math.min(Date.now() + CONVERSATION_DURATION_MS, run.expires);
+          try { run.engine.startContinuous({ ...cmd, deadlineAt }); }
           catch {
             run.releaseSpeech = undefined;
             release();
             throw new ApiError(409, 'turn_rejected');
           }
           run.continuousConfig = config;
-          run.continuousTimer = setTimeout(() => {
-            closeAudio(run);
-            void stopContinuous(run, false).catch(() => {
-              console.warn('[self-test] Failed to stop run at duration limit');
-            });
-          }, Math.min(180_000, Math.max(0, run.expires - Date.now()))).unref();
+          run.continuousTimer = setTimeout(() => finishAtDeadline(run), Math.max(0, deadlineAt - Date.now())).unref();
         } else {
           await stopContinuous(run);
         }
-        json(res, 202, { accepted: true });
+        json(res, 202, { accepted: true, deadlineAt: run.engine.conversationDeadlineAt, serverTime: Date.now(), durationMs: CONVERSATION_DURATION_MS });
         return;
       }
       case 'turns': {
@@ -490,6 +507,7 @@ export function createSelfTestServer(options: Options) {
         if (run.audioEnding || run.continuousStop) throw new ApiError(409, 'run_stopping');
         if (run.upload && (cmd.type === 'advance' || cmd.type === 'text')) throw new ApiError(409, 'audio_busy');
         try { run.engine.command(cmd); } catch { throw new ApiError(409, 'turn_rejected'); }
+        if (cmd.type === 'finish' || cmd.type === 'stop_protection') run.caller.stop();
         if (cmd.type === 'finish' || cmd.type === 'stop_protection') run.upload?.abort();
         if (cmd.type === 'finish' || cmd.type === 'stop_protection') closeAudio(run);
         if (cmd.type === 'stop_protection') run.audioReceipts.clear();
@@ -501,53 +519,18 @@ export function createSelfTestServer(options: Options) {
         json(res, 202, { accepted: true });
         return;
       case 'caller-reply': {
-        if (!options.callerAgent || !options.synthesizeSpeech) {
-          throw new ApiError(503, 'caller_agent_unavailable');
-        }
         const cmd = await readJson(req, callerReplyRequest);
         if (!current(run) || !run.engine.acceptsInput) throw new ApiError(401, 'unauthorized');
-        const usedTurns = run.engine.remoteTurnCount();
-        if (usedTurns >= maxAgentTurns) throw new ApiError(409, 'turn_limit_reached');
-        const nextTurn = usedTurns + 1;
-        const epoch = run.engine.epoch;
+        if (cmd.type === 'context') { json(res, 200, run.caller.context()); return; }
+        if (cmd.type === 'play') { json(res, 200, run.caller.play(cmd.turnId)); return; }
+        if (cmd.type === 'started') { json(res, 200, run.caller.started(cmd.turnId)); return; }
+        if (cmd.type === 'complete') { json(res, 200, run.caller.complete(cmd.turnId, cmd.audible)); return; }
+        if (cmd.type === 'cancel') { run.caller.cancel(cmd.turnId); json(res, 200, { accepted: true }); return; }
         const controller = new AbortController();
-        const abortOnClose = () => controller.abort();
-        req.on('close', abortOnClose);
-        try {
-          const text = await options.callerAgent.generateReply({
-            scenarioId: run.engine.scenario,
-            history: run.engine.conversationHistory(),
-            turnNumber: nextTurn,
-            maxTurns: maxAgentTurns,
-            signal: controller.signal,
-          });
-          if (!current(run) || run.engine.epoch !== epoch || !run.engine.acceptsInput) {
-            throw new ApiError(409, 'turn_rejected');
-          }
-          const voiceName = ['otp-negation', 'reported-scam', 'speaker-correction'].includes(run.engine.scenario)
-            ? 'vi-VN-Wavenet-A'
-            : 'vi-VN-Wavenet-D';
-          const audioOut = await options.synthesizeSpeech(text, {
-            voiceName,
-            signal: controller.signal,
-          });
-          if (!current(run) || run.engine.epoch !== epoch || !run.engine.acceptsInput) {
-            throw new ApiError(409, 'turn_rejected');
-          }
-          run.engine.recordAgentCallerTurn(text, cmd.commandId);
-          json(res, 200, {
-            text,
-            audioBase64: audioOut.audioBase64,
-            mimeType: audioOut.mimeType,
-            turnNumber: nextTurn,
-            maxTurns: maxAgentTurns,
-          });
-        } catch (err) {
-          if (err instanceof ApiError) throw err;
-          throw new ApiError(503, 'caller_agent_unavailable');
-        } finally {
-          req.off('close', abortOnClose);
-        }
+        const abortOnClose = () => { if (!res.writableEnded) controller.abort(); };
+        res.on('close', abortOnClose);
+        try { json(res, 200, await run.caller.generate(cmd, controller.signal)); }
+        finally { res.off('close', abortOnClose); }
         return;
       }
       default:
@@ -557,7 +540,7 @@ export function createSelfTestServer(options: Options) {
   const server = http.createServer({ requestTimeout: 30_000, headersTimeout: 10_000 }, (req, res) => {
     void handle(req, res).catch((e: unknown) => {
       if (res.destroyed || res.headersSent) return;
-      const err = e instanceof ApiError ? e : new ApiError(500, 'internal_error');
+      const err = e instanceof ApiError || e instanceof CallerOperationError ? e : new ApiError(500, 'internal_error');
       json(res, err.status, { code: err.code });
     });
   });
@@ -577,6 +560,10 @@ export function createSelfTestServer(options: Options) {
       });
       ws.on('message', (raw, binary) => {
         if (owner) {
+          if (owner.audioSocket === ws && Date.now() >= (owner.engine.conversationDeadlineAt ?? Infinity)) {
+            finishAtDeadline(owner);
+            return;
+          }
           if (owner.audioSocket === ws && owner.audioEnding) { ws.close(1008); return; }
           if (owner.audioSocket !== ws || !binary || (Array.isArray(raw) ? raw.reduce((n, chunk) => n + chunk.length, 0) : raw.byteLength) !== 1280 ||
             !current(owner) || !owner.engine.continuousActive || ws.bufferedAmount > 256 * 1024) {
@@ -593,6 +580,10 @@ export function createSelfTestServer(options: Options) {
                 if (run.audioSocket !== ws || !current(run) || run.engine.epoch !== epoch || !run.engine.continuousActive) {
                   return;
                 }
+                if (!run.audioEnding && Date.now() >= (run.engine.conversationDeadlineAt ?? Infinity)) {
+                  finishAtDeadline(run);
+                  return;
+                }
                 try { run.engine.streamTranscript(span); } catch (err) { failAudio(run, `streamTranscript:${err instanceof Error ? err.message : String(err)}`); }
               }, () => { if (run.audioSocket === ws) failAudio(run, 'stt_provider_error'); });
               if (run.audioSocket !== ws || !current(run) || run.engine.epoch !== epoch || !run.engine.continuousActive) {
@@ -605,7 +596,7 @@ export function createSelfTestServer(options: Options) {
             // ws has already bounded this message; forward one frame without a queue.
             const frame = Buffer.isBuffer(raw) ? raw : Buffer.from(raw as ArrayBuffer);
             run.streaming.frames++;
-            if (run.streaming.frames > 4500 || run.streaming.frames > 50 + Math.floor((performance.now() - run.streaming.started) / 40)) {
+            if (run.streaming.frames > CONVERSATION_DURATION_MS / 40 || run.streaming.frames > 50 + Math.floor((performance.now() - run.streaming.started) / 40)) {
               failAudio(run, `frame_rate_limit:${run.streaming.frames}`); return;
             }
             if (!run.streaming.session.write(frame)) failAudio(run, 'stt_write_backpressure');

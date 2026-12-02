@@ -28,14 +28,17 @@ export function ContinuousControls({
   const copy = vi.engineTest;
   const [intervalMs, setIntervalMs] = useState(4000);
   const [diagnostics, setDiagnostics] = useState(false);
-  const { phase, busy, start, stop, cancel, continueTurn } = useContinuousCall({
-    runId,
-    scenarioId,
-    remoteTurns,
-    accessible,
-    connected,
-    onAdvance,
-  });
+  const [interactiveAgent, setInteractiveAgent] = useState(true);
+  const { phase, busy, start, stop, cancel, continueTurn, simulatorError } =
+    useContinuousCall({
+      runId,
+      scenarioId,
+      remoteTurns,
+      accessible,
+      connected,
+      onAdvance,
+      interactiveAgent,
+    });
   const busyCallback = useRef(onBusyChange);
   useEffect(() => {
     busyCallback.current = onBusyChange;
@@ -51,6 +54,22 @@ export function ContinuousControls({
     <section className="space-y-3 rounded-lg border p-4">
       <h3 className="font-semibold">{copy.continuousTitle}</h3>
       <p className="text-sm text-muted-foreground">{copy.continuousNotice}</p>
+      <label className="flex items-center gap-3">
+        {vi.selfTestLive.callerModeLabel}
+        <select
+          className="rounded border bg-background p-2"
+          value={interactiveAgent ? 'interactive' : 'scripted'}
+          disabled={busy || disabled || phase === 'stopped'}
+          onChange={(event) =>
+            setInteractiveAgent(event.target.value === 'interactive')
+          }
+        >
+          <option value="interactive">
+            {vi.selfTestLive.interactiveAgentMode}
+          </option>
+          <option value="scripted">{vi.selfTestLive.fixedScriptMode}</option>
+        </select>
+      </label>
       <label className="flex items-center gap-3">
         {copy.continuousInterval}
         <select
@@ -114,6 +133,27 @@ export function ContinuousControls({
       {phase === 'stopped' && <p role="status">{copy.continuousStopped}</p>}
       {phase === 'busy' && <p role="alert">{vi.selfTestLive.serverBusy}</p>}
       {phase === 'error' && <p role="alert">{copy.continuousFailure}</p>}
+      {phase === 'generating' && (
+        <p role="status">{vi.selfTestLive.generating}</p>
+      )}
+      {phase === 'simulator-error' && (
+        <div role="alert">
+          <p>
+            {['transcript_changed', 'transcript_pending'].includes(
+              simulatorError ?? '',
+            )
+              ? vi.selfTestLive.transcriptPending
+              : vi.selfTestLive.simulatorError}
+          </p>
+          <Button
+            variant="outline"
+            onClick={() => start()}
+            disabled={!connected}
+          >
+            {vi.workspace.retry}
+          </Button>
+        </div>
+      )}
     </section>
   );
 }

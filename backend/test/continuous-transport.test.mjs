@@ -6,6 +6,7 @@ import { request } from 'node:http';
 import { WebSocket } from 'ws';
 import { createSelfTestServer } from '../dist/server.js';
 import { loadAndCompileKnowledgeBase } from '../dist/ai-core/kb_compiler.js';
+import { callerScenarioIds } from '../dist/self-test/caller-prompts.js';
 
 const controllerId = randomUUID();
 async function setup(t, enabled = true, ttlMs = 30_000, options = {}) {
@@ -39,6 +40,32 @@ async function setup(t, enabled = true, ttlMs = 30_000, options = {}) {
 }
 const start = { type: 'start', intervalMs: 3000, diagnostics: false };
 const tick = () => new Promise(resolve => setTimeout(resolve, 30));
+
+test('all eight scenarios start continuous calls and route replies to the selected caller', async t => {
+  const generated = [];
+  const ctx = await setup(t, true, 300_000, {
+    callerAgent: { async generateReply(params) {
+      generated.push(params);
+      return 'Xin chào';
+    } },
+    synthesizeSpeech: async () => ({ audioBase64: 'AA==', mimeType: 'audio/wav' }),
+  });
+  for (const scenarioId of callerScenarioIds) {
+    const created = await ctx.post('/v1/self-test/runs', {
+      scenarioId, consentAccepted: true, idempotencyKey: randomUUID(),
+    });
+    assert.equal(created.status, 201);
+    const owner = await created.json();
+    const prefix = '/v1/self-test/runs/' + owner.run.id;
+    assert.equal((await ctx.post(prefix + '/continuous', start, owner.accessToken)).status, 202);
+    const reply = await ctx.post(prefix + '/caller-reply', { commandId: randomUUID(), transcriptWatermark: 0 }, owner.accessToken);
+    assert.equal(reply.status, 200);
+    assert.equal((await reply.json()).state, 'generated');
+    assert.equal(generated.at(-1).scenarioId, scenarioId);
+    assert.equal((await ctx.post(prefix + '/continuous', { type: 'stop' }, owner.accessToken)).status, 202);
+  }
+  assert.equal(generated.length, 8);
+});
 
 test('stream admission is global, reserves before PCM, and permits retry after an unused reservation stops', async t => {
   const ctx = await setup(t, true, 30_000, { concurrency: { sttMaxStreams: 1 } });
@@ -169,7 +196,7 @@ test('continuous duration deadline closes provider at the fixed three-minute bou
   const original = globalThis.setTimeout;
   let deadline;
   globalThis.setTimeout = (callback, delay, ...args) => {
-    if (delay === 180_000) deadline = () => callback(...args);
+    if (delay >= 179_000 && delay <= 180_000) deadline = () => callback(...args);
     return original(callback, delay, ...args);
   };
   try {
@@ -183,6 +210,47 @@ test('continuous duration deadline closes provider at the fixed three-minute bou
     scenarioId: 'otp-negation', consentAccepted: true, idempotencyKey: randomUUID(),
   })).json();
   assert.equal((await ctx.post('/v1/self-test/runs/' + other.run.id + '/continuous', start, other.accessToken)).status, 202);
+});
+
+test('continuous caller replies and STT continue past the former turn and command limits', async t => {
+  const generated = [];
+  const ctx = await setup(t, true, 300_000, {
+    callerAgent: { async generateReply(params) {
+      generated.push(params);
+      return 'Xin chào';
+    } },
+    synthesizeSpeech: async () => ({ audioBase64: 'AA==', mimeType: 'audio/wav' }),
+  });
+  const ws = await ctx.connect();
+  assert.equal((await ctx.command(start)).status, 202);
+  ws.send(Buffer.alloc(1280)); await tick();
+  for (let turn = 1; turn <= 130; turn++) {
+    const context = await (await ctx.post(ctx.prefix + '/caller-reply', { type: 'context' }, ctx.owner.accessToken)).json();
+    const response = await ctx.post(ctx.prefix + '/caller-reply', { commandId: randomUUID(), transcriptWatermark: context.transcriptWatermark }, ctx.owner.accessToken);
+    assert.equal(response.status, 200);
+    const reply = await response.json();
+    assert.ok(reply.turnId);
+    assert.equal(reply.state, 'generated');
+    assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { type: 'play', turnId: reply.turnId }, ctx.owner.accessToken)).status, 200);
+    assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { type: 'started', turnId: reply.turnId }, ctx.owner.accessToken)).status, 200);
+    assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { type: 'complete', turnId: reply.turnId, audible: true }, ctx.owner.accessToken)).status, 200);
+    assert.equal('maxTurns' in reply, false);
+    ctx.streams[0].transcript({
+      spanId: 'answer-' + turn, revision: 1, startMs: turn * 40, endMs: (turn + 1) * 40,
+      text: 'Tôi đang nghe', isFinal: true,
+    });
+  }
+  assert.equal(generated.length, 130);
+  assert.equal('maxTurns' in generated[0], false);
+  assert.equal(ctx.streams[0].closed, false);
+  const snapshot = await (await fetch(ctx.base + ctx.prefix, {
+    headers: { Authorization: 'Bearer ' + ctx.owner.accessToken },
+  })).json();
+  assert.equal(snapshot.run.transcript.length, 260);
+  assert.equal((await ctx.command({ type: 'stop' })).status, 202);
+  assert.equal(ctx.streams[0].closed, true);
+  assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { commandId: randomUUID(), transcriptWatermark: 0 }, ctx.owner.accessToken)).status, 401);
+  assert.equal(generated.length, 130);
 });
 
 test('owner expiry immediately closes the provider and suppresses late results', async t => {
@@ -262,4 +330,36 @@ test('duplicate starts preserve the stream and concurrent stops share a single f
   assert.deepEqual((await Promise.all(stops)).map(res => res.status), [202, 202]);
   assert.equal((await ctx.command({ type: 'stop' })).status, 202);
   assert.equal((await ctx.command(start)).status, 409);
+});
+
+test('stopping an unresolved conversation prevents a later start or caller commit', async t => {
+  let generated = 0;
+  const ctx = await setup(t, true, 300_000, {
+    callerAgent: { async generateReply() { generated++; return 'Xin chào'; } },
+    synthesizeSpeech: async () => ({ audioBase64: 'AA==', mimeType: 'audio/mpeg' }),
+  });
+  assert.equal((await ctx.command({ type: 'stop' })).status, 202);
+  assert.equal((await ctx.command(start)).status, 409);
+  const reply = await ctx.post(ctx.prefix + '/caller-reply', { commandId: randomUUID(), transcriptWatermark: 0 }, ctx.owner.accessToken);
+  assert.equal(reply.status, 401);
+  assert.equal(generated, 0);
+  assert.equal(ctx.streams.length, 0);
+});
+
+test('the absolute conversation deadline rejects PCM before a delayed timer callback', async t => {
+  const ctx = await setup(t, true, 300_000);
+  const ws = await ctx.connect();
+  const started = await (await ctx.command(start)).json();
+  const duplicate = await (await ctx.command(start)).json();
+  assert.equal(started.deadlineAt, duplicate.deadlineAt);
+  assert.equal(started.durationMs, 180_000);
+  t.mock.method(Date, 'now', () => started.deadlineAt + 1);
+  ws.send(Buffer.alloc(1280));
+  await tick();
+  assert.equal(ctx.streams.length, 0);
+  const snapshot = await (await fetch(ctx.base + ctx.prefix, {
+    headers: { Authorization: 'Bearer ' + ctx.owner.accessToken },
+  })).json();
+  assert.equal(snapshot.run.status, 'completed');
+  assert.equal(snapshot.run.transcript.length, 0);
 });

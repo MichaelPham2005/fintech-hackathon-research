@@ -1,3 +1,5 @@
+import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
+
 export const vi = {
   selfTestLive: {
     minimizeAlert: 'Thu gọn cảnh báo',
@@ -21,15 +23,16 @@ export const vi = {
     fixedScriptMode: 'Kịch bản mẫu',
     callerModeLabel: 'Chế độ người gọi',
     liveTestTitle: 'Kiểm tra cuộc gọi trực tiếp',
-    turnProgress: 'Tiến trình lời thoại người gọi',
-    turnCountUnit: 'lượt',
-    turnCount: (current: number, total: number) => `${current}/${total} lượt`,
     startingShort: 'Đang mở micro…',
     connectingShort: 'Đang kết nối…',
     starting: 'Đang mở micro và kết nối cuộc gọi…',
     running: 'Micro đang truyền âm thanh; AI phân tích định kỳ.',
-    callerSpeaking: (turn: number, total: number) =>
-      `Người gọi đang nói · lượt ${turn}/${total}`,
+    callerSpeaking: () => 'Người gọi đang nói',
+    generating: 'Người gọi đang chuẩn bị lời đáp…',
+    simulatorError:
+      'Người gọi AI hoặc âm thanh bị gián đoạn. Bạn có thể thử lại lời thoại hoặc kết thúc cuộc gọi.',
+    transcriptPending:
+      'Lời đáp đang được chép lại hoặc vừa thay đổi. Hãy đợi bản chép lời hoàn tất rồi thử lại người gọi AI.',
     waitingUser:
       'Đến lượt bạn. Hãy trả lời tự nhiên; lời thoại tiếp theo sẽ phát khi bạn ngừng nói.',
     userSpeaking: 'Đang nghe câu trả lời của bạn…',
@@ -60,8 +63,7 @@ export const vi = {
       'Kiểm thử liên tục chưa hoàn tất. Kiểm tra quyền micro, kết nối và dịch vụ streaming STT.',
     continuousInterval: 'Chu kỳ phân tích',
     continuousSeconds: ' giây',
-    continuousNotice:
-      'Dùng tai nghe để giọng người gọi không lọt vào micro. Micro truyền liên tục tối đa 3 phút. Sau mỗi câu, hãy trả lời; lời thoại kế tiếp phát khi bạn ngừng nói. Có thể bấm “Tôi đã nói xong” để chuyển lượt thủ công.',
+    continuousNotice: `Dùng tai nghe để giọng người gọi không lọt vào micro. Micro truyền liên tục tối đa ${CONVERSATION_DURATION_MS / 60000} phút. Sau mỗi câu, hãy trả lời; lời thoại kế tiếp phát khi bạn ngừng nói. Có thể bấm “Tôi đã nói xong” để chuyển lượt thủ công.`,
     diagnosticsConsent:
       'Tôi đồng ý lưu chẩn đoán chi tiết trong phiên: đầu vào model, phản hồi thô, validation, state và policy. Nội dung có thể chứa lời nói của tôi; chỉ dùng dữ liệu hư cấu.',
     diagnosticDetails: 'Chẩn đoán chi tiết của lần gọi',
@@ -99,7 +101,7 @@ export const vi = {
     statusLabel: ' · Trạng thái: ',
     connectionLabel: ' · Kết nối:',
     modeNotice:
-      'replay_real_pipeline · Chọn liên tục để nghe kịch bản và trả lời qua micro, hoặc dùng các điều khiển thủ công bên dưới. ',
+      'Chọn liên tục để trò chuyện với người gọi AI và trả lời qua micro, hoặc dùng các điều khiển thủ công bên dưới. ',
     accessEnded: 'Phiên không còn truy cập được. Tạo phiên mới để tiếp tục. ',
     retry: 'Thử lại lệnh ',
     newRun: 'Tạo phiên mới ',
@@ -170,13 +172,13 @@ export const vi = {
       'Khi bắt đầu cuộc gọi, micro truyền âm thanh liên tục đến Google Speech-to-Text; Gemini phân tích lời thoại định kỳ. Chỉ dùng dữ liệu hư cấu, không nói thông tin cá nhân.',
     consentLabel: 'Tôi đồng ý gửi lời thoại để phân tích trong cuộc gọi này.',
     intro:
-      'Âm thanh người gọi được tạo sẵn theo kịch bản cố định. Bắt đầu cuộc gọi để trả lời bằng micro và nhận phân tích định kỳ.',
+      'Người gọi AI phản hồi theo lời đáp của bạn và mục tiêu của tình huống. Bắt đầu cuộc gọi để trò chuyện bằng micro và nhận phân tích định kỳ.',
     limitation:
-      'Người gọi dùng kịch bản cố định, không phản hồi động. Cảnh báo hỗ trợ bạn tự xác minh yêu cầu.',
+      'Nhân vật và tình huống đều hư cấu. Cảnh báo hỗ trợ bạn tự xác minh yêu cầu trong cuộc gọi.',
     workspace:
-      'Kịch bản cố định và lời đáp của bạn được phân tích theo từng lượt.',
+      'Lời thoại người gọi AI và lời đáp của bạn được phân tích trong cuộc gọi.',
     catalogue:
-      'Giả danh công an và Nhắc không chia sẻ OTP hỗ trợ cuộc gọi có micro và phân tích thật. Các tình huống khác chưa khả dụng.',
+      'Cả tám tình huống hỗ trợ người gọi AI tương tác, trả lời bằng micro và phân tích hội thoại. Mỗi tình huống có mục tiêu riêng.',
     transcript: 'Mỗi dòng ghi rõ nguồn lời thoại và thời điểm nhận.',
     controls: 'Lời thoại tương tác',
     connecting: 'Đang kết nối để nhận kết quả phân tích…',
@@ -195,7 +197,7 @@ export const vi = {
     sttFailed:
       'Chưa xác nhận được bản chép lời. Bạn có thể gửi lại bản ghi, nhập lời đáp hoặc ghi âm lại.',
     purgeFailed: 'Chưa dừng được phiên. Vui lòng thử lại.',
-    script: 'Kịch bản văn bản',
+    script: 'Người gọi AI tương tác',
   },
   app: {
     name: 'CallShield VN',
@@ -459,7 +461,7 @@ export const vi = {
       'Dữ liệu mô phỏng được lưu tạm trong tab này để xem lại kết quả.',
     callerNotice:
       'Nhân vật trong tình huống mẫu · Danh tính chưa được xác minh',
-    progress: 'Tiến trình lời thoại mẫu',
+    progress: 'Thời lượng cuộc gọi',
     activity: 'Minh họa hoạt động âm thanh',
     audioUnavailable: 'Âm thanh chưa có',
     micUnavailable: 'Trả lời qua mic chưa có',
@@ -476,7 +478,7 @@ export const vi = {
     commandFailed: 'Không thể thực hiện thao tác. Vui lòng thử lại.',
     retry: 'Thử lại thao tác',
     unavailable:
-      'Tình huống này chưa có tiến trình mô phỏng. Bạn có thể quay lại chọn Giả danh công an hoặc Nhắc không chia sẻ OTP.',
+      'Không thể truy cập cuộc gọi này. Hãy thử lại hoặc chọn tình huống khác.',
     back: 'Về danh sách tình huống',
     capability: 'Mục tiêu kiểm tra',
     inspect: 'Xem bằng chứng liên quan',
@@ -1069,10 +1071,6 @@ export const vi = {
   },
   execution: {
     live: 'Cuộc gọi trực tiếp',
-    replay: 'Dữ liệu mẫu',
-    verified: 'Xử lý qua AI thật',
-    unverified: 'Chưa xác nhận xử lý AI',
-    separator: ' · ',
   },
   gallery: {
     title: 'Thành phần giao diện',

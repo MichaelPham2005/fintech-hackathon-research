@@ -16,19 +16,89 @@ const mocks = vi.hoisted(() => ({
   close: vi.fn(),
   send: vi.fn(),
   turn: vi.fn(),
+  callerReply: vi.fn(),
+  callerContext: vi.fn(async () => ({
+    transcriptWatermark: 0,
+    pendingTranscript: false,
+  })),
+  callerPlayback: vi.fn(async (_id: string, type: string) => ({
+    state: type === 'play' ? 'playing' : 'observed',
+    transcriptWatermark: 1,
+  })),
 }));
 vi.mock('@/infrastructure/self-test/continuous-microphone', () => ({
   startContinuousMicrophone: mocks.startMic,
 }));
 vi.mock('@/infrastructure/self-test/backend-client', () => ({
+  RunServerBusy: class extends Error {},
+  RunCallerError: class extends Error {
+    constructor(readonly code: string) {
+      super(code);
+    }
+  },
   BackendSelfTestClient: class {
     continuous = mocks.continuous;
     openAudioStream = mocks.open;
+    callerReply = mocks.callerReply;
+    callerContext = mocks.callerContext;
+    callerPlayback = mocks.callerPlayback;
   },
 }));
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.clearAllMocks();
+});
+it('defaults to interactive AI for a scenario without prepared audio clips', async () => {
+  mocks.startMic.mockResolvedValue({ stop: mocks.stopMic });
+  mocks.open.mockResolvedValue({ send: mocks.send, close: mocks.close });
+  mocks.continuous.mockResolvedValue(undefined);
+  mocks.callerReply.mockResolvedValue({
+    text: 'Xin chào',
+    audioBase64: 'AA==',
+    mimeType: 'audio/wav',
+    turnId: 'caller-turn',
+    state: 'generated',
+    transcriptWatermark: 0,
+  });
+  vi.stubGlobal(
+    'URL',
+    class extends URL {
+      static createObjectURL = vi.fn(() => 'blob:caller');
+      static revokeObjectURL = vi.fn();
+    },
+  );
+  const play = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal(
+    'Audio',
+    class {
+      onended = null;
+      onerror = null;
+      play = play;
+      pause = vi.fn();
+    },
+  );
+  render(
+    <ContinuousControls
+      runId="owned"
+      scenarioId="family-emergency"
+      remoteTurns={0}
+      disabled={false}
+      accessible
+      connected
+      onAdvance={mocks.turn}
+      onBusyChange={vi.fn()}
+      registerCancel={vi.fn()}
+    />,
+  );
+  expect(screen.getByLabelText('Chế độ người gọi')).toHaveValue('interactive');
+  fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu liên tục' }));
+  await waitFor(() => expect(play).toHaveBeenCalledOnce());
+  expect(mocks.callerReply).toHaveBeenCalledOnce();
+  expect(mocks.turn).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Dừng và giữ báo cáo' }));
+  await waitFor(() =>
+    expect(mocks.continuous).toHaveBeenCalledWith({ type: 'stop' }),
+  );
 });
 it('stops while permission is pending and releases a microphone granted later', async () => {
   let grant: (capture: { stop: () => void }) => void = () => undefined;
@@ -67,6 +137,9 @@ it('stops while permission is pending and releases a microphone granted later', 
       registerCancel={vi.fn()}
     />,
   );
+  fireEvent.change(screen.getByLabelText('Chế độ người gọi'), {
+    target: { value: 'scripted' },
+  });
   fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu liên tục' }));
   await waitFor(() => expect(mocks.startMic).toHaveBeenCalledOnce());
   fireEvent.click(screen.getByRole('button', { name: 'Dừng và giữ báo cáo' }));
@@ -91,6 +164,12 @@ it('starts one persistent mic, records the caller turn on playback start, and st
     order.push(c.type);
   });
   mocks.turn.mockResolvedValue(true);
+  mocks.callerReply.mockImplementation(async (id: string) => ({
+    turnId: id,
+    state: 'generated',
+    text: 'Xin chào',
+    transcriptWatermark: 0,
+  }));
   let audio: {
     onended: null | (() => void);
     play: ReturnType<typeof vi.fn>;
@@ -145,19 +224,27 @@ it('starts one persistent mic, records the caller turn on playback start, and st
     />,
   );
   expect(screen.getByLabelText(/Tôi đồng ý lưu chẩn đoán/)).not.toBeChecked();
+  fireEvent.change(screen.getByLabelText('Chế độ người gọi'), {
+    target: { value: 'scripted' },
+  });
   fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu liên tục' }));
   await waitFor(() => expect(mocks.startMic).toHaveBeenCalledOnce());
   await waitFor(() => expect(audio!.play).toHaveBeenCalledOnce());
-  expect(mocks.continuous).toHaveBeenCalledWith({
-    type: 'start',
-    intervalMs: 4000,
-    diagnostics: false,
-  });
-  await waitFor(() => expect(mocks.turn).toHaveBeenCalledOnce());
+  expect(mocks.continuous).toHaveBeenCalledWith(
+    {
+      type: 'start',
+      intervalMs: 4000,
+      diagnostics: false,
+    },
+    expect.any(AbortSignal),
+  );
+  expect(
+    mocks.callerPlayback.mock.calls.some((call) => call[1] === 'complete'),
+  ).toBe(false);
   await act(async () => {
     audio!.onended?.();
   });
-  expect(mocks.turn).toHaveBeenCalledOnce();
+  expect(mocks.turn).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: 'Dừng và giữ báo cáo' }));
   expect(mocks.stopMic).toHaveBeenCalledOnce();
   expect(audio!.pause).toHaveBeenCalledOnce();
@@ -176,6 +263,12 @@ it('waits for a spoken user turn and its end before playing the next caller clip
   mocks.open.mockResolvedValue({ send: mocks.send, close: mocks.close });
   mocks.continuous.mockResolvedValue(undefined);
   mocks.turn.mockResolvedValue(true);
+  mocks.callerReply.mockImplementation(async (id: string) => ({
+    turnId: id,
+    state: 'generated',
+    text: 'Xin chào',
+    transcriptWatermark: 0,
+  }));
   const audios: {
     onended: null | (() => void);
     play: ReturnType<typeof vi.fn>;
@@ -228,10 +321,17 @@ it('waits for a spoken user turn and its end before playing the next caller clip
     />,
   );
 
+  fireEvent.change(screen.getByLabelText('Chế độ người gọi'), {
+    target: { value: 'scripted' },
+  });
   fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu liên tục' }));
   await waitFor(() => expect(audios).toHaveLength(1));
   await act(async () => audios[0].onended?.());
-  await waitFor(() => expect(mocks.turn).toHaveBeenCalledOnce());
+  await waitFor(() =>
+    expect(
+      mocks.callerPlayback.mock.calls.some((call) => call[1] === 'complete'),
+    ).toBe(true),
+  );
   expect(audios).toHaveLength(1);
   expect(screen.getByText(/Đến lượt bạn/)).toBeInTheDocument();
 

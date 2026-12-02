@@ -189,7 +189,7 @@ describe('Self-Test Workspace', () => {
     );
     await click('Phát tình huống');
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'chưa có tiến trình mô phỏng',
+      'Không thể truy cập cuộc gọi này',
     );
     expect(
       screen.getByRole('button', { name: 'Phát tình huống' }),

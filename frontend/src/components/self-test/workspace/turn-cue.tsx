@@ -9,8 +9,6 @@ type TurnCueProps = {
   connecting?: boolean;
   reconnecting?: boolean;
   completed?: boolean;
-  callerTurn: number;
-  totalTurns: number;
   /** The top bar owns announcements; the phone repeats this visually. */
   visualOnly?: boolean;
 };
@@ -21,8 +19,6 @@ export function describeTurnCue({
   connecting = false,
   reconnecting = false,
   completed = false,
-  callerTurn,
-  totalTurns,
 }: TurnCueProps) {
   const replying = phase === 'waiting-user' || phase === 'user-speaking';
   if (completed) return vi.selfTestLive.completed;
@@ -44,12 +40,16 @@ export function describeTurnCue({
       return vi.selfTestLive.error;
     case 'busy':
       return vi.selfTestLive.serverBusy;
+    case 'generating':
+      return vi.selfTestLive.generating;
+    case 'simulator-error':
+      return vi.selfTestLive.simulatorError;
     case 'stopping':
       return vi.selfTestLive.stopping;
     case 'stopped':
       return vi.selfTestLive.stopped;
     default:
-      return vi.selfTestLive.callerSpeaking(callerTurn, totalTurns);
+      return vi.selfTestLive.callerSpeaking();
   }
 }
 

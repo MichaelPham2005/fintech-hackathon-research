@@ -69,7 +69,6 @@ export const mockScenarioCatalogue: ScenarioDefinition[] = metadata.map(
     const copy = vi.lab.scenarios[entry.id];
     const live =
       env.NEXT_PUBLIC_DEFAULT_EXECUTION_MODE === 'replay_real_pipeline';
-    const supported = true;
     return {
       ...entry,
       slug: entry.id,
@@ -77,9 +76,8 @@ export const mockScenarioCatalogue: ScenarioDefinition[] = metadata.map(
       summaryVi: copy.summary,
       testGoalVi: copy.goal,
       audioSource: 'synthetic',
-      executionModes:
-        live && supported ? ['replay_real_pipeline'] : ['ui_simulation'],
-      enabled: !live || supported,
+      executionModes: live ? ['replay_real_pipeline'] : ['ui_simulation'],
+      enabled: true,
     };
   },
 );

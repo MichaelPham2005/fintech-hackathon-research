@@ -13,6 +13,7 @@ import {
   type AnalysisChange,
 } from "./projection.js";
 import { getScript, scriptVersion } from "./scripts.js";
+import { CONVERSATION_DURATION_MS } from "./conversation.js";
 import { LocalExtractionTraces } from "./traces.js";
 
 const stageLabels = {
@@ -131,6 +132,9 @@ export class SelfTestRunEngine {
   }[] = [];
   private clockStart = performance.now();
   private version = 0;
+  private watermark = 0;
+  private protectedUserWatermark = 0;
+  private deadlineAt?: number;
   private generation = 0;
   private scriptPosition = 0;
   private turnCount = 0;
@@ -160,6 +164,7 @@ export class SelfTestRunEngine {
   startContinuous(options: {
     intervalMs: 3000 | 4000 | 5000 | 8000;
     diagnostics: boolean;
+    deadlineAt?: number;
   }) {
     if (
       !this.acceptsInput ||
@@ -173,6 +178,7 @@ export class SelfTestRunEngine {
       typeof options.diagnostics !== "boolean"
     )
       throw new Error("Invalid continuous configuration");
+    this.deadlineAt = options.deadlineAt;
     this.start();
     this.intervalMs = options.intervalMs;
     this.continuousOriginMs = Math.round(performance.now() - this.clockStart);
@@ -253,8 +259,6 @@ export class SelfTestRunEngine {
     }
 
     const previous = this.streamRevisions.get(id);
-    if (previous === undefined && this.turnCount >= maxTurns)
-      throw new Error("Run turn limit reached");
     if (previous === undefined) this.turnCount++;
     const revision = (previous ?? 0) + 1;
     this.streamRevisions.set(id, revision);
@@ -282,6 +286,8 @@ export class SelfTestRunEngine {
     const entry = {
       ...utterance(this.opts.id, span, "voice"),
       isFinal: input.isFinal,
+      turnId: id,
+      audioState: "observed" as const,
     };
     const index = this.analysis.transcript.findIndex((t) => t.id === id);
     if (index < 0) this.analysis.transcript.push(entry);
@@ -397,8 +403,23 @@ export class SelfTestRunEngine {
       )
       .map((t) => ({ speaker: t.speakerId, text: t.text }));
   }
-  recordAgentCallerTurn(text: string, commandId: string) {
-    this.runOnce(commandId, "agent", text, () => this.ingest(text, "script"));
+  callerContext() {
+    return {
+      transcriptWatermark: this.watermark,
+      protectedUserWatermark: this.protectedUserWatermark,
+      pendingTranscript: this.analysis.transcript.some((item) => !item.isFinal),
+    };
+  }
+  get conversationDeadlineAt() {
+    return this.deadlineAt;
+  }
+  get audioPositionMs() {
+    return Math.max(0, Math.round(performance.now() - this.clockStart));
+  }
+  recordAgentCallerTurn(text: string, turnId: string, durationMs = 0, startMs?: number) {
+    this.runOnce(turnId, "agent", text, () =>
+      this.ingest(text, "script", { durationMs, sttMs: 0, startMs }, turnId),
+    );
   }
 
   get hasStarted() {
@@ -428,6 +449,9 @@ export class SelfTestRunEngine {
       protectionState,
       fixtureVersion: scriptVersion,
       scriptTurnCount: this.script.length,
+      transcriptWatermark: this.watermark,
+      conversationDeadlineAt: this.deadlineAt,
+      conversationDurationMs: CONVERSATION_DURATION_MS,
       startedAt: this.startedAt,
       endedAt: this.endedAt,
       protectionStoppedAt: this.protectionStoppedAt,
@@ -454,12 +478,18 @@ export class SelfTestRunEngine {
   }
 
   private publish(change: AnalysisChange | Lifecycle) {
+    if (change.type === "transcript.upserted") {
+      this.watermark++;
+      if (change.utterance.speakerId === "PROTECTED_USER")
+        this.protectedUserWatermark = this.watermark;
+    }
     this.opts.emit(
       structuredClone({
         ...change,
         runId: this.opts.id,
         epoch: this.generation,
         stateVersion: ++this.version,
+        transcriptWatermark: this.watermark,
         eventId: randomUUID(),
         at: new Date().toISOString(),
       }),
@@ -495,6 +525,7 @@ export class SelfTestRunEngine {
     if (!this.acceptsInput || this.continuousStopping)
       throw new Error("Run closed");
     if (
+      !this.continuousActive &&
       this.commands.size >= maxCommands &&
       type !== "finish" &&
       type !== "stop_protection"
@@ -579,18 +610,19 @@ export class SelfTestRunEngine {
   private ingest(
     raw: string,
     source: "script" | "text" | "voice",
-    timing?: { durationMs: number; sttMs: number },
+    timing?: { durationMs: number; sttMs: number; startMs?: number },
+    turnId?: string,
   ) {
     if (
       typeof raw !== "string" ||
       !raw.trim() ||
       raw.length > 2000 ||
-      this.turnCount >= maxTurns
+      (!this.continuousActive && this.turnCount >= maxTurns)
     )
       throw new Error("Invalid turn");
     const text = redactAndNormalizeVietnamese(raw).textRedacted;
     this.start();
-    if (source === "script") {
+    if (source === "script" && !turnId) {
       // Seal any still-open user STT box from the previous turn so speech during/after
       // this new scammer turn always appears in a new box below the scammer.
       this.sttSegment++;
@@ -626,10 +658,11 @@ export class SelfTestRunEngine {
       this.lastTurnEnd + 1,
       Math.round(performance.now() - this.clockStart),
     );
-    const startMs = Math.max(0, endMs - (timing?.durationMs ?? 0));
+    const startMs = timing?.startMs ?? Math.max(0, endMs - (timing?.durationMs ?? 0));
     this.lastTurnEnd = endMs;
+    this.turnCount++;
     const span: InferenceSpanInput = {
-      spanId: "t" + ++this.turnCount,
+      spanId: turnId ?? "t" + this.turnCount,
       revision: 1,
       speaker: source === "script" ? "REMOTE_PARTICIPANT" : "PROTECTED_USER",
       startMs,
@@ -637,7 +670,13 @@ export class SelfTestRunEngine {
       textRedacted: text,
     };
     const entry = utterance(this.opts.id, span, source);
+    if (turnId) {
+      entry.turnId = turnId;
+      entry.audioState = "observed";
+      entry.speakerLabelVi = "Người gọi";
+    }
     this.analysis.transcript.push(entry);
+    if (turnId) this.analysis.transcript.sort((a, b) => a.startedAtMs - b.startedAtMs);
     this.publish({ type: "transcript.upserted", utterance: entry });
     if (this.continuousActive) this.queue(span);
     else this.analyze([span]);

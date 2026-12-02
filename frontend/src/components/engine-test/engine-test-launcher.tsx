@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createEngineTestRun } from '@/app/engine-test/actions';
 import { Button } from '@/components/ui/button';
+import { mockScenarioCatalogue } from '@/mocks/scenario-catalogue';
 
 const copy = vi.engineTest;
 
@@ -56,8 +57,13 @@ export function EngineTestLauncher() {
           disabled={pending}
           onChange={(event) => setScenarioId(event.target.value)}
         >
-          <option value="police-impersonation">{copy.police}</option>
-          <option value="otp-negation">{copy.otp}</option>
+          {mockScenarioCatalogue
+            .filter((scenario) => scenario.enabled)
+            .map((scenario) => (
+              <option key={scenario.id} value={scenario.id}>
+                {scenario.titleVi}
+              </option>
+            ))}
         </select>
       </label>
       <label className="flex items-start gap-2">

@@ -162,9 +162,15 @@ function WorkspaceSession({
     error || localError || (live && runtime.phase === 'error');
   const initialConnecting = live && run.status === 'ready' && !ready;
   const liveStatus =
-    (runtime.phase === 'busy'
-      ? vi.selfTestLive.serverBusy
-      : run.degradation?.messageVi) ??
+    (runtime.simulatorError
+      ? ['transcript_changed', 'transcript_pending'].includes(
+          runtime.simulatorError,
+        )
+        ? vi.selfTestLive.transcriptPending
+        : vi.selfTestLive.simulatorError
+      : runtime.phase === 'busy'
+        ? vi.selfTestLive.serverBusy
+        : run.degradation?.messageVi) ??
     (!ready
       ? run.status === 'ready'
         ? vi.selfTestLive.connecting
@@ -176,19 +182,18 @@ function WorkspaceSession({
           : runtime.phase === 'stopping'
             ? vi.selfTestLive.stopping
             : runtime.phase === 'running'
-              ? vi.selfTestLive.callerSpeaking(
-                  runtime.callerTurn,
-                  run.scriptTurnCount ?? 1,
-                )
-              : runtime.phase === 'waiting-user'
-                ? vi.selfTestLive.waitingUser
-                : runtime.phase === 'user-speaking'
-                  ? vi.selfTestLive.userSpeaking
-                  : runtime.phase === 'finished'
-                    ? vi.selfTestLive.finished
-                    : runtime.phase === 'stopped'
-                      ? vi.selfTestLive.stopped
-                      : vi.selfTestLive.ready);
+              ? vi.selfTestLive.callerSpeaking()
+              : runtime.phase === 'generating'
+                ? vi.selfTestLive.generating
+                : runtime.phase === 'waiting-user'
+                  ? vi.selfTestLive.waitingUser
+                  : runtime.phase === 'user-speaking'
+                    ? vi.selfTestLive.userSpeaking
+                    : runtime.phase === 'finished'
+                      ? vi.selfTestLive.finished
+                      : runtime.phase === 'stopped'
+                        ? vi.selfTestLive.stopped
+                        : vi.selfTestLive.ready);
 
   const policy = selectActivePolicy(run);
   const [tabState, setTabState] = useState({
@@ -359,8 +364,6 @@ function WorkspaceSession({
           reconnecting={!ready && !initialConnecting}
           micMuted={runtime.micMuted}
           completed={run.status === 'completed'}
-          callerTurn={runtime.callerTurn}
-          totalTurns={6}
           disabled={
             !canControl ||
             commandPending ||
@@ -374,6 +377,11 @@ function WorkspaceSession({
             terminal ? void handleAction('restart') : startCall()
           }
         />
+      )}
+      {live && runtime.simulatorError && !terminal && (
+        <p role="alert" className="ws-degraded">
+          {liveStatus}
+        </p>
       )}
       {live &&
         !terminal &&
@@ -417,7 +425,6 @@ function WorkspaceSession({
                     toggleSpeaker: runtime.toggleSpeaker,
                     continueTurn: runtime.continueTurn,
                     elapsedStartedAtMs: runtime.elapsedStartedAtMs,
-                    callerTurn: runtime.callerTurn,
                     status: liveStatus,
                     degraded:
                       !!run.degradation ||

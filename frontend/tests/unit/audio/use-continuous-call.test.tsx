@@ -1,7 +1,10 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useContinuousCall } from '@/hooks/use-continuous-call';
-import { RunServerBusy } from '@/infrastructure/self-test/backend-client';
+import {
+  RunServerBusy,
+  RunCallerError,
+} from '@/infrastructure/self-test/backend-client';
 
 const mocks = vi.hoisted(() => ({
   continuous: vi.fn(),
@@ -12,12 +15,23 @@ const mocks = vi.hoisted(() => ({
   close: vi.fn(),
   send: vi.fn(),
   advance: vi.fn(),
+  callerReply: vi.fn(),
+  callerContext: vi.fn(),
+  callerPlayback: vi.fn(),
 }));
 vi.mock('@/infrastructure/self-test/backend-client', () => ({
   RunServerBusy: class extends Error {},
+  RunCallerError: class extends Error {
+    constructor(readonly code: string) {
+      super(code);
+    }
+  },
   BackendSelfTestClient: class {
     continuous = mocks.continuous;
     openAudioStream = mocks.open;
+    callerReply = mocks.callerReply;
+    callerContext = mocks.callerContext;
+    callerPlayback = mocks.callerPlayback;
   },
 }));
 vi.mock('@/infrastructure/self-test/continuous-microphone', () => ({
@@ -32,6 +46,24 @@ beforeEach(() => {
     setMuted: mocks.setMuted,
   });
   mocks.advance.mockResolvedValue(true);
+  mocks.callerContext.mockResolvedValue({
+    transcriptWatermark: 0,
+    pendingTranscript: false,
+  });
+  mocks.callerReply.mockImplementation(async (id: string) => ({
+    turnId: id,
+    state: 'generated',
+    text: 'Xin chào',
+    audioBase64: 'AA==',
+    mimeType: 'audio/wav',
+    transcriptWatermark: 0,
+  }));
+  mocks.callerPlayback.mockImplementation(
+    async (_id: string, type: string) => ({
+      state: type === 'play' ? 'playing' : 'observed',
+      transcriptWatermark: 1,
+    }),
+  );
   vi.stubGlobal(
     'fetch',
     vi.fn().mockResolvedValue({
@@ -96,7 +128,10 @@ it('keeps future caller audio muted and stops the bounded session after three mi
   await act(async () => vi.advanceTimersByTimeAsync(4000));
   expect(audio.muted).toBe(true);
   expect(audio.play).toHaveBeenCalledOnce();
-  await act(async () => vi.advanceTimersByTimeAsync(180_000));
+  await act(async () => vi.advanceTimersByTimeAsync(175_999));
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+  expect(mocks.continuous).not.toHaveBeenCalledWith({ type: 'stop' });
+  await act(async () => vi.advanceTimersByTimeAsync(1));
   expect(mocks.stopMic).toHaveBeenCalledOnce();
   expect(result.current.phase).toBe('stopped');
 });
@@ -108,6 +143,45 @@ const options = {
   connected: true,
   onAdvance: mocks.advance,
 };
+
+it('continues answering after the sixth caller turn until the three-minute deadline', async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal(
+    'URL',
+    class extends URL {
+      static createObjectURL = vi.fn(() => 'blob:caller');
+      static revokeObjectURL = vi.fn();
+    },
+  );
+  mocks.callerReply.mockImplementation(async () => ({
+    text: 'Xin chào',
+    audioBase64: 'AA==',
+    mimeType: 'audio/wav',
+    turnId: 'turn-' + mocks.callerReply.mock.calls.length,
+    state: 'generated',
+    transcriptWatermark: 0,
+    maxTurns: 6,
+  }));
+  const { result } = renderHook(() =>
+    useContinuousCall({ ...options, interactiveAgent: true }),
+  );
+  await act(async () => result.current.start());
+  for (let turn = 1; turn <= 7; turn++) {
+    expect(mocks.callerReply).toHaveBeenCalledTimes(turn);
+    await act(async () => audio.onended?.(new Event('ended')));
+    expect(result.current.phase).toBe('waiting-user');
+    if (turn < 7) {
+      act(() => result.current.continueTurn());
+      await act(async () => vi.advanceTimersByTimeAsync(250));
+    }
+  }
+  expect(mocks.callerReply).toHaveBeenCalledTimes(7);
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+  await act(async () => vi.advanceTimersByTimeAsync(178_500));
+  expect(result.current.phase).toBe('stopped');
+  expect(mocks.stopMic).toHaveBeenCalledOnce();
+  expect(mocks.continuous).toHaveBeenCalledWith({ type: 'stop' });
+});
 
 it('rejects admission before opening the mic and retries the same run without stopping it', async () => {
   mocks.continuous.mockRejectedValueOnce(new RunServerBusy());
@@ -126,17 +200,19 @@ it('rejects admission before opening the mic and retries the same run without st
   expect(mocks.startMic).toHaveBeenCalledOnce();
 });
 
-it('does not terminate an unstarted run when admission rejects during cancellation', async () => {
+it('sends cancellation immediately while admission is unresolved', async () => {
   const admission = Promise.withResolvers<void>();
   mocks.continuous.mockReturnValueOnce(admission.promise);
   const { result } = renderHook(() => useContinuousCall(options));
   await act(async () => result.current.start());
   expect(mocks.continuous).toHaveBeenCalledOnce();
   act(() => result.current.cancel());
+  expect(mocks.continuous).toHaveBeenCalledWith({ type: 'stop' });
   await act(async () => admission.reject(new RunServerBusy()));
   await waitFor(() => expect(result.current.phase).toBe('idle'));
   expect(mocks.continuous.mock.calls.map(([cmd]) => cmd.type)).toEqual([
     'start',
+    'stop',
   ]);
   expect(mocks.startMic).not.toHaveBeenCalled();
 });
@@ -150,21 +226,25 @@ it('keeps capture during a short event reconnect without resubmitting an ended c
   expect(result.current.phase).toBe('running');
   rerender({ ...options, connected: false });
   await act(async () => audio.onended?.(new Event('ended')));
-  expect(mocks.advance).toHaveBeenCalledOnce();
+  expect(
+    mocks.callerPlayback.mock.calls.filter((call) => call[1] === 'complete'),
+  ).toHaveLength(1);
   act(() => mocks.startMic.mock.calls[0][0](new ArrayBuffer(1280)));
   expect(mocks.send).toHaveBeenCalledOnce();
   await act(async () => vi.advanceTimersByTimeAsync(5000));
   expect(mocks.stopMic).not.toHaveBeenCalled();
   rerender(options);
   await act(async () => {});
-  expect(mocks.advance).toHaveBeenCalledOnce();
+  expect(
+    mocks.callerPlayback.mock.calls.filter((call) => call[1] === 'complete'),
+  ).toHaveLength(1);
   expect(mocks.startMic).toHaveBeenCalledOnce();
   expect(audio.play).toHaveBeenCalledOnce();
   await act(async () => vi.advanceTimersByTimeAsync(6000));
   expect(mocks.stopMic).not.toHaveBeenCalled();
 });
 
-it('defers a late playback-start acknowledgement until events reconnect and records it only once', async () => {
+it('a delayed playback start never observes the clip before completion', async () => {
   let playing = () => {};
   const PreviousAudio = Audio;
   vi.stubGlobal(
@@ -187,7 +267,13 @@ it('defers a late playback-start acknowledgement until events reconnect and reco
   await act(async () => playing());
   expect(mocks.advance).not.toHaveBeenCalled();
   await act(async () => rerender(options));
-  expect(mocks.advance).toHaveBeenCalledOnce();
+  expect(
+    mocks.callerPlayback.mock.calls.filter((call) => call[1] === 'complete'),
+  ).toHaveLength(0);
+  await act(async () => audio.onended?.(new Event('ended')));
+  expect(
+    mocks.callerPlayback.mock.calls.filter((call) => call[1] === 'complete'),
+  ).toHaveLength(1);
   expect(audio.play).toHaveBeenCalledOnce();
   expect(mocks.startMic).toHaveBeenCalledOnce();
 });
@@ -232,12 +318,14 @@ it('defers a scheduled next clip until reconnect without replaying the previous 
   rerender({ ...options, connected: false });
   await act(async () => vi.advanceTimersByTimeAsync(350));
   expect(audio).toBe(first);
-  expect(mocks.advance).toHaveBeenCalledOnce();
+  expect(
+    mocks.callerPlayback.mock.calls.filter((call) => call[1] === 'complete'),
+  ).toHaveLength(1);
   await act(async () => rerender(options));
   expect(audio).not.toBe(first);
   expect(first.play).toHaveBeenCalledOnce();
   expect(audio.play).toHaveBeenCalledOnce();
-  expect(mocks.advance).toHaveBeenCalledTimes(2);
+  expect(mocks.callerReply).toHaveBeenCalledTimes(2);
 });
 
 it('does not start while disconnected and still stops immediately if audio fails during reconnect', async () => {
@@ -266,11 +354,14 @@ it('starts one capture, keeps it across callback renders, and applies microphone
     result.current.start();
   });
   await waitFor(() => expect(result.current.phase).toBe('running'));
-  expect(mocks.continuous).toHaveBeenCalledWith({
-    type: 'start',
-    intervalMs: 4000,
-    diagnostics: false,
-  });
+  expect(mocks.continuous).toHaveBeenCalledWith(
+    {
+      type: 'start',
+      intervalMs: 4000,
+      diagnostics: false,
+    },
+    expect.any(AbortSignal),
+  );
   expect(mocks.setMuted).toHaveBeenLastCalledWith(true);
   expect(audio.muted).toBe(true);
   rerender({ ...options, onAdvance: vi.fn().mockResolvedValue(true) });
@@ -454,7 +545,7 @@ it('does not clear the new run clock when an old run stop settles late', async (
   expect(mocks.stopMic).toHaveBeenCalledOnce();
 });
 
-it('waits for activation before reconciling a rapid stop and never starts a late microphone', async () => {
+it('stops before activation settles and never starts a late microphone', async () => {
   let activate = () => {};
   mocks.continuous.mockImplementationOnce(
     () =>
@@ -470,10 +561,12 @@ it('waits for activation before reconciling a rapid stop and never starts a late
     stopped = result.current.stop();
   });
   expect(result.current.phase).toBe('stopping');
+  expect((mocks.continuous.mock.calls[0][1] as AbortSignal).aborted).toBe(true);
   await act(async () => {
-    activate();
     expect(await stopped!).toBe(true);
   });
+  expect(result.current.phase).toBe('stopped');
+  await act(async () => activate());
   expect(mocks.continuous.mock.calls.map(([cmd]) => cmd.type)).toEqual([
     'start',
     'stop',
@@ -481,4 +574,185 @@ it('waits for activation before reconciling a rapid stop and never starts a late
   expect(mocks.startMic).not.toHaveBeenCalled();
   expect(mocks.close).toHaveBeenCalledOnce();
   expect(result.current.phase).toBe('stopped');
+});
+
+it('keeps protection capture active after a caller failure and retries the same transport intent', async () => {
+  mocks.callerReply.mockRejectedValueOnce(new Error('Connection lost'));
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  expect(result.current.phase).toBe('simulator-error');
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+  expect(mocks.continuous).not.toHaveBeenCalledWith({ type: 'stop' });
+  act(() => mocks.startMic.mock.calls[0][0](new ArrayBuffer(1280)));
+  expect(mocks.send).toHaveBeenCalledOnce();
+  const intent = mocks.callerReply.mock.calls[0][0];
+  await act(async () => result.current.start());
+  expect(mocks.callerReply.mock.calls[1][0]).toBe(intent);
+  expect(result.current.phase).toBe('running');
+  expect(
+    mocks.callerPlayback.mock.calls.some((call) => call[1] === 'complete'),
+  ).toBe(false);
+});
+
+it('retries a rejected playback with cached caller audio and never observes the failed attempt', async () => {
+  const PreviousAudio = Audio;
+  let attempts = 0;
+  vi.stubGlobal(
+    'Audio',
+    class extends PreviousAudio {
+      play = vi.fn(async () => {
+        if (++attempts === 1) throw new Error('Playback blocked');
+      });
+    },
+  );
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  expect(result.current.phase).toBe('simulator-error');
+  expect(
+    mocks.callerPlayback.mock.calls.some((call) => call[1] === 'complete'),
+  ).toBe(false);
+  const intent = mocks.callerReply.mock.calls[0][0];
+  await act(async () => result.current.start());
+  expect(mocks.callerReply.mock.calls[1][0]).toBe(intent);
+  await act(async () => audio.onended?.(new Event('ended')));
+  expect(
+    mocks.callerPlayback.mock.calls.filter((call) => call[1] === 'complete'),
+  ).toHaveLength(1);
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+});
+
+it('does not mark caller audio observed when the speaker was muted for any part of playback', async () => {
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  act(() => result.current.toggleSpeaker());
+  act(() => result.current.toggleSpeaker());
+  await act(async () => audio.onended?.(new Event('ended')));
+  const completed = mocks.callerPlayback.mock.calls.find(
+    (call) => call[1] === 'complete',
+  );
+  expect(completed?.[3]).toBe(false);
+});
+
+it('stopping before playback completes suppresses late completion and aborts the caller request', async () => {
+  let resolveReply: (reply: unknown) => void = () => undefined;
+  mocks.callerReply.mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        resolveReply = resolve;
+      }),
+  );
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  const signal = mocks.callerReply.mock.calls[0][1] as AbortSignal;
+  await act(async () => result.current.stop());
+  expect(signal.aborted).toBe(true);
+  await act(async () => resolveReply({ turnId: 'late', state: 'generated' }));
+  expect(mocks.callerPlayback).not.toHaveBeenCalled();
+  expect(mocks.stopMic).toHaveBeenCalledOnce();
+});
+
+it('uses the server deadline while microphone permission is pending and does not restart it after permission', async () => {
+  vi.useFakeTimers();
+  let grant: (value: unknown) => void = () => undefined;
+  mocks.continuous.mockResolvedValueOnce({
+    deadlineAt: 180_000,
+    serverTime: 30_000,
+    durationMs: 180_000,
+  });
+  mocks.startMic.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        grant = resolve;
+      }),
+  );
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  await act(async () => vi.advanceTimersByTimeAsync(10_000));
+  await act(async () =>
+    grant({ stop: mocks.stopMic, setMuted: mocks.setMuted }),
+  );
+  expect(result.current.phase).toBe('running');
+  await act(async () => vi.advanceTimersByTimeAsync(139_999));
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+  await act(async () => vi.advanceTimersByTimeAsync(1));
+  expect(mocks.stopMic).toHaveBeenCalledOnce();
+  expect(result.current.phase).toBe('stopped');
+});
+
+it('waits for final transcript revisions before asking the caller for the next reply', async () => {
+  vi.useFakeTimers();
+  vi.mocked(fetch).mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      clips: [0, 1].map((index) => ({
+        scenarioId: 'otp-negation',
+        index,
+        url: `/engine-test-audio/otp-negation-${index + 1}.wav`,
+      })),
+    }),
+  } as Response);
+  mocks.callerContext.mockResolvedValue({
+    transcriptWatermark: 0,
+    protectedUserWatermark: 0,
+    pendingTranscript: false,
+  });
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  await act(async () => audio.onended?.(new Event('ended')));
+  mocks.callerContext.mockResolvedValue({
+    transcriptWatermark: 2,
+    protectedUserWatermark: 2,
+    pendingTranscript: true,
+  });
+  act(() => result.current.continueTurn());
+  await act(async () => vi.advanceTimersByTimeAsync(500));
+  expect(mocks.callerReply).toHaveBeenCalledOnce();
+  mocks.callerContext.mockResolvedValue({
+    transcriptWatermark: 3,
+    protectedUserWatermark: 3,
+    pendingTranscript: false,
+  });
+  await act(async () => vi.advanceTimersByTimeAsync(100));
+  expect(mocks.callerReply).toHaveBeenCalledTimes(2);
+  expect(mocks.callerReply.mock.calls[1][2]).toBe(3);
+});
+
+it('retries a lost completion acknowledgement without replaying audio or generating another turn', async () => {
+  mocks.callerPlayback.mockImplementation(async (_id: string, type: string) => {
+    if (type === 'complete') throw new Error('Completion response lost');
+    return { state: 'playing' };
+  });
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  await act(async () => audio.onended?.(new Event('ended')));
+  expect(result.current.phase).toBe('simulator-error');
+  const completedId = mocks.callerPlayback.mock.calls.find(
+    (call) => call[1] === 'complete',
+  )?.[0];
+  mocks.callerPlayback.mockResolvedValue({
+    state: 'observed',
+    transcriptWatermark: 1,
+  });
+  await act(async () => result.current.start());
+  expect(result.current.phase).toBe('waiting-user');
+  expect(mocks.callerReply).toHaveBeenCalledOnce();
+  expect(mocks.callerPlayback.mock.calls.at(-1)?.[0]).toBe(completedId);
+  expect(mocks.callerPlayback.mock.calls.at(-1)?.[1]).toBe('complete');
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+});
+
+it('isolates a stale playback-start rejection and never acknowledges the audio as observed', async () => {
+  mocks.callerPlayback.mockImplementation(async (_id: string, type: string) => {
+    if (type === 'started') throw new RunCallerError('transcript_changed');
+    return { state: 'ready' };
+  });
+  const { result } = renderHook(() => useContinuousCall(options));
+  await act(async () => result.current.start());
+  expect(result.current.phase).toBe('simulator-error');
+  expect(result.current.simulatorError).toBe('transcript_changed');
+  expect(
+    mocks.callerPlayback.mock.calls.some((call) => call[1] === 'complete'),
+  ).toBe(false);
+  expect(mocks.stopMic).not.toHaveBeenCalled();
+  expect(audio.pause).toHaveBeenCalled();
 });

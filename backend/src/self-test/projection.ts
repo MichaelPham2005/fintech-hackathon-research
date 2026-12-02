@@ -35,6 +35,8 @@ export function utterance(
     text: span.textRedacted,
     isFinal: true,
     revision: span.revision,
+    turnId: undefined as string | undefined,
+    audioState: undefined as "observed" | undefined,
     assertionClauses: [] as Clause[],
   };
 }

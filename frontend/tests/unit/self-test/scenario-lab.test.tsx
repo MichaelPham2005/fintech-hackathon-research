@@ -14,6 +14,22 @@ const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }));
 
 describe('scenario catalogue contract', () => {
+  it('enables all eight scenarios in the integrated AI mode', async () => {
+    vi.stubEnv('NEXT_PUBLIC_DEFAULT_EXECUTION_MODE', 'replay_real_pipeline');
+    vi.resetModules();
+    try {
+      const { mockScenarioCatalogue: catalogue } =
+        await import('@/mocks/scenario-catalogue');
+      expect(catalogue).toHaveLength(8);
+      for (const scenario of catalogue) {
+        expect(scenario.enabled).toBe(true);
+        expect(scenario.executionModes).toEqual(['replay_real_pipeline']);
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
   it('returns eight unique P0 scenarios with documented fields and explicit simulation modes', async () => {
     const service = new MockScenarioCatalogueService();
     const scenarios = await service.listScenarios();
@@ -217,7 +233,10 @@ describe('Scenario Lab', () => {
         }}
       />,
     );
-    expect(screen.getByText(/Chưa xác nhận xử lý AI/)).toBeVisible();
+    expect(
+      screen.queryByText(/Chưa xác nhận xử lý AI/),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/Dữ liệu mẫu/)).not.toBeInTheDocument();
     expect(screen.queryByText('Xử lý qua AI thật')).not.toBeInTheDocument();
   });
 });

@@ -4,6 +4,7 @@ import type { SelfTestRun } from '@/domain/self-test/run';
 import { EngineTestLauncher } from '@/components/engine-test/engine-test-launcher';
 import { EngineTestWorkspace } from '@/components/engine-test/engine-test-workspace';
 import { useSelfTestRun } from '@/hooks/use-self-test-run';
+import { mockScenarioCatalogue } from '@/mocks/scenario-catalogue';
 
 const { push, refresh, launch } = vi.hoisted(() => ({
   push: vi.fn(),
@@ -57,28 +58,31 @@ beforeEach(() => {
 });
 
 describe('engine diagnostic page', () => {
-  it('requires consent and launches the selected script through the production action', async () => {
-    launch.mockResolvedValue({ status: 'success', runId: seed.id });
-    render(<EngineTestLauncher />);
-    const start = screen.getByRole('button', { name: 'Tạo phiên kiểm thử' });
-    expect(start).toBeDisabled();
-    fireEvent.change(screen.getByLabelText('Kịch bản'), {
-      target: { value: 'otp-negation' },
-    });
-    fireEvent.click(screen.getByRole('checkbox'));
-    fireEvent.click(start);
-    await waitFor(() =>
-      expect(launch).toHaveBeenCalledWith(
-        expect.objectContaining({
-          scenarioId: 'otp-negation',
-          consentAccepted: true,
-          mode: 'replay_real_pipeline',
-          idempotencyKey: expect.any(String),
-        }),
-      ),
-    );
-    expect(push).toHaveBeenCalledWith('/engine-test?run=' + seed.id);
-  });
+  it.each(mockScenarioCatalogue)(
+    'requires consent and launches $id through the production action',
+    async (scenario) => {
+      launch.mockResolvedValue({ status: 'success', runId: seed.id });
+      render(<EngineTestLauncher />);
+      const start = screen.getByRole('button', { name: 'Tạo phiên kiểm thử' });
+      expect(start).toBeDisabled();
+      fireEvent.change(screen.getByLabelText('Kịch bản'), {
+        target: { value: scenario.id },
+      });
+      fireEvent.click(screen.getByRole('checkbox'));
+      fireEvent.click(start);
+      await waitFor(() =>
+        expect(launch).toHaveBeenCalledWith(
+          expect.objectContaining({
+            scenarioId: scenario.id,
+            consentAccepted: true,
+            mode: 'replay_real_pipeline',
+            idempotencyKey: expect.any(String),
+          }),
+        ),
+      );
+      expect(push).toHaveBeenCalledWith('/engine-test?run=' + seed.id);
+    },
+  );
 
   it('sends caller and typed reply commands and shows only actual run output', async () => {
     hook({

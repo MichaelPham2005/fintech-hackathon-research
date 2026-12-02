@@ -7,6 +7,9 @@ export const concurrencyLimitsSchema = z.object({
   aiMaxQueued: z.number().int().nonnegative().default(6),
   sttMaxStreams: z.number().int().positive().default(3),
   sttMaxUploads: z.number().int().positive().default(2),
+  callerMaxConcurrent: z.number().int().positive().default(3),
+  ttsMaxConcurrent: z.number().int().positive().default(3),
+  playbackMaxConcurrent: z.number().int().positive().default(3),
 }).strict();
 export type ConcurrencyLimits = z.input<typeof concurrencyLimitsSchema>;
 

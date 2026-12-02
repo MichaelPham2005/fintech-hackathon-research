@@ -51,6 +51,9 @@ const backend = createSelfTestServer({
     aiMaxQueued: concurrencyEnv('AI_MAX_QUEUED'),
     sttMaxStreams: concurrencyEnv('STT_MAX_STREAMS'),
     sttMaxUploads: concurrencyEnv('STT_MAX_UPLOADS'),
+    callerMaxConcurrent: concurrencyEnv('CALLER_MAX_CONCURRENT'),
+    ttsMaxConcurrent: concurrencyEnv('TTS_MAX_CONCURRENT'),
+    playbackMaxConcurrent: concurrencyEnv('PLAYBACK_MAX_CONCURRENT'),
   },
   knowledge: loadAndCompileKnowledgeBase('strict_release'),
   extractor: new GeminiCompactExtractorAdapter({

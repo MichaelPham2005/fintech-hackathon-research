@@ -5,6 +5,8 @@ export type AssertionType =
 export type StageStatus =
   'waiting' | 'active' | 'complete' | 'degraded' | 'failed' | 'skipped';
 export interface TranscriptUtterance {
+  turnId?: string;
+  audioState?: 'observed';
   revision?: number;
   id: string;
   runId: string;

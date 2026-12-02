@@ -15,9 +15,11 @@ export function createGoogleTts(project: string): GoogleTts {
     const signal = options?.signal
       ? AbortSignal.any([options.signal, AbortSignal.timeout(12_000)])
       : AbortSignal.timeout(12_000);
+    signal.throwIfAborted();
     const client = await auth.getClient();
     const tokenRes = await client.getAccessToken();
     const token = typeof tokenRes === 'string' ? tokenRes : tokenRes?.token;
+    signal.throwIfAborted();
     if (!token) throw new Error('tts_auth_unavailable');
 
     const response = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
@@ -44,6 +46,7 @@ export function createGoogleTts(project: string): GoogleTts {
       throw new Error(`tts_unavailable_${response.status}`);
     }
     const json = (await response.json()) as { audioContent?: string };
+    signal.throwIfAborted();
     if (!json.audioContent) throw new Error('tts_empty_audio');
     return { audioBase64: json.audioContent, mimeType: 'audio/mpeg' };
   };

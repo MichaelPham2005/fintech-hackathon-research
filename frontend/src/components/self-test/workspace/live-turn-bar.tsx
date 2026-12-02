@@ -10,8 +10,6 @@ export function LiveTurnBar({
   reconnecting = false,
   micMuted = false,
   completed = false,
-  callerTurn,
-  totalTurns,
   disabled,
   onStart,
   onContinue,
@@ -24,8 +22,6 @@ export function LiveTurnBar({
   reconnecting?: boolean;
   micMuted?: boolean;
   completed?: boolean;
-  callerTurn: number;
-  totalTurns: number;
   disabled: boolean;
   onStart: () => void;
   onContinue: () => void;
@@ -33,7 +29,6 @@ export function LiveTurnBar({
   onRetry: () => void;
   onToggleMic?: () => void;
 }) {
-  const progress = totalTurns > 0 ? (callerTurn / totalTurns) * 100 : 0;
   const canContinue =
     !completed && ['waiting-user', 'user-speaking'].includes(phase);
 
@@ -52,19 +47,7 @@ export function LiveTurnBar({
             connecting={connecting}
             reconnecting={reconnecting}
             completed={completed}
-            callerTurn={callerTurn}
-            totalTurns={totalTurns}
           />
-          <div
-            className="ws-live-turn-progress"
-            role="progressbar"
-            aria-label={vi.selfTestLive.turnProgress}
-            aria-valuemin={0}
-            aria-valuemax={totalTurns}
-            aria-valuenow={callerTurn}
-          >
-            <span style={{ width: progress + '%' }} />
-          </div>
         </div>
       </div>
       {!completed && connecting && (
@@ -115,7 +98,8 @@ export function LiveTurnBar({
           {vi.selfTestLive.finishTest}
         </Button>
       )}
-      {(completed || ['error', 'stopped', 'busy'].includes(phase)) && (
+      {(completed ||
+        ['error', 'simulator-error', 'stopped', 'busy'].includes(phase)) && (
         <Button variant="outline" onClick={onRetry} disabled={disabled}>
           {completed ? vi.selfTestLive.replay : vi.workspace.retry}
         </Button>

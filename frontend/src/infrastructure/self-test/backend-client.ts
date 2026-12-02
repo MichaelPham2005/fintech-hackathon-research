@@ -1,6 +1,11 @@
 import type { SelfTestEvent } from '@/domain/self-test/events';
 import { env } from '@/infrastructure/config/env';
 import { parseSelfTestEvent } from './event-validation';
+import type {
+  CallerReply,
+  CallerContext,
+  ConversationDeadline,
+} from '@/domain/self-test/conversation';
 
 export type TurnCommand =
   | {
@@ -13,6 +18,11 @@ export type TurnCommand =
 class RunAccessEnded extends Error {}
 export class RunControllerConflict extends Error {}
 export class RunServerBusy extends Error {}
+export class RunCallerError extends Error {
+  constructor(readonly code: string) {
+    super(code);
+  }
+}
 let tabControllerId: string | undefined;
 
 export interface AudioPublisher {
@@ -33,7 +43,13 @@ export class BackendSelfTestClient {
         headers,
         signal: AbortSignal.any([
           ...(init.signal ? [init.signal] : []),
-          AbortSignal.timeout(operation === 'audio' ? 30_000 : 15_000),
+          AbortSignal.timeout(
+            operation === 'audio'
+              ? 30_000
+              : operation === 'caller-reply'
+                ? 25_000
+                : 15_000,
+          ),
         ]),
         method: 'POST',
         cache: 'no-store',
@@ -43,6 +59,10 @@ export class BackendSelfTestClient {
     );
     if ([401, 403, 404, 410].includes(response.status))
       throw new RunAccessEnded();
+    if (operation === 'caller-reply' && !response.ok) {
+      const body = await response.json().catch(() => null);
+      throw new RunCallerError(body?.code ?? 'transport_unavailable');
+    }
     if (response.status === 503) {
       let body: unknown = null;
       try {
@@ -96,33 +116,61 @@ export class BackendSelfTestClient {
   stop() {
     return this.post('stop');
   }
-  continuous(
+  async continuous(
     command:
       | { type: 'start'; intervalMs: number; diagnostics: boolean }
       | { type: 'stop' },
+    signal?: AbortSignal,
   ) {
-    return this.post('continuous', {
-      signal: AbortSignal.timeout(15_000),
+    const response = await this.post('continuous', {
+      signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(command),
     });
+    return response.json() as Promise<ConversationDeadline>;
   }
   async callerReply(
     commandId: string,
     signal?: AbortSignal,
-  ): Promise<{
-    text: string;
-    audioBase64: string;
-    mimeType: string;
-    turnNumber: number;
-    maxTurns: number;
-  }> {
+    transcriptWatermark = 0,
+    scriptIndex?: number,
+  ): Promise<CallerReply> {
     const response = await this.post('caller-reply', {
       signal: signal
         ? AbortSignal.any([signal, AbortSignal.timeout(25_000)])
         : AbortSignal.timeout(25_000),
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ commandId }),
+      body: JSON.stringify({
+        type: 'generate',
+        commandId,
+        transcriptWatermark,
+        scriptIndex,
+      }),
+    });
+    return response.json();
+  }
+  async callerContext(signal?: AbortSignal): Promise<CallerContext> {
+    const response = await this.post('caller-reply', {
+      signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'context' }),
+    });
+    return response.json();
+  }
+  async callerPlayback(
+    turnId: string,
+    type: 'play' | 'started' | 'complete' | 'cancel',
+    signal?: AbortSignal,
+    audible?: boolean,
+  ) {
+    const response = await this.post('caller-reply', {
+      signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type,
+        turnId,
+        ...(type === 'complete' ? { audible } : {}),
+      }),
     });
     return response.json();
   }

@@ -25,6 +25,8 @@ const utterance = z
     text: id,
     isFinal: z.boolean(),
     revision: z.number().int().positive().optional(),
+    turnId: id.optional(),
+    audioState: z.literal('observed').optional(),
     confidence: confidence.optional(),
     assertionType: assertion.optional(),
     assertionClauses: z
@@ -139,6 +141,9 @@ const run = z.object({
   endedAt: at.optional(),
   fixtureVersion: id.optional(),
   scriptTurnCount: z.number().int().positive().optional(),
+  transcriptWatermark: z.number().int().nonnegative().optional(),
+  conversationDeadlineAt: z.number().nonnegative().optional(),
+  conversationDurationMs: z.number().positive().optional(),
   transcript: z.array(utterance).refine(unique),
   evidence: z.array(evidence).refine(unique),
   observations: z.array(observation).refine(unique),
@@ -167,6 +172,7 @@ const metadata = {
   at,
   eventId: id.optional(),
   stateVersion: z.number().int().nonnegative().optional(),
+  transcriptWatermark: z.number().int().nonnegative().optional(),
 };
 export const selfTestEventSchema =
   z.discriminatedUnion('type', [

@@ -62,8 +62,13 @@ The backend shares these limits across all Self-Test runs, including internal en
 | `AI_MAX_QUEUED` | `aiMaxQueued` | 6 |
 | `STT_MAX_STREAMS` | `sttMaxStreams` | 3 |
 | `STT_MAX_UPLOADS` | `sttMaxUploads` | 2 |
+| `CALLER_MAX_CONCURRENT` | `callerMaxConcurrent` | 3 |
+| `TTS_MAX_CONCURRENT` | `ttsMaxConcurrent` | 3 |
+| `PLAYBACK_MAX_CONCURRENT` | `playbackMaxConcurrent` | 3 |
 
 Values must be positive safe integers, except the AI queue may be zero to disable waiting. Invalid configuration prevents startup. Custom containers/Compose deployments must explicitly pass overrides into the backend environment.
+
+Caller generation, TTS and playback use separate global fail-fast pools. Playback admission covers generation, delivery and playback until completion, cancellation or the conversation deadline. Caller and TTS permits remain held until their provider operations settle, including providers that ignore abort. Simulator failures have a dedicated retry state while protector status continues independently.
 
 - **AI:** one bounded FIFO shared by all runs wraps the provider adapter, including its configured fallback. Queueing consumes the original two-second decision budget; dispatch deducts elapsed queue time and requires at least 350 ms remaining for the provider. Full queues and expired waits do not call the provider. They produce explicit `AI_CAPACITY_EXCEEDED` / `AI_QUEUE_TIMEOUT` traces and the existing degraded-protection state, not a fabricated safe verdict. Revocation removes queued work. A timed-out/aborted active provider still occupies its slot until its promise settles, even if it ignores abort; a stuck provider therefore reduces capacity rather than allowing unlimited background work. There are no automatic overload retries.
 - **Live STT:** start reserves a stream slot before returning acceptance, so the main Self-Test workspace does not open the microphone when full. Overload returns HTTP 503 with `{ "code": "stt_capacity_unavailable" }`. The UI explains the busy state and permits an explicit retry on the same unstarted run. Duplicate accepted starts do not reserve twice. Stop, revoke, expiry, provider/socket failure and duration limits release reservations; stop holds the slot through STT finalization. A start without audio still has the existing three-minute bound. A provider whose synchronous `close()` throws is logged and conservatively keeps its slot.
@@ -109,12 +114,15 @@ flowchart TD
 | `POST /v1/self-test/runs/:id/turns` | Send `{type:"advance",commandId,expectedPosition}`, `{type:"text",text,commandId}`, or a lifecycle command. HTTP 202 acknowledges the turn; the policy arrives asynchronously. The server owns speaker identity and script order. A stale position is rejected with HTTP 409. |
 | `POST /v1/self-test/runs/:id/audio` | Send raw little-endian PCM with `Content-Type: application/octet-stream` and a UUID `Idempotency-Key`. STT failures permit typed retry. |
 | `POST /v1/self-test/runs/:id/continuous` | Send `{type:"start",intervalMs:4000,diagnostics:false}` to start continuous analysis, or `{type:"stop"}` to finish and flush. Allowed intervals are 3000, 4000, 5000 and 8000 ms. Stop retains the report. |
+| `POST /v1/self-test/runs/:id/caller-reply` | Request `{type:"context"}` for the transcript watermark. Generate with `{type:"generate",commandId,transcriptWatermark}` and optionally `scriptIndex` for prepared audio. Authorize playback with `{type:"play",turnId}`, acknowledge actual playback start with `{type:"started",turnId}`, then acknowledge complete playback with `{type:"complete",turnId,audible}`, or cancel with `{type:"cancel",turnId}`. Repeated intents and completion acknowledgements are idempotent. Changed or unfinished transcripts reject generation/playback with HTTP 409. |
 | `POST /v1/self-test/runs/:id/ticket` | Issue a single-use, 30-second socket ticket and return `{ticket,control}`. `control:false` means view-only, not lost run access. Connect to `/v1/self-test/events` and send `{"ticket":"…"}` as the first frame. The server sends an authoritative snapshot before subsequent events. |
 | `POST /v1/self-test/runs/:id/ticket` with `{channel:"audio"}` | Reserve the single audio publisher. Authenticate on the same socket path, wait for the snapshot, then send binary 1280-byte PCM frames while the run is continuous. Event tickets accept an empty request or `{channel:"events"}`. |
 | `GET /v1/self-test/runs/:id/traces` | Read up to 64 owner-private model-call traces. Detailed formatted diagnostic JSON requires explicit opt-in when starting continuous mode. |
 | `GET /v1/self-test/runs/:id` | Returns an authorized `run.snapshot` event. |
 | `POST /v1/self-test/runs/:id/stop` | Cancel processing and purge the run. Returns 204. |
 | `GET /healthz` | Process liveness. Provider execution is verified separately. |
+
+Continuous start returns the authoritative `deadlineAt`, `serverTime` and `durationMs`. Every scenario uses the same three-minute deadline, including time spent awaiting microphone permission and provider work. Duplicate starts retain that deadline. Generated caller audio stays outside the evidence transcript until the browser acknowledges complete, audible playback. Turn IDs and transcript watermarks are internal integrity metadata.
 
 All run-specific HTTP endpoints require bearer authorization. The Next server keeps the credential in a per-run HttpOnly cookie; browser JavaScript receives a one-use socket ticket. The wire envelope uses `runId`, `epoch`, `stateVersion`, `eventId`, and `at`. The server sends normalized transcript → evidence → observation → policy using the existing Self-Test event contract. A provider timeout produces a degraded state. The model never sees scenario titles, future lines or expected severity.
 

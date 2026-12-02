@@ -27,7 +27,10 @@ describe('truthful foundation badges', () => {
     'does not infer real processing from mode %s',
     (mode) => {
       render(<ExecutionModeBadge mode={mode} />);
-      expect(screen.getByText(/Chưa xác nhận xử lý AI/)).toBeVisible();
+      expect(
+        screen.queryByText(/Chưa xác nhận xử lý AI/),
+      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/Dữ liệu mẫu/)).not.toBeInTheDocument();
       expect(screen.queryByText(/Xử lý qua AI thật/)).not.toBeInTheDocument();
     },
   );
@@ -46,14 +49,15 @@ describe('truthful foundation badges', () => {
       expect(screen.queryByText(/Xử lý qua AI thật/)).not.toBeInTheDocument();
     },
   );
-  it('requires actual backend completion at every stage', () => {
+  it('omits the replay execution badge after backend completion', () => {
     render(
       <ExecutionModeBadge
         mode="replay_real_pipeline"
         verification={verified}
       />,
     );
-    expect(screen.getByText('Dữ liệu mẫu · Xử lý qua AI thật')).toBeVisible();
+    expect(screen.queryByText(/Dữ liệu mẫu/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Xử lý qua AI thật/)).not.toBeInTheDocument();
   });
   it('does not render a status badge without health data', () => {
     render(<ServiceHealthBadge />);

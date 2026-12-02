@@ -2,11 +2,13 @@
 
 Open `/engine-test` in the frontend built with `NEXT_PUBLIC_DEFAULT_EXECUTION_MODE=replay_real_pipeline`. Use the existing backend startup instructions in [README.md](README.md). The page creates an owner-only temporary run against the configured real provider adapters.
 
-Choose a script and grant consent. In the continuous controls, choose an analysis interval (3, 4, 5 or 8 seconds), optionally authorize detailed diagnostics, then start the call. The microphone stays open while the generated caller clips play automatically. Wear headphones to reduce caller playback leaking into your microphone. Stop ends capture and retains the temporary report. Stop and delete revokes access and removes all session data.
+Choose any of the eight scenarios and grant consent. Continuous mode defaults to the interactive AI caller, with prepared audio available through the caller-mode selector. In the continuous controls, choose an analysis interval (3, 4, 5 or 8 seconds), optionally authorize detailed diagnostics, then start the call. The microphone stays open while the generated caller clips play automatically. Wear headphones to reduce caller playback leaking into your microphone. Stop ends capture and retains the temporary report. Stop and delete revokes access and removes all session data.
 
 Browser audio uses mono16kHz PCM in 40ms WebSocket frames. Google Speech v2 global/long produces live interim and final transcript revisions. Unstable text remains visible. Only final or sufficiently stable evidence is admitted for analysis. The backend analyzes changed evidence at the selected cadence and preserves validated historical findings. Silence does not trigger repeated Gemini calls. A test session is bounded to three minutes.
 
-The five fictional caller clips are pre-generated VieNeu audio. Their matching text enters the backend only after each clip finishes, with a four-second response gap before the next clip. Caller lines use the known server script. Microphone speech uses actual streaming STT. The generated caller audio does not pass through STT in this mode. Ordinary typed input and bounded hold-to-talk uploads remain available outside continuous mode.
+Caller replies have explicit turn IDs and remain generated data until playback completes. The browser acknowledges complete, audible playback before the backend admits the matching text as observed evidence. Muted, interrupted or unplayed audio contributes no caller evidence. A transcript watermark prevents generation and playback against changed or unfinished user speech. Caller generation and playback failures have their own retry state while protector status is tracked independently. The backend deadline also applies while microphone permission or provider work is pending.
+
+Prepared audio uses the same reservation and playback-acknowledgement protocol. Ordinary typed input and bounded hold-to-talk uploads remain available outside continuous mode.
 
 ```mermaid
 flowchart TD

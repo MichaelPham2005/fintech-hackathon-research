@@ -322,6 +322,8 @@ export function selfTestReducer(
       )
         return state;
       let transcript = upsert(run.transcript, structuredClone(event.utterance));
+      if (event.utterance.audioState === 'observed')
+        transcript = transcript.sort((a, b) => a.startedAtMs - b.startedAtMs);
       if (
         event.utterance.revisionOfId &&
         event.utterance.revisionOfId !== event.utterance.id
@@ -433,6 +435,8 @@ export function selfTestReducer(
       break;
   }
   const newEpoch = event.epoch !== state.epoch;
+  if (event.transcriptWatermark !== undefined)
+    run = { ...run, transcriptWatermark: event.transcriptWatermark };
   return {
     run: reconcile(run, event.at),
     epoch: event.epoch,

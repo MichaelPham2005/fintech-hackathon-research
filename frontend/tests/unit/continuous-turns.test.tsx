@@ -16,14 +16,33 @@ const mocks = vi.hoisted(() => ({
   send: vi.fn(),
   close: vi.fn(),
   continuous: vi.fn(),
+  callerReply: vi.fn(async (id: string) => ({
+    turnId: id,
+    state: 'generated',
+    text: 'Xin chào',
+    transcriptWatermark: 0,
+  })),
+  callerContext: vi.fn(async () => ({
+    transcriptWatermark: 0,
+    pendingTranscript: false,
+  })),
+  callerPlayback: vi.fn(),
 }));
 vi.mock('@/infrastructure/self-test/continuous-microphone', () => ({
   startContinuousMicrophone: mocks.mic,
 }));
 vi.mock('@/infrastructure/self-test/backend-client', () => ({
   RunServerBusy: class extends Error {},
+  RunCallerError: class extends Error {
+    constructor(readonly code: string) {
+      super(code);
+    }
+  },
   BackendSelfTestClient: class {
     continuous = mocks.continuous;
+    callerReply = mocks.callerReply;
+    callerContext = mocks.callerContext;
+    callerPlayback = mocks.callerPlayback;
     openAudioStream = vi.fn(async () => ({
       send: mocks.send,
       close: mocks.close,
@@ -70,6 +89,13 @@ function setup(onAdvance = vi.fn(async () => true)) {
   );
   mocks.mic.mockResolvedValue({ stop: vi.fn(), setMuted: vi.fn() });
   mocks.continuous.mockResolvedValue(undefined);
+  mocks.callerPlayback.mockImplementation(async (_id: string, type: string) => {
+    if (type === 'complete') await onAdvance();
+    return {
+      state: type === 'play' ? 'playing' : 'observed',
+      transcriptWatermark: 1,
+    };
+  });
   const hook = renderHook(
     ({ accessible }) =>
       useContinuousCall({
@@ -117,7 +143,7 @@ it('forwards overlapping PCM without advancing and mute does not finish an answe
     ctx.result.current.continueTurn();
   });
   await waitFor(() => expect(ctx.audios).toHaveLength(2));
-  expect(ctx.onAdvance).toHaveBeenCalledTimes(2);
+  expect(ctx.onAdvance).toHaveBeenCalledTimes(1);
 });
 
 it('remembers one manual completion while caller registration is pending and revocation cancels it', async () => {
@@ -131,8 +157,9 @@ it('remembers one manual completion while caller registration is pending and rev
     ),
   );
   act(() => ctx.result.current.start());
+  await waitFor(() => expect(ctx.audios).toHaveLength(1));
+  await act(async () => ctx.audios[0].onended?.());
   await waitFor(() => expect(ctx.onAdvance).toHaveBeenCalledOnce());
-  act(() => ctx.audios[0].onended?.());
   act(() => {
     ctx.result.current.continueTurn();
     ctx.result.current.continueTurn();
@@ -154,8 +181,9 @@ it('executes a queued manual completion only once when caller registration succe
   );
   const ctx = setup(registration);
   act(() => ctx.result.current.start());
+  await waitFor(() => expect(ctx.audios).toHaveLength(1));
+  await act(async () => ctx.audios[0].onended?.());
   await waitFor(() => expect(registration).toHaveBeenCalledOnce());
-  act(() => ctx.audios[0].onended?.());
   act(() => {
     ctx.result.current.continueTurn();
     ctx.result.current.continueTurn();
@@ -163,7 +191,7 @@ it('executes a queued manual completion only once when caller registration succe
   expect(ctx.audios).toHaveLength(1);
   await act(async () => resolve(true));
   await waitFor(() => expect(ctx.audios).toHaveLength(2));
-  expect(registration).toHaveBeenCalledTimes(2);
+  expect(registration).toHaveBeenCalledTimes(1);
 });
 
 it('shows muted cue with manual completion and a completed replay action', () => {

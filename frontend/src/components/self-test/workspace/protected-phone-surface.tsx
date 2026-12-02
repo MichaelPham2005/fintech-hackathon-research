@@ -39,6 +39,7 @@ import {
 import { TurnCue } from './turn-cue';
 import './phone-zero-scroll.css';
 import type { ContinuousCallPhase } from '@/hooks/use-continuous-call';
+import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
 
 function phoneClock() {
   return new Intl.DateTimeFormat('vi-VN', {
@@ -175,7 +176,6 @@ export function ProtectedPhoneSurface({
     toggleSpeaker: () => void;
     continueTurn: () => void;
     elapsedStartedAtMs: number | null;
-    callerTurn: number;
     status: string;
     degraded: boolean;
   };
@@ -295,8 +295,6 @@ export function ProtectedPhoneSurface({
                 <TurnCue
                   phase={liveControls.phase}
                   micMuted={liveControls.micMuted}
-                  callerTurn={liveControls.callerTurn}
-                  totalTurns={run.scriptTurnCount ?? 1}
                   visualOnly
                 />
               )}
@@ -313,7 +311,10 @@ export function ProtectedPhoneSurface({
                 <span>
                   {vi.workspace.durationSeparator +
                     formatDuration(
-                      liveControls ? 180000 : (scenario.fixtureDurationMs ?? 0),
+                      liveControls
+                        ? (run.conversationDurationMs ??
+                            CONVERSATION_DURATION_MS)
+                        : (scenario.fixtureDurationMs ?? 0),
                     )}
                 </span>
               </p>
