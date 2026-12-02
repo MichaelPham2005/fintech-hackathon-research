@@ -19,6 +19,7 @@
     "clean:test": "rm -rf .cache/playwright .cache/vitest"
   },
   "dependencies": {
+    "@number-flow/react": "^0.6.2",
     "@radix-ui/react-accordion": "1.3.1",
     "@radix-ui/react-dialog": "1.3.1",
     "@radix-ui/react-slot": "1.5.0",
@@ -27,6 +28,7 @@
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "1.83.0",
+    "motion": "^14.14.0",
     "next": "16.4.6",
     "qrcode.react": "4.2.0",
     "react": "19.3.1",

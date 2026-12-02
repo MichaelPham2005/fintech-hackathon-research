@@ -1,6 +1,397 @@
 import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
 
 export const vi = {
+  landing: {
+    examples: [
+      {
+        id: 'scam',
+        tab: 'Yêu cầu đáng ngờ',
+        sentence: 'Đọc mã OTP cho tôi ngay.',
+        result: 'CRITICAL · Yêu cầu tiết lộ mã xác thực',
+        policy: 'DIRECT + OTP_DISCLOSURE → CRITICAL',
+        explanation:
+          'Yêu cầu trực tiếp và thúc giục. Chưa cung cấp mã; liên hệ ngân hàng qua kênh chính thức.',
+        user: 'Tôi cần xác minh qua ngân hàng trước.',
+      },
+      {
+        id: 'reminder',
+        tab: 'Nhắc bảo mật ngân hàng',
+        sentence: 'Tuyệt đối không đưa mã OTP cho bất kỳ ai.',
+        result: 'NO ALERT · Không có yêu cầu đáng ngờ trong câu này',
+        policy: 'NEGATED → Không tạo finding yêu cầu OTP',
+        explanation:
+          'Phủ định hành động tiết lộ mã. Không cảnh báo từ câu này; chưa xác nhận toàn bộ cuộc gọi an toàn.',
+        user: 'Tôi hiểu, tôi sẽ giữ kín mã.',
+      },
+    ] as const,
+    intentions: [
+      {
+        id: 'request',
+        label: 'Yêu cầu OTP',
+        before: 'Đọc mã ',
+        after: ' cho tôi ngay.',
+        result: 'DIRECT · Yêu cầu hiện tại',
+        explanation: 'Hành động cần can thiệp: yêu cầu tiết lộ mã xác thực.',
+      },
+      {
+        id: 'safety',
+        label: 'Lời nhắc an toàn',
+        before: 'Tuyệt đối không đưa mã ',
+        after: ' cho bất kỳ ai.',
+        result: 'NEGATED · Lời khuyên bảo mật',
+        explanation:
+          'Phủ định yêu cầu chia sẻ. Không tạo cảnh báo chỉ vì có từ OTP.',
+      },
+      {
+        id: 'past',
+        label: 'Lời kể quá khứ',
+        before: 'Hôm qua có người gọi bảo tôi đọc mã ',
+        after: '.',
+        result: 'REPORTED · Lời kể lại',
+        explanation:
+          'Một sự việc đã xảy ra, chưa phải yêu cầu trong cuộc gọi hiện tại.',
+      },
+    ] as const,
+    approaches: [
+      [
+        'Caller-ID / blacklist',
+        'Uy tín số điện thoại; lọc số đã biết.',
+        'Danh tiếng số chưa xác định ý định trong hội thoại.',
+      ],
+      [
+        'Báo cáo cộng đồng',
+        'Tích lũy thông tin từ người dùng.',
+        'Mối đe dọa mới có thể chưa được báo cáo.',
+      ],
+      [
+        'Chỉ từ khóa',
+        'Mẫu nhận diện nhanh, dễ dự đoán.',
+        'Có thể bỏ lỡ hàm ý hoặc hiểu sai phủ định.',
+      ],
+      [
+        'Pure-LLM wrapper',
+        'Hiểu ngữ nghĩa linh hoạt.',
+        'Cần bổ sung grounding, deadline và policy an toàn.',
+      ],
+      [
+        'AI hội thoại hiện có',
+        'Có thể cảnh báo ngay trong cuộc gọi.',
+        'Phạm vi thiết bị, khu vực và cách triển khai khác nhau.',
+      ],
+      [
+        'CallShield VN',
+        'Ngữ cảnh Việt + trích dẫn + policy xác định.',
+        'Chỉ trong môi trường gọi được hỗ trợ, có đồng thuận.',
+      ],
+    ],
+    references: [
+      {
+        id: 'R1',
+        title: 'VnEconomy · Thiệt hại lừa đảo trực tuyến 2025',
+        href: 'https://en.vneconomy.vn/cyberattack-damage-far-exceeds-traditional-crime-losses.htm',
+      },
+      {
+        id: 'R2',
+        title: 'Bộ Công an · 25 kịch bản lừa đảo năm 2026',
+        href: 'https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614',
+      },
+      {
+        id: 'R3',
+        title: 'Cổng Chính phủ · Giả tin con cấp cứu',
+        href: 'https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm',
+      },
+      {
+        id: 'R4',
+        title: 'RMIT Việt Nam · Phòng tránh lừa đảo tài chính sinh viên',
+        href: 'https://www.rmit.edu.vn/about-us/rmit-parents-and-family/family-connect/parents-news-and-update/protecting-students-from-financial-fraud-important-tips',
+      },
+      {
+        id: 'R5',
+        title: 'Truecaller · Danh sách spam từ cộng đồng',
+        href: 'https://support.truecaller.com/support/solutions/articles/81000392347-what-is-spam-',
+      },
+      {
+        id: 'R6',
+        title: 'Bộ Công an · Giới thiệu nTrust',
+        href: 'https://www.mps.gov.vn/bai-viet/hiep-hoi-an-ninh-mang-quoc-gia-chinh-thuc-ra-mat-phan-mem-phong-chong-lua-dao-ntrust-d2-t40454',
+      },
+      {
+        id: 'R7',
+        title: 'Google · Scam Detection và phạm vi hỗ trợ',
+        href: 'https://support.google.com/phoneapp/answer/15654065?hl=en',
+      },
+    ] as const,
+    pipeline: [
+      {
+        title: 'Nghe riêng từng người',
+        metric: '143.7 ms p50',
+        body: 'Google Cloud Streaming STT v2. Độ trễ hoàn tất lời thoại, không phải tổng thời gian cảnh báo. 6.22% WER trên 11 clip một người nói; 41.03% trên một clip nói chồng tiếng. Cần tách luồng người tham gia.',
+        detail:
+          'p95 423.0 ms; trung bình cả 12 clip là 9.12% WER. Nhận dạng có thể sai: trích dẫn đúng bản chép lời chưa chứng minh lời nói đúng.',
+      },
+      {
+        title: 'Ẩn định danh, ưu tiên tín hiệu',
+        metric: '180 ms coalesce',
+        body: 'Che các mẫu OTP, CCCD và tài khoản được hỗ trợ trước khi gửi văn bản tới LLM. Tín hiệu từ vựng giúp ưu tiên lượt thoại khẩn cấp.',
+        detail:
+          '0.02 ms là p50 validator + policy; 0.14 ms là p50 rules-only trên 60 ca. Đây là hai phép đo lịch sử riêng, không phải khoảng đo tốc độ riêng của lexical hints. Âm thanh vẫn được gửi tới cloud STT.',
+      },
+      {
+        title: 'AI hiểu ngữ cảnh',
+        metric: '1,760 → 305 tokens',
+        body: 'gemini-3.1-flash-lite trích xuất cấu trúc gọn. Thử nghiệm schema v2 ghi nhận 1,029–1,400 ms khi warm. Engine hiện tại dùng schema v2.1.',
+        detail:
+          'Ngân sách quyết định hiện tại: 2,000 ms, gồm chờ/coalesce, LLM và hậu xử lý. Nếu thời gian còn lại cho LLM dưới 350 ms, chuyển fallback; không phải cam kết độ trễ âm thanh đầu-cuối.',
+      },
+      {
+        title: 'Kiểm chứng từng trích dẫn',
+        metric: '100% verbatim*',
+        body: 'Grounding kiểm tra chuỗi trích dẫn trong span được phép; kiểm tra phủ định, lời kể lại và người nói trước khi chấp nhận nhận định.',
+        detail:
+          '*100% là tính hợp lệ trích dẫn trong cấu hình benchmark đã thử, không phải độ chính xác ngữ nghĩa, danh tính người gọi hay kết quả kiểm thử toàn bộ v2.1.',
+      },
+      {
+        title: 'Quy tắc quyết định',
+        metric: 'Một nguồn trạng thái',
+        body: 'Single-writer reducer cập nhật hoặc rút nhận định. Policy xác định INFO / CAUTION / WARNING / CRITICAL và chọn hướng dẫn tiếng Việt.',
+        detail:
+          'AI không trực tiếp phát cảnh báo đỏ. Fallback giữ trạng thái suy giảm minh bạch; không chứng nhận an toàn khi thiếu kết quả. 11/11 kiểm tra robustness lịch sử, 0 false-safe certifications trong suite.',
+      },
+    ] as const,
+    labGroups: [
+      {
+        title: '3 tình huống rủi ro',
+        kind: 'threat',
+        scenarios: [
+          {
+            id: 'police-impersonation',
+            watch: 'Theo dõi mạo danh, giữ bí mật và yêu cầu chuyển tiền.',
+          },
+          {
+            id: 'family-emergency',
+            watch: 'Kiểm tra áp lực viện phí và hướng dẫn xác minh người thân.',
+          },
+          {
+            id: 'scholarship-fee',
+            watch:
+              'Quan sát mức cảnh báo khi có phí chưa xác minh và hạn chót.',
+          },
+        ],
+      },
+      {
+        title: '5 ca kiểm soát ngữ cảnh & sự cố',
+        kind: 'control',
+        scenarios: [
+          {
+            id: 'otp-negation',
+            watch: 'Lời nhắc bảo mật không trở thành yêu cầu cung cấp OTP.',
+          },
+          {
+            id: 'reported-scam',
+            watch: 'Phân biệt câu chuyện cũ với yêu cầu hiện tại.',
+          },
+          {
+            id: 'speaker-correction',
+            watch: 'Thông tin đính chính cập nhật hoặc rút nhận định trước.',
+          },
+          {
+            id: 'insufficient-evidence',
+            watch: 'Dấu hiệu yếu không tự động thành kết luận nguy hiểm.',
+          },
+          {
+            id: 'ai-degraded',
+            watch:
+              'Trạng thái suy giảm màu slate; thiếu kết quả không có nghĩa an toàn.',
+          },
+        ],
+      },
+    ] as const,
+    minhHoaPhanTichHoiThoai: 'Minh họa phân tích hội thoại',
+    hoiThoaiBangChungQuyetDinh: 'Hội thoại → bằng chứng → quyết định',
+    minhHoaTuongTacKhongPhaiKetQuaAi:
+      'Minh họa tương tác · không phải kết quả AI trực tiếp',
+    chonMinhHoaCuocGoi: 'Chọn minh họa cuộc gọi',
+    nguoiGoiLuongRieng: 'Người gọi · luồng riêng',
+    banLuongRieng: 'Bạn · luồng riêng',
+    groundedQuoteSpan: 'Grounded Quote Span',
+    trichNguyenVanTuLuongNguoiGoiOTren:
+      'Trích nguyên văn từ luồng người gọi ở trên',
+    quyTacMinhHoa: 'Quy tắc minh họa:',
+    cungTuKhoaKhacYDinh: 'Cùng từ khóa, khác ý định',
+    text: '“',
+    otp: 'OTP',
+    text2: '”',
+    viDuTinhDeGiaiThichNguCanhCa:
+      'Ví dụ tĩnh để giải thích ngữ cảnh. Cả ba câu đều chứa “OTP”; không chạy suy luận AI tại đây.',
+    namBuocXuLy: 'Năm bước xử lý',
+    momoFintechHackathon2026: 'MoMo FinTech Hackathon 2026',
+    beforeMoneyMovesWordsDo: 'Before money moves, words do.',
+    nhanRaThaoTungTaiChinhNgayTrongHoi:
+      'Nhận ra thao túng tài chính ngay trong hội thoại tiếng Việt.',
+    callshieldChiRaCauNoiDangChuYGiai:
+      'CallShield chỉ ra câu nói đáng chú ý, giải thích dấu hiệu và giúp bạn xác minh trước khi hành động — trong cuộc gọi được hỗ trợ, có đồng thuận.',
+    goiThuTrenHaiThietBi: 'Gọi thử trên hai thiết bị',
+    metric8TinhHuongDungMicKhiThuTrucTiep:
+      '8 tình huống · Dùng mic khi thử trực tiếp · Không giao dịch tiền thật',
+    ketQuaFeasibilityCoKiemSoat: 'Kết quả feasibility có kiểm soát',
+    metric158S: '1.58 s',
+    medianE2eMucTieu30S: 'median E2E · mục tiêu < 3.0 s',
+    metric66: '6/6',
+    quyetDinhTrenAmThanhLive: 'quyết định trên âm thanh live',
+    metric100: '100%',
+    trichDanKhopNguyenVan: 'trích dẫn khớp nguyên văn*',
+    metric00340038: '~$0.034–$0.038',
+    uocTinhPhutBaoVe: 'ước tính / phút bảo vệ',
+    benchmarkLichSu29112026KhongPhaiDo:
+      'Benchmark lịch sử 29/11/2026, không phải độ chính xác dân số. *Kiểm tra trích dẫn, không xác minh sự thật. Chi tiết và ngoại lệ ở Hồi 3.',
+    hoi4LiveChallengeLab: 'Hồi 4 · Live Challenge Lab',
+    dungChiDoc: 'Đừng chỉ đọc.',
+    hayThuThachHeThong: 'Hãy thử thách hệ thống.',
+    thuCaKhaNangCanhBaoLanKhaNang:
+      'Thử cả khả năng cảnh báo lẫn khả năng giữ lại phán đoán. Trong chế độ chạy trực tiếp, người gọi AI hội thoại bằng tiếng Việt; chế độ mô phỏng được ghi rõ khi vào tình huống.',
+    loTrinhThuChoGiamKhao: 'Lộ trình thử cho giám khảo',
+    metric1ThuApLuc: '1 · Thử áp lực',
+    giaDanhCongAnTimTrichDanDanToi:
+      'Giả danh công an: tìm trích dẫn dẫn tới cảnh báo.',
+    metric2ThuNguCanh: '2 · Thử ngữ cảnh',
+    loiNhacOtpXemHeThongXuLyPhu: 'Lời nhắc OTP: xem hệ thống xử lý phủ định.',
+    metric3ThuSuCo: '3 · Thử sự cố',
+    aiGianDoanKiemTraThongBaoVaGioi:
+      'AI gián đoạn: kiểm tra thông báo và giới hạn.',
+    nguonDeKiemChung: 'Nguồn để kiểm chứng',
+    nguonCongKhaiKiemTraNgay02122026:
+      'Nguồn công khai kiểm tra ngày 02/12/2026. Không hàm ý đối tác hay bảo chứng từ MoMo và các tổ chức được nhắc đến.',
+    text3: '[',
+    text4: ']',
+    banGiuQuyenQuyetDinhCallshieldGiupBanCo:
+      'Bạn giữ quyền quyết định. CallShield giúp bạn có thêm thời gian và căn cứ để xác minh.',
+    hoi1KhoangTrongTruocGiaoDich: 'Hồi 1 · Khoảng trống trước giao dịch',
+    viChuaMo: 'Ví chưa mở.',
+    apLucDaBatDau: 'Áp lực đã bắt đầu.',
+    giaDanhCongAnTinNguoiThanCapCuu:
+      'Giả danh công an, tin người thân cấp cứu, phí học bổng hay yêu cầu OTP: những câu chuyện khác nhau cùng thu hẹp cơ hội kiểm chứng của người nghe.',
+    metric8NghinTy: '₫8 nghìn tỷ+',
+    thietHaiLuaDaoTrucTuyenTaiVietNam:
+      'Thiệt hại lừa đảo trực tuyến tại Việt Nam năm 2025, theo số liệu Bộ Công an được VnEconomy dẫn lại.',
+    trenCacKenhLuaDaoTrucTuyenKhongPhai:
+      'Trên các kênh lừa đảo trực tuyến; không phải thiệt hại riêng qua giọng nói hay TAM của CallShield.',
+    danhNghiaCoQuan: 'Danh nghĩa cơ quan',
+    deDoaPhapLyYeuCauChuyenTien: 'Đe dọa pháp lý, yêu cầu chuyển tiền.',
+    nguoiThanCapCuu: 'Người thân cấp cứu',
+    tinTaiNanGiaGiucDongVienPhi: 'Tin tai nạn giả, giục đóng viện phí.',
+    coHoiHocTap: 'Cơ hội học tập',
+    yeuCauThanhToanHocPhiChuaXacMinh:
+      'Yêu cầu thanh toán học phí chưa xác minh.',
+    chiemMaXacThuc: 'Chiếm mã xác thực',
+    muonCoXacMinhDeLayOtpMatKhau: 'Mượn cớ xác minh để lấy OTP, mật khẩu.',
+    transferTimelineGap: 'Transfer Timeline Gap',
+    hanhTrinhKhaiNiemCacLopBaoVeTai:
+      'Hành trình khái niệm. Các lớp bảo vệ tài chính có thể hoạt động ở nhiều bước.',
+    metric1: '1',
+    cuocGoiDen: 'Cuộc gọi đến',
+    metric2: '2',
+    apLucYeuCauTien: 'Áp lực & yêu cầu tiền',
+    coHoiCanThiepCuaCallshield: 'Cơ hội can thiệp của CallShield',
+    metric3: '3',
+    moViNganHang: 'Mở ví / ngân hàng',
+    metric4: '4',
+    xacNhanChuyenTien: 'Xác nhận chuyển tiền',
+    cuocTroChuyenBenNgoaiUngDungThanhToan:
+      'Cuộc trò chuyện bên ngoài ứng dụng thanh toán có thể tác động đến quyết định trước khi hệ thống nhìn thấy giao dịch.',
+    cacNhomNhuCauMinhHoa: 'Các nhóm nhu cầu minh họa',
+    phuHuynhLoLang: 'Phụ huynh lo lắng',
+    canThoiGianGoiLaiChoNguoiThan: 'Cần thời gian gọi lại cho người thân.',
+    nguoiTimCoHoi: 'Người tìm cơ hội',
+    canKiemChungKhoanPhiVaHanChot: 'Cần kiểm chứng khoản phí và hạn chót.',
+    toChucHopPhap: 'Tổ chức hợp pháp',
+    canLoiNhacBaoMatDuocHieuDung: 'Cần lời nhắc bảo mật được hiểu đúng.',
+    cacHinhMauNhuCauKhongPhaiNguoiTham:
+      'Các hình mẫu nhu cầu, không phải người tham gia nghiên cứu hay lời chứng thực.',
+    cungTuKhoa: 'Cùng từ khóa.',
+    khacYDinh: 'Khác ý định.',
+    motBoLocThayOtpMotHeThongBao:
+      'Một bộ lọc thấy “OTP”. Một hệ thống bảo vệ cần hiểu ai đang nói, nói để làm gì, có phủ định hay kể lại không.',
+    metric842: '84.2%',
+    criticalRecall1619: 'critical recall · 16/19',
+    metric571: '5.71%',
+    falseCritical235: 'false-critical · 2/35',
+    baselineRulesOnlyTren60HoiThoaiTongHop:
+      'Baseline rules-only trên 60 hội thoại tổng hợp đóng băng: bỏ sót 3/19 ca critical, báo critical nhầm 2/35 ca benign. Không phải kết quả hybrid hoặc số liệu đối thủ.',
+    hoi2MotLopBaoVeBoSung: 'Hồi 2 · Một lớp bảo vệ bổ sung',
+    moiLopNhinThay: 'Mỗi lớp nhìn thấy',
+    motPhanCauChuyen: 'một phần câu chuyện.',
+    callerIdCongDongVaAiHoiThoaiDeu:
+      'Caller-ID, cộng đồng và AI hội thoại đều có giá trị. CallShield tập trung vào ngữ cảnh tài chính tiếng Việt và bằng chứng có thể kiểm tra.',
+    soSanhHuongKienTrucKhongPhaiKiemThu:
+      'So sánh hướng kiến trúc, không phải kiểm thử hay xếp hạng nhà cung cấp.',
+    cachTiepCan: 'Cách tiếp cận',
+    theManh: 'Thế mạnh',
+    phamViCanHieu: 'Phạm vi cần hiểu',
+    truecaller: 'Truecaller',
+    danhSachSpamDuaTrenBaoCaoCongDong:
+      'Danh sách spam dựa trên báo cáo cộng đồng. Đây là một khả năng công khai, không phải toàn bộ sản phẩm.',
+    ntrust: 'nTrust',
+    ungDungCuaHiepHoiAnNinhMangQuoc:
+      'Ứng dụng của Hiệp hội An ninh mạng quốc gia, kiểm tra số điện thoại, tài khoản, website và QR với dữ liệu chống lừa đảo.',
+    googlePixel: 'Google Pixel',
+    scamDetectionCanhBaoTrongCuocGoiXuLy:
+      'Scam Detection cảnh báo trong cuộc gọi, xử lý trên thiết bị được hỗ trợ. Việt Nam chưa có trong danh sách quốc gia công bố, kiểm tra ngày 02/12/2026.',
+    hoi3HieuBangAiCanThiepBangQuy:
+      'Hồi 3 · Hiểu bằng AI, can thiệp bằng quy tắc',
+    aiUnderstands: 'AI understands.',
+    rulesGovern: 'Rules govern.',
+    aiDienGiaiValidatorKiemTraPolicyQuyetDinh:
+      'AI diễn giải. Validator kiểm tra. Policy quyết định cảnh báo và chọn hướng dẫn xác minh. Mở từng bước để xem trách nhiệm và giới hạn.',
+    doDuocGi: 'Đo được gì,',
+    noiDungDieuDo: 'nói đúng điều đó.',
+    ketQuaFeasibilityNgay29112026MauKiem:
+      'Kết quả feasibility ngày 29/11/2026. Mẫu kiểm thử có kiểm soát; chưa phải độ chính xác ngoài thực tế hay xác nhận lại toàn bộ engine v2.1.',
+    medianT0T3MucTieu30S: 'median T0 → T3 · mục tiêu < 3.0 s',
+    quyetDinhDung4Critical2Benign: 'quyết định đúng · 4 critical, 2 benign',
+    metric1111: '11/11',
+    robustnessChecks0FalseSafeTrongSuite:
+      'robustness checks · 0 false-safe trong suite',
+    trichDanKhopNguyenVanTrongCauHinhDa:
+      'trích dẫn khớp nguyên văn trong cấu hình đã thử',
+    phuongPhapDoNgoaiLeVaPhienBan: 'Phương pháp đo, ngoại lệ và phiên bản',
+    nguonFeasibilityTestsTestSummaryMdVaReportsFeasibility:
+      'Nguồn: feasibility-tests/TEST_SUMMARY.md và reports/feasibility/summaries/executive_summary.md (29/11/2026). 60 hội thoại tổng hợp đóng băng cho baseline; 12 clip STT; 6 luồng âm thanh qua cloud cho E2E; 11 kiểm tra lỗi, injection, thu hồi đồng thuận; 6 kiểm tra consent/JWT.',
+    e2eT0T3Median15788MsBon:
+      'E2E T0 → T3: median 1,578.8 ms. Bốn clip hoàn tất trong 1.12–1.64 s; hai ngoại lệ 3.53 s và 4.75 s liên quan hàng đợi nhà cung cấp. Median không phải p95 hay cam kết mọi cuộc gọi.',
+    sttP501437MsLaDoTreHoan:
+      'STT p50 143.7 ms là độ trễ hoàn tất lời thoại. Không cộng các phép đo thành E2E mới. 100% grounding chỉ xác nhận trích dẫn tồn tại trong transcript, không chứng minh transcript đúng, ý nghĩa đúng hay danh tính người gọi.',
+    reportCuDeCapTimeout2100MsCau:
+      'Report cũ đề cập timeout 2,100 ms. Cấu hình hiện tại là 2,000 ms cho quyết định và 180 ms coalesce. Benchmark cũ không tự động chứng minh v2.1 đạt cùng kết quả. Chưa đo giảm thiệt hại tài chính thực tế.',
+    camKetVePhamVi: 'Cam kết về phạm vi',
+    callshieldLam: 'CallShield làm',
+    phanTichKhiDuDongThuanCoTheDung:
+      'Phân tích khi đủ đồng thuận; có thể dừng bảo vệ.',
+    cloudSttNhanAmThanhCheMauPiiDuoc:
+      'Cloud STT nhận âm thanh; che mẫu PII được hỗ trợ trước LLM.',
+    giaiThichBangTrichDanVaGoiYXac:
+      'Giải thích bằng trích dẫn và gợi ý xác minh độc lập.',
+    capNhatNhanDinhKhiCoBangChungMoi:
+      'Cập nhật nhận định khi có bằng chứng mới.',
+    callshieldKhongLam: 'CallShield không làm',
+    khongPhatHienDeepfakeHayXacThucDanhTinh:
+      'Không phát hiện deepfake hay xác thực danh tính.',
+    khongAmThamNgheCuocGoiDiDongHoac:
+      'Không âm thầm nghe cuộc gọi di động hoặc Zalo.',
+    khongTuChanGiaoDichNganHang: 'Không tự chặn giao dịch ngân hàng.',
+    khongKetLuanAnToanKhiAiGianDoan: 'Không kết luận an toàn khi AI gián đoạn.',
+    degradedPhanTichTamGianDoan: 'DEGRADED · Phân tích tạm gián đoạn',
+    chuaDuKetQuaDeDanhGiaTrangThai:
+      'Chưa đủ kết quả để đánh giá. Trạng thái slate trung tính, không dùng xanh lá để chứng nhận an toàn.',
+    motDiemDung: 'Một điểm dừng',
+    truocKhiChuyenTien: 'trước khi chuyển tiền.',
+    huongTichHopFintechDeXuatPhongGoiOpt:
+      'Hướng tích hợp FinTech đề xuất: phòng gọi opt-in → cảnh báo có bằng chứng → hướng dẫn gọi lại qua kênh chính thức trước giao dịch. Cần thỏa thuận tích hợp, quyền truy cập và đánh giá riêng; chưa phải tích hợp MoMo.',
+    metric0033800382: '~$0.0338–$0.0382',
+    uocTinhChoMotPhutDuocBaoVe: 'Ước tính cho một phút được bảo vệ.',
+    giaDinhChiPhi: 'Giả định chi phí',
+    reportCompactV200320SttHaiLuong0:
+      'Report compact v2: $0.0320 STT hai luồng + $0.0018 LLM = $0.0338/phút. Bản tổng hợp: $0.0320 STT + $0.00618 LLM = $0.03818/phút. Khác giả định LLM; không phải khoảng giá nhà cung cấp cam kết. LiveKit Build được tính $0; chưa gồm caller-agent, TTS, hosting, thuế hay vận hành.',
+  },
   selfTestLive: {
     minimizeAlert: 'Thu gọn cảnh báo',
     expandAlert: 'Mở rộng cảnh báo',

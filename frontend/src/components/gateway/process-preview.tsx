@@ -5,7 +5,7 @@ const icons = [AudioLines, ScanText, FileCheck2];
 
 export function ProcessPreview() {
   return (
-    <div id="cach-hoat-dong" className="order-2 scroll-mt-8 md:order-1">
+    <div className="order-2 scroll-mt-8 md:order-1">
       <ol className="process-flow" aria-label={vi.gateway.processLabel}>
         {vi.gateway.process.map((step, index) => {
           const Icon = icons[index];

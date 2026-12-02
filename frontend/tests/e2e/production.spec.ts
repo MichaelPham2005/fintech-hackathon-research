@@ -1,5 +1,64 @@
 import { test, expect } from '@playwright/test';
 
+test('landing forensics, context and pipeline work from the keyboard', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const reminder = page.getByRole('tab', { name: 'Nhắc bảo mật ngân hàng' });
+  await reminder.focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByText('NO ALERT · Không có yêu cầu đáng ngờ trong câu này'),
+  ).toBeVisible();
+  const context = page.getByRole('tablist', {
+    name: 'Cùng từ khóa, khác ý định',
+  });
+  await context.getByRole('tab', { name: 'Yêu cầu OTP', exact: true }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('NEGATED · Lời khuyên bảo mật')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('REPORTED · Lời kể lại')).toBeVisible();
+  await page.getByRole('tab', { name: /3 AI hiểu ngữ cảnh/ }).click();
+  await expect(
+    page.getByText('1,760 → 305 tokens', { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByText('Phương pháp đo, ngoại lệ và phiên bản', { exact: true })
+    .click();
+  await expect(page.getByText(/hai ngoại lệ 3.53 s và 4.75 s/)).toBeVisible();
+  const deepLinks = page.locator('.scenario-links a');
+  await expect(deepLinks).toHaveCount(8);
+  for (const href of await deepLinks.evaluateAll((elements) =>
+    elements.map((element) => element.getAttribute('href')!),
+  )) {
+    expect((await page.request.get(href)).status()).toBe(200);
+  }
+});
+
+for (const width of [390, 768, 1280, 1440]) {
+  test(
+    'landing story fits and renders at ' + width + 'px',
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+      await page.getByRole('tab', { name: 'Nhắc bảo mật ngân hàng' }).click();
+      await page.getByRole('tab', { name: /5 Quy tắc quyết định/ }).click();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+      await page.screenshot({
+        path: '.cache/playwright/landing-' + width + '.png',
+        fullPage: true,
+      });
+    },
+  );
+}
+
 test('gateway exposes Self-Test and Live Test while keeping Auto Demo and the gallery unavailable', async ({
   page,
   request,
@@ -76,7 +135,7 @@ for (const [width, height] of [
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Nhận ra dấu hiệu thao túng tài chính ngay trong cuộc gọi',
+      'Before money moves, words do.',
     );
     expect(
       await page.evaluate(
@@ -154,7 +213,7 @@ test('primary action opens the existing Self-Test entry using the keyboard', asy
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Nhận ra dấu hiệu thao túng tài chính ngay trong cuộc gọi',
+    'Before money moves, words do.',
   );
   await expect(
     page.getByRole('link', { name: 'Khám phá tình huống', exact: true }),
