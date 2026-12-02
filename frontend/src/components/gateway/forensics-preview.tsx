@@ -20,9 +20,6 @@ export function ForensicsPreview() {
         <LiveWaveformBars />
         <span>{vi.landing.hoiThoaiBangChungQuyetDinh}</span>
       </div>
-      <p className="story-caption">
-        {vi.landing.minhHoaTuongTacKhongPhaiKetQuaAi}
-      </p>
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList
           aria-label={vi.landing.chonMinhHoaCuocGoi}
@@ -76,9 +73,6 @@ export function ForensicsPreview() {
                   <p>{example.explanation}</p>
                 </div>
               </div>
-              <p className="policy-line">
-                {vi.landing.quyTacMinhHoa + ' ' + example.policy}
-              </p>
             </motion.div>
           </TabsContent>
         ))}

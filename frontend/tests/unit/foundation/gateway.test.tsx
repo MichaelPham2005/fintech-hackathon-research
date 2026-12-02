@@ -165,9 +165,6 @@ describe('gateway availability', () => {
     expect(
       screen.getByRole('list', { name: 'Minh họa cách CallShield hỗ trợ' }),
     ).toBeVisible();
-    expect(
-      screen.getByText('Minh họa tương tác · không phải kết quả AI trực tiếp'),
-    ).toBeVisible();
     expect(screen.queryByText('Xử lý qua AI thật')).not.toBeInTheDocument();
   });
   it('does not let a disabled service affect reported health', () => {

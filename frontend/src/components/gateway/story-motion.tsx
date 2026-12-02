@@ -65,9 +65,6 @@ export function StaggeredGroup({
   children: ReactNode;
   className?: string;
 }) {
-  if (typeof IntersectionObserver === 'undefined') {
-    return <div className={className}>{children}</div>;
-  }
   return (
     <motion.div
       className={className}
@@ -92,9 +89,6 @@ export function StaggeredItem({
   children: ReactNode;
   className?: string;
 }) {
-  if (typeof IntersectionObserver === 'undefined') {
-    return <div className={className}>{children}</div>;
-  }
   return (
     <motion.div className={className} variants={staggerItemVariants}>
       {children}
