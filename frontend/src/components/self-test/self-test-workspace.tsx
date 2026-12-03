@@ -17,6 +17,7 @@ import { selectActivePolicy } from '@/domain/self-test/selectors';
 import { useSelfTestRun } from '@/hooks/use-self-test-run';
 import { vi } from '@/i18n/vi';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
+import { ScenarioCapabilities } from './scenario-capabilities';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import {
@@ -323,6 +324,19 @@ function WorkspaceSession({
         <div>
           <h1 tabIndex={-1}>{vi.workspace.title}</h1>
           <p className="ws-subtitle">{vi.workspace.subtitle}</p>
+          <div
+            className="ws-goal-chips"
+            aria-label={vi.workspace.capability}
+            title={scenario.testGoalVi}
+          >
+            <span className="ws-goal-chips-label">
+              {vi.workspace.capability}
+            </span>
+            <ScenarioCapabilities
+              ids={scenario.capabilityIds}
+              className="ws-goal-chips-list"
+            />
+          </div>
         </div>
         {['completed', 'stopped', 'failed'].includes(run.status) && (
           <div className="ws-header-mode">

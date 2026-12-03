@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { ScenarioCapabilities } from './scenario-capabilities';
 import { formatDuration } from '@/lib/format-duration';
 import { Button } from '@/components/ui/button';
@@ -44,20 +45,28 @@ const tones = {
 export function ScenarioCard({
   scenario,
   health = 'unknown',
+  comingSoon = false,
 }: {
   scenario: ScenarioDefinition;
   health?: ServiceHealth;
+  comingSoon?: boolean;
 }) {
   const Icon = icons[scenario.id as keyof typeof icons] ?? Shield;
   const mode = scenario.executionModes.includes('ui_simulation')
     ? 'ui_simulation'
     : scenario.executionModes[0];
-  const available = scenario.enabled && health !== 'unavailable';
+  const available = !comingSoon && scenario.enabled && health !== 'unavailable';
   return (
     <Card
       role="region"
       aria-labelledby={`scenario-${scenario.id}-title`}
-      className="flex h-full min-w-0 flex-col p-5 transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-elevated md:p-6"
+      data-coming-soon={comingSoon || undefined}
+      className={cn(
+        'flex h-full min-w-0 flex-col p-5 transition-[border-color,box-shadow] md:p-6',
+        comingSoon
+          ? 'bg-muted/35 opacity-75'
+          : 'hover:border-primary/40 hover:shadow-elevated',
+      )}
     >
       <div className="flex items-center gap-4">
         <span
@@ -68,12 +77,19 @@ export function ScenarioCard({
         >
           <Icon className="size-7" aria-hidden="true" />
         </span>
-        <h2
-          id={`scenario-${scenario.id}-title`}
-          className="text-body-lg font-bold leading-snug"
-        >
-          {scenario.titleVi}
-        </h2>
+        <div className="min-w-0 flex-1">
+          <h2
+            id={`scenario-${scenario.id}-title`}
+            className="text-body-lg font-bold leading-snug"
+          >
+            {scenario.titleVi}
+          </h2>
+          {comingSoon && (
+            <Badge variant="outline" className="mt-1.5">
+              {vi.lab.comingSoon}
+            </Badge>
+          )}
+        </div>
       </div>
       <p className="mt-5 text-small leading-relaxed text-muted-foreground">
         {scenario.summaryVi}
@@ -116,6 +132,10 @@ export function ScenarioCard({
               {vi.lab.run}
               <ArrowRight aria-hidden="true" />
             </Link>
+          </Button>
+        ) : comingSoon ? (
+          <Button disabled variant="secondary" className="ml-auto">
+            {vi.lab.comingSoonDescription}
           </Button>
         ) : (
           <Button disabled variant="secondary">

@@ -19,6 +19,26 @@
   font-weight: 700;
   letter-spacing: -0.04em;
 }
+.ws-goal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+}
+.ws-goal-chips-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.ws-goal-chips-list {
+  gap: 6px;
+}
+.ws-goal-chips-list > * {
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 2px 9px;
+}
 .ws-view-only {
   display: flex;
   align-items: flex-start;
@@ -2035,4 +2055,197 @@
   line-height: 1.45;
   color: var(--text-primary);
   margin: 0;
+}
+.ws-investigation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.ws-investigation-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ws-investigation-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-accent);
+  color: var(--brand-teal);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ws-investigation-timing {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.ws-investigation-hypotheses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.ws-investigation-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--brand-navy);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ws-knowledge-embedded {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-default);
+}
+.ws-knowledge-list,
+.ws-routes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-knowledge-item,
+.ws-route-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+.ws-route-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.ws-route-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ws-section-subheading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin: 0 0 6px;
+}
+.ws-routes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ws-inline-disclosure {
+  font-size: 13px;
+}
+.ws-inline-disclosure > summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ws-source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-source-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ws-source-quote {
+  margin: 2px 0;
+  padding: 4px 10px;
+  border-left: 2px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+.ws-context-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+.ws-context-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-context-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ws-context-quote {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.ws-trace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-trace-record {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+.ws-trace-record-head,
+.ws-trace-call-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 13px;
+}
+.ws-trace-calls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-trace-call {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-default);
 }

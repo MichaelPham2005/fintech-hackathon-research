@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import type { Observation, SelfTestRun } from '@/domain/self-test/run';
 import type { ScenarioDefinition } from '@/domain/self-test/scenario';
-import { ScenarioCapabilities } from '../scenario-capabilities';
 import {
   isObservationSupported,
   selectActivePolicy,
@@ -29,6 +28,7 @@ import { KnowledgePanel } from './knowledge-panel';
 import { InvestigationPanel } from './investigation-panel';
 import { ActionGuidance } from './action-guidance';
 import { selectObservationTone } from '@/domain/self-test/action-guidance';
+import { isInvestigationCurrent } from '@/domain/self-test/investigation';
 
 export function ProcessingStageRail({ run }: { run: SelfTestRun }) {
   return (
@@ -480,8 +480,18 @@ export function AiPanels({
           <p className="ws-empty">{vi.workspace.observationsEmpty}</p>
         )}
       </section>
-      <UncertaintyCard />
-      <KnowledgePanel policy={selectActivePolicy(run)} />
+      {(() => {
+        const latestInv = run.investigations?.at(-1);
+        const investigationShowsKnowledge =
+          !run.protectionStoppedAt &&
+          !!latestInv &&
+          ((latestInv.status === 'complete' &&
+            isInvestigationCurrent(run, latestInv)) ||
+            latestInv.status === 'unavailable');
+        return !investigationShowsKnowledge ? (
+          <KnowledgePanel policy={selectActivePolicy(run)} />
+        ) : null;
+      })()}
       <InvestigationPanel run={run} />
       {(selectActivePolicy(run) ||
         run.userDecisions?.at(-1)?.action === 'end_and_verify') && (
@@ -492,15 +502,6 @@ export function AiPanels({
             emergency={scenario?.id === 'family-emergency'}
           />
         </details>
-      )}
-      {scenario && (
-        <section className="ws-card">
-          <h2 className="ws-card-title">{vi.workspace.capability}</h2>
-          <p className="text-small text-muted-foreground">
-            {scenario.testGoalVi}
-          </p>
-          <ScenarioCapabilities ids={scenario.capabilityIds} className="mt-3" />
-        </section>
       )}
     </div>
   );

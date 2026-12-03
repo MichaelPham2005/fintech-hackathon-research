@@ -16,6 +16,18 @@ import { LabHeader } from './lab-header';
 import { ScenarioCard } from './scenario-card';
 import { ShieldGuide } from './shield-guide';
 
+const HIDDEN_LAB_SCENARIO_IDS = new Set([
+  'insufficient-evidence',
+  'ai-degraded',
+]);
+const COMING_SOON_LAB_SCENARIO_IDS = new Set([
+  'reported-scam',
+  'speaker-correction',
+]);
+const labCategories = scenarioCategories.filter(
+  (category) => category !== 'resilience' && category !== 'advanced',
+);
+
 export function ScenarioLab({
   scenarios,
   state = 'ready',
@@ -27,10 +39,13 @@ export function ScenarioLab({
 }) {
   const [filter, setFilter] = useState<ScenarioCategory | 'all'>('all');
   const router = useRouter();
+  const visibleScenarios = scenarios.filter(
+    (scenario) => !HIDDEN_LAB_SCENARIO_IDS.has(scenario.id),
+  );
   const filtered =
     filter === 'all'
-      ? scenarios
-      : scenarios.filter((scenario) => scenario.category === filter);
+      ? visibleScenarios
+      : visibleScenarios.filter((scenario) => scenario.category === filter);
   return (
     <div className="space-y-7">
       <div className="grid items-start gap-6 xl:grid-cols-[1.4fr_1fr]">
@@ -40,7 +55,7 @@ export function ScenarioLab({
       <Alert className="flex items-start gap-3 [&>svg]:mb-0">
         <Info aria-hidden="true" />
         <AlertDescription>
-          {scenarios.some((item) =>
+          {visibleScenarios.some((item) =>
             item.executionModes.includes('replay_real_pipeline'),
           )
             ? vi.selfTestBackend.catalogue
@@ -61,7 +76,7 @@ export function ScenarioLab({
         aria-label={vi.lab.filtersLabel}
         className="flex flex-wrap gap-2"
       >
-        {(['all', ...scenarioCategories] as const).map((category) => (
+        {(['all', ...labCategories] as const).map((category) => (
           <Button
             key={category}
             variant="outline"
@@ -78,9 +93,10 @@ export function ScenarioLab({
             </span>
             <span className="text-caption text-muted-foreground">
               {category === 'all'
-                ? scenarios.length
-                : scenarios.filter((scenario) => scenario.category === category)
-                    .length}
+                ? visibleScenarios.length
+                : visibleScenarios.filter(
+                    (scenario) => scenario.category === category,
+                  ).length}
             </span>
           </Button>
         ))}
@@ -119,6 +135,7 @@ export function ScenarioLab({
               key={scenario.id}
               scenario={scenario}
               health={health}
+              comingSoon={COMING_SOON_LAB_SCENARIO_IDS.has(scenario.id)}
             />
           ))}
         </section>

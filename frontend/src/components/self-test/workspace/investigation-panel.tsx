@@ -1,163 +1,266 @@
 import type { SelfTestRun } from '@/domain/self-test/run';
-import { isInvestigationCurrent } from '@/domain/self-test/investigation';
+import {
+  isInvestigationCurrent,
+  type InvestigationRecord,
+} from '@/domain/self-test/investigation';
 import { vi } from '@/i18n/vi';
 import { KnowledgePanel } from './knowledge-panel';
+
+function formatScenarioLabel(code: string): string {
+  return Object.hasOwn(vi.investigation.scenarioLabels, code)
+    ? vi.investigation.scenarioLabels[
+        code as keyof typeof vi.investigation.scenarioLabels
+      ]
+    : vi.investigation.scenarioLabels.UNKNOWN;
+}
+
+function formatOrganizationLabel(code: string): string {
+  return Object.hasOwn(vi.investigation.organizationLabels, code)
+    ? vi.investigation.organizationLabels[
+        code as keyof typeof vi.investigation.organizationLabels
+      ]
+    : code;
+}
+
+function formatResultLabels(
+  record: InvestigationRecord,
+  resultIds: string[],
+): string[] {
+  const cardById = new Map(
+    record.knowledge.cards.map((card) => [card.id, card.statementVi]),
+  );
+  const routeById = new Map(
+    record.knowledge.verificationRoutes.map((route) => [
+      route.id,
+      route.labelVi,
+    ]),
+  );
+  return resultIds
+    .map((id) => routeById.get(id) ?? cardById.get(id))
+    .filter((label): label is string => Boolean(label));
+}
 
 export function InvestigationPanel({ run }: { run: SelfTestRun }) {
   const records = run.investigations ?? [];
   if (!records.length || run.protectionStoppedAt) return null;
   const latest = records.at(-1)!;
-  const complete =
-    latest.status === 'complete' && isInvestigationCurrent(run, latest);
+  const current = isInvestigationCurrent(run, latest);
+  const complete = latest.status === 'complete' && current;
+  const hypothesisLabels = [
+    ...new Set(
+      (latest.context?.hypotheses ?? latest.input.scenarioIds).map(
+        formatScenarioLabel,
+      ),
+    ),
+  ];
+
   return (
-    <section className="ws-card space-y-3" aria-label={vi.investigation.title}>
-      <h2 className="ws-card-title">{vi.investigation.title}</h2>
+    <section
+      className="ws-card ws-investigation space-y-3"
+      aria-label={vi.investigation.title}
+    >
+      <div className="ws-investigation-head">
+        <h2 className="ws-card-title">{vi.investigation.title}</h2>
+        <div className="ws-investigation-status-row">
+          <span role="status" className="ws-investigation-pill">
+            {vi.investigation.status[latest.status]}
+          </span>
+          {latest.timings && (
+            <span className="ws-investigation-timing">
+              {Math.round(latest.timings.totalMs) + ' ms'}
+            </span>
+          )}
+        </div>
+      </div>
       <p className="text-small text-muted-foreground">
         {vi.investigation.intro}
       </p>
-      <p role="status">{vi.investigation.status[latest.status]}</p>
+      {hypothesisLabels.length > 0 && current && (
+        <div className="ws-investigation-hypotheses">
+          <span className="ws-goal-chips-label">
+            {vi.investigation.hypotheses}
+          </span>
+          {hypothesisLabels.map((label) => (
+            <span key={label} className="ws-investigation-chip">
+              {label}
+            </span>
+          ))}
+        </div>
+      )}
       {latest.errorCode && (
         <p className="text-small">
           {vi.investigation.errors[latest.errorCode]}
         </p>
       )}
-      {latest.context && isInvestigationCurrent(run, latest) && (
-        <details>
-          <summary className="cursor-pointer text-small">
-            {vi.investigation.context}
-          </summary>
-          <p className="text-small">
-            {vi.investigation.hypotheses +
-              ' · ' +
-              latest.context.hypotheses.join(', ')}
-          </p>
-          <h3 className="mt-2 font-semibold">{vi.investigation.supporting}</h3>
-          <ul>
-            {latest.context.supportingRefs.map((ref) => (
-              <li key={ref.findingId + ref.spanId}>
-                <p className="text-caption">
-                  {vi.investigation.timelineSpeaker[ref.speaker]}
-                </p>
-                <q>{ref.quoteVi}</q>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-2 font-semibold">{vi.investigation.opposing}</h3>
-          <ul>
-            {latest.context.opposingRefs.map((ref) => (
-              <li key={ref.findingId + ref.spanId}>
-                <p className="text-caption">
-                  {vi.investigation.timelineSpeaker[ref.speaker]}
-                </p>
-                <q>{ref.quoteVi}</q>
-                <p className="text-caption">
-                  {vi.investigation.referenceStatus[ref.validity]}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-2 font-semibold">{vi.investigation.unknowns}</h3>
-          <ul>
-            {latest.context.unknowns.map((unknown) => (
-              <li key={unknown} className="text-small">
-                {unknown}
-              </li>
-            ))}
-          </ul>
+      {complete && <KnowledgePanel knowledge={latest.knowledge} embedded />}
+      {latest.status === 'unavailable' && (
+        <KnowledgePanel knowledge={latest.knowledge} embedded />
+      )}
+      {latest.context && current && (
+        <details className="ws-inline-disclosure">
+          <summary>{vi.investigation.context}</summary>
+          <div className="ws-context-body">
+            {latest.context.supportingRefs.length > 0 && (
+              <div>
+                <h3 className="ws-section-subheading">
+                  {vi.investigation.supporting}
+                </h3>
+                <ul className="ws-context-list">
+                  {latest.context.supportingRefs.map((ref) => (
+                    <li key={ref.findingId + ref.spanId}>
+                      <span className="text-caption text-muted-foreground">
+                        {vi.investigation.timelineSpeaker[ref.speaker]}
+                      </span>
+                      <q className="ws-context-quote">{ref.quoteVi}</q>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {latest.context.opposingRefs.length > 0 && (
+              <div>
+                <h3 className="ws-section-subheading">
+                  {vi.investigation.opposing}
+                </h3>
+                <ul className="ws-context-list">
+                  {latest.context.opposingRefs.map((ref) => (
+                    <li key={ref.findingId + ref.spanId}>
+                      <span className="text-caption text-muted-foreground">
+                        {vi.investigation.timelineSpeaker[ref.speaker]}
+                      </span>
+                      <q className="ws-context-quote">{ref.quoteVi}</q>
+                      <span className="text-caption text-muted-foreground">
+                        {vi.investigation.referenceStatus[ref.validity]}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {latest.context.unknowns.length > 0 && (
+              <div>
+                <h3 className="ws-section-subheading">
+                  {vi.investigation.unknowns}
+                </h3>
+                <ul className="ws-context-list">
+                  {latest.context.unknowns.map((unknown) => (
+                    <li key={unknown} className="text-small">
+                      {unknown}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </details>
       )}
-      {complete && <KnowledgePanel knowledge={latest.knowledge} />}
-      {latest.status === 'unavailable' && (
-        <KnowledgePanel knowledge={latest.knowledge} />
-      )}
-      <details>
-        <summary className="cursor-pointer text-small">
-          {vi.investigation.traces}
-        </summary>
-        <ol className="space-y-4 pt-3">
-          {[...records].reverse().map((record) => (
-            <li className="space-y-2 border-t pt-3" key={record.id}>
-              <p className="font-semibold">
-                {vi.investigation.status[record.status]}
-              </p>
-              <p className="text-small">{record.reasonVi}</p>
-              <p className="text-caption text-muted-foreground">
-                {vi.investigation.synthesis +
-                  ' · ' +
-                  record.synthesisCount +
-                  '/1'}
-              </p>
-              {record.timings && (
-                <p className="text-caption">
-                  {vi.investigation.duration +
-                    ' · ' +
-                    Math.round(record.timings.totalMs) +
-                    ' ms'}
-                </p>
-              )}
-              <ol className="space-y-3">
-                {record.toolCalls.map((call) => (
-                  <li key={call.id} className="space-y-1 text-small">
-                    <strong>{vi.investigation.tools[call.toolId]}</strong>
-                    <p>{call.reasonVi}</p>
-                    <p>{vi.investigation.toolStatus[call.status]}</p>
-                    {call.errorCode && (
-                      <p>{vi.investigation.errors[call.errorCode]}</p>
-                    )}
-                    <details>
-                      <summary className="cursor-pointer">
-                        {vi.investigation.query}
-                      </summary>
-                      <pre className="whitespace-pre-wrap break-words text-caption">
-                        {JSON.stringify(call.query, null, 2)}
-                      </pre>
-                    </details>
-                    {!!call.resultIds.length && (
-                      <p>
-                        {vi.investigation.result +
-                          ' · ' +
-                          call.resultIds.join(', ')}
-                      </p>
-                    )}
-                    {call.latencyMs !== undefined && (
-                      <p className="text-caption">
-                        {Math.round(call.latencyMs) + ' ms'}
-                      </p>
-                    )}
-                    {!!call.sourceRefs.length && (
-                      <details>
-                        <summary className="cursor-pointer">
-                          {vi.investigation.sources}
-                        </summary>
-                        <ul className="space-y-2 pt-2">
-                          {call.sourceRefs.map((source) => (
-                            <li key={source.id}>
-                              <a
-                                className="ws-evidence-link"
-                                href={source.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {source.publisher + ' · ' + source.id}
-                              </a>
-                              <p className="text-caption">
-                                {vi.knowledge.checked +
-                                  ' · ' +
-                                  source.checkedAt}
-                              </p>
-                              <code className="break-all text-caption">
-                                {source.version}
-                              </code>
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </li>
-          ))}
+      <details className="ws-inline-disclosure">
+        <summary>{vi.investigation.traces}</summary>
+        <ol className="ws-trace-list">
+          {[...records].reverse().map((record) => {
+            const sourceTitleById = new Map(
+              record.knowledge.sources.map((s) => [s.id, s.titleVi]),
+            );
+            return (
+              <li className="ws-trace-record" key={record.id}>
+                <div className="ws-trace-record-head">
+                  <strong>{vi.investigation.status[record.status]}</strong>
+                  {record.timings && (
+                    <span className="text-caption text-muted-foreground">
+                      {Math.round(record.timings.totalMs) + ' ms'}
+                    </span>
+                  )}
+                </div>
+                <ol className="ws-trace-calls">
+                  {record.toolCalls.map((call) => {
+                    const scenarioText = [
+                      ...new Set(
+                        call.query.scenarioIds.map(formatScenarioLabel),
+                      ),
+                    ].join(', ');
+                    const orgText = call.query.organizationIds
+                      .map(formatOrganizationLabel)
+                      .join(', ');
+                    const matchedLabels = formatResultLabels(
+                      record,
+                      call.resultIds,
+                    );
+                    return (
+                      <li key={call.id} className="ws-trace-call">
+                        <div className="ws-trace-call-head">
+                          <strong>{vi.investigation.tools[call.toolId]}</strong>
+                          <span className="text-caption text-muted-foreground">
+                            {vi.investigation.toolStatus[call.status]}
+                            {call.latencyMs !== undefined &&
+                              ' · ' + Math.round(call.latencyMs) + ' ms'}
+                          </span>
+                        </div>
+                        {call.errorCode && (
+                          <p className="text-small">
+                            {vi.investigation.errors[call.errorCode]}
+                          </p>
+                        )}
+                        {scenarioText && (
+                          <p className="text-caption text-muted-foreground">
+                            {vi.investigation.query + ': ' + scenarioText}
+                            {orgText
+                              ? ' · ' +
+                                vi.investigation.organizations +
+                                ': ' +
+                                orgText
+                              : ''}
+                          </p>
+                        )}
+                        {call.resultIds.length > 0 && (
+                          <p className="text-caption text-muted-foreground">
+                            {vi.investigation.result +
+                              ': ' +
+                              (matchedLabels.length > 0
+                                ? matchedLabels.join(', ')
+                                : vi.investigation.resultCount(
+                                    call.resultIds.length,
+                                  ))}
+                          </p>
+                        )}
+                        {call.sourceRefs.length > 0 && (
+                          <details className="ws-inline-disclosure">
+                            <summary>{vi.investigation.sources}</summary>
+                            <ul className="ws-source-list">
+                              {call.sourceRefs.map((source) => {
+                                const title = sourceTitleById.get(source.id);
+                                return (
+                                  <li
+                                    key={source.id}
+                                    className="ws-source-item"
+                                  >
+                                    <a
+                                      className="ws-evidence-link"
+                                      href={source.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                    >
+                                      {title
+                                        ? source.publisher + ' · ' + title
+                                        : source.publisher}
+                                    </a>
+                                    <span className="text-caption text-muted-foreground">
+                                      {vi.knowledge.checked +
+                                        ' · ' +
+                                        source.checkedAt}
+                                    </span>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </details>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </li>
+            );
+          })}
         </ol>
       </details>
     </section>

@@ -156,12 +156,19 @@ it('shows grounded guidance and actual tool/source traces outside the concise ph
   expect(
     panel.getByText(vi.investigation.tools.curated_knowledge),
   ).toBeVisible();
-  expect(panel.getByText('10 ms')).toBeVisible();
-  await userEvent.click(panel.getByText(vi.investigation.query));
-  expect(panel.getByText(/"SC01"/)).toBeVisible();
+  expect(panel.getByText(/10 ms/)).toBeVisible();
+  expect(
+    panel.getByText(
+      vi.investigation.query + ': ' + vi.investigation.scenarioLabels.SC01,
+    ),
+  ).toBeVisible();
+  expect(panel.queryByText(/"SC01"/)).not.toBeInTheDocument();
+  expect(panel.queryByText(/sha256:/)).not.toBeInTheDocument();
   await userEvent.click(panel.getByText(vi.investigation.sources));
   expect(
-    panel.getByRole('link', { name: /Nguồn kiểm thử.*source/ }),
+    panel.getAllByRole('link', {
+      name: /Nguồn kiểm thử · Tài liệu kiểm thử/,
+    })[0],
   ).toHaveAttribute('href', 'https://example.org/source');
 });
 
@@ -289,7 +296,8 @@ it('missing source status is explicit and revocation clears all investigation co
   const next = selfTestReducer(state, event(state, missing));
   const view = render(<InvestigationPanel run={next.run} />);
   await userEvent.click(screen.getByText(vi.knowledge.gaps));
-  expect(screen.getByText(/missing-source/)).toBeVisible();
+  expect(screen.getByText(vi.knowledge.gapStatus.missing)).toBeVisible();
+  expect(screen.queryByText(/missing-source/)).not.toBeInTheDocument();
   const stopped = selfTestReducer(next, {
     type: 'run.snapshot',
     runId: next.run.id,

@@ -98,7 +98,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.ws-focus .ws-ai-stack > .ws-degraded {
+.ws-focus .ws-ai-stack > .ws-degraded,
+.ws-focus .ws-ai-stack > .ws-card:only-child {
   grid-column: 1 / -1;
 }
 .ws-focus .ws-phone-content {

@@ -150,6 +150,12 @@ it('shows processing pipeline at top and opens agent evidence by default with to
   expect(view.container.querySelector('.ws-stage-rail')).toBeInTheDocument();
   expect(view.container.querySelector('#evidence-title')).toBeInTheDocument();
   expect(
+    view.container.querySelector('.ws-header .ws-goal-chips'),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByText(copy.workspace.uncertainty),
+  ).not.toBeInTheDocument();
+  expect(
     screen.getByRole('button', { name: copy.workspace.agentDetails }),
   ).toHaveAttribute('aria-expanded', 'true');
   await click(copy.workspace.agentDetails);

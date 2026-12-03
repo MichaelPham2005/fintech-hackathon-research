@@ -92,9 +92,22 @@ export const vi = {
       'Tra cứu hướng dẫn đã duyệt để hỗ trợ tự xác minh. Danh tính người gọi vẫn chưa được xác minh.',
     traces: 'Lịch sử tra cứu và nguồn',
     query: 'Ngữ cảnh tra cứu',
-    result: 'Kết quả',
+    organizations: 'Tổ chức liên quan',
+    result: 'Kết quả đối chiếu',
+    resultCount: (count: number) => `${count} mục đã duyệt`,
     sources: 'Nguồn hỗ trợ',
     synthesis: 'Tổng hợp từ nội dung có nguồn',
+    scenarioLabels: {
+      SC01: 'Giả danh cơ quan chức năng / công an',
+      SC02: 'Tình huống cấp cứu người thân',
+      SC03: 'Giả mạo người quen / gia đình',
+      SC04: 'Cơ hội học bổng / việc làm thu phí',
+      SC05: 'Quà tặng / hoàn tiền / hỗ trợ rút tiền',
+      UNKNOWN: 'Ngữ cảnh chung',
+    },
+    organizationLabels: {
+      MOMO: 'MoMo',
+    },
     tools: {
       curated_knowledge: 'Tra cứu kiến thức đã duyệt',
       curated_routes: 'Tra cứu kênh tự xác minh đã duyệt',
@@ -799,7 +812,7 @@ export const vi = {
     workspace:
       'Lời thoại người gọi AI và lời đáp của bạn được phân tích trong cuộc gọi.',
     catalogue:
-      'Cả tám tình huống hỗ trợ người gọi AI tương tác, trả lời bằng micro và phân tích hội thoại. Mỗi tình huống có mục tiêu riêng.',
+      'Các tình huống khả dụng hỗ trợ người gọi AI tương tác, trả lời bằng micro và phân tích hội thoại. Mỗi tình huống có mục tiêu riêng.',
     transcript: 'Mỗi dòng ghi rõ nguồn lời thoại và thời điểm nhận.',
     controls: 'Lời thoại tương tác',
     connecting: 'Đang kết nối để nhận kết quả phân tích…',
@@ -951,6 +964,8 @@ export const vi = {
     unavailableDescription:
       'Vui lòng thử lại sau. Chưa có hội thoại nào được phân tích.',
     scenarioUnavailable: 'Tình huống chưa khả dụng',
+    comingSoon: 'Sắp có',
+    comingSoonDescription: 'Sắp có · Đang hoàn thiện',
     degraded:
       'Một số dịch vụ đang gián đoạn. Các tình huống minh họa còn khả dụng vẫn có thể được mở.',
     serviceUnavailable:

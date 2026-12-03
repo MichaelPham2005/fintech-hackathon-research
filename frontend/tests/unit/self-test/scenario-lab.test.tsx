@@ -89,9 +89,32 @@ describe('scenario catalogue contract', () => {
 });
 
 describe('Scenario Lab', () => {
-  it('shows goals, audio metadata and valid CTA destinations for all eight scenarios', () => {
+  it('hides removed scenarios, disables coming-soon scenarios, and renders active CTAs', () => {
     render(<ScenarioLab scenarios={mockScenarioCatalogue} />);
-    for (const scenario of mockScenarioCatalogue) {
+    expect(
+      screen.queryByRole('region', { name: 'Chưa đủ bằng chứng' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'AI tạm gián đoạn' }),
+    ).not.toBeInTheDocument();
+
+    for (const id of ['reported-scam', 'speaker-correction']) {
+      const scenario = mockScenarioCatalogue.find((s) => s.id === id)!;
+      const card = within(
+        screen.getByRole('region', { name: scenario.titleVi }),
+      );
+      expect(card.getByText('Sắp có')).toBeVisible();
+      expect(card.getByRole('button', { name: /Sắp có/ })).toBeDisabled();
+      expect(card.queryByRole('link')).not.toBeInTheDocument();
+    }
+
+    for (const id of [
+      'police-impersonation',
+      'family-emergency',
+      'scholarship-fee',
+      'otp-negation',
+    ]) {
+      const scenario = mockScenarioCatalogue.find((s) => s.id === id)!;
       const card = within(
         screen.getByRole('region', { name: scenario.titleVi }),
       );
@@ -105,16 +128,14 @@ describe('Scenario Lab', () => {
     }
     expect(screen.queryByText('Xử lý qua AI thật')).not.toBeInTheDocument();
   });
-  it('filters capabilities and restores all scenarios', async () => {
+  it('filters capabilities and restores all visible scenarios', async () => {
     const user = userEvent.setup();
     render(<ScenarioLab scenarios={mockScenarioCatalogue} />);
     const filters = within(
       screen.getByRole('group', { name: 'Lọc theo khả năng hỗ trợ' }),
     );
     await user.click(filters.getByRole('button', { name: /Hiểu ngữ cảnh/ }));
-    expect(
-      screen.getAllByRole('link', { name: 'Khám phá tình huống' }),
-    ).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: /Sắp có/ })).toHaveLength(2);
     expect(
       screen.queryByRole('region', { name: 'Giả danh công an' }),
     ).not.toBeInTheDocument();
@@ -125,7 +146,7 @@ describe('Scenario Lab', () => {
     await user.click(filters.getByRole('button', { name: /Tất cả/ }));
     expect(
       screen.getAllByRole('link', { name: 'Khám phá tình huống' }),
-    ).toHaveLength(8);
+    ).toHaveLength(4);
   });
   it('keeps the guide visible without dismissal controls', () => {
     render(<ScenarioLab scenarios={mockScenarioCatalogue} />);
@@ -154,7 +175,7 @@ describe('Scenario Lab', () => {
     ).toBeDisabled();
     expect(
       screen.getAllByRole('link', { name: 'Khám phá tình huống' }),
-    ).toHaveLength(7);
+    ).toHaveLength(3);
   });
   it('shows an empty catalogue without navigation to missing scenarios', () => {
     render(<ScenarioLab scenarios={[]} />);
@@ -187,8 +208,9 @@ describe('Scenario Lab', () => {
     ).not.toBeInTheDocument();
     expect(
       screen.getAllByRole('button', { name: 'Tình huống chưa khả dụng' }),
-    ).toHaveLength(8);
-    expect(screen.getAllByText('Điểm đáng chú ý')).toHaveLength(8);
+    ).toHaveLength(4);
+    expect(screen.getAllByRole('button', { name: /Sắp có/ })).toHaveLength(2);
+    expect(screen.getAllByText('Điểm đáng chú ý')).toHaveLength(6);
   });
   it('resets an empty category without losing the available catalogue', async () => {
     render(

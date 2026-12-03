@@ -2,8 +2,14 @@ import type { PolicyDecision } from '@/domain/shared/analysis';
 import type { KnowledgePresentation } from '@/domain/self-test/knowledge';
 import { vi } from '@/i18n/vi';
 
-export function KnowledgePanel({ policy, knowledge: suppliedKnowledge }: {
-  policy?: PolicyDecision; knowledge?: KnowledgePresentation;
+export function KnowledgePanel({
+  policy,
+  knowledge: suppliedKnowledge,
+  embedded = false,
+}: {
+  policy?: PolicyDecision;
+  knowledge?: KnowledgePresentation;
+  embedded?: boolean;
 }) {
   if (!policy && !suppliedKnowledge) return null;
   const knowledge = suppliedKnowledge ?? policy?.knowledge;
@@ -11,132 +17,122 @@ export function KnowledgePanel({ policy, knowledge: suppliedKnowledge }: {
     knowledge?.sources.map((source) => [source.id, source]),
   );
   return (
-    <section className="ws-card space-y-3" aria-label={vi.knowledge.title}>
-      <h2 className="ws-card-title">{vi.knowledge.title}</h2>
+    <section
+      className={embedded ? 'ws-knowledge-embedded' : 'ws-card space-y-3'}
+      aria-label={vi.knowledge.title}
+    >
+      {!embedded && <h2 className="ws-card-title">{vi.knowledge.title}</h2>}
       {knowledge?.status === 'available' ? (
         <>
-          <p className="text-small text-muted-foreground">
-            {vi.knowledge.intro}
-          </p>
-          {knowledge.cards.map((card) => (
-            <article key={card.id} className="space-y-2 border-t pt-3">
-              <p className="font-semibold">{card.statementVi}</p>
-              <p className="text-small text-muted-foreground">
-                {card.scopeLimitVi}
-              </p>
-              <details>
-                <summary className="cursor-pointer text-small">
-                  {vi.knowledge.sources}
-                </summary>
-                <ul className="space-y-3 pt-2">
-                  {card.sourceIds.map((id) => {
-                    const source = sources.get(id);
-                    if (!source) return null;
-                    return (
-                      <li key={id} className="space-y-1 text-small">
-                        <p>{source.scopeVi}</p>
-                        {card.citations
-                          .filter((citation) => citation.sourceId === id)
-                          .map((citation) => (
-                            <blockquote key={citation.quoteVi}>
-                              {citation.quoteVi}
-                            </blockquote>
-                          ))}
-                        <p className="text-muted-foreground">
-                          {vi.knowledge.checked +
-                            vi.workspace.space +
-                            source.checkedAt}
-                        </p>
+          {!embedded && (
+            <p className="text-small text-muted-foreground">
+              {vi.knowledge.intro}
+            </p>
+          )}
+          {knowledge.cards.length > 0 && (
+            <div className="ws-knowledge-list">
+              {knowledge.cards.map((card) => (
+                <article key={card.id} className="ws-knowledge-item">
+                  <p className="font-semibold">{card.statementVi}</p>
+                  <p className="text-small text-muted-foreground">
+                    {card.scopeLimitVi}
+                  </p>
+                  <details className="ws-inline-disclosure">
+                    <summary>{vi.knowledge.sources}</summary>
+                    <ul className="ws-source-list">
+                      {card.sourceIds.map((id) => {
+                        const source = sources.get(id);
+                        if (!source) return null;
+                        return (
+                          <li key={id} className="ws-source-item">
+                            <a
+                              className="ws-evidence-link"
+                              href={source.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {source.publisher +
+                                vi.workspace.separator +
+                                source.titleVi}
+                            </a>
+                            {card.citations
+                              .filter((citation) => citation.sourceId === id)
+                              .map((citation) => (
+                                <blockquote
+                                  key={citation.quoteVi}
+                                  className="ws-source-quote"
+                                >
+                                  {citation.quoteVi}
+                                </blockquote>
+                              ))}
+                            <span className="text-caption text-muted-foreground">
+                              {vi.knowledge.checked +
+                                vi.workspace.space +
+                                source.checkedAt}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                </article>
+              ))}
+            </div>
+          )}
+          {knowledge.verificationRoutes.length > 0 && (
+            <div className="ws-routes-section">
+              <h3 className="ws-section-subheading">{vi.knowledge.routes}</h3>
+              <ul className="ws-routes-list">
+                {knowledge.verificationRoutes.map((route) => (
+                  <li key={route.id} className="ws-route-item">
+                    <div className="ws-route-head">
+                      {route.url ? (
                         <a
-                          className="ws-evidence-link"
-                          href={source.url}
+                          className="ws-evidence-link font-semibold"
+                          href={route.url}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {source.publisher +
-                            vi.workspace.separator +
-                            source.titleVi}
+                          {route.labelVi}
                         </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="mt-2 text-caption text-muted-foreground">
-                  {vi.knowledge.version +
-                    vi.workspace.space +
-                    card.version +
-                    vi.workspace.separator +
-                    vi.knowledge.reviewed +
-                    vi.workspace.space +
-                    card.reviewedAt}
-                </p>
-              </details>
-            </article>
-          ))}
-          {knowledge.verificationRoutes.length > 0 && (
-            <div className="space-y-2 border-t pt-3">
-              <h3 className="font-semibold">{vi.knowledge.routes}</h3>
-              <ul className="space-y-2 text-small">
-                {knowledge.verificationRoutes.map((route) => (
-                  <li key={route.id}>
-                    {route.url ? (
-                      <a
-                        className="ws-evidence-link"
-                        href={route.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {route.labelVi}
-                      </a>
-                    ) : (
-                      <span>{route.labelVi}</span>
-                    )}
-                    <p className="text-muted-foreground">
-                      {route.scopeLimitVi}
+                      ) : (
+                        <span className="font-semibold">{route.labelVi}</span>
+                      )}
+                      {route.freshnessStatus && (
+                        <span className="ws-route-badge">
+                          {vi.knowledge.freshness[route.freshnessStatus]}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-small text-muted-foreground">
+                      {route.lookupInstructionsVi ?? route.scopeLimitVi}
                     </p>
-                    {route.organizationVi && <p>{route.organizationVi}</p>}
-                    {route.lookupInstructionsVi && <p>{route.lookupInstructionsVi}</p>}
-                    {route.freshnessStatus && (
-                      <p className="text-caption text-muted-foreground">
-                        {vi.knowledge.freshness[route.freshnessStatus]}
-                        {route.checkedAt && ' · ' + route.checkedAt}
-                      </p>
+                    {route.sourceIds.length > 0 && (
+                      <details className="ws-inline-disclosure">
+                        <summary>{vi.knowledge.sources}</summary>
+                        <ul className="ws-source-list">
+                          {route.sourceIds.map((id) => {
+                            const source = sources.get(id);
+                            return (
+                              source && (
+                                <li key={id}>
+                                  <a
+                                    className="ws-evidence-link"
+                                    href={source.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    {source.publisher +
+                                      vi.workspace.separator +
+                                      source.titleVi}
+                                  </a>
+                                </li>
+                              )
+                            );
+                          })}
+                        </ul>
+                      </details>
                     )}
-                    <details>
-                      <summary className="cursor-pointer">
-                        {vi.knowledge.sources}
-                      </summary>
-                      <ul>
-                        {route.sourceIds.map((id) => {
-                          const source = sources.get(id);
-                          return (
-                            source && (
-                              <li key={id}>
-                                <a
-                                  className="ws-evidence-link"
-                                  href={source.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  {source.publisher +
-                                    vi.workspace.separator +
-                                    source.titleVi}
-                                </a>
-                              </li>
-                            )
-                          );
-                        })}
-                      </ul>
-                      <p className="text-caption text-muted-foreground">
-                        {vi.knowledge.version +
-                          vi.workspace.space +
-                          route.version +
-                          vi.workspace.separator +
-                          vi.knowledge.reviewed +
-                          vi.workspace.space +
-                          route.reviewedAt}
-                      </p>
-                    </details>
                   </li>
                 ))}
               </ul>
@@ -158,12 +154,12 @@ export function KnowledgePanel({ policy, knowledge: suppliedKnowledge }: {
         </p>
       )}
       {!!knowledge?.gaps.length && (
-        <details className="text-small">
-          <summary className="cursor-pointer">{vi.knowledge.gaps}</summary>
-          <ul className="space-y-1 pt-2">
+        <details className="ws-inline-disclosure">
+          <summary>{vi.knowledge.gaps}</summary>
+          <ul className="ws-source-list">
             {knowledge.gaps.map((gap) => (
-              <li key={gap.kind + gap.id}>
-                {gap.id + ' · ' + vi.knowledge.gapStatus[gap.status]}
+              <li key={gap.kind + gap.id} className="text-small">
+                {vi.knowledge.gapStatus[gap.status]}
               </li>
             ))}
           </ul>
