@@ -1,8 +1,12 @@
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, XCircle } from 'lucide-react';
 import { IntentionDemo } from './forensics-preview';
 import { PipelineExplorer } from './pipeline-explorer';
 import { AnimatedMetric } from './story-motion';
-import { MarketVisualSplit, ThreePrinciplesGrid } from './story-visuals';
+import {
+  LatencyWaterfall,
+  MarketVisualSplit,
+  ThreePrinciplesGrid,
+} from './story-visuals';
 import { references } from './story-data';
 import { vi } from '@/i18n/vi';
 
@@ -37,9 +41,10 @@ export function MarketStory() {
         <aside className="market-stat">
           <strong>
             <AnimatedMetric
-              value={8}
-              prefix={vi.landing.metric8NghinTy.slice(0, 1)}
-              suffix={vi.landing.metric8NghinTy.slice(2)}
+              value={8000}
+              prefix={vi.landing.metric8TyPrefix}
+              suffix={vi.landing.metric8TySuffix}
+              locales="vi-VN"
             />
           </strong>
           <p>
@@ -77,29 +82,30 @@ export function MarketStory() {
       </div>
       <div className="transfer-gap">
         <h3>{vi.landing.transferTimelineGap}</h3>
-        <p className="story-caption">
-          {vi.landing.hanhTrinhKhaiNiemCacLopBaoVeTai}
-        </p>
         <ol>
-          <li>
+          <li className="is-pressure">
             <span>{vi.landing.metric1}</span>
             {vi.landing.cuocGoiDen}
           </li>
           <li className="intervention">
+            <ShieldCheck
+              size={15}
+              className="intervention-shield"
+              aria-hidden="true"
+            />
             <span>{vi.landing.metric2}</span>
             {vi.landing.apLucYeuCauTien}
             <strong>{vi.landing.coHoiCanThiepCuaCallshield}</strong>
           </li>
-          <li>
+          <li className="is-blocked">
             <span>{vi.landing.metric3}</span>
             {vi.landing.moViNganHang}
           </li>
-          <li>
+          <li className="is-blocked">
             <span>{vi.landing.metric4}</span>
             {vi.landing.xacNhanChuyenTien}
           </li>
         </ol>
-        <p>{vi.landing.cuocTroChuyenBenNgoaiUngDungThanhToan}</p>
       </div>
       <div className="people-grid" aria-label={vi.landing.cacNhomNhuCauMinhHoa}>
         <p>
@@ -115,9 +121,6 @@ export function MarketStory() {
           {vi.landing.canLoiNhacBaoMatDuocHieuDung}
         </p>
       </div>
-      <p className="story-caption">
-        {vi.landing.cacHinhMauNhuCauKhongPhaiNguoiTham}
-      </p>
       <div className="context-layout">
         <div>
           <h3>
@@ -273,17 +276,7 @@ export function EngineeringStory() {
           </p>
         </div>
       </div>
-      <details className="methodology">
-        <summary>{vi.landing.phuongPhapDoNgoaiLeVaPhienBan}</summary>
-        <div>
-          <p>
-            {vi.landing.nguonFeasibilityTestsTestSummaryMdVaReportsFeasibility}
-          </p>
-          <p>{vi.landing.e2eT0T3Median15788MsBon}</p>
-          <p>{vi.landing.sttP501437MsLaDoTreHoan}</p>
-          <p>{vi.landing.reportCuDeCapTimeout2100MsCau}</p>
-        </div>
-      </details>
+      <LatencyWaterfall />
       <section
         id="quyen-rieng-tu"
         className="trust-contract"

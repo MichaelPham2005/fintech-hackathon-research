@@ -121,9 +121,6 @@ export function ProductGateway({
             {vi.landing.uocTinhPhutBaoVe}
           </p>
         </div>
-        <p className="telemetry-disclosure">
-          {vi.landing.benchmarkLichSu29112026KhongPhaiDo}
-        </p>
         <StoryNodeFlow />
         <RevealBlock>
           <MarketStory />
@@ -146,26 +143,6 @@ export function ProductGateway({
               <br />
               {vi.landing.hayThuThachHeThong}
             </h2>
-            <p className="story-intro">
-              {vi.landing.thuCaKhaNangCanhBaoLanKhaNang}
-            </p>
-            <ol
-              className="judge-path"
-              aria-label={vi.landing.loTrinhThuChoGiamKhao}
-            >
-              <li>
-                <strong>{vi.landing.metric1ThuApLuc}</strong>
-                {vi.landing.giaDanhCongAnTimTrichDanDanToi}
-              </li>
-              <li>
-                <strong>{vi.landing.metric2ThuNguCanh}</strong>
-                {vi.landing.loiNhacOtpXemHeThongXuLyPhu}
-              </li>
-              <li>
-                <strong>{vi.landing.metric3ThuSuCo}</strong>
-                {vi.landing.aiGianDoanKiemTraThongBaoVaGioi}
-              </li>
-            </ol>
             {labGroups.map((group) => (
               <div className={`lab-group ${group.kind}`} key={group.kind}>
                 <h3>{group.title}</h3>

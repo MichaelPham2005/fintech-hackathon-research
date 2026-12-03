@@ -305,8 +305,6 @@
   font-weight: 700;
   letter-spacing: -0.05em;
   color: var(--brand-teal);
-  background: linear-gradient(180deg, transparent 64%, #d1fae5 64%);
-  padding: 0 0.2rem;
 }
 .market-stat p {
   font-size: 0.875rem;
@@ -362,9 +360,22 @@
   margin-right: 0.5rem;
   font-weight: 700;
 }
-.transfer-gap .intervention {
-  background: white;
+.transfer-gap li.is-pressure {
+  background: #fef9f0;
+  border-color: #f59e0b;
+}
+.transfer-gap li.intervention {
+  background: var(--story-ink);
   border-color: var(--brand-teal);
+  color: white;
+  position: relative;
+}
+.transfer-gap li.intervention strong {
+  color: #5eead4;
+}
+.transfer-gap li.is-blocked {
+  opacity: 0.45;
+  filter: grayscale(0.4);
 }
 .transfer-gap li strong {
   display: block;
@@ -372,8 +383,12 @@
   color: var(--brand-teal);
   margin-top: 0.5rem;
 }
-.transfer-gap > p:last-child {
-  font-size: 0.875rem;
+.intervention-shield {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.85rem;
+  color: #5eead4;
+  opacity: 0.75;
 }
 .people-grid,
 .reference-cards {
@@ -1071,8 +1086,6 @@
 .stat-quad-cell > strong.is-accent {
   font-size: clamp(2.1rem, 3.8vw, 3.1rem);
   color: var(--brand-teal);
-  background: linear-gradient(180deg, transparent 60%, #ccfbf1 60%);
-  padding: 0 0.2rem;
 }
 .stat-quad-cell > p {
   font-size: 0.8125rem;
@@ -1336,4 +1349,106 @@
   .principles-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* Latency waterfall diagram */
+.latency-waterfall {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--story-rule);
+  border-radius: 1rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.latency-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.latency-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--story-ink);
+}
+.latency-label-row strong {
+  color: var(--brand-teal);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+.latency-bar-track {
+  height: 8px;
+  background: rgba(0, 127, 137, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.latency-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  border-radius: 999px;
+  transform-origin: left center;
+}
+.latency-desc {
+  font-size: 0.75rem;
+  color: var(--story-slate);
+  line-height: 1.5;
+  margin: 0 !important;
+}
+.latency-total {
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--story-rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+}
+.latency-total-label {
+  font-size: 0.8125rem;
+  color: var(--story-slate);
+}
+.latency-total-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-teal);
+  letter-spacing: -0.04em;
+}
+.latency-total-note {
+  font-size: 0.75rem;
+  color: var(--story-slate);
+}
+
+/* Timeline principle card — synced transcript + badge */
+.mini-transcript {
+  font-size: 0.75rem;
+  line-height: 1.65;
+  margin-bottom: 0.85rem;
+  color: var(--story-slate);
+}
+.mini-transcript mark {
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease;
+  color: inherit;
+  padding-bottom: 0.1rem;
+}
+.mini-transcript mark.is-hl {
+  background: rgba(20, 184, 166, 0.14);
+  border-bottom-color: var(--brand-teal);
+}
+.mini-transcript.is-safe {
+  color: var(--story-ink);
+}
+.mini-badge-safe {
+  color: var(--status-success);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }

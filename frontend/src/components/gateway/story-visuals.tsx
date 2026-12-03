@@ -1,8 +1,14 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { PhoneIncoming, Shield, ShieldAlert } from 'lucide-react';
-import { marketVisualData, nodeFlowData, principlesData } from './story-data';
+import {
+  latencyData,
+  marketVisualData,
+  nodeFlowData,
+  principlesData,
+} from './story-data';
 import { AnimatedMetric, RevealBlock } from './story-motion';
 
 export function StoryNodeFlow() {
@@ -201,6 +207,7 @@ export function MarketVisualSplit() {
                   decimals={card.decimals}
                   prefix={card.prefix}
                   suffix={card.suffix}
+                  locales={'locales' in card ? card.locales : undefined}
                 />
               </strong>
               <p>{card.label}</p>
@@ -248,6 +255,66 @@ export function MarketVisualSplit() {
   );
 }
 
+type TimelineCard = Extract<
+  (typeof principlesData.cards)[number],
+  { kind: 'timeline' }
+>;
+
+function TimelinePrincipleCard({ card }: { card: TimelineCard }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const steps = card.steps.length;
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setActiveStep((s) => (s + 1) % steps),
+      1800,
+    );
+    return () => clearInterval(timer);
+  }, [steps]);
+
+  const nodePositions = ['10%', '35%', '60%', '85%'] as const;
+  const isFinal = activeStep === steps - 1;
+
+  return (
+    <div className="principle-graphic">
+      <p className={`mini-transcript${isFinal ? ' is-safe' : ''}`}>
+        {card.transcriptPre}
+        <mark className={activeStep >= 1 ? 'is-hl' : ''}>
+          {card.transcriptMark}
+        </mark>
+        {card.transcriptPost}
+      </p>
+      <div className="mini-timeline">
+        {card.steps.map((step, i) => (
+          <div className="mini-step" key={step}>
+            <span
+              className={`mini-dot${i <= activeStep ? ' is-active' : ''}`}
+            />
+            <span>{step}</span>
+          </div>
+        ))}
+        <span
+          className="mini-traveler"
+          style={{
+            left: nodePositions[activeStep],
+            transition: 'left 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        />
+      </div>
+      <div className="mini-timeline-foot">
+        {isFinal ? (
+          <strong className="mini-badge-safe">{card.badgeSafe}</strong>
+        ) : (
+          <>
+            <span>{card.footLeft}</span>
+            <strong>{card.footRight}</strong>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function ThreePrinciplesGrid() {
   return (
     <div className="principles-wrap">
@@ -262,33 +329,7 @@ export function ThreePrinciplesGrid() {
               <p>{card.body}</p>
             </div>
 
-            {card.kind === 'timeline' && (
-              <div className="principle-graphic">
-                <div className="mini-timeline">
-                  {card.steps.map((step, i) => (
-                    <div className="mini-step" key={step}>
-                      <span
-                        className={`mini-dot ${i === 0 ? 'is-active' : ''}`}
-                      />
-                      <span>{step}</span>
-                    </div>
-                  ))}
-                  <motion.span
-                    className="mini-traveler"
-                    animate={{ left: ['8%', '88%'] }}
-                    transition={{
-                      duration: 2.8,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }}
-                  />
-                </div>
-                <div className="mini-timeline-foot">
-                  <span>{card.footLeft}</span>
-                  <strong>{card.footRight}</strong>
-                </div>
-              </div>
-            )}
+            {card.kind === 'timeline' && <TimelinePrincipleCard card={card} />}
 
             {card.kind === 'split' && (
               <div className="principle-graphic is-split">
@@ -371,6 +412,47 @@ export function ThreePrinciplesGrid() {
             )}
           </article>
         ))}
+      </div>
+    </div>
+  );
+}
+
+export function LatencyWaterfall() {
+  return (
+    <div className="latency-waterfall">
+      <p className="act-label">{latencyData.heading}</p>
+      {latencyData.phases.map((phase) => (
+        <div key={phase.name} className="latency-row">
+          <div className="latency-label-row">
+            <span>{phase.name}</span>
+            <strong>{phase.duration}</strong>
+          </div>
+          <div className="latency-bar-track">
+            {typeof IntersectionObserver !== 'undefined' ? (
+              <motion.div
+                className="latency-bar"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  duration: 0.7,
+                  delay: phase.delay,
+                  ease: [0.2, 0.8, 0.2, 1],
+                }}
+              />
+            ) : (
+              <div className="latency-bar" />
+            )}
+          </div>
+          <p className="latency-desc">{phase.desc}</p>
+        </div>
+      ))}
+      <div className="latency-total">
+        <span className="latency-total-label">{latencyData.total.label}</span>
+        <strong className="latency-total-value">
+          {latencyData.total.value}
+        </strong>
+        <span className="latency-total-note">{latencyData.total.note}</span>
       </div>
     </div>
   );

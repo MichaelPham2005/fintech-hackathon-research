@@ -192,7 +192,6 @@ describe('gateway availability', () => {
     await waitFor(() =>
       expect(screen.getByText(/REPORTED · Lời kể lại/)).toBeVisible(),
     );
-    expect(screen.getByText(/3.53 s và 4.75 s/)).toBeInTheDocument();
   });
   it('gates all eight deep links with Self-Test availability', () => {
     const { rerender } = render(

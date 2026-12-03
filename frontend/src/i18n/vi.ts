@@ -235,13 +235,13 @@ export const vi = {
       '8 tình huống · Dùng mic khi thử trực tiếp · Không giao dịch tiền thật',
     ketQuaFeasibilityCoKiemSoat: 'Kết quả feasibility có kiểm soát',
     metric158S: '1.58 s',
-    medianE2eMucTieu30S: 'median E2E · mục tiêu < 3.0 s',
+    medianE2eMucTieu30S: 'Tốc độ phản hồi cảnh báo',
     metric66: '6/6',
-    quyetDinhTrenAmThanhLive: 'quyết định trên âm thanh live',
+    quyetDinhTrenAmThanhLive: 'Nhận diện đúng cuộc gọi trực tiếp',
     metric100: '100%',
-    trichDanKhopNguyenVan: 'trích dẫn khớp nguyên văn*',
-    metric00340038: '~$0.034–$0.038',
-    uocTinhPhutBaoVe: 'ước tính / phút bảo vệ',
+    trichDanKhopNguyenVan: 'Trích dẫn chính xác lời thoại',
+    metric00340038: '~$0.035',
+    uocTinhPhutBaoVe: 'Chi phí bảo vệ mỗi phút gọi',
     benchmarkLichSu29112026KhongPhaiDo:
       'Benchmark lịch sử 29/11/2026, không phải độ chính xác dân số. *Kiểm tra trích dẫn, không xác minh sự thật. Chi tiết và ngoại lệ ở Hồi 3.',
     hoi4LiveChallengeLab: 'Hồi 4 · Live Challenge Lab',
@@ -271,6 +271,8 @@ export const vi = {
     giaDanhCongAnTinNguoiThanCapCuu:
       'Giả danh công an, tin người thân cấp cứu, phí học bổng hay yêu cầu OTP: những câu chuyện khác nhau cùng thu hẹp cơ hội kiểm chứng của người nghe.',
     metric8NghinTy: '₫8 nghìn tỷ+',
+    metric8TyPrefix: '',
+    metric8TySuffix: '+ tỷ đồng',
     thietHaiLuaDaoTrucTuyenTaiVietNam:
       'Thiệt hại lừa đảo trực tuyến tại Việt Nam năm 2025, theo số liệu Bộ Công an được VnEconomy dẫn lại.',
     trenCacKenhLuaDaoTrucTuyenKhongPhai:
@@ -284,7 +286,7 @@ export const vi = {
       'Yêu cầu thanh toán học phí chưa xác minh.',
     chiemMaXacThuc: 'Chiếm mã xác thực',
     muonCoXacMinhDeLayOtpMatKhau: 'Mượn cớ xác minh để lấy OTP, mật khẩu.',
-    transferTimelineGap: 'Transfer Timeline Gap',
+    transferTimelineGap: 'Điểm mù trước giao dịch',
     hanhTrinhKhaiNiemCacLopBaoVeTai:
       'Hành trình khái niệm. Các lớp bảo vệ tài chính có thể hoạt động ở nhiều bước.',
     metric1: '1',

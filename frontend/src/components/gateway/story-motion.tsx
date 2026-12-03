@@ -103,6 +103,7 @@ export function AnimatedMetric({
   suffix = '',
   className,
   immediate = false,
+  locales,
 }: {
   value: number;
   decimals?: number;
@@ -110,6 +111,7 @@ export function AnimatedMetric({
   suffix?: string;
   className?: string;
   immediate?: boolean;
+  locales?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(
@@ -142,6 +144,7 @@ export function AnimatedMetric({
       {prefix}
       <NumberFlow
         value={visible ? value : 0}
+        locales={locales}
         format={{
           minimumFractionDigits: decimals,
           maximumFractionDigits: decimals,

@@ -42,13 +42,15 @@ export const marketVisualData = {
     'Mô phỏng kịch bản lừa đảo trực tiếp trên CallShield VN (/self-test/police-impersonation)',
   statCards: [
     {
-      value: 8,
+      value: 8000,
       decimals: 0,
-      prefix: '₫',
-      suffix: ' nghìn tỷ+',
+      prefix: '',
+      suffix: '+ tỷ đồng',
+      locales: 'vi-VN' as string | undefined,
       highlight: true,
-      label: 'thiệt hại lừa đảo trực tuyến tại Việt Nam năm 2025',
-      source: 'Nguồn: Bộ Công an / VnEconomy [R1]',
+      label:
+        'Thiệt hại do lừa đảo trực tuyến tại Việt Nam năm 2025 (Nguồn: Bộ Công an / VnEconomy)',
+      source: '',
     },
     {
       value: 84.2,
@@ -102,6 +104,10 @@ export const principlesData = {
       body: 'Phân biệt tức thì giữa yêu cầu đọc OTP, lời nhắc bảo mật và câu chuyện kể lại.',
       kind: 'timeline' as const,
       steps: ['Cuộc gọi', 'Nhắc OTP', 'Phủ định', 'An toàn'],
+      transcriptPre: 'Ngân hàng nhắc bạn ',
+      transcriptMark: 'tuyệt đối không đưa mã OTP',
+      transcriptPost: ' cho bất kỳ ai kể cả nhân viên ngân hàng.',
+      badgeSafe: 'AN TOÀN · KHÔNG CẢNH BÁO NHẦM',
       footLeft: 'tuyệt đối không đưa',
       footRight: 'NO ALERT',
     },
@@ -121,6 +127,38 @@ export const principlesData = {
       metricNum: 6,
       metricSuffix: '/6',
       metricLabel: 'độ chính xác E2E trên âm thanh live',
+    },
+  ],
+} as const;
+
+export const latencyData = {
+  heading: 'Từ tiếng nói đến cảnh báo',
+  total: {
+    label: 'Tổng độ trễ',
+    value: '1,58 s',
+    note: 'Nhanh hơn 2× ngưỡng mục tiêu 3,0 s',
+  },
+  phases: [
+    {
+      name: 'Nhận diện giọng nói (STT)',
+      duration: '~0,14 s',
+      desc: 'Chuyển âm thanh tiếng Việt thành văn bản tức thì',
+      pct: 9,
+      delay: 0,
+    },
+    {
+      name: 'Phân tích ngữ cảnh (AI)',
+      duration: '~1,25 s',
+      desc: 'Phát hiện kịch bản đe dọa, giả danh, ép chuyển tiền',
+      pct: 79,
+      delay: 0.15,
+    },
+    {
+      name: 'Kiểm tra & Cảnh báo (Policy)',
+      duration: '~0,19 s',
+      desc: 'Xác thực trích dẫn và bật cảnh báo trên màn hình',
+      pct: 12,
+      delay: 0.3,
     },
   ],
 } as const;
