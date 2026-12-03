@@ -11,6 +11,7 @@ export function createGoogleTts(project: string): GoogleTts {
   const auth = new GoogleAuth({
     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
   });
+  void auth.getAccessToken().catch(() => {});
   return async (text, options) => {
     const signal = options?.signal
       ? AbortSignal.any([options.signal, AbortSignal.timeout(12_000)])

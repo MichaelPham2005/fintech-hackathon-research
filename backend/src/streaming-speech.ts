@@ -22,11 +22,15 @@ type Transport = {
 /** Each authenticated audio socket owns one stream; never queues or retains PCM. */
 export function createGoogleStreamingSpeech(project: string, transport?: () => Transport): StreamingSpeech {
   if (!project.trim()) throw new Error('GOOGLE_CLOUD_PROJECT missing');
+  // Reuse and pre-warm one gRPC SpeechClient so the first live call does not hit
+  // stream highWaterMark backpressure while fetching OAuth2 tokens and opening TLS/HTTP2.
+  const sharedSpeech = transport ? undefined : new v2.SpeechClient({ apiEndpoint: 'speech.googleapis.com' });
+  if (sharedSpeech) void sharedSpeech.initialize().catch(() => {});
   return { open(onTranscript, onError) {
-    const client = transport ? transport() : (() => {
-      const speech = new v2.SpeechClient({ apiEndpoint: 'speech.googleapis.com' });
-      return { stream: speech._streamingRecognize(), close: () => speech.close() };
-    })();
+    const client = transport ? transport() : {
+      stream: sharedSpeech!._streamingRecognize(),
+      close: () => Promise.resolve(),
+    };
     let closed = false, ending = false, index = 0, revision = 0, startMs = 0;
     let finished: Promise<void> | undefined, settleFinish: (() => void) | undefined;
     let finishTimer: ReturnType<typeof setTimeout> | undefined;

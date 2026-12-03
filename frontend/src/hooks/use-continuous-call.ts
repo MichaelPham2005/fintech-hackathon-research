@@ -13,6 +13,10 @@ import {
 import { VoiceActivityDetector } from '@/infrastructure/self-test/voice-activity-detector';
 import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
 
+const MAX_STALE_TRANSCRIPT_RETRIES = 2;
+const STALE_TRANSCRIPT_RETRY_DELAY_MS = 300;
+const TRANSCRIPT_SETTLE_TIMEOUT_MS = 3000;
+
 type Session = {
   runId: string;
   controller: AbortController;
@@ -421,153 +425,202 @@ export function useContinuousCall({
             setSimulatorError(null);
             setPhase('generating');
             current.callerRequest = (async () => {
-              if (!current.callerIntent) {
-                const waitUntil = performance.now() + 2000;
-                let context = await current.client.callerContext(
-                  current.controller.signal,
-                );
-                while (
-                  context.pendingTranscript ||
-                  (current.userSpoke &&
-                    context.protectedUserWatermark <=
-                      (current.protectedUserWatermark ?? 0))
-                ) {
-                  if (!valid()) return;
-                  if (performance.now() >= waitUntil)
-                    throw new RunCallerError('transcript_pending');
-                  await new Promise<void>((resolve) => {
-                    const done = () => {
-                      clearTimeout(current.gap);
-                      current.controller.signal.removeEventListener(
-                        'abort',
-                        done,
-                      );
-                      resolve();
-                    };
-                    current.gap = setTimeout(done, 100);
-                    current.controller.signal.addEventListener('abort', done, {
-                      once: true,
-                    });
+              const waitMs = (ms: number) =>
+                new Promise<void>((resolve) => {
+                  const done = () => {
+                    clearTimeout(current.gap);
+                    current.controller.signal.removeEventListener(
+                      'abort',
+                      done,
+                    );
+                    resolve();
+                  };
+                  current.gap = setTimeout(done, ms);
+                  current.controller.signal.addEventListener('abort', done, {
+                    once: true,
                   });
+                });
+              for (let staleAttempt = 0; ; staleAttempt++) {
+                try {
+                  if (!current.callerIntent) {
+                    const waitUntil =
+                      performance.now() + TRANSCRIPT_SETTLE_TIMEOUT_MS;
+                    let context = await current.client.callerContext(
+                      current.controller.signal,
+                    );
+                    while (
+                      context.pendingTranscript ||
+                      (current.userSpoke &&
+                        context.protectedUserWatermark <=
+                          (current.protectedUserWatermark ?? 0))
+                    ) {
+                      if (!valid()) return;
+                      if (performance.now() >= waitUntil)
+                        throw new RunCallerError('transcript_pending');
+                      await waitMs(50);
+                      if (!valid()) return;
+                      context = await current.client.callerContext(
+                        current.controller.signal,
+                      );
+                    }
+                    current.callerIntent = {
+                      id: crypto.randomUUID(),
+                      watermark: context.transcriptWatermark,
+                    };
+                    current.protectedUserWatermark =
+                      context.protectedUserWatermark;
+                    current.userSpoke = false;
+                  }
+                  const reply = await current.client.callerReply(
+                    current.callerIntent.id,
+                    current.controller.signal,
+                    current.callerIntent.watermark,
+                    index,
+                  );
                   if (!valid()) return;
-                  context = await current.client.callerContext(
+                  current.callerTurnId = reply.turnId;
+                  const authorization = await current.client.callerPlayback(
+                    reply.turnId,
+                    'play',
                     current.controller.signal,
                   );
-                }
-                current.callerIntent = {
-                  id: crypto.randomUUID(),
-                  watermark: context.transcriptWatermark,
-                };
-                current.protectedUserWatermark = context.protectedUserWatermark;
-              }
-              const reply = await current.client.callerReply(
-                current.callerIntent.id,
-                current.controller.signal,
-                current.callerIntent.watermark,
-                index,
-              );
-              if (!valid()) return;
-              current.callerTurnId = reply.turnId;
-              const authorization = await current.client.callerPlayback(
-                reply.turnId,
-                'play',
-                current.controller.signal,
-              );
-              if (!valid()) return;
-              if (!['ready', 'playing'].includes(authorization.state))
-                throw new RunCallerError('caller_cancelled');
-              let url: string;
-              if (index !== undefined) {
-                url = clips[index].url;
-              } else {
-                const bytes = Uint8Array.from(atob(reply.audioBase64!), (c) =>
-                  c.charCodeAt(0),
-                );
-                if (current.blobUrl) URL.revokeObjectURL(current.blobUrl);
-                current.blobUrl = URL.createObjectURL(
-                  new Blob([bytes], { type: reply.mimeType }),
-                );
-                url = current.blobUrl;
-              }
-              const audio = new Audio(url);
-              current.audio = audio;
-              audio.muted = muted.current.speaker;
-              current.audible = !audio.muted;
-              let started = false;
-              let ended = false;
-              audio.onerror = () =>
-                simulatorFailed(new RunCallerError('playback_failed'));
-              audio.onended = () => {
-                ended = true;
-                if (!valid() || !started) return;
-                audio.onended = null;
-                current.completingTurn = true;
-                const audibleAtEnd = current.audible === true;
-                current.userSpoke = false;
-                current.detector?.reset();
-                current.waitingForUser = true;
-                current.userFinishedSpeaking = undefined;
-                current.callerAdvanceReady = false;
-                setPhase('waiting-user');
-                current.nextTurn = () => {
-                  if (!valid() || !current.waitingForUser) return;
-                  current.userFinishedSpeaking = true;
-                  if (!current.callerAdvanceReady) return;
-                  current.waitingForUser = false;
-                  current.detector?.reset();
-                  if (index !== undefined && index + 1 >= clips.length) {
-                    setPhase('finished');
+                  if (!valid()) return;
+                  if (!['ready', 'playing'].includes(authorization.state))
+                    throw new RunCallerError('caller_cancelled');
+                  let url: string;
+                  if (index !== undefined) {
+                    url = clips[index].url;
+                  } else {
+                    const bytes = Uint8Array.from(
+                      atob(reply.audioBase64!),
+                      (c) => c.charCodeAt(0),
+                    );
+                    if (current.blobUrl) URL.revokeObjectURL(current.blobUrl);
+                    current.blobUrl = URL.createObjectURL(
+                      new Blob([bytes], { type: reply.mimeType }),
+                    );
+                    url = current.blobUrl;
+                  }
+                  const audio = new Audio(url);
+                  current.audio = audio;
+                  audio.muted = muted.current.speaker;
+                  current.audible = !audio.muted;
+                  let started = false;
+                  let ended = false;
+                  audio.onerror = () =>
+                    simulatorFailed(new RunCallerError('playback_failed'));
+                  audio.onended = () => {
+                    ended = true;
+                    if (!valid() || !started) return;
+                    audio.onended = null;
+                    current.completingTurn = true;
+                    const audibleAtEnd = current.audible === true;
+                    current.userSpoke = false;
+                    current.detector?.reset();
+                    current.waitingForUser = true;
+                    current.userFinishedSpeaking = undefined;
+                    current.callerAdvanceReady = false;
+                    setPhase('waiting-user');
+                    current.nextTurn = () => {
+                      if (!valid() || !current.waitingForUser) return;
+                      current.userFinishedSpeaking = true;
+                      if (!current.callerAdvanceReady) return;
+                      current.waitingForUser = false;
+                      current.detector?.reset();
+                      if (index !== undefined && index + 1 >= clips.length) {
+                        setPhase('finished');
+                        return;
+                      }
+                      setPhase('generating');
+                      current.gap = setTimeout(
+                        () =>
+                          playCaller(
+                            index === undefined ? undefined : index + 1,
+                          ),
+                        50,
+                      );
+                    };
+                    const completePlayback = () => {
+                      current.simulatorFailed = false;
+                      setSimulatorError(null);
+                      current.advance = current.client
+                        .callerPlayback(
+                          reply.turnId,
+                          'complete',
+                          current.controller.signal,
+                          audibleAtEnd,
+                        )
+                        .then(() => {
+                          if (!valid()) return false;
+                          current.callerIntent = undefined;
+                          current.callerTurnId = undefined;
+                          current.completingTurn = false;
+                          current.callerAdvanceReady = true;
+                          setPhase('waiting-user');
+                          if (current.userFinishedSpeaking)
+                            current.nextTurn?.();
+                          return true;
+                        })
+                        .catch((error: unknown) => {
+                          simulatorFailed(error);
+                          return false;
+                        });
+                    };
+                    current.retryCaller = completePlayback;
+                    completePlayback();
+                  };
+                  await audio.play();
+                  if (!valid() || current.audio !== audio) {
+                    audio.pause();
                     return;
                   }
-                  setPhase('generating');
-                  current.gap = setTimeout(
-                    () =>
-                      playCaller(index === undefined ? undefined : index + 1),
-                    250,
+                  await current.client.callerPlayback(
+                    reply.turnId,
+                    'started',
+                    current.controller.signal,
                   );
-                };
-                const completePlayback = () => {
-                  current.simulatorFailed = false;
-                  setSimulatorError(null);
-                  current.advance = current.client
-                    .callerPlayback(
-                      reply.turnId,
-                      'complete',
-                      current.controller.signal,
-                      audibleAtEnd,
-                    )
-                    .then(() => {
-                      if (!valid()) return false;
-                      current.callerIntent = undefined;
-                      current.callerTurnId = undefined;
-                      current.completingTurn = false;
-                      current.callerAdvanceReady = true;
-                      setPhase('waiting-user');
-                      if (current.userFinishedSpeaking) current.nextTurn?.();
-                      return true;
-                    })
-                    .catch((error: unknown) => {
-                      simulatorFailed(error);
-                      return false;
-                    });
-                };
-                current.retryCaller = completePlayback;
-                completePlayback();
-              };
-              await audio.play();
-              if (!valid() || current.audio !== audio) {
-                audio.pause();
-                return;
+                  if (!valid() || current.audio !== audio) return;
+                  started = true;
+                  setPhase('running');
+                  if (ended) audio.onended?.(new Event('ended'));
+                  return;
+                } catch (error) {
+                  const isStaleTranscript =
+                    error instanceof RunCallerError &&
+                    ['transcript_changed', 'transcript_pending'].includes(
+                      error.code,
+                    );
+                  if (
+                    !isStaleTranscript ||
+                    !valid() ||
+                    staleAttempt >= MAX_STALE_TRANSCRIPT_RETRIES
+                  ) {
+                    throw error;
+                  }
+                  if (current.audio) {
+                    current.audio.onended = null;
+                    current.audio.onerror = null;
+                    current.audio.pause();
+                    current.audio.src = '';
+                    current.audio = undefined;
+                  }
+                  current.callerIntent = undefined;
+                  if (current.callerTurnId) {
+                    const staleTurnId = current.callerTurnId;
+                    current.callerTurnId = undefined;
+                    await current.client
+                      .callerPlayback(staleTurnId, 'cancel')
+                      .catch(() => undefined);
+                  }
+                  if (!valid()) return;
+                  if (!latest.current.connected) {
+                    current.pendingCaller = () => playCaller(index);
+                    return;
+                  }
+                  await waitMs(STALE_TRANSCRIPT_RETRY_DELAY_MS);
+                  if (!valid()) return;
+                }
               }
-              await current.client.callerPlayback(
-                reply.turnId,
-                'started',
-                current.controller.signal,
-              );
-              if (!valid() || current.audio !== audio) return;
-              started = true;
-              setPhase('running');
-              if (ended) audio.onended?.(new Event('ended'));
             })()
               .catch(simulatorFailed)
               .finally(() => {

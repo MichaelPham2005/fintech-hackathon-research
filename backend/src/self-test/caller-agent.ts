@@ -44,6 +44,12 @@ export function createCallerAgent(params: {
   }
 
   let vertexAuth: GoogleAuth | undefined;
+  if (provider === 'vertex' && vertexProject) {
+    vertexAuth = new GoogleAuth({
+      scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+    });
+    void vertexAuth.getAccessToken().catch(() => {});
+  }
 
   async function callModel(
     kind: GeminiProviderKind,

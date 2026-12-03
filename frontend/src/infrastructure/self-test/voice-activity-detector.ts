@@ -1,7 +1,7 @@
 const frameSamples = 640;
 const speechThreshold = 0.02;
 const speechFramesRequired = 2;
-const silenceFramesRequired = 30;
+const silenceFramesRequired = 20;
 
 /** Local PCM level gate for turn boundaries; audio content never leaves this tab. */
 export class VoiceActivityDetector {

@@ -16,16 +16,24 @@ const mocks = vi.hoisted(() => ({
   send: vi.fn(),
   close: vi.fn(),
   continuous: vi.fn(),
-  callerReply: vi.fn(async (id: string) => ({
-    turnId: id,
-    state: 'generated',
-    text: 'Xin chào',
-    transcriptWatermark: 0,
-  })),
-  callerContext: vi.fn(async () => ({
-    transcriptWatermark: 0,
-    pendingTranscript: false,
-  })),
+  callerReply: vi.fn(
+    async (id: string, _signal?: AbortSignal, watermark = 0) => ({
+      turnId: id,
+      state: 'generated',
+      text: 'Xin chào',
+      transcriptWatermark: watermark,
+    }),
+  ),
+  callerContext: vi.fn(
+    async (): Promise<{
+      transcriptWatermark: number;
+      protectedUserWatermark?: number;
+      pendingTranscript: boolean;
+    }> => ({
+      transcriptWatermark: 0,
+      pendingTranscript: false,
+    }),
+  ),
   callerPlayback: vi.fn(),
 }));
 vi.mock('@/infrastructure/self-test/continuous-microphone', () => ({
@@ -229,4 +237,148 @@ it('shows muted cue with manual completion and a completed replay action', () =>
     screen.getByRole('button', { name: copy.selfTestLive.replay }),
   );
   expect(retry).toHaveBeenCalledOnce();
+});
+
+it('automatically retries with a fresh intent and watermark on transcript_changed without stalling', async () => {
+  const { RunCallerError } =
+    await import('@/infrastructure/self-test/backend-client');
+  let contextCalls = 0;
+  mocks.callerContext.mockImplementation(async () => {
+    contextCalls++;
+    if (contextCalls === 1) {
+      return {
+        transcriptWatermark: 0,
+        protectedUserWatermark: 0,
+        pendingTranscript: false,
+      };
+    }
+    if (contextCalls === 2) {
+      return {
+        transcriptWatermark: 2,
+        protectedUserWatermark: 2,
+        pendingTranscript: false,
+      };
+    }
+    return {
+      transcriptWatermark: 3,
+      protectedUserWatermark: 2,
+      pendingTranscript: false,
+    };
+  });
+  let replyCalls = 0;
+  mocks.callerReply.mockImplementation(
+    async (id: string, _signal?: AbortSignal, watermark = 0) => {
+      replyCalls++;
+      if (replyCalls === 2) {
+        throw new RunCallerError('transcript_changed');
+      }
+      return {
+        turnId: id,
+        state: 'generated',
+        text: 'Xin chào',
+        transcriptWatermark: watermark,
+      };
+    },
+  );
+
+  const ctx = setup();
+  act(() => ctx.result.current.start());
+  await waitFor(() => expect(ctx.audios).toHaveLength(1));
+  await act(async () => ctx.audios[0].onended?.());
+  await waitFor(() => expect(ctx.result.current.phase).toBe('waiting-user'));
+
+  act(() => {
+    ctx.frames(true, 2);
+    ctx.frames(false, 30);
+  });
+
+  await waitFor(() => expect(ctx.audios).toHaveLength(2), { timeout: 3000 });
+  expect(ctx.result.current.phase).toBe('running');
+  expect(ctx.result.current.simulatorError).toBeNull();
+  expect(mocks.callerReply).toHaveBeenCalledTimes(3);
+  const firstTurn2Call = mocks.callerReply.mock.calls[1];
+  const retryTurn2Call = mocks.callerReply.mock.calls[2];
+  expect(retryTurn2Call[0]).not.toBe(firstTurn2Call[0]);
+  expect(firstTurn2Call[2]).toBe(2);
+  expect(retryTurn2Call[2]).toBe(3);
+});
+
+it('surfaces simulator-error after bounded retries on repeated transcript_changed', async () => {
+  const { RunCallerError } =
+    await import('@/infrastructure/self-test/backend-client');
+  mocks.callerContext.mockResolvedValue({
+    transcriptWatermark: 1,
+    protectedUserWatermark: 1,
+    pendingTranscript: false,
+  });
+  let replyCalls = 0;
+  mocks.callerReply.mockImplementation(async (id: string) => {
+    replyCalls++;
+    if (replyCalls >= 2) {
+      throw new RunCallerError('transcript_changed');
+    }
+    return {
+      turnId: id,
+      state: 'generated',
+      text: 'Xin chào',
+      transcriptWatermark: 1,
+    };
+  });
+
+  const ctx = setup();
+  act(() => ctx.result.current.start());
+  await waitFor(() => expect(ctx.audios).toHaveLength(1));
+  await act(async () => ctx.audios[0].onended?.());
+  await waitFor(() => expect(ctx.result.current.phase).toBe('waiting-user'));
+
+  act(() => ctx.result.current.continueTurn());
+
+  await waitFor(
+    () => expect(ctx.result.current.phase).toBe('simulator-error'),
+    {
+      timeout: 3000,
+    },
+  );
+  expect(ctx.result.current.simulatorError).toBe('transcript_changed');
+  expect(mocks.callerReply).toHaveBeenCalledTimes(4);
+});
+
+it('does not auto-retry on capacity or overload errors', async () => {
+  const { RunCallerError } =
+    await import('@/infrastructure/self-test/backend-client');
+  mocks.callerContext.mockResolvedValue({
+    transcriptWatermark: 1,
+    protectedUserWatermark: 1,
+    pendingTranscript: false,
+  });
+  let replyCalls = 0;
+  mocks.callerReply.mockImplementation(async (id: string) => {
+    replyCalls++;
+    if (replyCalls === 2) {
+      throw new RunCallerError('caller_capacity_unavailable');
+    }
+    return {
+      turnId: id,
+      state: 'generated',
+      text: 'Xin chào',
+      transcriptWatermark: 1,
+    };
+  });
+
+  const ctx = setup();
+  act(() => ctx.result.current.start());
+  await waitFor(() => expect(ctx.audios).toHaveLength(1));
+  await act(async () => ctx.audios[0].onended?.());
+  await waitFor(() => expect(ctx.result.current.phase).toBe('waiting-user'));
+
+  act(() => ctx.result.current.continueTurn());
+
+  await waitFor(
+    () => expect(ctx.result.current.phase).toBe('simulator-error'),
+    {
+      timeout: 2000,
+    },
+  );
+  expect(ctx.result.current.simulatorError).toBe('caller_capacity_unavailable');
+  expect(mocks.callerReply).toHaveBeenCalledTimes(2);
 });
