@@ -159,6 +159,7 @@ export class SelfTestRunEngine {
   private queuedAt?: number;
   private readonly queuedSpans = new Map<string, InferenceSpanInput>();
   private readonly streamRevisions = new Map<string, number>();
+  private readonly submittedRevisions = new Map<string, number>();
   private readonly rawSpanRevisions = new Map<string, number>();
   private readonly sealedSttPrefixes = new Map<string, string>();
   private readonly sttFirstSeenMs = new Map<string, number>();
@@ -195,6 +196,7 @@ export class SelfTestRunEngine {
     this.continuousOriginMs = Math.round(performance.now() - this.clockStart);
     this.extractionTraces.setDiagnosticCapture(options.diagnostics);
     this.coordinator.setDiagnosticCapture(options.diagnostics);
+    this.coordinator.setDecisionBudgetMs(3500);
     this.continuousTimer = setInterval(() => {
       if (!this.pending) this.flushContinuous();
     }, options.intervalMs);
@@ -209,7 +211,8 @@ export class SelfTestRunEngine {
     this.investigation.close();
     const generation = this.generation;
     this.flushContinuous();
-    await Promise.allSettled([...this.tasks]);
+    // Completion can drain a newer coalesced batch; wait for that work as well.
+    while (this.tasks.size) await Promise.allSettled([...this.tasks]);
     this.continuousStopping = false;
     if (generation !== this.generation || !this.acceptsInput) return;
     this.investigation.close();
@@ -272,8 +275,12 @@ export class SelfTestRunEngine {
     }
 
     const previous = this.streamRevisions.get(id);
+    const previousEntry = this.analysis.transcript.find((item) => item.id === id);
+    // Transport revisions include stability/finality updates. Only exact content
+    // changes invalidate evidence; caller watermark normalization is separate.
+    const contentChanged = previousEntry?.text !== displayText;
     if (previous === undefined) this.turnCount++;
-    const revision = (previous ?? 0) + 1;
+    const revision = contentChanged ? (previous ?? 0) + 1 : previous!;
     this.streamRevisions.set(id, revision);
     this.usedVoice = true;
     this.setStage("audio_ingestion", "complete");
@@ -309,6 +316,7 @@ export class SelfTestRunEngine {
     };
     const entry = {
       ...utterance(this.opts.id, span, "voice"),
+      assertionClauses: contentChanged ? [] : previousEntry!.assertionClauses,
       isFinal: input.isFinal,
       turnId: id,
       audioState: "observed" as const,
@@ -337,10 +345,13 @@ export class SelfTestRunEngine {
     if (index < 0) this.analysis.transcript.push(entry);
     else this.analysis.transcript[index] = entry;
     this.publish({ type: "transcript.upserted", utterance: entry });
-    this.coordinator.observeRevision(span);
-    this.analysis.retractSpan(id, (change) => this.publish(change));
-    if (input.isFinal || (input.stability ?? 0) >= 0.85) this.queue(span);
-    else {
+    if (contentChanged) {
+      this.coordinator.observeRevision(span);
+      this.analysis.retractSpan(id, (change) => this.publish(change));
+    }
+    if (input.isFinal || (input.stability ?? 0) >= 0.85) {
+      if (this.submittedRevisions.get(id) !== revision) this.queue(span);
+    } else {
       this.queuedSpans.delete(id);
       if (!this.queuedSpans.size) this.queuedAt = undefined;
     }
@@ -352,7 +363,12 @@ export class SelfTestRunEngine {
   }
 
   private flushContinuous() {
-    if (!this.queuedSpans.size) return;
+    if (
+      this.pending || !this.queuedSpans.size || !this.acceptsInput ||
+      (!this.continuousActive && !this.continuousStopping) ||
+      !this.coordinator.stateManager.protectionActive ||
+      (this.deadlineAt !== undefined && Date.now() >= this.deadlineAt)
+    ) return;
     const spans = [...this.queuedSpans.values()];
     const cadenceWaitMs = Math.max(
       0,
@@ -364,6 +380,7 @@ export class SelfTestRunEngine {
   }
 
   private analyze(spans: InferenceSpanInput[], cadenceWaitMs?: number) {
+    for (const span of spans) this.submittedRevisions.set(span.spanId, span.revision);
     this.setStage("semantic_analysis", "active");
     const generation = this.generation;
     this.pending++;
@@ -398,6 +415,7 @@ export class SelfTestRunEngine {
       .finally(() => {
         this.pending--;
         this.tasks.delete(task);
+        if (this.generation === generation) this.flushContinuous();
       });
     this.tasks.add(task);
   }
@@ -755,8 +773,11 @@ export class SelfTestRunEngine {
       this.callerProtectedUserWatermark = this.callerWatermark;
     }
     this.publish({ type: "transcript.upserted", utterance: entry });
-    if (this.continuousActive) this.queue(span);
-    else this.analyze([span]);
+    if (this.continuousActive) {
+      this.queue(span);
+      // Interactive caller audio has completed: no need to wait for the STT cadence.
+      if (source === "script" && turnId) this.flushContinuous();
+    } else this.analyze([span]);
   }
 
   private apply(metrics: ProtectionDecisionMetrics) {
@@ -853,6 +874,7 @@ export class SelfTestRunEngine {
     this.queuedSpans.clear();
     this.queuedAt = undefined;
     this.streamRevisions.clear();
+    this.submittedRevisions.clear();
     this.rawSpanRevisions.clear();
     this.sealedSttPrefixes.clear();
     this.sttFirstSeenMs.clear();

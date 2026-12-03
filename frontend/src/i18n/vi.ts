@@ -243,7 +243,7 @@ export const vi = {
         id: 'R5',
         title:
           'Báo Đồng Nai / Đại Đoàn Kết · Vụ giả danh Công an xã cập nhật VNeID (-350 triệu, 11/2026)',
-        href: 'https://baodongnai.com.vn/',
+        href: 'https://daidoanket.vn/dong-nai-gia-danh-cong-an-huong-dan-cap-nhat-vneid-lua-dao-chiem-doat-350-trieu-dong.html',
       },
       {
         id: 'R6',

@@ -40,6 +40,7 @@ export class GeminiCompactExtractorAdapter implements SemanticExtractorAdapter {
   private readonly vertexLocation: string;
   private readonly vertexModelId: string;
   private vertexAuth?: GoogleAuth;
+  private vertexReady?: ReturnType<GoogleAuth['getClient']>;
 
   constructor(params: {
     apiKey?: string;
@@ -72,6 +73,30 @@ export class GeminiCompactExtractorAdapter implements SemanticExtractorAdapter {
 
     this.promptVersion = this.variant === 'v2.1' ? PROMPT_VERSION_V2_1 : PROMPT_VERSION_V2;
     this.adapterId = `${this.modelId}__${this.variant}`;
+    if (this.isConfigured('vertex') &&
+      (this.provider === 'vertex' || this.fallbackProvider === 'vertex')) {
+      // Start credential discovery and token acquisition before the first turn.
+      // A temporary startup failure must not poison later requests.
+      void this.getVertexClient().catch(() => {});
+    }
+  }
+
+  private getVertexClient(): ReturnType<GoogleAuth['getClient']> {
+    if (!this.vertexReady) {
+      this.vertexAuth ??= new GoogleAuth({
+        scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+      });
+      this.vertexReady = this.vertexAuth.getClient().then(async (client) => {
+        const tokenRes = await client.getAccessToken();
+        const token = typeof tokenRes === 'string' ? tokenRes : tokenRes?.token;
+        if (!token) throw new Error('Vertex AI access token unavailable');
+        return client;
+      }).catch((error) => {
+        this.vertexReady = undefined;
+        throw error;
+      });
+    }
+    return this.vertexReady;
   }
 
   private isConfigured(kind: GeminiProviderKind): boolean {
@@ -85,11 +110,11 @@ export class GeminiCompactExtractorAdapter implements SemanticExtractorAdapter {
   ): Promise<Response> {
     if (kind === 'vertex') {
       if (!this.vertexProject) throw new Error('Vertex AI GOOGLE_CLOUD_PROJECT missing');
-      this.vertexAuth ??= new GoogleAuth({
-        scopes: ['https://www.googleapis.com/auth/cloud-platform'],
-      });
-      const client = await this.vertexAuth.getClient();
+      signal.throwIfAborted();
+      const client = await this.getVertexClient();
+      signal.throwIfAborted();
       const tokenRes = await client.getAccessToken();
+      signal.throwIfAborted();
       const token = typeof tokenRes === 'string' ? tokenRes : tokenRes?.token;
       if (!token) throw new Error('Vertex AI access token unavailable');
       const host =
@@ -108,6 +133,7 @@ export class GeminiCompactExtractorAdapter implements SemanticExtractorAdapter {
       });
     }
     if (!this.apiKey) throw new Error('GEMINI_API_KEY missing');
+    signal.throwIfAborted();
     return fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.modelId)}:generateContent`,
       {

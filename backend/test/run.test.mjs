@@ -311,7 +311,7 @@ test("continuous stop is bounded and revocation clears an ignoring provider", as
   turn(engine, "text", "Xin nghe lai");
   const started = performance.now();
   await engine.stopContinuous();
-  assert.ok(performance.now() - started < 2300);
+  assert.ok(performance.now() - started < 3800);
   assert.equal(requests.length, 1);
   assert.equal(engine.snapshot().policyDecisions.length, 0);
   const trace = engine.traces().traces[0];

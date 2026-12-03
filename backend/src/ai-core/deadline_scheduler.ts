@@ -140,6 +140,14 @@ export class StatefulHybridSessionCoordinator {
     this.cfg.captureSyntheticDiagnostics = enabled;
   }
 
+  /** Configure an idle session; benchmark/default deadlines remain unchanged. */
+  public setDecisionBudgetMs(budgetMs: number): void {
+    if (this.inFlight || this.pending || !Number.isFinite(budgetMs) ||
+      budgetMs < this.cfg.minLlmTimeoutMs + this.cfg.postProcReserveMs)
+      throw new Error("Invalid decision budget or active coordinator");
+    this.cfg.totalDecisionBudgetMs = budgetMs;
+  }
+
   /** Admit a cadence snapshot atomically before dispatch, including urgent spans. */
   public ingestSpans(
     spans: InferenceSpanInput[],
