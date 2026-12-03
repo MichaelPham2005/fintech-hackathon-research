@@ -274,10 +274,21 @@ export class SelfTestRunEngine {
     this.setStage("audio_ingestion", "complete");
     this.setStage("speech_to_text", input.isFinal ? "complete" : "active");
     let startMs = this.continuousOriginMs + input.startMs;
-    if (sealedPrefix !== undefined || input.startMs === 0) {
-      const firstSeen =
-        this.sttFirstSeenMs.get(id) ??
-        Math.max(this.lastTurnEnd, Math.round(performance.now() - this.clockStart));
+    const existingFirstSeen = this.sttFirstSeenMs.get(id);
+    if (existingFirstSeen !== undefined) {
+      startMs = existingFirstSeen;
+    } else if (
+      !input.isFinal ||
+      sealedPrefix !== undefined ||
+      input.startMs === 0
+    ) {
+      // Interim STT spans carry the previous utterance's end offset (not word offsets),
+      // so anchor each new utterance at the wall-clock position when it is first seen
+      // and keep that timestamp stable when the final revision arrives.
+      const firstSeen = Math.max(
+        this.lastTurnEnd,
+        Math.round(performance.now() - this.clockStart),
+      );
       this.sttFirstSeenMs.set(id, firstSeen);
       startMs = firstSeen;
     }
@@ -678,11 +689,12 @@ export class SelfTestRunEngine {
       this.setStage("audio_ingestion", "skipped");
       this.setStage("speech_to_text", "skipped");
     }
-    const endMs = Math.max(
+    const rawEndMs = Math.max(
       this.lastTurnEnd + 1,
       Math.round(performance.now() - this.clockStart),
     );
-    const startMs = timing?.startMs ?? Math.max(0, endMs - (timing?.durationMs ?? 0));
+    const startMs = timing?.startMs ?? Math.max(0, rawEndMs - (timing?.durationMs ?? 0));
+    const endMs = Math.max(startMs, rawEndMs);
     this.lastTurnEnd = endMs;
     this.turnCount++;
     const span: InferenceSpanInput = {

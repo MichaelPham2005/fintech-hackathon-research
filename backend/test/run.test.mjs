@@ -372,3 +372,57 @@ test("a revision arriving during extraction rejects stale findings and future pr
   assert.equal(requests[1].recentSpans[0].revision, 3);
   engine.stop();
 });
+
+test("later-turn interim STT spans anchor after the latest caller turn and stay stable on finalization", async () => {
+  const { engine } = make(() => []);
+  try {
+    engine.startContinuous({ intervalMs: 3000, diagnostics: false });
+    // Caller turn 1 at 1s-5s
+    engine.recordAgentCallerTurn("Chào anh, tôi là cán bộ.", "caller-1", 4000, 1000);
+    // User turn 1 finalizes at 8s
+    engine.streamTranscript({
+      spanId: "turn-1",
+      revision: 1,
+      startMs: 0,
+      endMs: 8000,
+      text: "Tôi nghe đây",
+      isFinal: true,
+    });
+    // Caller turn 2 plays later at 10s-16s (startMs=10000, duration=6000)
+    engine.recordAgentCallerTurn("Anh cần xác minh gấp.", "caller-2", 6000, 10000);
+    const caller2 = engine.snapshot().transcript.find((t) => t.id === "caller-2");
+    assert.ok(caller2);
+
+    // User turn 2 interim arrives with previous utterance's endMs (8000, BEFORE caller-2's 10000!)
+    engine.streamTranscript({
+      spanId: "turn-2",
+      revision: 1,
+      startMs: 8000,
+      endMs: 18500,
+      text: "Tôi không",
+      isFinal: false,
+    });
+    const interimTurn2 = engine.snapshot().transcript.find((t) => t.id === "stt-turn-2");
+    assert.ok(interimTurn2);
+    assert.ok(
+      interimTurn2.startedAtMs >= caller2.startedAtMs,
+      `Expected interim turn 2 (${interimTurn2.startedAtMs}) >= caller 2 (${caller2.startedAtMs})`,
+    );
+
+    // User turn 2 finalizes with word startOffset (17500); displayed timestamp must not jump
+    engine.streamTranscript({
+      spanId: "turn-2",
+      revision: 2,
+      startMs: 17500,
+      endMs: 19500,
+      text: "Tôi không chuyển tiền đâu.",
+      isFinal: true,
+    });
+    const finalTurn2 = engine.snapshot().transcript.find((t) => t.id === "stt-turn-2");
+    assert.ok(finalTurn2);
+    assert.equal(finalTurn2.startedAtMs, interimTurn2.startedAtMs);
+    assert.ok(finalTurn2.startedAtMs >= caller2.startedAtMs);
+  } finally {
+    engine.stop();
+  }
+});
