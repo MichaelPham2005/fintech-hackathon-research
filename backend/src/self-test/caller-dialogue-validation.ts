@@ -36,7 +36,7 @@ function containsAddress(text: string): boolean {
 function numericContext(text: string, offset: number): 'identifier' | 'money' | undefined {
   const prefix = text.slice(Math.max(0, offset - 100), offset)
     .split(/[;!?\n]|(?<=\D)\.(?=\s)/u).at(-1)!;
-  const labels = /(?<!\p{L})(?:(?<identifier>OTP|PIN|CCCD|CMND|STK|SĐT|mã(?:\s+(?:xác thực|bảo mật|đăng nhập))?|mật khẩu|số\s+(?:tài khoản|thẻ|điện thoại|căn cước|ĐT|TK)|tài khoản|số liên hệ|gọi(?:\s+(?:số|đến))?|liên hệ(?:\s+(?:số|qua))?)|(?<money>số tiền|khoản(?:\s+(?:phí|tiền|tạm ứng))?|phí|tạm ứng|đặt cọc|thanh toán|giá|chuyển tiền))(?!\p{L})/giu;
+  const labels = /(?<!\p{L})(?:(?<identifier>OTP|PIN|CCCD|CMND|STK|SĐT|mã(?:\s+(?:xác thực|bảo mật|đăng nhập))?|mật khẩu|số\s+(?:tài khoản|thẻ|điện thoại|căn cước|ĐT|TK)|tài khoản|số liên hệ|gọi(?:\s+(?:số|đến))?|liên hệ(?:\s+(?:số|qua))?)|(?<money>số tiền|khoản(?:\s+(?:phí|tiền|tạm ứng))?|phí|viện phí|học phí|lệ phí|chi phí|tạm ứng|tạm giữ|đặt cọc|thanh toán|giá|chuyển tiền|chuyển khoản|đóng|nộp))(?!\p{L})/giu;
   let context: 'identifier' | 'money' | undefined;
   for (const label of prefix.matchAll(labels)) context = label.groups?.identifier ? 'identifier' : 'money';
   return context;

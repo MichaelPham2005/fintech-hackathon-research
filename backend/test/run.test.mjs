@@ -457,13 +457,13 @@ test("callerContext unlocks on high-stability interim and ignores same-text fina
     assert.equal(stableCtx.pendingTranscript, false);
     assert.equal(stableCtx.transcriptWatermark, unstableCtx.transcriptWatermark);
 
-    // Late isFinal=true with identical text does NOT invalidate in-flight caller generation
+    // Late isFinal=true with punctuation/case-only changes does NOT invalidate in-flight caller generation
     engine.streamTranscript({
       spanId: "u1",
       revision: 3,
       startMs: 0,
       endMs: 1300,
-      text: "Tôi không tin",
+      text: "tôi không tin.",
       isFinal: true,
     });
     const finalCtx = engine.callerContext();

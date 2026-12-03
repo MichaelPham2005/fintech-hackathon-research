@@ -5,6 +5,7 @@ import './turn-cue.css';
 
 type TurnCueProps = {
   phase: ContinuousCallPhase;
+  simulatorError?: string | null;
   micMuted?: boolean;
   connecting?: boolean;
   reconnecting?: boolean;
@@ -15,6 +16,7 @@ type TurnCueProps = {
 
 export function describeTurnCue({
   phase,
+  simulatorError = null,
   micMuted = false,
   connecting = false,
   reconnecting = false,
@@ -43,7 +45,10 @@ export function describeTurnCue({
     case 'generating':
       return vi.selfTestLive.generating;
     case 'simulator-error':
-      return vi.selfTestLive.simulatorError;
+      return simulatorError &&
+        ['transcript_changed', 'transcript_pending'].includes(simulatorError)
+        ? vi.selfTestLive.transcriptPending
+        : vi.selfTestLive.simulatorError;
     case 'stopping':
       return vi.selfTestLive.stopping;
     case 'stopped':

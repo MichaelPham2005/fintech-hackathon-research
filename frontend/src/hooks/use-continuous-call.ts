@@ -529,6 +529,7 @@ export function useContinuousCall({
                     ended = true;
                     if (!valid() || !started) return;
                     audio.onended = null;
+                    audio.onerror = null;
                     current.completingTurn = true;
                     const audibleAtEnd = current.audible === true;
                     const closing =
@@ -587,8 +588,20 @@ export function useContinuousCall({
                           }
                         }
                       })()
-                        .then(async () => {
+                        .then(async (completion) => {
                           if (!valid()) return false;
+                          if (
+                            completion &&
+                            typeof completion === 'object' &&
+                            typeof completion.protectedUserWatermark ===
+                              'number' &&
+                            Number.isFinite(completion.protectedUserWatermark)
+                          ) {
+                            current.protectedUserWatermark = Math.max(
+                              current.protectedUserWatermark ?? 0,
+                              completion.protectedUserWatermark,
+                            );
+                          }
                           current.callerIntent = undefined;
                           current.callerTurnId = undefined;
                           current.completingTurn = false;

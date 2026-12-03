@@ -360,6 +360,7 @@ function WorkspaceSession({
                 ? 'stopped'
                 : runtime.phase
           }
+          simulatorError={runtime.simulatorError}
           connecting={initialConnecting}
           reconnecting={!ready && !initialConnecting}
           micMuted={runtime.micMuted}
@@ -418,6 +419,7 @@ function WorkspaceSession({
               live
                 ? {
                     phase: runtime.phase,
+                    simulatorError: runtime.simulatorError,
                     busy: runtime.busy,
                     micMuted: runtime.micMuted,
                     speakerMuted: runtime.speakerMuted,

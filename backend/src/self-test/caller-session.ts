@@ -235,6 +235,15 @@ export class CallerSession {
       if (error instanceof CallerOperationError) throw error;
       if (signal.aborted)
         throw new CallerOperationError(409, "caller_cancelled");
+      const reason =
+        error instanceof Error
+          ? error.message.slice(0, 80)
+          : "unknown";
+      console.warn(
+        "[self-test] caller_generation_failed (scenario=%s, reason=%s)",
+        this.options.engine.scenario,
+        reason,
+      );
       throw new CallerOperationError(503, "caller_generation_failed");
     } finally {
       operation.settled = true;

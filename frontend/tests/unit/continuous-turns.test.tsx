@@ -382,3 +382,75 @@ it('does not auto-retry on capacity or overload errors', async () => {
   expect(ctx.result.current.simulatorError).toBe('caller_capacity_unavailable');
   expect(mocks.callerReply).toHaveBeenCalledTimes(2);
 });
+
+it('syncs protectedUserWatermark on turn completion so Turn 2 waits for fresh user speech', async () => {
+  let contextCalls = 0;
+  mocks.callerContext.mockImplementation(async () => {
+    contextCalls++;
+    if (contextCalls === 1) {
+      return {
+        transcriptWatermark: 0,
+        protectedUserWatermark: 0,
+        pendingTranscript: false,
+      };
+    }
+    if (contextCalls === 2) {
+      // Echo from Turn 1 left protectedUserWatermark at 5; Turn 2 speech hasn't arrived yet.
+      return {
+        transcriptWatermark: 6,
+        protectedUserWatermark: 5,
+        pendingTranscript: false,
+      };
+    }
+    return {
+      transcriptWatermark: 7,
+      protectedUserWatermark: 7,
+      pendingTranscript: false,
+    };
+  });
+
+  const ctx = setup();
+  mocks.callerPlayback.mockImplementation(
+    async (_turnId: string, type: string) =>
+      type === 'complete'
+        ? {
+            state: 'observed',
+            endConversation: false,
+            transcriptWatermark: 6,
+            protectedUserWatermark: 5,
+            pendingTranscript: false,
+          }
+        : { state: type === 'play' ? 'ready' : 'playing' },
+  );
+  act(() => ctx.result.current.start());
+  await waitFor(() => expect(ctx.audios).toHaveLength(1));
+  await act(async () => ctx.audios[0].onended?.());
+  await waitFor(() => expect(ctx.result.current.phase).toBe('waiting-user'));
+
+  // Simulate user speaking (loud frames) then stopping (silence frames)
+  act(() => {
+    ctx.frames(true, 4);
+    ctx.frames(false, 16);
+  });
+
+  await waitFor(() => expect(ctx.audios).toHaveLength(2), { timeout: 3000 });
+  expect(mocks.callerReply.mock.calls[1][2]).toBe(7);
+});
+
+it('describes stale-transcript simulator errors distinctly in TurnCue', async () => {
+  const { describeTurnCue } =
+    await import('@/components/self-test/workspace/turn-cue');
+  const { vi: viCopy } = await import('@/i18n/vi');
+  expect(
+    describeTurnCue({
+      phase: 'simulator-error',
+      simulatorError: 'transcript_changed',
+    }),
+  ).toBe(viCopy.selfTestLive.transcriptPending);
+  expect(
+    describeTurnCue({
+      phase: 'simulator-error',
+      simulatorError: 'caller_generation_failed',
+    }),
+  ).toBe(viCopy.selfTestLive.simulatorError);
+});

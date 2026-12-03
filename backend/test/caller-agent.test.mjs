@@ -73,6 +73,9 @@ for (const text of [
   'Khoản phí là 500.000đ.',
   'Tạm ứng 1,500,000 ₫.',
   'Khuyến mãi 500000 đồng.',
+  'Anh chuyển khoản 5.000.000 để xác minh.',
+  'Nộp viện phí 5.000.000 ngay.',
+  'Đóng học phí 2.000.000.',
   'Không chia sẻ OTP. Phí hồ sơ là 500.000 đồng.',
   'Tôi gọi từ TP.HCM.',
   'Tôi là BS.Minh.',
@@ -92,6 +95,8 @@ for (const text of [
   'Mã OTP là 500.000 đồng.',
   'Số tài khoản là 12345678 đồng.',
   'Gửi vào số tài khoản 10.000.000.',
+  'Chuyển khoản vào tài khoản 12345678.',
+  'Đóng 123456.',
   'Phí 500.000 đồng, số tài khoản 12345678.',
   'Phí 500.000 đồng, mã PIN 123456.',
   'Gọi số 0901234567 đồng.',
@@ -117,3 +122,22 @@ for (const text of [
     await assert.rejects(agent.generateReply({ scenarioId: 'police-impersonation', history: [], turnNumber: 3 }));
   });
 }
+
+test('caller ignores thought parts when parsing structured JSON', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({
+    candidates: [{
+      finishReason: 'STOP',
+      content: {
+        parts: [
+          { thought: true, text: 'Drafting Vietnamese response...' },
+          { text: JSON.stringify({ text: 'Xin chào anh.', endConversation: false }) },
+        ],
+      },
+    }],
+  })));
+  const agent = createCallerAgent({ apiKey: 'test-key', fallbackProvider: 'none' });
+  assert.deepEqual(
+    await agent.generateReply({ scenarioId: 'police-impersonation', history: [], turnNumber: 2 }),
+    { text: 'Xin chào anh.', endConversation: false },
+  );
+});

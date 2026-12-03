@@ -153,14 +153,28 @@ export function createCallerAgent(params: {
       }
       const json: any = await resp.json();
       mergedSignal.throwIfAborted();
-      if (json?.candidates?.[0]?.finishReason !== 'STOP') throw new Error('caller_agent_incomplete');
+      const finishReason = json?.candidates?.[0]?.finishReason;
+      if (finishReason !== 'STOP') {
+        throw new Error(`caller_agent_incomplete_${String(finishReason ?? 'unknown')}`);
+      }
       const raw =
         json?.candidates?.[0]?.content?.parts
-          ?.map((p: any) => p.text ?? '')
+          ?.filter((p: any) => !p?.thought)
+          .map((p: any) => p.text ?? '')
           .join('')
           .trim() ?? '';
       if (!raw) throw new Error('caller_agent_empty');
-      const line = callerLineSchema.parse(JSON.parse(raw));
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        throw new Error('caller_agent_invalid_json');
+      }
+      const lineResult = callerLineSchema.safeParse(parsed);
+      if (!lineResult.success) {
+        throw new Error('caller_agent_dialogue_rejected');
+      }
+      const line = lineResult.data;
       return { ...line, endConversation: line.endConversation || turnNumber === MAX_CALLER_TURNS };
     },
   };

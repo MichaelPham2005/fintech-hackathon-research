@@ -170,6 +170,7 @@ export function ProtectedPhoneSurface({
   loading?: boolean;
   liveControls?: {
     phase: ContinuousCallPhase;
+    simulatorError?: string | null;
     busy: boolean;
     micMuted: boolean;
     speakerMuted: boolean;
@@ -295,6 +296,7 @@ export function ProtectedPhoneSurface({
               {liveControls && (
                 <TurnCue
                   phase={liveControls.phase}
+                  simulatorError={liveControls.simulatorError}
                   micMuted={liveControls.micMuted}
                   visualOnly
                 />

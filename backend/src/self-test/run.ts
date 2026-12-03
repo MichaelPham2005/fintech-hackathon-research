@@ -313,9 +313,16 @@ export class SelfTestRunEngine {
       turnId: id,
       audioState: "observed" as const,
     };
+    const normalizedForCaller =
+      displayText
+        .normalize("NFC")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim() || displayText.trim();
     const previousText = this.sttLastText.get(id);
-    const textChanged = previousText !== displayText;
-    this.sttLastText.set(id, displayText);
+    const textChanged = previousText !== normalizedForCaller;
+    this.sttLastText.set(id, normalizedForCaller);
     if (textChanged) {
       this.sttTextChangedAtMs.set(id, performance.now());
       this.callerWatermark++;

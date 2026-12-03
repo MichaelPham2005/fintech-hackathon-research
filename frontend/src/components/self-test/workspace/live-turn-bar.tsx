@@ -6,6 +6,7 @@ import { TurnCue } from './turn-cue';
 
 export function LiveTurnBar({
   phase,
+  simulatorError = null,
   connecting = false,
   reconnecting = false,
   micMuted = false,
@@ -18,6 +19,7 @@ export function LiveTurnBar({
   onToggleMic,
 }: {
   phase: ContinuousCallPhase;
+  simulatorError?: string | null;
   connecting?: boolean;
   reconnecting?: boolean;
   micMuted?: boolean;
@@ -43,6 +45,7 @@ export function LiveTurnBar({
           <strong>{vi.selfTestLive.liveTestTitle}</strong>
           <TurnCue
             phase={phase}
+            simulatorError={simulatorError}
             micMuted={micMuted}
             connecting={connecting}
             reconnecting={reconnecting}
