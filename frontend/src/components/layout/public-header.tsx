@@ -2,7 +2,7 @@
 import type { ComponentProps } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu } from 'lucide-react';
+import { ArrowUpRight, Menu } from 'lucide-react';
 import { ShieldMark } from '@/components/branding/shield-mark';
 import { ServiceHealthBadge } from '@/components/feedback/service-health-badge';
 import { Button } from '@/components/ui/button';
@@ -34,20 +34,26 @@ export function PublicHeader({
   health?: ServiceHealth;
 }) {
   const pathname = usePathname();
+  const selfTestRoute = navigation.find((item) => item.labelKey === 'selfTest');
+  const demoDirectHref =
+    selfTestRoute && health !== 'unavailable' ? selfTestRoute.href : null;
   const links =
     pathname === '/'
       ? ([
+          { href: '/#van-de', labelKey: 'problem' },
+          { href: '/#doi-chieu', labelKey: 'solution' },
           { href: '/#cach-hoat-dong', labelKey: 'howItWorks' },
-          { href: '/#quyen-rieng-tu', labelKey: 'privacy' },
+          { href: '/#kinh-doanh', labelKey: 'business' },
+          { href: '/#lo-trinh', labelKey: 'roadmap' },
         ] as const)
       : navigation;
   const linkClass =
-    'inline-flex min-h-11 min-w-11 items-center rounded-sm px-4 py-2 text-small font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-brand-navy';
+    'inline-flex min-h-11 min-w-11 items-center rounded-sm px-3 py-2 text-small font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-brand-navy';
   return (
     <header
       className={cn(
         'z-20 border-b bg-card/95',
-        pathname === '/' ? 'sticky top-0 backdrop-blur-sm' : 'relative',
+        pathname === '/' ? 'sticky top-0 backdrop-blur-md' : 'relative',
       )}
     >
       <PageContainer className="flex min-h-20 items-center justify-between gap-4 py-3">
@@ -78,15 +84,40 @@ export function PublicHeader({
             </NavigationLink>
           ))}
         </nav>
-        <div className="hidden items-center gap-5 xl:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <ServiceHealthBadge health={health} />
-          {pathname === '/' && (
-            <Button asChild variant="outline">
-              <a href="#trai-nghiem">{vi.navigation.trialGuide}</a>
+          {pathname === '/' &&
+            (demoDirectHref ? (
+              <Button asChild className="gap-1.5 shadow-control">
+                <Link href={demoDirectHref}>
+                  {vi.navigation.tryDemoNow}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            ) : (
+              <Button asChild variant="outline">
+                <a href="#trai-nghiem">{vi.navigation.trialGuide}</a>
+              </Button>
+            ))}
+        </div>
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
+          {pathname === '/' && demoDirectHref && (
+            <Button
+              asChild
+              className="h-10 shrink-0 whitespace-nowrap gap-1 px-3 text-xs sm:px-4 sm:text-small shadow-control"
+            >
+              <Link href={demoDirectHref}>
+                <span className="sm:hidden">{vi.navigation.tryDemoShort}</span>
+                <span className="hidden sm:inline">
+                  {vi.navigation.tryDemoNow}
+                </span>
+                <ArrowUpRight
+                  className="size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+              </Link>
             </Button>
           )}
-        </div>
-        <div className="xl:hidden">
           <Sheet>
             <SheetTrigger asChild>
               <Button
@@ -122,13 +153,23 @@ export function PublicHeader({
                   </SheetClose>
                 ))}
               </nav>
-              {pathname === '/' && (
-                <SheetClose asChild>
-                  <Button asChild variant="outline">
-                    <a href="#trai-nghiem">{vi.navigation.trialGuide}</a>
-                  </Button>
-                </SheetClose>
-              )}
+              {pathname === '/' &&
+                (demoDirectHref ? (
+                  <SheetClose asChild>
+                    <Button asChild className="w-full gap-1.5">
+                      <Link href={demoDirectHref}>
+                        {vi.navigation.tryDemoNow}
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  </SheetClose>
+                ) : (
+                  <SheetClose asChild>
+                    <Button asChild variant="outline">
+                      <a href="#trai-nghiem">{vi.navigation.trialGuide}</a>
+                    </Button>
+                  </SheetClose>
+                ))}
               <ServiceHealthBadge health={health} />
             </SheetContent>
           </Sheet>

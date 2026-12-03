@@ -1,164 +1,309 @@
 import { vi } from '@/i18n/vi';
-// Public references checked 2 December 2026. Benchmarks are historical, 29 Nov.
+
+// Verified public references checked 2–3 December 2026.
+// Numbers are strictly isolated by domain (Market vs. Engineering vs. Business)
+// and formatted in Vietnamese locale (comma decimals, dot thousands).
 export const references = vi.landing.references;
-
 export const pipeline = vi.landing.pipeline;
-
 export const labGroups = vi.landing.labGroups;
 
-export const nodeFlowData = {
-  title: 'Kiến trúc xử lý theo thời gian thực',
-  subtitle: 'Từ luồng âm thanh tách kênh đến cảnh báo có trích dẫn nguyên văn',
-  inputs: [
-    { label: 'AUDIO TRỰC TIẾP', packet: 'AUDIO 40ms', y: 20 },
-    { label: 'CALLER ID', packet: 'TRUST SCORE', y: 70 },
-    { label: 'PHIÊN ÂM TRỰC TIẾP', packet: 'STT v2', y: 120 },
-    { label: 'TỪ KHÓA RỦI RO', packet: 'LEXICAL', y: 170 },
-    { label: 'TÍN HIỆU GIỌNG NÓI', packet: 'PROSODY', y: 220 },
-    { label: 'NGỮ CẢNH CUỘC GỌI', packet: 'CONTEXT', y: 270 },
-  ],
-  hubDiamonds: [
-    { label: 'STT v2', pos: 'top' },
-    { label: 'GEMINI', pos: 'left' },
-    { label: 'GUARD', pos: 'right' },
-    { label: 'POLICY', pos: 'bottom' },
-  ],
-  outputs: [
-    { label: 'CẢNH BÁO KHẨN CẤP', packet: 'CRITICAL', y: 30 },
-    { label: 'ĐIỂM RỦI RO', packet: 'RISK 0–1', y: 90 },
-    { label: 'TRÍCH DẪN NGUYÊN VĂN', packet: 'QUOTE 100%', y: 150 },
-    { label: 'HÀNH ĐỘNG POLICY', packet: 'PLAYBOOK', y: 210 },
-    { label: 'NHẬT KÝ KIỂM TOÁN', packet: 'AUDIT LOG', y: 270 },
-  ],
-} as const;
-
-export const marketVisualData = {
-  callBadge: 'CUỘC GỌI ĐẾN · ĐANG PHÂN TÍCH',
-  callerName: 'Số lạ · Tự xưng Cán bộ điều tra',
-  callQuote:
-    '“Tài khoản của anh liên quan rửa tiền, phải chuyển ngay vào tài khoản tạm giữ và tuyệt đối không nói với ai.”',
-  callAlert: 'CẢNH BÁO · SỨC ÉP + CHUYỂN TIỀN',
-  callCaption:
-    'Mô phỏng kịch bản lừa đảo trực tiếp trên CallShield VN (/self-test/police-impersonation)',
-  statCards: [
+export const realCaseData = {
+  badge: 'Vụ việc thực tế · Đồng Nai (11/2026)',
+  headline: 'Cuộc gọi mạo danh Công an xã. Mất trắng 350 triệu đồng.',
+  sourceNote:
+    'Nguồn: Báo Đại Đoàn Kết (25/11/2026), Bảo vệ Pháp luật (26/11/2026), Đồng Nai (02/12/2026).',
+  steps: [
     {
-      value: 8000,
-      decimals: 0,
-      prefix: '',
-      suffix: '+ tỷ đồng',
-      locales: 'vi-VN' as string | undefined,
-      highlight: true,
-      label:
-        'Thiệt hại do lừa đảo trực tuyến tại Việt Nam năm 2025 (Nguồn: Bộ Công an / VnEconomy)',
-      source: '',
+      step: '01',
+      phase: 'Cuộc gọi bất ngờ',
+      detail: 'Tự xưng Công an xã, giục cập nhật VNeID cho con dưới 6 tuổi.',
+      state: 'normal' as const,
     },
     {
-      value: 84.2,
-      decimals: 1,
-      prefix: '',
-      suffix: '%',
-      highlight: false,
-      label: 'critical recall (16/19) khi chỉ dùng luật từ khóa cứng',
-      source: 'Nguồn: Benchmark CallShield (60 hội thoại mẫu)',
+      step: '02',
+      phase: 'Gửi link & đòi mã xác thực',
+      detail: 'Dẫn dắt bấm link lạ và yêu cầu đọc mã xác thực ngay trên máy.',
+      state: 'intervention' as const,
+      callout: 'CallShield cảnh báo & mở kênh xác minh ngay tại đây',
     },
     {
-      value: 5.71,
-      decimals: 2,
-      prefix: '',
-      suffix: '%',
-      highlight: false,
-      label: 'báo động giả (2/35) trên lời nhắc OTP hoặc kể lại',
-      source: 'Nguồn: Benchmark CallShield (rules-only baseline)',
+      step: '03',
+      phase: 'Áp lực không kịp kiểm chứng',
+      detail: 'Tin danh nghĩa cơ quan chức năng, hai vợ chồng làm theo.',
+      state: 'pressure' as const,
     },
     {
-      value: 1.58,
-      decimals: 2,
-      prefix: '',
-      suffix: ' s',
-      highlight: true,
-      label: 'độ trễ trung vị từ âm thanh đến cảnh báo (mục tiêu < 3.0 s)',
-      source: 'Nguồn: Đo thực tế 6 luồng live E2E (T0 → T3)',
-    },
-  ],
-  bothSidesHeader: 'BẢO VỆ CẢ HAI PHÍA CUỘC GỌI',
-  bothSidesNote: 'Số liệu benchmark nội bộ & phạm vi thiết kế',
-  leftSideTitle: 'NGƯỜI NGHE CUỘC GỌI',
-  leftSideStats: [
-    { num: '1.58 s', desc: 'nhận cảnh báo kịp lúc trước khi mở ví' },
-    { num: '100%', desc: 'trích dẫn nguyên văn để tự kiểm chứng' },
-  ],
-  rightSideTitle: 'TỔ CHỨC HỢP PHÁP',
-  rightSideStats: [
-    { num: '0/2', desc: 'báo động giả trên luồng test an toàn live' },
-    { num: '6.22%', desc: 'WER tiếng Việt khi tách kênh người nói' },
-  ],
-} as const;
-
-export const principlesData = {
-  eyebrow: 'NGUYÊN LÝ THIẾT KẾ',
-  heading: 'Tự do hiểu ngữ cảnh. Kỷ luật ở mọi quyết định.',
-  cards: [
-    {
-      index: '01',
-      title: 'Hiểu ngữ cảnh, không bắt chữ',
-      body: 'Phân biệt tức thì giữa yêu cầu đọc OTP, lời nhắc bảo mật và câu chuyện kể lại.',
-      kind: 'timeline' as const,
-      steps: ['Cuộc gọi', 'Nhắc OTP', 'Phủ định', 'An toàn'],
-      transcriptPre: 'Ngân hàng nhắc bạn ',
-      transcriptMark: 'tuyệt đối không đưa mã OTP',
-      transcriptPost: ' cho bất kỳ ai kể cả nhân viên ngân hàng.',
-      badgeSafe: 'AN TOÀN · KHÔNG CẢNH BÁO NHẦM',
-      footLeft: 'tuyệt đối không đưa',
-      footRight: 'NO ALERT',
-    },
-    {
-      index: '02',
-      title: 'Vạch ranh giới cứng cho AI',
-      body: 'LLM chỉ trích xuất tín hiệu có trích dẫn. Quy tắc xác định giữ quyền phát cảnh báo.',
-      kind: 'split' as const,
-      leftPills: ['Ẩn số OTP / TK', 'Trích xuất ý định', 'Khớp nguyên văn'],
-      rightPills: ['CRITICAL', 'Cần kiểm chứng', 'Degraded an toàn'],
-    },
-    {
-      index: '03',
-      title: 'Chứng minh bằng đo lường',
-      body: 'Tối ưu schema từ 1,760 xuống 305 tokens để giữ tổng độ trễ dưới ngưỡng 2 giây.',
-      kind: 'sparkline' as const,
-      metricNum: 6,
-      metricSuffix: '/6',
-      metricLabel: 'độ chính xác E2E trên âm thanh live',
+      step: '04',
+      phase: 'Mất tiền thực tế',
+      detail: 'Tài khoản bị rút sạch 350 triệu đồng (315tr + 35tr).',
+      state: 'loss' as const,
     },
   ],
 } as const;
 
-export const latencyData = {
-  heading: 'Từ tiếng nói đến cảnh báo',
-  total: {
-    label: 'Tổng độ trễ',
-    value: '1,58 s',
-    note: 'Nhanh hơn 2× ngưỡng mục tiêu 3,0 s',
+export const marketMetrics = [
+  {
+    id: 'loss',
+    figure: '>8.000 tỷ ₫',
+    label: 'Thiệt hại lừa đảo trực tuyến VN 2025',
+    scope:
+      'Ước tính đa kênh trực tuyến — không phải thiệt hại riêng kênh thoại hay TAM.',
+    sourceLabel: 'Bộ Công an / NCA 2025',
+    refId: 'R1' as const,
+    tone: 'alert' as const,
+    barPct: null,
   },
-  phases: [
+  {
+    id: 'nca',
+    figure: '62,08%',
+    label: 'Từng gặp cuộc gọi giả danh cơ quan',
+    scope:
+      'Khảo sát trực tuyến ~60.000 người — mức độ tiếp xúc, không phải tỷ lệ mất tiền.',
+    sourceLabel: 'Khảo sát NCA 2024',
+    refId: 'R3' as const,
+    tone: 'teal' as const,
+    barPct: 62.08,
+  },
+  {
+    id: 'gsma',
+    figure: '52%',
+    label: 'Tỷ trọng kênh thoại trong tiếp cận lừa đảo',
+    scope:
+      'Tỷ lệ chọn kênh thoại trong hỗn hợp nhiều kênh tiếp cận tại Việt Nam (n=517).',
+    sourceLabel: 'GSMA ASEAN 2025',
+    refId: 'R4' as const,
+    tone: 'navy' as const,
+    barPct: 52,
+  },
+] as const;
+
+export const scamVectors = [
+  {
+    title: 'Giả danh cơ quan',
+    body: 'Dọa pháp lý hoặc cập nhật VNeID để ép chuyển tiền.',
+    refId: 'R2' as const,
+  },
+  {
+    title: 'Người thân cấp cứu',
+    body: 'Tạo tin tai nạn giả, giục chuyển viện phí gấp.',
+    refId: 'R2' as const,
+  },
+  {
+    title: 'Học bổng & phí gấp',
+    body: 'Ép đóng phí giữ suất trước hạn chót giả.',
+    refId: 'R2' as const,
+  },
+  {
+    title: 'Chiếm đoạt mã OTP',
+    body: 'Mượn cớ xác minh tài khoản để lấy OTP.',
+    refId: 'R5' as const,
+  },
+] as const;
+
+export const defenseStages = [
+  {
+    stage: '01 · Trước cuộc gọi',
+    title: 'Caller-ID & Chặn số rác',
+    players: 'nTrust · Viettel Vcall ID · MobiFone Anti Spam · Truecaller',
+    strength: 'Cảnh báo nhanh số điện thoại đã bị cộng đồng báo cáo.',
+    gap: 'Không đọc được nội dung hội thoại khi kẻ gian đổi số mới.',
+    highlight: false,
+  },
+  {
+    stage: '02 · TRONG CUỘC GỌI',
+    title: 'CallShield VN — Hiểu ngữ cảnh Việt',
+    players: 'Pixel Scam Detection chưa hỗ trợ VN (kiểm tra 02/12/2026)',
+    strength:
+      'Phân tích ý định tiếng Việt, trích dẫn nguyên văn và mở kênh tự xác minh ngay lúc bị gây áp lực.',
+    gap: 'Chỉ chạy trong môi trường gọi được hỗ trợ, có đồng thuận.',
+    highlight: true,
+  },
+  {
+    stage: '03 · Lúc giao dịch',
+    title: 'Cảnh báo tài khoản & Sinh trắc học',
+    players: 'MoMo · Hệ thống cảnh báo tài khoản ngân hàng (SIMO) · QĐ 2345',
+    strength:
+      'Cảnh báo tài khoản nhận nghi ngờ lừa đảo và xác thực sinh trắc học lúc chuyển tiền.',
+    gap: 'Khó chặn tài khoản rác mới mở chưa bị báo cáo, hoặc khi nạn nhân tự làm theo vì bị thao túng.',
+    highlight: false,
+  },
+] as const;
+
+export const pipelineNodeMeta = [
+  {
+    zone: 'intake' as const,
+    shortTag: 'STT v2',
+    zoneLabel: 'Đầu vào có đồng thuận',
+  },
+  {
+    zone: 'intake' as const,
+    shortTag: 'Redaction',
+    zoneLabel: 'Đầu vào có đồng thuận',
+  },
+  {
+    zone: 'core' as const,
+    shortTag: 'Gemini v2.1',
+    zoneLabel: 'Luồng nhanh · LangGraph (< 2.000 ms)',
+  },
+  {
+    zone: 'core' as const,
+    shortTag: 'Policy Gate',
+    zoneLabel: 'Luồng nhanh · LangGraph (< 2.000 ms)',
+  },
+  {
+    zone: 'async' as const,
+    shortTag: '9 kênh duyệt',
+    zoneLabel: 'Luồng bất đồng bộ (< 1.500 ms)',
+  },
+] as const;
+
+export const latencyChartData = [
+  {
+    stage: 'STT v2',
+    fullName: 'Chốt lời thoại STT (p50 riêng)',
+    seconds: 0.14,
+    fill: '#005f68',
+  },
+  {
+    stage: 'Gemini AI',
+    fullName: 'Phân tích ngữ cảnh (warm)',
+    seconds: 1.25,
+    fill: '#007f89',
+  },
+  {
+    stage: 'Policy & WS',
+    fullName: 'Validate + Policy + Đẩy WS',
+    seconds: 0.19,
+    fill: '#405e73',
+  },
+  {
+    stage: 'Trung vị E2E',
+    fullName: 'Đo thực tế T0 → T3 (n=6 live)',
+    seconds: 1.58,
+    fill: '#062333',
+  },
+] as const;
+
+export const costChartData = [
+  {
+    name: 'Google Streaming STT (2 luồng)',
+    value: 83.8,
+    usd: 0.032,
+    fill: '#062333',
+  },
+  {
+    name: 'Gemini Flash-Lite (kịch bản tổng hợp)',
+    value: 16.2,
+    usd: 0.00618,
+    fill: '#007f89',
+  },
+] as const;
+
+export const businessEcosystem = {
+  title: 'Ai hưởng lợi, ai trả phí và bài toán chi phí?',
+  disclaimer:
+    'Giả thuyết thương mại cần kiểm chứng qua pilot — chưa có đối tác ký kết.',
+  roles: [
     {
-      name: 'Nhận diện giọng nói (STT)',
-      duration: '~0,14 s',
-      desc: 'Chuyển âm thanh tiếng Việt thành văn bản tức thì',
-      pct: 9,
-      delay: 0,
+      role: 'Người được bảo vệ',
+      who: 'Phụ huynh · Người dùng ví',
+      value: 'Nhận cảnh báo có trích dẫn và kênh xác minh chính thức.',
+      badge: 'Beneficiary',
     },
     {
-      name: 'Phân tích ngữ cảnh (AI)',
-      duration: '~1,25 s',
-      desc: 'Phát hiện kịch bản đe dọa, giả danh, ép chuyển tiền',
-      pct: 79,
-      delay: 0.15,
+      role: 'Nền tảng cấp luồng thoại',
+      who: 'App gọi opt-in · Tổng đài CSKH',
+      value: 'Cung cấp luồng âm thanh hợp lệ có đồng thuận & phân phối.',
+      badge: 'Audio Host',
     },
     {
-      name: 'Kiểm tra & Cảnh báo (Policy)',
-      duration: '~0,19 s',
-      desc: 'Xác thực trích dẫn và bật cảnh báo trên màn hình',
-      pct: 12,
-      delay: 0.3,
+      role: 'Khách hàng trả phí',
+      who: 'Ví điện tử · Ngân hàng · B2B2C',
+      value: 'Giả thuyết: giảm tranh chấp lừa đảo, tăng niềm tin giao dịch.',
+      badge: 'Proposed Buyer',
+    },
+  ],
+  revenueModels: [
+    {
+      title: 'B2B2C Platform License (Chính)',
+      pricing: 'Theo người dùng bảo vệ hoặc gói hạn mức phút',
+      note: 'Tích hợp SDK / phòng gọi opt-in; đối tác tự quyết định hành động thanh toán.',
+      primary: true,
+    },
+    {
+      title: 'Gói gia đình có hạn mức (Thứ cấp)',
+      pricing: '19k–29k ₫/tháng (giới hạn ~15–20 phút/tháng)',
+      note: 'Ở mức ~950–1.000 ₫/phút chi phí STT+LLM, cần hạn mức rõ để đảm bảo biên — không bán gói không giới hạn.',
+      primary: false,
     },
   ],
 } as const;
+
+export const roadmapMilestones = [
+  {
+    phase: 'Giai đoạn 1',
+    time: 'Hiện tại · 12/2026',
+    status: 'done' as const,
+    statusLabel: 'Đã hoàn thiện',
+    title: 'MVP & Self-Test chạy thật',
+    items: [
+      '8 tình huống Self-Test + micro trực tiếp',
+      'Dual-LangGraph Protection & Investigation',
+      '9 thẻ kiến thức & 9 kênh xác minh đã duyệt',
+    ],
+    gate: 'Đã sẵn sàng để giám khảo trải nghiệm trực tiếp.',
+  },
+  {
+    phase: 'Giai đoạn 2',
+    time: 'Q1 2027',
+    status: 'next' as const,
+    statusLabel: 'Kế tiếp',
+    title: 'Controlled Pilot có đồng thuận',
+    items: [
+      'Thử nghiệm người dùng trên kịch bản tổng hợp',
+      'Đo độ hiểu cảnh báo & tỷ lệ tự xác minh',
+      'Đo phân bố độ trễ p95 & báo động giả thực tế',
+    ],
+    gate: 'Cổng chuyển tiếp: đạt ngưỡng dễ hiểu & ổn định p95.',
+  },
+  {
+    phase: 'Giai đoạn 3',
+    time: 'Q2–Q3 2027',
+    status: 'planned' as const,
+    statusLabel: 'Dự kiến',
+    title: 'Thí điểm đối tác B2B2C',
+    items: [
+      'Hoàn thiện gọi 2 thiết bị & SDK sự kiện rủi ro',
+      'Thí điểm với nền tảng có quyền thoại hợp lệ',
+      'Kiểm chứng mức sẵn sàng trả phí (WTP)',
+    ],
+    gate: 'Cổng chuyển tiếp: xác nhận tích hợp & unit economics.',
+  },
+  {
+    phase: 'Giai đoạn 4',
+    time: 'Q4 2027+',
+    status: 'planned' as const,
+    statusLabel: 'Mở rộng',
+    title: 'Mở rộng hệ sinh thái FinTech',
+    items: [
+      'Điểm dừng xác minh trước khi mở ví / ngân hàng',
+      'Tối ưu chi phí STT/LLM theo lưu lượng thực',
+      'Mở rộng kho kịch bản & kênh xác minh tự động',
+    ],
+    gate: 'Phụ thuộc kết quả pilot & thỏa thuận đối tác.',
+  },
+] as const;
+
+export const judgeRecommendedMap: Record<string, string> = {
+  'police-impersonation': '1 · Thử áp lực',
+  'otp-negation': '2 · Thử ngữ cảnh',
+  'ai-degraded': '3 · Thử suy giảm',
+};
+
+export const scenarioCategoryMap: Record<string, string> = {
+  'family-emergency': 'Kịch bản cấp cứu',
+  'scholarship-fee': 'Kịch bản học phí',
+  'reported-scam': 'Lời kể quá khứ',
+  'speaker-correction': 'Đính chính ngữ cảnh',
+  'insufficient-evidence': 'Dấu hiệu chưa đủ',
+};

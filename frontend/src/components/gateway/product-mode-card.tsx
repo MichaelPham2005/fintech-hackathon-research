@@ -71,24 +71,24 @@ export function ProductModeCard({
           {enabled && health !== 'unknown' && (
             <ServiceHealthBadge health={health} />
           )}
-          <h2
+          <h3
             id={`mode-${mode}-title`}
             className="text-h3 font-bold tracking-tight md:text-h2"
           >
             {copy.title}
-          </h2>
+          </h3>
         </>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
             <Icon className="size-5" aria-hidden="true" />
           </span>
-          <h2
+          <h3
             id={`mode-${mode}-title`}
             className="min-w-0 flex-1 text-h3 font-bold tracking-tight"
           >
             {copy.title}
-          </h2>
+          </h3>
           {!enabled ? (
             <Badge variant="outline">{vi.gateway.comingSoon}</Badge>
           ) : (

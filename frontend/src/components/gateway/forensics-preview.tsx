@@ -11,6 +11,8 @@ const examples = vi.landing.examples;
 
 export function ForensicsPreview() {
   const [activeTab, setActiveTab] = useState<string>(examples[0].id);
+  const [hasInteracted, setHasInteracted] = useState(false);
+
   return (
     <section
       className="forensic-panel"
@@ -20,7 +22,13 @@ export function ForensicsPreview() {
         <LiveWaveformBars />
         <span>{vi.landing.hoiThoaiBangChungQuyetDinh}</span>
       </div>
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
+      <Tabs
+        value={activeTab}
+        onValueChange={(val) => {
+          setHasInteracted(true);
+          setActiveTab(val);
+        }}
+      >
         <TabsList
           aria-label={vi.landing.chonMinhHoaCuocGoi}
           className="mt-4 grid w-full grid-cols-2"
@@ -35,7 +43,7 @@ export function ForensicsPreview() {
           <TabsContent key={example.id} value={example.id}>
             <motion.div
               key={activeTab}
-              initial={{ opacity: 0, y: 6 }}
+              initial={hasInteracted ? { opacity: 0, y: 4 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
             >
@@ -85,15 +93,27 @@ const intentions = vi.landing.intentions;
 
 export function IntentionDemo() {
   const [activeIntent, setActiveIntent] = useState<string>(intentions[0].id);
+  const [hasInteracted, setHasInteracted] = useState(false);
+
   return (
     <div className="intention-demo">
-      <Tabs value={activeIntent} onValueChange={setActiveIntent}>
+      <Tabs
+        value={activeIntent}
+        onValueChange={(val) => {
+          setHasInteracted(true);
+          setActiveIntent(val);
+        }}
+      >
         <TabsList
           aria-label={vi.landing.cungTuKhoaKhacYDinh}
-          className="w-full"
+          className="intention-tabs grid w-full grid-cols-3"
         >
           {intentions.map((item) => (
-            <TabsTrigger key={item.id} value={item.id}>
+            <TabsTrigger
+              key={item.id}
+              value={item.id}
+              className="whitespace-nowrap px-2 text-xs sm:text-small"
+            >
               {item.label}
             </TabsTrigger>
           ))}
@@ -102,7 +122,7 @@ export function IntentionDemo() {
           <TabsContent value={item.id} key={item.id}>
             <motion.div
               key={activeIntent}
-              initial={{ opacity: 0, y: 6 }}
+              initial={hasInteracted ? { opacity: 0, y: 4 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
             >
@@ -113,8 +133,10 @@ export function IntentionDemo() {
                 {item.after}
                 {vi.landing.text2}
               </blockquote>
-              <p className="font-semibold">{item.result}</p>
-              <p>{item.explanation}</p>
+              <p className="font-semibold text-brand-navy">{item.result}</p>
+              <p className="mt-1 text-small text-muted-foreground">
+                {item.explanation}
+              </p>
             </motion.div>
           </TabsContent>
         ))}

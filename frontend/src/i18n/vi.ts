@@ -31,12 +31,20 @@ export const vi = {
   investigation: {
     context: 'Giả thuyết và ngữ cảnh bằng chứng',
     duration: 'Thời gian đối chiếu đến kết quả đã kiểm tra',
-    timelineSpeaker: { PROTECTED_USER: 'Bạn', REMOTE_PARTICIPANT: 'Người gọi', UNKNOWN: 'Chưa rõ người nói' },
+    timelineSpeaker: {
+      PROTECTED_USER: 'Bạn',
+      REMOTE_PARTICIPANT: 'Người gọi',
+      UNKNOWN: 'Chưa rõ người nói',
+    },
     hypotheses: 'Nhóm ngữ cảnh đang đối chiếu',
     supporting: 'Tín hiệu hiện hành',
     opposing: 'Thông tin phủ định hoặc đã cập nhật',
     unknowns: 'Thông tin còn chưa xác minh',
-    referenceStatus: { current: 'Tham chiếu hiện tại', superseded: 'Đã có phiên bản mới', missing: 'Thiếu transcript' },
+    referenceStatus: {
+      current: 'Tham chiếu hiện tại',
+      superseded: 'Đã có phiên bản mới',
+      missing: 'Thiếu transcript',
+    },
     title: 'Đối chiếu bổ sung',
     intro:
       'Tra cứu hướng dẫn đã duyệt để hỗ trợ tự xác minh. Danh tính người gọi vẫn chưa được xác minh.',
@@ -168,75 +176,79 @@ export const vi = {
     references: [
       {
         id: 'R1',
-        title: 'VnEconomy · Thiệt hại lừa đảo trực tuyến 2025',
+        title:
+          'VnEconomy · Thiệt hại lừa đảo trực tuyến VN 2025 (>8.000 tỷ đồng)',
         href: 'https://en.vneconomy.vn/cyberattack-damage-far-exceeds-traditional-crime-losses.htm',
       },
       {
         id: 'R2',
-        title: 'Bộ Công an · 25 kịch bản lừa đảo năm 2026',
+        title: 'Bộ Công an · 25 kịch bản lừa đảo trên không gian mạng 2026',
         href: 'https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614',
       },
       {
         id: 'R3',
-        title: 'Cổng Chính phủ · Giả tin con cấp cứu',
-        href: 'https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm',
-      },
-      {
-        id: 'R4',
-        title: 'RMIT Việt Nam · Phòng tránh lừa đảo tài chính sinh viên',
-        href: 'https://www.rmit.edu.vn/about-us/rmit-parents-and-family/family-connect/parents-news-and-update/protecting-students-from-financial-fraud-important-tips',
-      },
-      {
-        id: 'R5',
-        title: 'Truecaller · Danh sách spam từ cộng đồng',
-        href: 'https://support.truecaller.com/support/solutions/articles/81000392347-what-is-spam-',
-      },
-      {
-        id: 'R6',
-        title: 'Bộ Công an · Giới thiệu nTrust',
+        title:
+          'Hiệp hội An ninh mạng Quốc gia (NCA) · Khảo sát lừa đảo 2024 (62,08%)',
         href: 'https://www.mps.gov.vn/bai-viet/hiep-hoi-an-ninh-mang-quoc-gia-chinh-thuc-ra-mat-phan-mem-phong-chong-lua-dao-ntrust-d2-t40454',
       },
       {
+        id: 'R4',
+        title:
+          'GSMA · ASEAN Consumer Scam Report 2025 (52% tiếp cận qua kênh thoại)',
+        href: 'https://www.gsma.com/solutions-and-impact/connectivity-for-good/external-affairs/gsma-resources/asean-consumer-scam-report-2025/',
+      },
+      {
+        id: 'R5',
+        title:
+          'Báo Đồng Nai / Đại Đoàn Kết · Vụ giả danh Công an xã cập nhật VNeID (-350 triệu, 11/2026)',
+        href: 'https://baodongnai.com.vn/',
+      },
+      {
+        id: 'R6',
+        title: 'Truecaller · Danh sách spam & AI Call Scanner',
+        href: 'https://support.truecaller.com/support/solutions/articles/81000392347-what-is-spam-',
+      },
+      {
         id: 'R7',
-        title: 'Google · Scam Detection và phạm vi hỗ trợ',
+        title: 'Google · Phone Scam Detection và phạm vi hỗ trợ khu vực',
         href: 'https://support.google.com/phoneapp/answer/15654065?hl=en',
       },
     ] as const,
     pipeline: [
       {
-        title: 'Nghe riêng từng người',
-        metric: '143.7 ms p50',
-        body: 'Google Cloud Streaming STT v2. Độ trễ hoàn tất lời thoại, không phải tổng thời gian cảnh báo. 6.22% WER trên 11 clip một người nói; 41.03% trên một clip nói chồng tiếng. Cần tách luồng người tham gia.',
+        title: 'Nghe & STT v2',
+        metric: '143,7 ms p50',
+        body: 'Micro 16 kHz PCM qua WebSocket có đồng thuận tới Google Cloud Streaming STT v2 (vi-VN), tách riêng lời người gọi và bạn.',
         detail:
-          'p95 423.0 ms; trung bình cả 12 clip là 9.12% WER. Nhận dạng có thể sai: trích dẫn đúng bản chép lời chưa chứng minh lời nói đúng.',
+          'p50 đo độ trễ hoàn tất lời thoại sau khi dứt câu (6,22% WER trên 11 clip đơn luồng; 9,12% toàn bộ 12 clip).',
       },
       {
-        title: 'Ẩn định danh, ưu tiên tín hiệu',
+        title: 'Che PII & Gom lượt',
         metric: '180 ms coalesce',
-        body: 'Che các mẫu OTP, CCCD và tài khoản được hỗ trợ trước khi gửi văn bản tới LLM. Tín hiệu từ vựng giúp ưu tiên lượt thoại khẩn cấp.',
+        body: 'Che các mẫu OTP, CCCD, số tài khoản đã cấu hình trước khi gửi LLM; gom lượt thoại mới trong ngân sách quyết định 2.000 ms.',
         detail:
-          '0.02 ms là p50 validator + policy; 0.14 ms là p50 rules-only trên 60 ca. Đây là hai phép đo lịch sử riêng, không phải khoảng đo tốc độ riêng của lexical hints. Âm thanh vẫn được gửi tới cloud STT.',
+          'Giảm rủi ro lộ số nhạy cảm sang LLM; không phải cam kết xóa 100% mọi thông tin cá nhân.',
       },
       {
         title: 'AI hiểu ngữ cảnh',
-        metric: '1,760 → 305 tokens',
-        body: 'gemini-3.1-flash-lite trích xuất cấu trúc gọn. Thử nghiệm schema v2 ghi nhận 1,029–1,400 ms khi warm. Engine hiện tại dùng schema v2.1.',
+        metric: '1.760 → 305 tokens',
+        body: 'Node extract (LangGraph JS 1.7.5) gọi Gemini Flash-Lite Compact v2.1 nhận diện ý định và trích xuất câu nói làm căn cứ.',
         detail:
-          'Ngân sách quyết định hiện tại: 2,000 ms, gồm chờ/coalesce, LLM và hậu xử lý. Nếu thời gian còn lại cho LLM dưới 350 ms, chuyển fallback; không phải cam kết độ trễ âm thanh đầu-cuối.',
+          'Thử nghiệm schema v2 warm ghi nhận ~1,03–1,40 s. Nếu ngân sách thời gian còn lại < 350 ms, hệ thống bỏ qua LLM và chuyển trạng thái DEGRADED.',
       },
       {
-        title: 'Kiểm chứng từng trích dẫn',
-        metric: '100% verbatim*',
-        body: 'Grounding kiểm tra chuỗi trích dẫn trong span được phép; kiểm tra phủ định, lời kể lại và người nói trước khi chấp nhận nhận định.',
+        title: 'Kiểm chứng & Policy',
+        metric: '100% khớp span (n=6)',
+        body: 'Validator kiểm tra câu trích dẫn khớp nguyên văn, người nói và phủ định/lời kể. Policy xác định quyết định INFO / CAUTION / WARNING / CRITICAL.',
         detail:
-          '*100% là tính hợp lệ trích dẫn trong cấu hình benchmark đã thử, không phải độ chính xác ngữ nghĩa, danh tính người gọi hay kết quả kiểm thử toàn bộ v2.1.',
+          'AI không tự phát cảnh báo đỏ. Khớp span xác nhận chuỗi tồn tại trong transcript, không chứng minh nội dung nói là sự thật.',
       },
       {
-        title: 'Quy tắc quyết định',
-        metric: 'Một nguồn trạng thái',
-        body: 'Single-writer reducer cập nhật hoặc rút nhận định. Policy xác định INFO / CAUTION / WARNING / CRITICAL và chọn hướng dẫn tiếng Việt.',
+        title: 'Đối chiếu kênh chính thức',
+        metric: '< 1,5 s bất đồng bộ',
+        body: 'Chạy song song sau cảnh báo nhanh qua 2 công cụ allowlist (curated_knowledge & curated_routes) tra cứu 9 thẻ kiến thức và 9 kênh xác minh đã duyệt.',
         detail:
-          'AI không trực tiếp phát cảnh báo đỏ. Fallback giữ trạng thái suy giảm minh bạch; không chứng nhận an toàn khi thiếu kết quả. 11/11 kiểm tra robustness lịch sử, 0 false-safe certifications trong suite.',
+          'Chỉ hiển thị nguồn còn hiệu lực và khớp checksum, giúp người dùng tự gọi lại kiểm chứng độc lập.',
       },
     ] as const,
     labGroups: [
@@ -474,6 +486,99 @@ export const vi = {
     giaDinhChiPhi: 'Giả định chi phí',
     reportCompactV200320SttHaiLuong0:
       'Report compact v2: $0.0320 STT hai luồng + $0.0018 LLM = $0.0338/phút. Bản tổng hợp: $0.0320 STT + $0.00618 LLM = $0.03818/phút. Khác giả định LLM; không phải khoảng giá nhà cung cấp cam kết. LiveKit Build được tính $0; chưa gồm caller-agent, TTS, hosting, thuế hay vận hành.',
+    redesign: {
+      openBracket: '[',
+      closeBracket: ']',
+      percentSign: '%',
+      secondsUnit: ' s',
+      dollarPrefix: '$',
+      problemActLabel: '01 · Thị trường & Vấn đề thực tế',
+      problemTitleLine1: 'Ví chưa mở.',
+      problemTitleLine2: 'Áp lực đã bắt đầu trong cuộc gọi.',
+      problemIntro:
+        'Kẻ gian thao túng quyết định bằng lời nói trước khi nạn nhân mở ứng dụng ngân hàng.',
+      caseImageAlt:
+        'Minh họa tình huống phụ huynh tại Đồng Nai chịu áp lực từ cuộc gọi giả danh Công an xã, với lá chắn CallShield can thiệp trước thao tác ví điện tử.',
+      vectorsTitle: '4 kịch bản thao túng phổ biến',
+      marketCardsAria: 'Ba số liệu thị trường độc lập về lừa đảo tại Việt Nam',
+      competitorActLabel: '02 · Đối thủ & Khoảng trống bảo vệ',
+      competitorTitleLine1: 'Chặn số rác ở đầu vào. Soát tài khoản ở đầu ra.',
+      competitorTitleLine2: 'CallShield bảo vệ đúng khoảng trống ở giữa.',
+      competitorIntro:
+        'Các lớp bảo vệ trước cuộc gọi và lúc chuyển tiền đều quan trọng — nhưng khi cuộc gọi đang diễn ra, vẫn thiếu một lớp hiểu ngữ cảnh tiếng Việt.',
+      insightLabel: 'Cách CallShield giải bài toán trong cuộc gọi',
+      insightTitleLine1: 'Hiểu đúng ý định,',
+      insightTitleLine2: 'không chỉ bắt từ khóa.',
+      insightBody:
+        'Để cảnh báo kịp lúc mà không báo nhầm lời nhắc hợp pháp, CallShield phân tích ngữ cảnh thay vì quét chữ. Thử 3 câu cùng chứa “OTP” bên cạnh:',
+      baselineRecallDesc: 'critical recall (16/19 ca) khi chỉ dùng rules',
+      baselineFalseDesc: 'báo động giả (2/35 ca an toàn)',
+      baselineCaption:
+        'Tập 60 hội thoại tổng hợp đóng băng (19 critical · 35 an toàn · 6 biên/cảnh báo nhẹ) — baseline rules-only nội bộ.',
+      archActLabel: '03 · Kiến trúc hiện tại & Kiểm chứng',
+      archTitle: 'AI hiểu ngữ cảnh. Quy tắc giữ quyền cảnh báo.',
+      archSubtitle:
+        'Hai luồng LangGraph JS 1.7.5 tách biệt: cảnh báo nhanh dưới 2 giây và đối chiếu kênh chính thức bất đồng bộ. Chọn từng bước để xem chi tiết.',
+      archZoneIntake: 'Đầu vào có đồng thuận',
+      archZoneCore: 'Luồng nhanh · LangGraph (< 2.000 ms)',
+      archZoneAsync: 'Luồng bất đồng bộ (< 1.500 ms)',
+      archFailsafeLabel: 'Cơ chế suy giảm minh bạch:',
+      archFailsafeBody:
+        'Khi ngân sách còn lại < 350 ms hoặc nhà cung cấp gián đoạn, hiển thị trạng thái DEGRADED trung tính — tuyệt đối không kết luận an toàn giả.',
+      midCtaEyebrow: 'Kiểm chứng trực tiếp trên bản chạy thật',
+      midCtaTitle:
+        'Thử ngay luồng STT → Gemini → Policy bằng giọng nói của bạn',
+      midCtaAction: 'Mở Self-Test ngay',
+      bizActLabel: '04 · Kinh doanh & Lộ trình',
+      roadmapEyebrow: 'Khi nào triển khai & mở rộng?',
+      roadmapTitle: 'Lộ trình theo cổng kiểm chứng thực tế',
+      roadmapCaption:
+        'Chỉ mở rộng sang bước kế tiếp khi đạt chỉ số đo lường ở giai đoạn trước.',
+      labActLabel: '05 · Live Challenge Lab',
+      labIntroBefore: 'Chọn 1 trong 8 tình huống để vào thẳng phòng thử (nhãn ',
+      labIntroBold: '1–3',
+      labIntroAfter: ' là lộ trình gợi ý nhanh cho giám khảo).',
+      openAllScenarios: 'Mở thư viện 8 tình huống',
+      caseLossPill: '-350 triệu đồng',
+      caseStepsAria: 'Diễn biến vụ việc giả danh Công an xã tại Đồng Nai',
+      defenseStagesAria: 'Ba giai đoạn phòng vệ chống lừa đảo',
+      defenseOurBadge: 'CallShield lấp khoảng trống',
+      defenseStrengthLabel: 'Làm được:',
+      defenseLimitLabel: 'Giới hạn:',
+      archDiagramAria: 'Sơ đồ kiến trúc tương tác 5 bước của CallShield VN',
+      bizRolesAria: 'Ba vai trò trong hệ sinh thái triển khai',
+      roadmapAria: 'Lộ trình phát triển và mở rộng theo cổng kiểm chứng',
+      latencyChartTitle: 'Độ trễ thực đo vs. Mục tiêu 3,0 s',
+      latencyChartBadge: '1,58 s trung vị',
+      latencyChartCaption:
+        '6 luồng live (29/11/2026): 4/6 clip đạt 1,12–1,64 s; 2 ngoại lệ hàng đợi 3,53 s & 4,75 s.',
+      latencyChartAria:
+        'Biểu đồ độ trễ thực đo: STT p50 0,14 giây, Gemini AI 1,25 giây, Policy 0,19 giây, trung vị E2E 1,58 giây so với mục tiêu 3,0 giây (có 2 ngoại lệ 3,53 giây và 4,75 giây).',
+      latencyPill1Num: '6/6',
+      latencyPill1Text: ' quyết định đúng (n=6 live)',
+      latencyPill2Num: '11/11',
+      latencyPill2Text: ' robustness · 0 false-safe',
+      latencyPill3Num: '100%',
+      latencyPill3Text: ' khớp span transcript (n=6)',
+      methodologyBullets: [
+        'Tập đo 29/11/2026: 60 hội thoại tổng hợp (baseline), 12 clip STT, 6 luồng live E2E, 11 ca robustness.',
+        'E2E T0→T3 trung vị 1.578,8 ms (4/6 clip 1,12–1,64 s; 2 ngoại lệ 3,53 s & 4,75 s do hàng đợi cloud).',
+        'STT p50 143,7 ms đo riêng độ trễ chốt câu sau khi dứt lời — không cộng cơ học thành E2E.',
+        'Cấu hình hiện tại: ngân sách quyết định 2.000 ms, coalesce 180 ms, schema v2.1. Chưa đo giảm thiệt hại thực tế.',
+      ],
+      costChartTitle: 'Chi phí biến đổi / phút bảo vệ',
+      costChartBadge: '$0,034–$0,038',
+      costChartCaption:
+        'Tương đương ~950–1.000 ₫/phút (ước tính ~25k ₫/USD). Biểu đồ dưới là kịch bản tổng hợp $0,03818/phút.',
+      costChartAria:
+        'Biểu đồ cơ cấu chi phí kịch bản tổng hợp $0,03818/phút: 83,8% Google Streaming STT ($0,0320) và 16,2% Gemini LLM ($0,00618).',
+      costFallback: '83,8% / 16,2%',
+      costCenterVal: '83,8%',
+      costCenterLabel: 'STT',
+      costSummary: 'Giả định chi phí & khoản chưa tính',
+      costAssumptionsBody:
+        'Kịch bản tổng hợp: $0,0320 STT 2 luồng (83,8%) + $0,00618 LLM (16,2%) = $0,03818/phút. Bản compact v2: $0,0320 STT (94,7%) + $0,0018 LLM (5,3%) = $0,0338/phút. Chưa gồm hạ tầng truyền dẫn, TTS, hosting, hỗ trợ vận hành hay thuế.',
+    },
   },
   selfTestLive: {
     minimizeAlert: 'Thu gọn cảnh báo',
@@ -693,9 +798,15 @@ export const vi = {
   },
   navigation: {
     breadcrumb: 'Đường dẫn trang',
-    howItWorks: 'Cách hoạt động',
+    problem: 'Thị trường',
+    solution: 'Đối thủ',
+    howItWorks: 'Kiến trúc',
+    business: 'Kinh doanh',
+    roadmap: 'Lộ trình',
     privacy: 'Quyền riêng tư',
     trialGuide: 'Hướng dẫn trải nghiệm',
+    tryDemoNow: 'Thử demo ngay',
+    tryDemoShort: 'Demo ngay',
     home: 'Trang chủ',
     selfTest: 'Trải nghiệm tình huống',
     liveTest: 'Cuộc gọi trực tiếp',

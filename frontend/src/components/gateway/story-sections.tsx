@@ -1,337 +1,257 @@
-import { CheckCircle2, ShieldCheck, XCircle } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, CheckCircle2, ShieldCheck, XCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { vi } from '@/i18n/vi';
 import { IntentionDemo } from './forensics-preview';
 import { PipelineExplorer } from './pipeline-explorer';
+import { CostStructureChart, LatencyComparisonChart } from './story-charts';
+import { businessEcosystem, references, scamVectors } from './story-data';
 import { AnimatedMetric } from './story-motion';
 import {
-  LatencyWaterfall,
-  MarketVisualSplit,
-  ThreePrinciplesGrid,
+  BusinessEcosystemDiagram,
+  DefenseGapDiagram,
+  MarketMetricsGrid,
+  RealCaseVisual,
+  RoadmapTimeline,
 } from './story-visuals';
-import { references } from './story-data';
-import { vi } from '@/i18n/vi';
+
+const copy = vi.landing.redesign;
 
 export function SourceLink({ id }: { id: (typeof references)[number]['id'] }) {
   const source = references.find((item) => item.id === id)!;
   return (
     <a
       href={source.href}
+      target="_blank"
+      rel="noreferrer"
       className="source-link"
       aria-label={`${id}: ${source.title}`}
     >
-      {vi.landing.text3}
-      {id}
-      {vi.landing.text4}
+      {`${copy.openBracket}${id}${copy.closeBracket}`}
     </a>
   );
 }
 
-export function MarketStory() {
+export function ProblemMarketSection() {
   return (
     <section className="story-act" id="van-de" aria-labelledby="market-title">
-      <p className="act-label">{vi.landing.hoi1KhoangTrongTruocGiaoDich}</p>
-      <div className="story-split">
-        <div>
-          <h2 id="market-title">
-            {vi.landing.viChuaMo}
-            <br />
-            {vi.landing.apLucDaBatDau}
-          </h2>
-          <p>{vi.landing.giaDanhCongAnTinNguoiThanCapCuu}</p>
-        </div>
-        <aside className="market-stat">
-          <strong>
-            <AnimatedMetric
-              value={8000}
-              prefix={vi.landing.metric8TyPrefix}
-              suffix={vi.landing.metric8TySuffix}
-              locales="vi-VN"
-            />
-          </strong>
-          <p>
-            {vi.landing.thietHaiLuaDaoTrucTuyenTaiVietNam}
-            <SourceLink id="R1" />
-          </p>
-          <small>{vi.landing.trenCacKenhLuaDaoTrucTuyenKhongPhai}</small>
-        </aside>
+      <div className="section-intro">
+        <p className="act-label">{copy.problemActLabel}</p>
+        <h2 id="market-title">
+          {copy.problemTitleLine1}
+          <br />
+          {copy.problemTitleLine2}
+        </h2>
+        <p className="story-intro">{copy.problemIntro}</p>
       </div>
-      <div className="vector-grid">
-        <div>
-          <h3>{vi.landing.danhNghiaCoQuan}</h3>
-          <p>
-            {vi.landing.deDoaPhapLyYeuCauChuyenTien} <SourceLink id="R2" />
-          </p>
-        </div>
-        <div>
-          <h3>{vi.landing.nguoiThanCapCuu}</h3>
-          <p>
-            {vi.landing.tinTaiNanGiaGiucDongVienPhi} <SourceLink id="R3" />
-          </p>
-        </div>
-        <div>
-          <h3>{vi.landing.coHoiHocTap}</h3>
-          <p>
-            {vi.landing.yeuCauThanhToanHocPhiChuaXacMinh} <SourceLink id="R4" />
-          </p>
-        </div>
-        <div>
-          <h3>{vi.landing.chiemMaXacThuc}</h3>
-          <p>
-            {vi.landing.muonCoXacMinhDeLayOtpMatKhau} <SourceLink id="R2" />
-          </p>
+
+      <RealCaseVisual />
+      <MarketMetricsGrid />
+
+      <div className="vectors-strip">
+        <h3 className="vectors-strip-title">
+          {copy.vectorsTitle} <SourceLink id="R2" />
+        </h3>
+        <div className="vector-grid">
+          {scamVectors.map((vector) => (
+            <div key={vector.title} className="vector-card">
+              <h4>
+                {vector.title} <SourceLink id={vector.refId} />
+              </h4>
+              <p>{vector.body}</p>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="transfer-gap">
-        <h3>{vi.landing.transferTimelineGap}</h3>
-        <ol>
-          <li className="is-pressure">
-            <span>{vi.landing.metric1}</span>
-            {vi.landing.cuocGoiDen}
-          </li>
-          <li className="intervention">
-            <ShieldCheck
-              size={15}
-              className="intervention-shield"
-              aria-hidden="true"
-            />
-            <span>{vi.landing.metric2}</span>
-            {vi.landing.apLucYeuCauTien}
-            <strong>{vi.landing.coHoiCanThiepCuaCallshield}</strong>
-          </li>
-          <li className="is-blocked">
-            <span>{vi.landing.metric3}</span>
-            {vi.landing.moViNganHang}
-          </li>
-          <li className="is-blocked">
-            <span>{vi.landing.metric4}</span>
-            {vi.landing.xacNhanChuyenTien}
-          </li>
-        </ol>
-      </div>
-      <div className="people-grid" aria-label={vi.landing.cacNhomNhuCauMinhHoa}>
-        <p>
-          <strong>{vi.landing.phuHuynhLoLang}</strong>
-          {vi.landing.canThoiGianGoiLaiChoNguoiThan}
-        </p>
-        <p>
-          <strong>{vi.landing.nguoiTimCoHoi}</strong>
-          {vi.landing.canKiemChungKhoanPhiVaHanChot}
-        </p>
-        <p>
-          <strong>{vi.landing.toChucHopPhap}</strong>
-          {vi.landing.canLoiNhacBaoMatDuocHieuDung}
-        </p>
-      </div>
-      <div className="context-layout">
-        <div>
-          <h3>
-            {vi.landing.cungTuKhoa}
-            <br />
-            {vi.landing.khacYDinh}
-          </h3>
-          <p>{vi.landing.motBoLocThayOtpMotHeThongBao}</p>
-          <div className="baseline-proof">
-            <p>
-              <strong>
-                <AnimatedMetric value={84.2} decimals={1} suffix="%" />
-              </strong>
-              {vi.landing.criticalRecall1619}
-            </p>
-            <p>
-              <strong>
-                <AnimatedMetric value={5.71} decimals={2} suffix="%" />
-              </strong>
-              {vi.landing.falseCritical235}
-            </p>
-          </div>
-          <p className="story-caption">
-            {vi.landing.baselineRulesOnlyTren60HoiThoaiTongHop}
-          </p>
-        </div>
-        <IntentionDemo />
-      </div>
-      <MarketVisualSplit />
-      <ThreePrinciplesGrid />
     </section>
   );
 }
 
-const approaches = vi.landing.approaches;
-
-export function LandscapeStory() {
+export function CompetitorInsightSection() {
   return (
     <section
       className="story-act"
       id="doi-chieu"
       aria-labelledby="landscape-title"
     >
-      <p className="act-label">{vi.landing.hoi2MotLopBaoVeBoSung}</p>
-      <h2 id="landscape-title">
-        {vi.landing.moiLopNhinThay}
-        <br />
-        {vi.landing.motPhanCauChuyen}
-      </h2>
-      <p className="story-intro">
-        {vi.landing.callerIdCongDongVaAiHoiThoaiDeu}
-      </p>
-      <div className="comparison-table">
-        <table>
-          <caption>{vi.landing.soSanhHuongKienTrucKhongPhaiKiemThu}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{vi.landing.cachTiepCan}</th>
-              <th scope="col">{vi.landing.theManh}</th>
-              <th scope="col">{vi.landing.phamViCanHieu}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {approaches.map(([name, strength, boundary]) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                <td>{strength}</td>
-                <td>{boundary}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="section-intro">
+        <p className="act-label">{copy.competitorActLabel}</p>
+        <h2 id="landscape-title">
+          {copy.competitorTitleLine1}
+          <br />
+          {copy.competitorTitleLine2}
+        </h2>
+        <p className="story-intro">{copy.competitorIntro}</p>
       </div>
-      <div className="reference-cards">
-        <article>
+
+      <DefenseGapDiagram />
+
+      <div className="context-layout">
+        <div className="context-copy">
+          <p className="act-label">{copy.insightLabel}</p>
           <h3>
-            {vi.landing.truecaller}
-            <SourceLink id="R5" />
+            {copy.insightTitleLine1}
+            <br />
+            {copy.insightTitleLine2}
           </h3>
-          <p>{vi.landing.danhSachSpamDuaTrenBaoCaoCongDong}</p>
-        </article>
-        <article>
-          <h3>
-            {vi.landing.ntrust}
-            <SourceLink id="R6" />
-          </h3>
-          <p>{vi.landing.ungDungCuaHiepHoiAnNinhMangQuoc}</p>
-        </article>
-        <article>
-          <h3>
-            {vi.landing.googlePixel}
-            <SourceLink id="R7" />
-          </h3>
-          <p>{vi.landing.scamDetectionCanhBaoTrongCuocGoiXuLy}</p>
-        </article>
+          <p>{copy.insightBody}</p>
+          <div className="baseline-proof">
+            <div>
+              <strong>
+                <AnimatedMetric
+                  value={84.2}
+                  decimals={1}
+                  suffix="%"
+                  locales="vi-VN"
+                />
+              </strong>
+              <span>{copy.baselineRecallDesc}</span>
+            </div>
+            <div>
+              <strong>
+                <AnimatedMetric
+                  value={5.71}
+                  decimals={2}
+                  suffix="%"
+                  locales="vi-VN"
+                />
+              </strong>
+              <span>{copy.baselineFalseDesc}</span>
+            </div>
+          </div>
+          <p className="story-caption">{copy.baselineCaption}</p>
+        </div>
+        <IntentionDemo />
       </div>
     </section>
   );
 }
 
-export function EngineeringStory() {
+export function ArchitectureProofSection({
+  selfTestAvailable,
+}: {
+  selfTestAvailable: boolean;
+}) {
   return (
     <section
       className="story-act"
       id="ky-thuat"
       aria-labelledby="engineering-title"
     >
-      <p className="act-label">{vi.landing.hoi3HieuBangAiCanThiepBangQuy}</p>
-      <div className="engineering-band">
-        <div id="cach-hoat-dong">
-          <h2 id="engineering-title" lang="en">
-            {vi.landing.aiUnderstands}
-            <br />
-            {vi.landing.rulesGovern}
-          </h2>
-          <p>{vi.landing.aiDienGiaiValidatorKiemTraPolicyQuyetDinh}</p>
-        </div>
-        <PipelineExplorer />
+      <div className="section-intro" id="cach-hoat-dong">
+        <p className="act-label">{copy.archActLabel}</p>
+        <h2 id="engineering-title">{copy.archTitle}</h2>
+        <p className="story-intro">{copy.archSubtitle}</p>
       </div>
-      <div className="proof-layout" id="do-luong">
-        <div>
-          <h3>
-            {vi.landing.doDuocGi}
-            <br />
-            {vi.landing.noiDungDieuDo}
-          </h3>
-          <p>{vi.landing.ketQuaFeasibilityNgay29112026MauKiem}</p>
-        </div>
-        <div className="proof-grid">
-          <p>
-            <strong>
-              <AnimatedMetric value={1.58} decimals={2} suffix=" s" />
-            </strong>
-            {vi.landing.medianT0T3MucTieu30S}
-          </p>
-          <p>
-            <strong>
-              <AnimatedMetric value={6} suffix="/6" />
-            </strong>
-            {vi.landing.quyetDinhDung4Critical2Benign}
-          </p>
-          <p>
-            <strong>
-              <AnimatedMetric value={11} suffix="/11" />
-            </strong>
-            {vi.landing.robustnessChecks0FalseSafeTrongSuite}
-          </p>
-          <p>
-            <strong>
-              <AnimatedMetric value={100} suffix="%" />
-            </strong>
-            {vi.landing.trichDanKhopNguyenVanTrongCauHinhDa}
-          </p>
-        </div>
-      </div>
-      <LatencyWaterfall />
-      <section
-        id="quyen-rieng-tu"
-        className="trust-contract"
-        aria-labelledby="boundary-title"
-      >
-        <h3 id="boundary-title">{vi.landing.camKetVePhamVi}</h3>
-        <p>{vi.gateway.boundary}</p>
-        <div className="story-split">
-          <div className="trust-do">
-            <h4>
-              <CheckCircle2 size={18} aria-hidden="true" />
-              {vi.landing.callshieldLam}
-            </h4>
-            <ul>
-              <li>{vi.landing.phanTichKhiDuDongThuanCoTheDung}</li>
-              <li>{vi.landing.cloudSttNhanAmThanhCheMauPiiDuoc}</li>
-              <li>{vi.landing.giaiThichBangTrichDanVaGoiYXac}</li>
-              <li>{vi.landing.capNhatNhanDinhKhiCoBangChungMoi}</li>
+
+      <PipelineExplorer />
+
+      <div className="proof-trust-grid" id="do-luong">
+        <div className="proof-col">
+          <LatencyComparisonChart />
+          <details className="methodology">
+            <summary>{vi.landing.phuongPhapDoNgoaiLeVaPhienBan}</summary>
+            <ul className="methodology-list">
+              {copy.methodologyBullets.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
-          </div>
-          <div className="trust-dont">
-            <h4>
-              <XCircle size={18} aria-hidden="true" />
-              {vi.landing.callshieldKhongLam}
-            </h4>
-            <ul>
-              <li>{vi.landing.khongPhatHienDeepfakeHayXacThucDanhTinh}</li>
-              <li>{vi.landing.khongAmThamNgheCuocGoiDiDongHoac}</li>
-              <li>{vi.landing.khongTuChanGiaoDichNganHang}</li>
-              <li>{vi.landing.khongKetLuanAnToanKhiAiGianDoan}</li>
-            </ul>
-          </div>
-        </div>
-        <p className="degraded-example">
-          <strong>{vi.landing.degradedPhanTichTamGianDoan}</strong>
-          {vi.landing.chuaDuKetQuaDeDanhGiaTrangThai}
-        </p>
-      </section>
-      <div className="integration-layout">
-        <div>
-          <h3>
-            {vi.landing.motDiemDung}
-            <br />
-            {vi.landing.truocKhiChuyenTien}
-          </h3>
-          <p>{vi.landing.huongTichHopFintechDeXuatPhongGoiOpt}</p>
-        </div>
-        <aside className="cost-note">
-          <strong>{vi.landing.metric0033800382}</strong>
-          <p>{vi.landing.uocTinhChoMotPhutDuocBaoVe}</p>
-          <details>
-            <summary>{vi.landing.giaDinhChiPhi}</summary>
-            <p>{vi.landing.reportCompactV200320SttHaiLuong0}</p>
           </details>
-        </aside>
+        </div>
+
+        <section
+          id="quyen-rieng-tu"
+          className="trust-contract"
+          aria-labelledby="boundary-title"
+        >
+          <div className="trust-head">
+            <h3 id="boundary-title">{vi.landing.camKetVePhamVi}</h3>
+            <p className="story-caption">{vi.gateway.boundary}</p>
+          </div>
+          <div className="trust-columns">
+            <div className="trust-do">
+              <h4>
+                <CheckCircle2 size={17} aria-hidden="true" />
+                {vi.landing.callshieldLam}
+              </h4>
+              <ul>
+                <li>{vi.landing.phanTichKhiDuDongThuanCoTheDung}</li>
+                <li>{vi.landing.cloudSttNhanAmThanhCheMauPiiDuoc}</li>
+                <li>{vi.landing.giaiThichBangTrichDanVaGoiYXac}</li>
+                <li>{vi.landing.capNhatNhanDinhKhiCoBangChungMoi}</li>
+              </ul>
+            </div>
+            <div className="trust-dont">
+              <h4>
+                <XCircle size={17} aria-hidden="true" />
+                {vi.landing.callshieldKhongLam}
+              </h4>
+              <ul>
+                <li>{vi.landing.khongPhatHienDeepfakeHayXacThucDanhTinh}</li>
+                <li>{vi.landing.khongAmThamNgheCuocGoiDiDongHoac}</li>
+                <li>{vi.landing.khongTuChanGiaoDichNganHang}</li>
+                <li>{vi.landing.khongKetLuanAnToanKhiAiGianDoan}</li>
+              </ul>
+            </div>
+          </div>
+          <p className="degraded-example">
+            <strong>{vi.landing.degradedPhanTichTamGianDoan}</strong>
+            {vi.landing.chuaDuKetQuaDeDanhGiaTrangThai}
+          </p>
+        </section>
+      </div>
+
+      {selfTestAvailable && (
+        <div className="mid-cta-banner">
+          <div>
+            <p className="mid-cta-eyebrow">
+              <ShieldCheck size={15} aria-hidden="true" />
+              {copy.midCtaEyebrow}
+            </p>
+            <h3>{copy.midCtaTitle}</h3>
+          </div>
+          <Button
+            asChild
+            className="min-h-12 shrink-0 gap-2 px-6 shadow-control"
+          >
+            <Link href="/self-test">
+              {copy.midCtaAction}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function BusinessRoadmapSection() {
+  return (
+    <section
+      className="story-act"
+      id="kinh-doanh"
+      aria-labelledby="business-title"
+    >
+      <div className="section-intro">
+        <p className="act-label">{copy.bizActLabel}</p>
+        <h2 id="business-title">{businessEcosystem.title}</h2>
+        <p className="story-intro">{businessEcosystem.disclaimer}</p>
+      </div>
+
+      <div className="business-layout">
+        <BusinessEcosystemDiagram />
+        <CostStructureChart />
+      </div>
+
+      <div className="roadmap-block" id="lo-trinh">
+        <div className="roadmap-header">
+          <div>
+            <p className="act-label">{copy.roadmapEyebrow}</p>
+            <h3>{copy.roadmapTitle}</h3>
+          </div>
+          <p className="story-caption">{copy.roadmapCaption}</p>
+        </div>
+        <RoadmapTimeline />
       </div>
     </section>
   );
