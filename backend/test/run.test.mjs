@@ -426,3 +426,64 @@ test("later-turn interim STT spans anchor after the latest caller turn and stay 
     engine.stop();
   }
 });
+
+test("callerContext unlocks on high-stability interim and ignores same-text final watermark churn", async () => {
+  const { engine } = make(() => []);
+  try {
+    engine.startContinuous({ intervalMs: 3000, diagnostics: false });
+    engine.streamTranscript({
+      spanId: "u1",
+      revision: 1,
+      startMs: 0,
+      endMs: 1000,
+      text: "Tôi không tin",
+      isFinal: false,
+      stability: 0.01,
+    });
+    const unstableCtx = engine.callerContext();
+    assert.equal(unstableCtx.pendingTranscript, true);
+
+    // High stability with identical text unlocks caller without bumping watermark
+    engine.streamTranscript({
+      spanId: "u1",
+      revision: 2,
+      startMs: 0,
+      endMs: 1200,
+      text: "Tôi không tin",
+      isFinal: false,
+      stability: 0.9,
+    });
+    const stableCtx = engine.callerContext();
+    assert.equal(stableCtx.pendingTranscript, false);
+    assert.equal(stableCtx.transcriptWatermark, unstableCtx.transcriptWatermark);
+
+    // Late isFinal=true with identical text does NOT invalidate in-flight caller generation
+    engine.streamTranscript({
+      spanId: "u1",
+      revision: 3,
+      startMs: 0,
+      endMs: 1300,
+      text: "Tôi không tin",
+      isFinal: true,
+    });
+    const finalCtx = engine.callerContext();
+    assert.equal(finalCtx.pendingTranscript, false);
+    assert.equal(finalCtx.transcriptWatermark, stableCtx.transcriptWatermark);
+
+    // Actual new words DO bump caller watermark
+    engine.streamTranscript({
+      spanId: "u2",
+      revision: 1,
+      startMs: 1500,
+      endMs: 2000,
+      text: "Tôi cúp máy đây",
+      isFinal: false,
+      stability: 0.01,
+    });
+    const newWordsCtx = engine.callerContext();
+    assert.equal(newWordsCtx.pendingTranscript, true);
+    assert.ok(newWordsCtx.transcriptWatermark > finalCtx.transcriptWatermark);
+  } finally {
+    engine.stop();
+  }
+});

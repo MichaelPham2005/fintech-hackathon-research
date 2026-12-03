@@ -134,6 +134,7 @@ export class BackendSelfTestClient {
     signal?: AbortSignal,
     transcriptWatermark = 0,
     scriptIndex?: number,
+    autoPlay = false,
   ): Promise<CallerReply> {
     const response = await this.post('caller-reply', {
       signal: signal
@@ -145,6 +146,7 @@ export class BackendSelfTestClient {
         commandId,
         transcriptWatermark,
         scriptIndex,
+        ...(autoPlay ? { autoPlay: true } : {}),
       }),
     });
     return response.json();

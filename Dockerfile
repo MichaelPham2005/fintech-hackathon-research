@@ -42,6 +42,7 @@ WORKDIR /app
 COPY --from=frontend-build /app/.next/standalone ./
 COPY --from=frontend-build /app/.next/static ./.next/static
 COPY --from=frontend-build /app/public ./public
+RUN mkdir -p /app/.next/cache && chown -R node:node /app/.next
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

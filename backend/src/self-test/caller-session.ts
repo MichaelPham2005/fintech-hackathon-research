@@ -19,6 +19,7 @@ type Intent = {
   commandId: string;
   transcriptWatermark: number;
   scriptIndex?: number;
+  autoPlay?: boolean;
 };
 type Operation = {
   fingerprint: string;
@@ -81,6 +82,7 @@ export class CallerSession {
     const fingerprint = JSON.stringify([
       intent.transcriptWatermark,
       intent.scriptIndex,
+      Boolean(intent.autoPlay),
     ]);
     let operation = this.operations.get(intent.commandId);
     if (operation && operation.fingerprint !== fingerprint)
@@ -213,7 +215,7 @@ export class CallerSession {
       operation.reply = {
         turnId: randomUUID(),
         transcriptWatermark: intent.transcriptWatermark,
-        state: "generated",
+        state: intent.autoPlay ? "ready" : "generated",
         text,
         ...audio,
       };

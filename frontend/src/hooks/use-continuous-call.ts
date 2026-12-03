@@ -476,14 +476,19 @@ export function useContinuousCall({
                     current.controller.signal,
                     current.callerIntent.watermark,
                     index,
+                    index === undefined,
                   );
                   if (!valid()) return;
                   current.callerTurnId = reply.turnId;
-                  const authorization = await current.client.callerPlayback(
-                    reply.turnId,
-                    'play',
-                    current.controller.signal,
-                  );
+                  const authorization = ['ready', 'playing'].includes(
+                    reply.state,
+                  )
+                    ? reply
+                    : await current.client.callerPlayback(
+                        reply.turnId,
+                        'play',
+                        current.controller.signal,
+                      );
                   if (!valid()) return;
                   if (!['ready', 'playing'].includes(authorization.state))
                     throw new RunCallerError('caller_cancelled');
@@ -532,13 +537,7 @@ export function useContinuousCall({
                         return;
                       }
                       setPhase('generating');
-                      current.gap = setTimeout(
-                        () =>
-                          playCaller(
-                            index === undefined ? undefined : index + 1,
-                          ),
-                        50,
-                      );
+                      playCaller(index === undefined ? undefined : index + 1);
                     };
                     const completePlayback = () => {
                       current.simulatorFailed = false;

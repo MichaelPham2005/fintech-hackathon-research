@@ -140,6 +140,8 @@ export class SelfTestRunEngine {
   private version = 0;
   private watermark = 0;
   private protectedUserWatermark = 0;
+  private callerWatermark = 0;
+  private callerProtectedUserWatermark = 0;
   private deadlineAt?: number;
   private generation = 0;
   private scriptPosition = 0;
@@ -160,6 +162,9 @@ export class SelfTestRunEngine {
   private readonly rawSpanRevisions = new Map<string, number>();
   private readonly sealedSttPrefixes = new Map<string, string>();
   private readonly sttFirstSeenMs = new Map<string, number>();
+  private readonly sttStableIds = new Set<string>();
+  private readonly sttTextChangedAtMs = new Map<string, number>();
+  private readonly sttLastText = new Map<string, string>();
   private sttSegment = 0;
   private readonly tasks = new Set<Promise<void>>();
 
@@ -308,6 +313,19 @@ export class SelfTestRunEngine {
       turnId: id,
       audioState: "observed" as const,
     };
+    const previousText = this.sttLastText.get(id);
+    const textChanged = previousText !== displayText;
+    this.sttLastText.set(id, displayText);
+    if (textChanged) {
+      this.sttTextChangedAtMs.set(id, performance.now());
+      this.callerWatermark++;
+      this.callerProtectedUserWatermark = this.callerWatermark;
+    }
+    if (input.isFinal || (input.stability ?? 0) >= 0.85) {
+      this.sttStableIds.add(id);
+    } else {
+      this.sttStableIds.delete(id);
+    }
     const index = this.analysis.transcript.findIndex((t) => t.id === id);
     if (index < 0) this.analysis.transcript.push(entry);
     else this.analysis.transcript[index] = entry;
@@ -436,10 +454,22 @@ export class SelfTestRunEngine {
       .map((t) => ({ speaker: t.speakerId, text: t.text }));
   }
   callerContext() {
+    const now = performance.now();
+    // Google Speech v2 model='long' can hold isFinal=false for 3-5s of silence even
+    // after the full sentence has stabilized. Allow the caller simulator to respond
+    // once an interim utterance reaches high stability (>=0.85) or its text has been
+    // unchanged for 850ms, while keeping isFinal strict for final report/evidence state.
+    const pendingTranscript = this.analysis.transcript.some((item) => {
+      if (item.isFinal) return false;
+      if (this.sttStableIds.has(item.id)) return false;
+      const changedAt = this.sttTextChangedAtMs.get(item.id);
+      if (changedAt !== undefined && now - changedAt >= 850) return false;
+      return true;
+    });
     return {
-      transcriptWatermark: this.watermark,
-      protectedUserWatermark: this.protectedUserWatermark,
-      pendingTranscript: this.analysis.transcript.some((item) => !item.isFinal),
+      transcriptWatermark: this.callerWatermark,
+      protectedUserWatermark: this.callerProtectedUserWatermark,
+      pendingTranscript,
     };
   }
   get conversationDeadlineAt() {
@@ -713,6 +743,10 @@ export class SelfTestRunEngine {
     }
     this.analysis.transcript.push(entry);
     if (turnId) this.analysis.transcript.sort((a, b) => a.startedAtMs - b.startedAtMs);
+    this.callerWatermark++;
+    if (span.speaker === "PROTECTED_USER") {
+      this.callerProtectedUserWatermark = this.callerWatermark;
+    }
     this.publish({ type: "transcript.upserted", utterance: entry });
     if (this.continuousActive) this.queue(span);
     else this.analyze([span]);
@@ -815,6 +849,9 @@ export class SelfTestRunEngine {
     this.rawSpanRevisions.clear();
     this.sealedSttPrefixes.clear();
     this.sttFirstSeenMs.clear();
+    this.sttStableIds.clear();
+    this.sttTextChangedAtMs.clear();
+    this.sttLastText.clear();
     this.sttSegment = 0;
     this.extractionTraces.clear();
     this.coordinator.revokeConsent();

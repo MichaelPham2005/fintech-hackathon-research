@@ -50,7 +50,7 @@ const ticketRequest = z.object({ channel: z.enum(['events', 'audio']).default('e
 const watermark = z.number().int().nonnegative();
 const callerReplyRequest = z.union([
   z.object({ type: z.literal('context') }).strict(),
-  z.object({ type: z.literal('generate').optional(), commandId: id, transcriptWatermark: watermark, scriptIndex: z.number().int().nonnegative().optional() }).strict(),
+  z.object({ type: z.literal('generate').optional(), commandId: id, transcriptWatermark: watermark, scriptIndex: z.number().int().nonnegative().optional(), autoPlay: z.boolean().optional() }).strict(),
   z.object({ type: z.literal('play'), turnId: id }).strict(),
   z.object({ type: z.literal('started'), turnId: id }).strict(),
   z.object({ type: z.literal('complete'), turnId: id, audible: z.boolean() }).strict(),
