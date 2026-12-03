@@ -7,8 +7,25 @@ import { getBackendRun } from '@/infrastructure/self-test/backend-service';
 import { requireFeature } from '@/infrastructure/config/require-feature';
 import { featureFlags } from '@/infrastructure/config/env';
 import { vi } from '@/i18n/vi';
-export const metadata: Metadata = { title: vi.result.title };
 export const dynamicParams = false;
+export async function generateMetadata({
+  params,
+}: PageProps<'/self-test/[scenarioId]/result'>): Promise<Metadata> {
+  const { scenarioId } = await params;
+  const scenario = await selfTestService.getScenario(scenarioId);
+  if (!scenario?.enabled) {
+    return { title: vi.result.title };
+  }
+  const title = `${vi.result.title}: ${scenario.titleVi}`;
+  return {
+    title,
+    description: scenario.summaryVi,
+    openGraph: {
+      title: `${title} · ${vi.app.name}`,
+      description: scenario.summaryVi,
+    },
+  };
+}
 export async function generateStaticParams() {
   if (!featureFlags.selfTest) return [];
   return (await selfTestService.listScenarios())

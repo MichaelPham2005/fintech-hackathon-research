@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Be_Vietnam_Pro } from 'next/font/google';
 import { PageContainer } from '@/components/layout/page-container';
 import { PublicHeader } from '@/components/layout/public-header';
@@ -17,9 +17,41 @@ const beVietnamPro = Be_Vietnam_Pro({
   display: 'swap',
   fallback: ['Inter', 'system-ui', 'sans-serif'],
 });
+const SITE_TITLE = 'CallShield VN — Bảo vệ cuộc gọi tài chính bằng AI';
+const SITE_DESCRIPTION =
+  'Trợ lý AI nhận diện dấu hiệu lừa đảo và thao túng tài chính theo thời gian thực trong cuộc gọi tiếng Việt — trích dẫn bằng chứng nguyên văn, cảnh báo kịp thời và định hướng xác minh độc lập.';
+
+export const viewport: Viewport = {
+  themeColor: '#062333',
+};
+
 export const metadata: Metadata = {
-  title: { default: vi.app.name, template: vi.app.titleTemplate },
-  description: vi.app.description,
+  metadataBase: new URL('https://app.uyyy.tech'),
+  applicationName: vi.app.name,
+  title: {
+    default: SITE_TITLE,
+    template: '%s · CallShield VN',
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    'CallShield VN',
+    'chống lừa đảo cuộc gọi',
+    'AI bảo vệ tài chính',
+    'nhận diện lừa đảo tiếng Việt',
+    'an toàn giao dịch',
+  ],
+  openGraph: {
+    type: 'website',
+    locale: 'vi_VN',
+    siteName: vi.app.name,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 export default function RootLayout({
   children,
