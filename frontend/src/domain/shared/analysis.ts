@@ -1,4 +1,5 @@
 import type { ExecutionMode, PipelineStage } from './status';
+import type { KnowledgePresentation } from '@/domain/self-test/knowledge';
 
 export type AssertionType =
   'direct' | 'negated' | 'reported' | 'quoted' | 'corrected' | 'uncertain';
@@ -58,6 +59,7 @@ export interface PolicyDecision {
   policyVersion: string;
   issuedAt: string;
   supersedesDecisionId?: string;
+  knowledge?: KnowledgePresentation;
 }
 export interface ProcessingStage {
   id: PipelineStage;

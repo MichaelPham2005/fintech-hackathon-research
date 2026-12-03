@@ -2,13 +2,15 @@ import { performance } from "node:perf_hooks";
 import { InferenceSpanInput } from "./contracts.js";
 import { CompiledKnowledgeBase } from "./kb_compiler.js";
 import { hasActionableLexicalSignal } from "./deterministic_signals.js";
-import { validateExtractionOutput } from "./validator.js";
 import { AuthoritativeSessionStateManager } from "./state_reducer.js";
 import {
   ScheduledDecisionMetrics,
   SemanticExtractorAdapter,
 } from "./interfaces.js";
-import { runSafeDegradedFallback } from "./safe_fallback.js";
+import {
+  createProtectionWorkflow,
+  type ProtectionDecisionMetrics,
+} from "./protection_workflow.js";
 
 // ============================================================================
 // Section 5 & 6 — Deadline-Aware Single-Stateful-Hybrid Session Coordinator
@@ -44,7 +46,7 @@ interface PendingBatch {
   spans: Map<string, InferenceSpanInput>; // Deduplicates/supersedes rapid STT revisions of same spanId!
   timer: NodeJS.Timeout | null;
   rejecters: ((error: Error) => void)[];
-  resolvers: ((m: ScheduledDecisionMetrics) => void)[];
+  resolvers: ((m: ProtectionDecisionMetrics) => void)[];
 }
 
 export class StatefulHybridSessionCoordinator {
@@ -52,7 +54,7 @@ export class StatefulHybridSessionCoordinator {
   public readonly allAuthorizedSpans = new Map<string, InferenceSpanInput>();
   public readonly metricsLog: ScheduledDecisionMetrics[] = [];
 
-  private readonly extractor: SemanticExtractorAdapter;
+  private readonly workflow: ReturnType<typeof createProtectionWorkflow>;
   private readonly cfg: DeadlineCoordinatorConfig;
   private inFlight = false;
   private batching = false;
@@ -102,8 +104,36 @@ export class StatefulHybridSessionCoordinator {
     );
     this.stateManager.protectionActive = false;
     this.syntheticCaller = params.sourceMode === "self_test_script";
-    this.extractor = params.extractor;
     this.cfg = { ...DEFAULT_DEADLINE_CONFIG, ...(params.config ?? {}) };
+    this.workflow = createProtectionWorkflow({
+      stateManager: this.stateManager,
+      kb: params.kb,
+      extractor: params.extractor,
+      config: this.cfg,
+      syntheticCaller: this.syntheticCaller,
+      revisionFence: (spans) => this.snapshotRevisionFence(spans),
+      latestRevision: (spanId) =>
+        Math.max(
+          this.allAuthorizedSpans.get(spanId)?.revision ?? 0,
+          this.observedRevisions.get(spanId) ?? 0,
+        ),
+      isSnapshotCurrent: (spans) =>
+        spans.every((span) =>
+          this.allAuthorizedSpans.get(span.spanId)?.revision === span.revision &&
+          (this.observedRevisions.get(span.spanId) ?? span.revision) <= span.revision),
+    });
+  }
+
+  private snapshotRevisionFence(
+    spans: readonly Pick<InferenceSpanInput, "spanId" | "revision">[],
+  ): string {
+    return JSON.stringify(
+      spans.map((span) => [
+        span.spanId,
+        this.allAuthorizedSpans.get(span.spanId)?.revision,
+        this.observedRevisions.get(span.spanId),
+      ]),
+    );
   }
 
   public setDiagnosticCapture(enabled: boolean): void {
@@ -113,7 +143,7 @@ export class StatefulHybridSessionCoordinator {
   /** Admit a cadence snapshot atomically before dispatch, including urgent spans. */
   public ingestSpans(
     spans: InferenceSpanInput[],
-  ): Promise<ScheduledDecisionMetrics[]> {
+  ): Promise<ProtectionDecisionMetrics[]> {
     this.batching = true;
     const tasks = spans.map((span) => this.ingestSpan(span));
     this.batching = false;
@@ -147,7 +177,7 @@ export class StatefulHybridSessionCoordinator {
    */
   public ingestSpan(
     span: InferenceSpanInput,
-  ): Promise<ScheduledDecisionMetrics> {
+  ): Promise<ProtectionDecisionMetrics> {
     if (!this.stateManager.protectionActive)
       return Promise.reject(new Error("Consent inactive"));
     if (this.retiredSpans.has(span.spanId))
@@ -179,7 +209,7 @@ export class StatefulHybridSessionCoordinator {
       this.allAuthorizedSpans.delete(oldest);
     }
 
-    return new Promise<ScheduledDecisionMetrics>((resolve, reject) => {
+    return new Promise<ProtectionDecisionMetrics>((resolve, reject) => {
       const urgentHint = hasActionableLexicalSignal(span);
 
       if (!this.pending) {
@@ -232,8 +262,6 @@ export class StatefulHybridSessionCoordinator {
     const jobId = `job_${this.stateManager.callId}_${++this.jobSeq}`;
     const dispatchMono = performance.now();
     const queueWaitMs = dispatchMono - batch.firstArrivalMonoMs;
-    const remainingForLlmMs =
-      this.cfg.totalDecisionBudgetMs - queueWaitMs - this.cfg.postProcReserveMs;
 
     const batchSpans = Array.from(batch.spans.values());
     const allSpansOrdered = Array.from(this.allAuthorizedSpans.values()).filter(
@@ -252,172 +280,98 @@ export class StatefulHybridSessionCoordinator {
     const stateBefore = this.cfg.captureSyntheticDiagnostics
       ? structuredClone(this.stateManager.findings)
       : undefined;
-    let providerDiagnostic: unknown = null;
-
-    let providerLatencyMs = 0;
-    let admissionWaitMs = 0;
-    let usedDegradedFallback = false;
-    let droppedByBackpressure = false;
-    let rawCanonicalJson: string;
-    let retractedTargets: string[] = [];
-
-    if (remainingForLlmMs < this.cfg.minLlmTimeoutMs) {
-      // Queue backpressure consumed almost the entire 2s deadline -> fail safe immediately without waiting on network!
-      usedDegradedFallback = true;
-      droppedByBackpressure = true;
-      rawCanonicalJson = JSON.stringify(runSafeDegradedFallback(batchSpans));
-    } else {
-      let deadlineTimer: NodeJS.Timeout | undefined;
-      const llmRes = await Promise.race([
-        this.extractor.extract({
+    try {
+      const result = await this.workflow.invoke({
+        input: {
           jobId,
-          callId: this.stateManager.callId,
-          consentEpoch: epochAtDispatch,
-          recentSpans: recentMerged,
-          priorActiveFindings: this.stateManager.findings.filter(
-            (f) =>
-              f.status === "ACTIVE" &&
-              f.evidence.every(
-                (e) =>
-                  e.revision >= (this.observedRevisions.get(e.spanId) ?? 0),
-              ),
-          ),
-          timeoutMs: Math.floor(remainingForLlmMs),
-          signal: controller.signal,
-          syntheticDiagnostics: this.cfg.captureSyntheticDiagnostics,
-        }),
-        new Promise<null>((resolve) => {
-          deadlineTimer = setTimeout(
-            () => {
-              controller.abort();
-              resolve(null);
-            },
-            Math.max(0, remainingForLlmMs),
-          );
-          controller.signal.addEventListener("abort", () => resolve(null), {
-            once: true,
-          });
-        }),
-      ]).catch(() => null);
-      if (deadlineTimer) clearTimeout(deadlineTimer);
+          firstArrivalMonoMs: batch.firstArrivalMonoMs,
+          epochAtDispatch,
+          batchSpans,
+          authorizedSpans: allSpansOrdered,
+          recentMerged,
+          watermarkMs,
+          controller,
+        },
+        commitResult: null,
+        knowledge: null,
+      });
       if (
         !this.stateManager.protectionActive ||
         epochAtDispatch !== this.stateManager.consentEpoch
       ) {
-        this.inFlight = false;
-        this.activeBatch = null;
-        this.activeController = null;
+        for (const reject of batch.rejecters) reject(new Error("Consent revoked"));
         return;
       }
-      if (this.cfg.captureSyntheticDiagnostics) providerDiagnostic = llmRes;
-      admissionWaitMs = llmRes?.admissionWaitMs ?? 0;
-      droppedByBackpressure = llmRes?.errorCode === "AI_CAPACITY_EXCEEDED" ||
-        llmRes?.errorCode === "AI_QUEUE_TIMEOUT";
-      providerLatencyMs = llmRes?.providerLatencyMs ?? remainingForLlmMs;
+      const { extraction, validation: val, staleSnapshot, postStartMono } = result;
+      const {
+        providerDiagnostic,
+        providerLatencyMs,
+        admissionWaitMs,
+        usedDegradedFallback,
+        droppedByBackpressure,
+        rawCanonicalJson,
+        remainingForLlmMs,
+      } = extraction;
+      // Fence the graph's final asynchronous boundary before publishing or caching a decision.
+      const current =
+        result.revisionFence === this.snapshotRevisionFence(recentMerged) &&
+        result.reduced?.stateVersion === this.stateManager.stateVersion;
+      const commitRes = current && result.commitResult
+        ? result.commitResult
+        : { accepted: false, decision: null, alertEmitted: false };
+      const completedMono = performance.now();
+      const validateReducePolicyMs = completedMono - postStartMono;
+      const totalDecisionPathMs = completedMono - batch.firstArrivalMonoMs;
 
-      if (
-        performance.now() - batch.firstArrivalMonoMs <
-          this.cfg.totalDecisionBudgetMs - this.cfg.postProcReserveMs &&
-        llmRes?.ok &&
-        llmRes.wireValid &&
-        llmRes.canonicalExtractionJson
-      ) {
-        rawCanonicalJson = llmRes.canonicalExtractionJson;
-        retractedTargets = llmRes.retractedTargets;
-      } else {
-        usedDegradedFallback = true;
-        rawCanonicalJson = JSON.stringify(runSafeDegradedFallback(batchSpans));
-      }
-    }
+      const metrics: ProtectionDecisionMetrics = {
+        ...(this.cfg.captureSyntheticDiagnostics
+          ? {
+              diagnosticTrace: {
+                transcriptSnapshot: recentMerged,
+                stateBefore,
+                provider: providerDiagnostic,
+                canonicalJson: rawCanonicalJson,
+                validation: val,
+                staleSnapshot,
+                stateAfter: structuredClone(this.stateManager.findings),
+                decision: commitRes.decision,
+                usedDegradedFallback,
+              },
+            }
+          : {}),
+        jobId,
+        spanReadyAtMonoMs: Number(batch.firstArrivalMonoMs.toFixed(2)),
+        dispatchedAtMonoMs: Number(dispatchMono.toFixed(2)),
+        completedAtMonoMs: Number(completedMono.toFixed(2)),
+        queueAndCoalesceWaitMs: Number((queueWaitMs + admissionWaitMs).toFixed(2)),
+        allocatedLlmBudgetMs: Number(
+          Math.max(0, remainingForLlmMs - admissionWaitMs).toFixed(2),
+        ),
+        providerLatencyMs: Number(providerLatencyMs.toFixed(2)),
+        validateReducePolicyMs: Number(validateReducePolicyMs.toFixed(3)),
+        totalDecisionPathMs: Number(totalDecisionPathMs.toFixed(2)),
+        within2sTarget:
+          !usedDegradedFallback &&
+          commitRes.accepted &&
+          totalDecisionPathMs <= 2000,
+        usedDegradedFallback,
+        coalescedSpanCount: batchSpans.length,
+        droppedByBackpressure,
+        decision: commitRes.decision,
+        knowledge: current ? result.knowledge : null,
+      };
 
-    const staleSnapshot = recentMerged.some(
-      (s) =>
-        this.allAuthorizedSpans.get(s.spanId)?.revision !== s.revision ||
-        (this.observedRevisions.get(s.spanId) ?? s.revision) > s.revision,
-    );
-    const postStartMono = performance.now();
-    const val = validateExtractionOutput({
-      rawJsonText: rawCanonicalJson,
-      authorizedSpans: allSpansOrdered,
-      callId: this.stateManager.callId,
-      observedAtMs: watermarkMs,
-      stateVersion: this.stateManager.stateVersion + 1,
-      consentEpoch: epochAtDispatch,
-      sourcePath: usedDegradedFallback ? "SAFE_DEGRADED_FALLBACK" : "FAST_LLM",
-    });
-
-    const analysisDegraded =
-      staleSnapshot ||
-      usedDegradedFallback ||
-      !val.schemaValid ||
-      val.rejectedFindingCount > 0 ||
-      !!val.parsedExtraction?.truncated;
-    // Real-pipeline Self-Test reports missing decisions explicitly. Its next
-    // model request may reconsider the transcript, but must not inherit an
-    // unpublished fallback guess or the accepted subset of an invalid response.
-    const discardFindings =
-      staleSnapshot || (this.syntheticCaller && analysisDegraded);
-    const commitRes = this.stateManager.commit({
-      jobId,
-      sourcePath: usedDegradedFallback ? "SAFE_DEGRADED_FALLBACK" : "FAST_LLM",
-      jobConsentEpoch: epochAtDispatch,
-      inputWatermarkMs: watermarkMs,
-      baseStateVersion: this.stateManager.stateVersion,
-      validatedFindings: discardFindings ? [] : val.validatedFindings,
-      retractedSpanIds: val.retractedTargets,
-      updatedSpans: batchSpans,
-      modelUncertainties: val.parsedExtraction?.uncertainties,
-      analysisDegraded,
-    });
-
-    const completedMono = performance.now();
-    const validateReducePolicyMs = completedMono - postStartMono;
-    const totalDecisionPathMs = completedMono - batch.firstArrivalMonoMs;
-
-    const metrics: ScheduledDecisionMetrics = {
-      ...(this.cfg.captureSyntheticDiagnostics
-        ? {
-            diagnosticTrace: {
-              transcriptSnapshot: recentMerged,
-              stateBefore,
-              provider: providerDiagnostic,
-              canonicalJson: rawCanonicalJson,
-              validation: val,
-              staleSnapshot,
-              stateAfter: structuredClone(this.stateManager.findings),
-              decision: commitRes.decision,
-              usedDegradedFallback,
-            },
-          }
-        : {}),
-      jobId,
-      spanReadyAtMonoMs: Number(batch.firstArrivalMonoMs.toFixed(2)),
-      dispatchedAtMonoMs: Number(dispatchMono.toFixed(2)),
-      completedAtMonoMs: Number(completedMono.toFixed(2)),
-      queueAndCoalesceWaitMs: Number((queueWaitMs + admissionWaitMs).toFixed(2)),
-      allocatedLlmBudgetMs: Number(Math.max(0, remainingForLlmMs - admissionWaitMs).toFixed(2)),
-      providerLatencyMs: Number(providerLatencyMs.toFixed(2)),
-      validateReducePolicyMs: Number(validateReducePolicyMs.toFixed(3)),
-      totalDecisionPathMs: Number(totalDecisionPathMs.toFixed(2)),
-      within2sTarget:
-        !usedDegradedFallback &&
-        commitRes.accepted &&
-        totalDecisionPathMs <= 2000,
-      usedDegradedFallback,
-      coalescedSpanCount: batchSpans.length,
-      droppedByBackpressure,
-      decision: commitRes.decision,
-    };
-
-    this.metricsLog.push(metrics);
-    if (this.metricsLog.length > 256) this.metricsLog.shift();
-    for (const r of batch.resolvers) r(metrics);
-
-    this.inFlight = false;
-    this.activeBatch = null;
-    this.activeController = null;
-    if (this.pending) {
-      void this.flushNextBatch();
+      this.metricsLog.push(metrics);
+      if (this.metricsLog.length > 256) this.metricsLog.shift();
+      for (const r of batch.resolvers) r(metrics);
+    } catch (error) {
+      const failure = error instanceof Error ? error : new Error(String(error));
+      for (const reject of batch.rejecters) reject(failure);
+    } finally {
+      this.inFlight = false;
+      this.activeBatch = null;
+      this.activeController = null;
+      if (this.pending) void this.flushNextBatch();
     }
   }
 }

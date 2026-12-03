@@ -18,6 +18,7 @@ export type {
   ProcessingStage,
   DegradationInfo,
 } from '@/domain/shared/analysis';
+import type { InvestigationRecord } from './investigation';
 import type { ExecutionMode } from '@/domain/shared/status';
 import type { AudioSource, ScenarioCatalogueService } from './scenario';
 import type { SelfTestEvent } from './events';
@@ -50,6 +51,7 @@ export interface SelfTestRun {
   evidence: EvidenceReference[];
   observations: Observation[];
   policyDecisions: PolicyDecision[];
+  investigations?: InvestigationRecord[];
   stages: ProcessingStage[];
   degradation?: DegradationInfo;
   degradationHistory?: {

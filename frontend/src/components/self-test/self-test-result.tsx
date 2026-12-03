@@ -47,6 +47,8 @@ import {
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { VerificationGuidance } from './workspace/phone-report';
+import { KnowledgePanel } from './workspace/knowledge-panel';
+import { InvestigationPanel } from './workspace/investigation-panel';
 import {
   TranscriptTimeline,
   EvidencePanel,
@@ -171,6 +173,8 @@ export function CapabilityReport({
           </ul>
         </section>
       )}
+      <KnowledgePanel policy={supportedDecision} />
+      <InvestigationPanel run={run} />
       {(degradation.length > 0 || selectDegradedStages(run).length > 0) && (
         <section className="ws-card result-degraded">
           <h2 className="ws-card-title">

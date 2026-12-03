@@ -25,6 +25,8 @@ import { ProtectionStatus } from './protection-status';
 import { Button } from '@/components/ui/button';
 import { AssertionBadge } from './evidence-quote-card';
 import { VerificationGuidance } from './phone-report';
+import { KnowledgePanel } from './knowledge-panel';
+import { InvestigationPanel } from './investigation-panel';
 
 export function ProcessingStageRail({ run }: { run: SelfTestRun }) {
   return (
@@ -495,6 +497,8 @@ export function AiPanels({
         )}
       </section>
       <UncertaintyCard />
+      <KnowledgePanel policy={selectActivePolicy(run)} />
+      <InvestigationPanel run={run} />
       {(selectActivePolicy(run) ||
         run.userDecisions?.at(-1)?.action === 'end_and_verify') && (
         <details className="ws-card ws-agent-report">

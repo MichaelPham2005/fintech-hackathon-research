@@ -1,3 +1,4 @@
+import type { InvestigationRecord } from './investigation';
 import type {
   DegradationInfo,
   EvidenceReference,
@@ -35,6 +36,7 @@ export type SelfTestEvent = EventMetadata &
     | { type: 'policy.issued'; decision: PolicyDecision }
     | { type: 'service.degraded'; degradation: DegradationInfo }
     | { type: 'service.restored' }
+    | { type: 'investigation.updated'; investigation: InvestigationRecord }
     | { type: 'run.failed'; code: string; messageVi: string }
   );
 export type EventPayload = SelfTestEvent extends infer E

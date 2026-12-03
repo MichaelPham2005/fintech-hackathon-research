@@ -14,6 +14,12 @@ export interface ReducerCommitEnvelope {
   analysisDegraded?: boolean;
 }
 
+export interface ReducedSessionCommit {
+  stateVersion: number;
+  consentEpoch: number;
+  modelUncertainties?: string[];
+}
+
 export class AuthoritativeSessionStateManager {
   public readonly callId: string;
   public consentEpoch = 1;
@@ -61,9 +67,17 @@ export class AuthoritativeSessionStateManager {
     decision: PolicyDecision | null;
     alertEmitted: boolean;
   } {
+    const reduced = this.reduce(env);
+    return reduced
+      ? this.evaluateCommit(reduced)
+      : { accepted: false, decision: null, alertEmitted: false };
+  }
+
+  /** Apply validated findings to the sole session owner before graph policy evaluation. */
+  public reduce(env: ReducerCommitEnvelope): ReducedSessionCommit | null {
     if (!this.protectionActive || env.jobConsentEpoch !== this.consentEpoch) {
       this.rejectedStaleOrRevokedCommits += 1;
-      return { accepted: false, decision: null, alertEmitted: false };
+      return null;
     }
 
     for (const sp of env.updatedSpans ?? []) {
@@ -148,6 +162,27 @@ export class AuthoritativeSessionStateManager {
       }
     }
 
+    return {
+      stateVersion: this.stateVersion,
+      consentEpoch: this.consentEpoch,
+      modelUncertainties: env.modelUncertainties,
+    };
+  }
+
+  /** Fence asynchronous graph transitions while preserving synchronous commit callers. */
+  public evaluateCommit(reduced: ReducedSessionCommit): {
+    accepted: boolean;
+    decision: PolicyDecision | null;
+    alertEmitted: boolean;
+  } {
+    if (
+      !this.protectionActive ||
+      reduced.consentEpoch !== this.consentEpoch ||
+      reduced.stateVersion !== this.stateVersion
+    ) {
+      this.rejectedStaleOrRevokedCommits += 1;
+      return { accepted: false, decision: null, alertEmitted: false };
+    }
     const decision = evaluateDeterministicPolicy({
       callId: this.callId,
       stateVersion: this.stateVersion,
@@ -155,7 +190,7 @@ export class AuthoritativeSessionStateManager {
       findings: this.findings,
       analysisStatus: this.analysisStatus,
       kb: this.kb,
-      modelUncertainties: env.modelUncertainties,
+      modelUncertainties: reduced.modelUncertainties,
     });
 
     // Duplicate alert suppression (§4 UC01 AC6 & §9.2):

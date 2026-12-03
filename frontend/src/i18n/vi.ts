@@ -1,6 +1,87 @@
 import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
 
 export const vi = {
+  knowledge: {
+    gaps: 'Nội dung cần đối chiếu thêm',
+    gapStatus: {
+      review_required: 'Chờ duyệt',
+      missing: 'Thiếu nguồn hoặc dữ liệu',
+      stale: 'Cần cập nhật',
+      withdrawn: 'Đã thu hồi',
+      unverified: 'Chưa xác minh nguồn',
+      out_of_scope: 'Ngoài phạm vi áp dụng',
+    },
+    freshness: {
+      LINK_VERIFIED: 'Đã kiểm tra truy cập cổng chính thức',
+      CONTACT_CHECK_REQUIRED: 'Bạn cần tự kiểm tra liên hệ trước khi sử dụng',
+    },
+    title: 'Nguồn tham khảo',
+    intro: 'Hướng dẫn từ nguồn ngoài cho ngữ cảnh này.',
+    pending: 'Kiến thức và kênh xác minh đang chờ duyệt phát hành.',
+    unavailable: 'Chưa có kiến thức tham khảo phù hợp đã được duyệt.',
+    partial:
+      'Một số nội dung tham khảo còn chờ duyệt hoặc chưa có nguồn phù hợp.',
+    genericAdvice: 'Bạn vẫn có thể làm theo hướng dẫn xác minh chung.',
+    sources: 'Xem nguồn và phạm vi áp dụng',
+    routes: 'Kênh tự xác minh',
+    version: 'Phiên bản',
+    reviewed: 'Duyệt nội dung',
+    checked: 'Đối chiếu nguồn',
+  },
+  investigation: {
+    context: 'Giả thuyết và ngữ cảnh bằng chứng',
+    duration: 'Thời gian đối chiếu đến kết quả đã kiểm tra',
+    timelineSpeaker: { PROTECTED_USER: 'Bạn', REMOTE_PARTICIPANT: 'Người gọi', UNKNOWN: 'Chưa rõ người nói' },
+    hypotheses: 'Nhóm ngữ cảnh đang đối chiếu',
+    supporting: 'Tín hiệu hiện hành',
+    opposing: 'Thông tin phủ định hoặc đã cập nhật',
+    unknowns: 'Thông tin còn chưa xác minh',
+    referenceStatus: { current: 'Tham chiếu hiện tại', superseded: 'Đã có phiên bản mới', missing: 'Thiếu transcript' },
+    title: 'Đối chiếu bổ sung',
+    intro:
+      'Tra cứu hướng dẫn đã duyệt để hỗ trợ tự xác minh. Danh tính người gọi vẫn chưa được xác minh.',
+    traces: 'Lịch sử tra cứu và nguồn',
+    query: 'Ngữ cảnh tra cứu',
+    result: 'Kết quả',
+    sources: 'Nguồn hỗ trợ',
+    synthesis: 'Tổng hợp từ nội dung có nguồn',
+    tools: {
+      curated_knowledge: 'Tra cứu kiến thức đã duyệt',
+      curated_routes: 'Tra cứu kênh tự xác minh đã duyệt',
+    },
+    status: {
+      pending: 'Đang chờ lượt đối chiếu',
+      running: 'Đang đối chiếu',
+      complete: 'Đã đối chiếu',
+      unavailable: 'Chưa có nguồn phù hợp đã duyệt',
+      failed: 'Đối chiếu chưa hoàn tất',
+      obsolete: 'Ngữ cảnh đã thay đổi',
+      cancelled: 'Đã dừng đối chiếu',
+      skipped: 'Chưa cần tra cứu bổ sung',
+    },
+    toolStatus: {
+      running: 'Đang tra cứu',
+      complete: 'Có kết quả đã duyệt',
+      unavailable: 'Chưa có kết quả đã duyệt',
+      failed: 'Tra cứu chưa hoàn tất',
+      cancelled: 'Đã dừng',
+    },
+    errors: {
+      NO_APPROVED_RESULT:
+        'Kiến thức hoặc kênh xác minh còn chờ duyệt, thiếu nguồn hoặc ngoài phạm vi.',
+      CITATION_INVALID:
+        'Nguồn hoặc trích dẫn đã thay đổi và cần đối chiếu lại.',
+      SCOPE_MISMATCH: 'Nội dung nằm ngoài phạm vi của ngữ cảnh này.',
+      TOOL_FAILED:
+        'Có lượt tra cứu chưa hoàn tất. Bạn vẫn có thể làm theo hướng dẫn xác minh chung.',
+      TOOL_NOT_APPROVED: 'Công cụ tra cứu chưa được phép sử dụng.',
+      INVESTIGATION_TIMEOUT: 'Đã hết thời gian dành cho đối chiếu bổ sung.',
+      OBSOLETE_INPUT: 'Kết quả trước đó đã ngừng áp dụng vì ngữ cảnh thay đổi.',
+      CANCELLED: 'Đối chiếu đã dừng theo phiên bảo vệ.',
+      NO_USEFUL_GAP:
+        'Hướng dẫn hiện có đã đủ cho ngữ cảnh hoặc chưa có yêu cầu cần đối chiếu.',
+    },
+  },
   landing: {
     examples: [
       {
