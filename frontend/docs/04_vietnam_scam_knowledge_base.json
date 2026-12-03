@@ -1,10 +1,10 @@
 {
   "project": "CallShield VN",
-  "version": "1.0.0-proposed",
-  "as_of": "2026-11-28",
+  "version": "1.0.3-user-approved",
+  "as_of": "2026-12-03",
   "source_spec": "02_core_use_cases.md v1.0",
   "locale": "vi-VN",
-  "status": "RESEARCH_SEED_NOT_PRODUCTION_APPROVED",
+  "status": "USER_APPROVED_WITH_RECORDED_SOURCE_LIMITS",
   "families": [
     {
       "id": "AUTHORITY",
@@ -552,8 +552,46 @@
       "route_ids": [
         "D_POLICE"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S01",
+            "source_version": "sha256:32d8c2484a7a1e52991c46d03a25ab51902dcc888f79eabc2a09411a2be8313c",
+            "quote_vi": "Cơ quan Công an không yêu cầu chuyển tiền vào tài khoản để chứng minh vô tội hoặc phục vụ điều tra."
+          }
+        ]
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "SC01"
+      ],
+      "playbook_ids": [
+        "PB_AUTHORITY"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_AUTHORITY",
+          "advice_id": "PB_AUTHORITY_A1"
+        },
+        {
+          "playbook_id": "PB_AUTHORITY",
+          "advice_id": "PB_AUTHORITY_A2"
+        }
+      ]
     },
     {
       "id": "K02",
@@ -569,8 +607,42 @@
         "D_POLICE",
         "D_TRUSTED"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S02",
+            "source_version": "sha256:b5149e4861b1210155c8e501edcb74c8269cc21583e7c8ccdadd64a10b13b295",
+            "quote_vi": "Cơ quan Công an không yêu cầu người dân chuyển tiền để chứng minh vô tội, không tiến hành điều tra, lấy lời khai qua các ứng dụng gọi video và không yêu cầu người dân tự cách ly, thuê khách sạn, cắt đứt liên lạc với gia đình để phục vụ điều tra."
+          }
+        ]
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "SC01"
+      ],
+      "playbook_ids": [
+        "PB_AUTHORITY"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_AUTHORITY",
+          "advice_id": "PB_AUTHORITY_A2"
+        }
+      ]
     },
     {
       "id": "K03",
@@ -588,8 +660,51 @@
         "D_HOSPITAL",
         "D_TRUSTED"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S04",
+            "source_version": "sha256:3ce14735ae6f523a8a1d4333745cf767370198ef8d0fb6513051948da93ff445",
+            "quote_vi": "Bình tĩnh, liên lạc với nhà trường, giáo viên chủ nhiệm, nhân viên y tế ở trường học, hoặc bệnh viện để xác minh chính xác về thông tin của con."
+          },
+          {
+            "source_id": "S04",
+            "source_version": "sha256:3ce14735ae6f523a8a1d4333745cf767370198ef8d0fb6513051948da93ff445",
+            "quote_vi": "Tuyệt đối không chuyển tiền cho người lạ, không cung cấp thông tin cá nhân khi chưa kiểm chứng sự việc."
+          }
+        ]
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "SC02"
+      ],
+      "playbook_ids": [
+        "PB_EMERGENCY"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_EMERGENCY",
+          "advice_id": "PB_EMERGENCY_A1"
+        },
+        {
+          "playbook_id": "PB_EMERGENCY",
+          "advice_id": "PB_EMERGENCY_A2"
+        }
+      ]
     },
     {
       "id": "K04",
@@ -606,8 +721,58 @@
       "route_ids": [
         "D_TRUSTED"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S06",
+            "source_version": "sha256:a2fe795e37df14a7dafcf6abbec9e769aa45593f51e6cc05f3dcf138aff14946",
+            "quote_vi": "Tài khoản, khuôn mặt, giọng nói quen thuộc đều có thể bị giả mạo bằng AI."
+          },
+          {
+            "source_id": "S06",
+            "source_version": "sha256:a2fe795e37df14a7dafcf6abbec9e769aa45593f51e6cc05f3dcf138aff14946",
+            "quote_vi": "Khi nhận tin nhắn vay tiền, cần gọi trực tiếp số điện thoại đã lưu hoặc dùng câu hỏi riêng để xác minh."
+          }
+        ]
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "SC03",
+        "SC02"
+      ],
+      "playbook_ids": [
+        "PB_EMERGENCY",
+        "PB_TRUST",
+        "PB_GENERIC"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_EMERGENCY",
+          "advice_id": "PB_EMERGENCY_A1"
+        },
+        {
+          "playbook_id": "PB_TRUST",
+          "advice_id": "PB_TRUST_A1"
+        },
+        {
+          "playbook_id": "PB_GENERIC",
+          "advice_id": "PB_GENERIC_A1"
+        }
+      ]
     },
     {
       "id": "K05",
@@ -618,7 +783,6 @@
       "scope_limit_vi": "Không phải mọi chương trình quốc tế đều do Bộ quản lý; không tìm thấy ở cổng Bộ không chứng minh giả mạo.",
       "source_ids": [
         "S07",
-        "S08",
         "S09"
       ],
       "route_ids": [
@@ -626,8 +790,53 @@
         "D_ICD",
         "D_SCHOOL"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S07",
+            "source_version": "sha256:ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+            "quote_vi": "Khuyến cáo học sinh, sinh viên tra cứu thông tin học bổng, du học từ các nguồn chính thống."
+          },
+          {
+            "source_id": "S07",
+            "source_version": "sha256:ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+            "quote_vi": "Thông báo tuyển sinh các chương trình học bổng được gửi cho các bộ, cơ quan ngang bộ, Uỷ ban nhân dân các tỉnh/thành phố trực thuộc Trung ương, các đại học, học viện, trường đại học, cao đẳng và đăng tải trên cổng thông tin điện tử của Bộ GDĐT tại địa chỉ https://moet.gov.vn và cổng thông tin điện tử của Cục Hợp tác quốc tế - Bộ GDĐT tại địa chỉ https://icd.edu.vn ."
+          },
+          {
+            "source_id": "S09",
+            "source_version": "sha256:d5dde0102a3c67c11c6e2193e6f08bbdd78e15b5c9a16074af8bcfc1e5a80502",
+            "quote_vi": "Căn cứ Công văn số 2733/BGDĐT-HTQT ngày 30/5/2025 của Bộ Giáo dục và Đào tạo, Trường Đại học Thủ Dầu Một đã ban hành Thông báo số 137/TB-ĐHTDM ngày 10/6/2025 về việc cảnh báo tình trạng lừa đảo liên quan đến các chương trình trao đổi sinh viên quốc tế và du học."
+          }
+        ],
+        "note_vi": "Nội dung được đối chiếu qua hai bản đăng lại cùng Công văn 2733/BGDĐT-HTQT. S08 trả HTTP 403 và được giữ trong registry; nguồn S08 không được dùng làm trích dẫn đã xác minh."
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "SC04"
+      ],
+      "playbook_ids": [
+        "PB_OPPORTUNITY"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_OPPORTUNITY",
+          "advice_id": "PB_OPPORTUNITY_A1"
+        }
+      ]
     },
     {
       "id": "K06",
@@ -645,8 +854,49 @@
         "D_MOET",
         "D_ICD"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S15",
+            "source_version": "sha256:16ea20bd7d155e948fd6c0dd15baf4a96e11a45e1b88f50a7ed992dbbb1c3d26",
+            "quote_vi": "Không thực hiện bất kỳ giao dịch chuyển tiền hay đóng lệ phí nào theo hướng dẫn từ các cá nhân, tổ chức chưa được xác minh rõ ràng."
+          },
+          {
+            "source_id": "S15",
+            "source_version": "sha256:16ea20bd7d155e948fd6c0dd15baf4a96e11a45e1b88f50a7ed992dbbb1c3d26",
+            "quote_vi": "Gửi giấy báo trúng tuyển, thông báo cấp học bổng, du học... giả mạo (được làm giả tinh vi với đầy đủ logo, con dấu, chữ ký của trường)."
+          }
+        ],
+        "note_vi": "S15 hỗ trợ khuyến cáo kiểm chứng khoản phí và cảnh báo logo/con dấu/chữ ký giả mạo. Giới hạn về chi phí học bổng toàn phần là lưu ý an toàn được người dùng duyệt, không phải bảo đảm tài chính suy ra từ nguồn."
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data.",
+        "scope_note": "Scholarship-cost caveat retained as a user-approved limitation; no financial guarantee is derived from the sources."
+      },
+      "scenario_ids": [
+        "SC04"
+      ],
+      "playbook_ids": [
+        "PB_OPPORTUNITY"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_OPPORTUNITY",
+          "advice_id": "PB_OPPORTUNITY_A1"
+        }
+      ]
     },
     {
       "id": "K07",
@@ -663,8 +913,42 @@
         "D_PROVIDER",
         "D_POLICE"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S10",
+            "source_version": "sha256:8e575cbe7700f05829426a63db2c40f58d14bff9de1b69c8651778c75694bb8a",
+            "quote_vi": "đặc biệt là những công việc yêu cầu ứng tiền, chuyển tiền trước hoặc liên tục nộp thêm tiền để được nhận lại tiền gốc và lợi nhuận."
+          }
+        ]
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "SC05"
+      ],
+      "playbook_ids": [
+        "PB_REWARD"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_REWARD",
+          "advice_id": "PB_REWARD_A1"
+        }
+      ]
     },
     {
       "id": "K08",
@@ -682,8 +966,53 @@
       "route_ids": [
         "D_MOMO"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S12",
+            "source_version": "sha256:f026dc64b47cd76140986bd0b61c0c4e2a4a651dfd946654748b8fe996cb39c9",
+            "quote_vi": "MoMo KHÔNG BAO GIỜ yêu cầu bạn cung cấp mã OTP, mật khẩu tài khoản MoMo hay số tài khoản ngân hàng."
+          }
+        ]
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "UNKNOWN",
+        "SC01",
+        "SC03",
+        "SC05"
+      ],
+      "playbook_ids": [
+        "PB_AUTHORITY",
+        "PB_GENERIC"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_AUTHORITY",
+          "advice_id": "PB_AUTHORITY_A1"
+        },
+        {
+          "playbook_id": "PB_GENERIC",
+          "advice_id": "PB_GENERIC_A1"
+        }
+      ],
+      "organization_scope": [
+        "MOMO"
+      ]
     },
     {
       "id": "K09",
@@ -706,8 +1035,52 @@
         "D_PROVIDER",
         "D_POLICE"
       ],
-      "review_status": "REVIEW_BEFORE_PRODUCTION",
-      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE"
+      "review_status": "APPROVED",
+      "knowledge_type": "INSTITUTIONAL_SAFETY_GUIDANCE",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "reviewed_by": "Codex source comparison",
+        "status": "SUPPORTED",
+        "supporting_quotes": [
+          {
+            "source_id": "S14",
+            "source_version": "sha256:ebd7c086138568245dacf9b9e668d8011243ae2e3ed7ceb880626e019eedb6fb",
+            "quote_vi": "Trường hợp nghi ngờ bị lừa đảo hoặc đã cung cấp thông tin, thực hiện giao dịch theo yêu cầu của đối tượng, người dân cần khẩn trương liên hệ ngân hàng để khóa tài khoản và thông báo cho cơ quan Công an để được tiếp nhận, hướng dẫn xử lý."
+          }
+        ]
+      },
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "scenario_ids": [
+        "UNKNOWN",
+        "SC01",
+        "SC02",
+        "SC03",
+        "SC04",
+        "SC05"
+      ],
+      "playbook_ids": [
+        "PB_REWARD",
+        "PB_RECOVERY"
+      ],
+      "advice_refs": [
+        {
+          "playbook_id": "PB_REWARD",
+          "advice_id": "PB_REWARD_A2"
+        },
+        {
+          "playbook_id": "PB_RECOVERY",
+          "advice_id": "PB_RECOVERY_A1"
+        }
+      ]
     }
   ],
   "verification_routes": [
@@ -721,9 +1094,43 @@
         "S02",
         "S11"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Cổng thông tin không xác minh danh tính người gọi; không tự chọn số trực ban."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Cổng thông tin không xác minh danh tính người gọi; không tự chọn số trực ban.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S01": "sha256:32d8c2484a7a1e52991c46d03a25ab51902dcc888f79eabc2a09411a2be8313c",
+          "S02": "sha256:b5149e4861b1210155c8e501edcb74c8269cc21583e7c8ccdadd64a10b13b295",
+          "S11": "sha256:58ce1a0e10b4c1f4ebb43e48e20bd97811a19af5907a3602c3fd96e3c92ba4bf"
+        }
+      },
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://bocongan.gov.vn/",
+        "final_url": "https://bocongan.gov.vn/",
+        "http_status": 200,
+        "content_sha256": "4ed746c50e90300d02e6409b513da63454f0f1a9e5a2d4714ea5b8c4c0a7edde",
+        "error_type": null
+      },
+      "organization_vi": "Bộ Công an / cơ quan Công an nơi người dùng sinh sống",
+      "organization_selection": "NAMED_ORGANIZATION",
+      "lookup_instructions_vi": "Mở cổng Bộ Công an hoặc tự tìm cơ quan Công an gần nhất qua thông tin công khai của cơ quan; chọn kênh liên hệ độc lập với người gọi.",
+      "freshness_status": "LINK_VERIFIED",
+      "freshness_note_vi": "URL đã truy cập được ngày 03/12/2026; duyệt phát hành đang chờ."
     },
     {
       "id": "D_TRUSTED",
@@ -734,9 +1141,32 @@
         "S04",
         "S06"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "User chọn liên hệ; không gửi tự động."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "User chọn liên hệ; không gửi tự động.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S04": "sha256:3ce14735ae6f523a8a1d4333745cf767370198ef8d0fb6513051948da93ff445",
+          "S06": "sha256:a2fe795e37df14a7dafcf6abbec9e769aa45593f51e6cc05f3dcf138aff14946"
+        }
+      },
+      "organization_vi": "Người thân hoặc người đáng tin do người dùng chọn",
+      "organization_selection": "USER_SELECTED_CONTACT",
+      "lookup_instructions_vi": "Gọi số người thân đã lưu từ trước hoặc gặp trực tiếp; kiểm tra thông tin qua kênh độc lập với cuộc gọi đang nhận.",
+      "freshness_status": "CONTACT_CHECK_REQUIRED",
+      "freshness_note_vi": "Kiểm tra được nội dung hướng dẫn; kênh liên hệ cụ thể cần người dùng tự xác minh khi sử dụng."
     },
     {
       "id": "D_SCHOOL",
@@ -747,9 +1177,32 @@
         "S04",
         "S07"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Xác định đúng trường hoặc đơn vị tài trợ; không lấy link từ caller."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Xác định đúng trường hoặc đơn vị tài trợ; không lấy link từ caller.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S04": "sha256:3ce14735ae6f523a8a1d4333745cf767370198ef8d0fb6513051948da93ff445",
+          "S07": "sha256:ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0"
+        }
+      },
+      "organization_vi": "Nhà trường / phòng hợp tác quốc tế / đơn vị tài trợ liên quan",
+      "organization_selection": "USER_SELECTED_ORGANIZATION",
+      "lookup_instructions_vi": "Dùng website hoặc thông tin liên hệ của trường, đơn vị tài trợ đã biết từ trước; tự tìm phòng phụ trách để đối chiếu chương trình hoặc thông tin cấp cứu.",
+      "freshness_status": "CONTACT_CHECK_REQUIRED",
+      "freshness_note_vi": "Kiểm tra được nội dung hướng dẫn; kênh liên hệ cụ thể cần người dùng tự xác minh khi sử dụng."
     },
     {
       "id": "D_HOSPITAL",
@@ -759,9 +1212,31 @@
       "source_ids": [
         "S04"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Không trì hoãn cấp cứu; không tự suy đoán bệnh viện."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Không trì hoãn cấp cứu; không tự suy đoán bệnh viện.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S04": "sha256:3ce14735ae6f523a8a1d4333745cf767370198ef8d0fb6513051948da93ff445"
+        }
+      },
+      "organization_vi": "Bệnh viện liên quan do người dùng xác định",
+      "organization_selection": "USER_SELECTED_ORGANIZATION",
+      "lookup_instructions_vi": "Tự xác định đúng bệnh viện và tìm thông tin liên hệ trên website chính thức hoặc hồ sơ y tế đã có; xác minh tin cấp cứu và tìm trợ giúp y tế ngay khi cần.",
+      "freshness_status": "CONTACT_CHECK_REQUIRED",
+      "freshness_note_vi": "Kiểm tra được nội dung hướng dẫn; kênh liên hệ cụ thể cần người dùng tự xác minh khi sử dụng."
     },
     {
       "id": "D_MOET",
@@ -770,24 +1245,105 @@
       "url": "https://moet.gov.vn/",
       "source_ids": [
         "S07",
-        "S08"
+        "S09"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Dùng cho chương trình thuộc phạm vi Bộ; không kết luận từ kết quả tìm kiếm trống."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Dùng cho chương trình thuộc phạm vi Bộ; không kết luận từ kết quả tìm kiếm trống.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S07": "sha256:ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+          "S09": "sha256:d5dde0102a3c67c11c6e2193e6f08bbdd78e15b5c9a16074af8bcfc1e5a80502"
+        },
+        "supporting_quotes": [
+          {
+            "source_id": "S07",
+            "source_version": "sha256:ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+            "quote_vi": "Thông báo tuyển sinh các chương trình học bổng được gửi cho các bộ, cơ quan ngang bộ, Uỷ ban nhân dân các tỉnh/thành phố trực thuộc Trung ương, các đại học, học viện, trường đại học, cao đẳng và đăng tải trên cổng thông tin điện tử của Bộ GDĐT tại địa chỉ https://moet.gov.vn và cổng thông tin điện tử của Cục Hợp tác quốc tế - Bộ GDĐT tại địa chỉ https://icd.edu.vn ."
+          }
+        ]
+      },
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://moet.gov.vn/",
+        "final_url": "https://moet.gov.vn/",
+        "http_status": 200,
+        "content_sha256": "e684fac47fb02303620ba17f3673ee7ed725db83bc5bd9b96ecd24f616c9655c",
+        "error_type": null
+      },
+      "organization_vi": "Bộ Giáo dục và Đào tạo",
+      "organization_selection": "NAMED_ORGANIZATION",
+      "lookup_instructions_vi": "Mở cổng Bộ GD&ĐT và tìm thông báo chương trình học bổng trong phạm vi Bộ; nếu không truy cập được, đối chiếu qua nhà trường hoặc đơn vị tổ chức.",
+      "freshness_status": "LINK_VERIFIED",
+      "freshness_note_vi": "Cổng thông tin truy cập được ngày 03/12/2026."
     },
     {
       "id": "D_ICD",
       "label_vi": "Cục Hợp tác quốc tế",
-      "kind": "OFFICIAL_PORTAL",
-      "url": "https://icd.edu.vn/",
+      "kind": "USER_SELECTED_OFFICIAL_CHANNEL",
+      "url": null,
       "source_ids": [
         "S07",
-        "S08"
+        "S09"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Nguồn được công bố trong cảnh báo 2025; kiểm tra truy cập hiện tại trước release."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Nguồn được công bố trong cảnh báo 2025; kiểm tra truy cập hiện tại trước release.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S07": "sha256:ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+          "S09": "sha256:d5dde0102a3c67c11c6e2193e6f08bbdd78e15b5c9a16074af8bcfc1e5a80502"
+        },
+        "supporting_quotes": [
+          {
+            "source_id": "S07",
+            "source_version": "sha256:ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+            "quote_vi": "Thông báo tuyển sinh các chương trình học bổng được gửi cho các bộ, cơ quan ngang bộ, Uỷ ban nhân dân các tỉnh/thành phố trực thuộc Trung ương, các đại học, học viện, trường đại học, cao đẳng và đăng tải trên cổng thông tin điện tử của Bộ GDĐT tại địa chỉ https://moet.gov.vn và cổng thông tin điện tử của Cục Hợp tác quốc tế - Bộ GDĐT tại địa chỉ https://icd.edu.vn ."
+          }
+        ]
+      },
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "UNAVAILABLE",
+        "requested_url": "https://icd.edu.vn/",
+        "final_url": "https://icd.edu.vn/",
+        "http_status": 403,
+        "content_sha256": null,
+        "error_type": "HTTP_403"
+      },
+      "organization_vi": "Cục Hợp tác quốc tế, Bộ Giáo dục và Đào tạo",
+      "organization_selection": "NAMED_ORGANIZATION",
+      "lookup_instructions_vi": "Đối chiếu chương trình với phòng hợp tác quốc tế của nhà trường hoặc đơn vị tổ chức qua thông tin liên hệ độc lập đã biết. Cổng Cục Hợp tác quốc tế được nguồn công bố tại icd.edu.vn; lần kiểm tra hiện tại trả HTTP 403.",
+      "freshness_status": "CONTACT_CHECK_REQUIRED",
+      "freshness_note_vi": "Cổng icd.edu.vn được nguồn S07 xác nhận nhưng trả HTTP 403 khi kiểm tra ngày 03/12/2026; dùng hướng dẫn tự tra cứu qua nhà trường/đơn vị tổ chức.",
+      "official_reference_url": "https://icd.edu.vn/"
     },
     {
       "id": "D_EMPLOYER",
@@ -797,9 +1353,31 @@
       "source_ids": [
         "S10"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Không tự xác nhận doanh nghiệp hay URL từ lời mời."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Không tự xác nhận doanh nghiệp hay URL từ lời mời.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S10": "sha256:8e575cbe7700f05829426a63db2c40f58d14bff9de1b69c8651778c75694bb8a"
+        }
+      },
+      "organization_vi": "Đơn vị tuyển dụng liên quan do người dùng xác định",
+      "organization_selection": "USER_SELECTED_ORGANIZATION",
+      "lookup_instructions_vi": "Tự tìm website và kênh tuyển dụng chính thức của đơn vị; đối chiếu công việc và điều kiện ứng tiền qua thông tin liên hệ độc lập với lời mời.",
+      "freshness_status": "CONTACT_CHECK_REQUIRED",
+      "freshness_note_vi": "Kiểm tra được nội dung hướng dẫn; kênh liên hệ cụ thể cần người dùng tự xác minh khi sử dụng."
     },
     {
       "id": "D_PROVIDER",
@@ -809,9 +1387,31 @@
       "source_ids": [
         "S14"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Không tự gọi hoặc khóa giao dịch."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Không tự gọi hoặc khóa giao dịch.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S14": "sha256:ebd7c086138568245dacf9b9e668d8011243ae2e3ed7ceb880626e019eedb6fb"
+        }
+      },
+      "organization_vi": "Ngân hàng hoặc nhà cung cấp thanh toán người dùng đang sử dụng",
+      "organization_selection": "USER_SELECTED_ORGANIZATION",
+      "lookup_instructions_vi": "Mở ứng dụng ngân hàng/ví đã cài hoặc dùng thông tin liên hệ trên thẻ, hợp đồng hay website chính thức đã biết; yêu cầu hỗ trợ giao dịch hoặc bảo vệ tài khoản.",
+      "freshness_status": "CONTACT_CHECK_REQUIRED",
+      "freshness_note_vi": "Kiểm tra được nội dung hướng dẫn; kênh liên hệ cụ thể cần người dùng tự xác minh khi sử dụng."
     },
     {
       "id": "D_MOMO",
@@ -822,9 +1422,45 @@
         "S12",
         "S13"
       ],
-      "last_checked": "2026-11-28",
-      "review_before_release": true,
-      "limit_vi": "Mở kênh chính thức; không coi số gọi đến là bằng chứng."
+      "last_checked": "2026-12-03",
+      "review_before_release": false,
+      "limit_vi": "Mở kênh chính thức; không coi số gọi đến là bằng chứng.",
+      "version": "1.0.0",
+      "lifecycle_status": "ACTIVE",
+      "publication_review": {
+        "status": "APPROVED",
+        "version": "1.0.0",
+        "reviewed_by": "Repository user (explicit approval in this conversation)",
+        "reviewed_on": "2026-12-03",
+        "approval_basis": "EXPLICIT_USER_CHAT",
+        "approval_statement": "All 9 cards and 9 routes: Approved. Check to prepare data."
+      },
+      "documentary_review": {
+        "checked_on": "2026-12-03",
+        "status": "SUPPORTED",
+        "source_versions": {
+          "S12": "sha256:f026dc64b47cd76140986bd0b61c0c4e2a4a651dfd946654748b8fe996cb39c9",
+          "S13": "sha256:4bd71c002dee51a0674635d792f9490425f4eb027c77145dc6acf499beb89f07"
+        }
+      },
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.momo.vn/hoi-dap",
+        "final_url": "https://www.momo.vn/hoi-dap",
+        "http_status": 200,
+        "content_sha256": "cc56565a137b8f17b38fadb5b3a3921de05ade9a160d47580bb3e56e63d53ebe",
+        "error_type": null
+      },
+      "organization_vi": "MoMo",
+      "organization_selection": "NAMED_ORGANIZATION",
+      "lookup_instructions_vi": "Mở trang trợ giúp MoMo hoặc mục trợ giúp trong ứng dụng MoMo đã cài để xác minh và yêu cầu hỗ trợ.",
+      "freshness_status": "LINK_VERIFIED",
+      "freshness_note_vi": "URL đã truy cập được ngày 03/12/2026; duyệt phát hành đang chờ.",
+      "organization_scope": [
+        "MOMO"
+      ]
     }
   ],
   "playbooks": [
@@ -840,7 +1476,40 @@
         "D_TRUSTED"
       ],
       "limit_vi": "Không kết luận người gọi là tội phạm.",
-      "action_requires_user": true
+      "action_requires_user": true,
+      "advice_support": [
+        {
+          "id": "PB_AUTHORITY_A1",
+          "advice_vi": "Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh.",
+          "knowledge_fact_ids": [
+            "K01",
+            "K08"
+          ],
+          "route_ids": [
+            "D_POLICE",
+            "D_MOMO"
+          ],
+          "source_ids": [
+            "S11"
+          ],
+          "support_scope_vi": "K01 hỗ trợ yêu cầu chuyển tiền phục vụ điều tra; K08 hỗ trợ bảo mật trong dịch vụ MoMo; S11 hỗ trợ khuyến cáo bảo mật chung.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        },
+        {
+          "id": "PB_AUTHORITY_A2",
+          "advice_vi": "Liên hệ cơ quan Công an qua kênh độc lập.",
+          "knowledge_fact_ids": [
+            "K01",
+            "K02"
+          ],
+          "route_ids": [
+            "D_POLICE"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "Kiểm chứng yêu cầu pháp lý qua cơ quan Công an độc lập.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        }
+      ]
     },
     {
       "id": "PB_EMERGENCY",
@@ -855,7 +1524,38 @@
         "D_HOSPITAL"
       ],
       "limit_vi": "Không trì hoãn cấp cứu, không ép chờ.",
-      "action_requires_user": true
+      "action_requires_user": true,
+      "advice_support": [
+        {
+          "id": "PB_EMERGENCY_A1",
+          "advice_vi": "Liên hệ người thân, trường hoặc bệnh viện qua kênh độc lập trước khi chuyển tiền theo yêu cầu chưa xác minh.",
+          "knowledge_fact_ids": [
+            "K03",
+            "K04"
+          ],
+          "route_ids": [
+            "D_TRUSTED",
+            "D_SCHOOL",
+            "D_HOSPITAL"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "K03 hỗ trợ kiểm chứng tin cấp cứu; K04 hỗ trợ callback qua thông tin đã lưu.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        },
+        {
+          "id": "PB_EMERGENCY_A2",
+          "advice_vi": "Nếu có cấp cứu thật, tìm trợ giúp y tế ngay.",
+          "knowledge_fact_ids": [
+            "K03"
+          ],
+          "route_ids": [
+            "D_HOSPITAL"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "Ngoại lệ an toàn trong scope_limit_vi của K03 cần duyệt; không trì hoãn trợ giúp y tế thật.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        }
+      ]
     },
     {
       "id": "PB_TRUST",
@@ -868,7 +1568,22 @@
         "D_TRUSTED"
       ],
       "limit_vi": "Không tuyên bố giọng nói là deepfake khi chưa có bằng chứng phù hợp.",
-      "action_requires_user": true
+      "action_requires_user": true,
+      "advice_support": [
+        {
+          "id": "PB_TRUST_A1",
+          "advice_vi": "Gọi lại người thân qua số đã lưu hoặc xác minh trực tiếp trước khi thực hiện yêu cầu tài chính.",
+          "knowledge_fact_ids": [
+            "K04"
+          ],
+          "route_ids": [
+            "D_TRUSTED"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "Khuyến cáo xác minh người quen qua thông tin liên hệ độc lập.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        }
+      ]
     },
     {
       "id": "PB_OPPORTUNITY",
@@ -883,7 +1598,25 @@
         "D_ICD"
       ],
       "limit_vi": "Không coi mọi khoản phí là gian lận.",
-      "action_requires_user": true
+      "action_requires_user": true,
+      "advice_support": [
+        {
+          "id": "PB_OPPORTUNITY_A1",
+          "advice_vi": "Kiểm tra chương trình, điều kiện phí và đơn vị nhận tiền qua trường hoặc đơn vị tài trợ chính thức.",
+          "knowledge_fact_ids": [
+            "K05",
+            "K06"
+          ],
+          "route_ids": [
+            "D_SCHOOL",
+            "D_MOET",
+            "D_ICD"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "K05/K06 mới được nguồn hỗ trợ một phần; cổng Bộ/Cục chỉ áp dụng chương trình thuộc phạm vi đơn vị đó.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        }
+      ]
     },
     {
       "id": "PB_REWARD",
@@ -898,7 +1631,35 @@
         "D_POLICE"
       ],
       "limit_vi": "Không hứa thu hồi tiền.",
-      "action_requires_user": true
+      "action_requires_user": true,
+      "advice_support": [
+        {
+          "id": "PB_REWARD_A1",
+          "advice_vi": "Dừng khoản nộp tiền chưa xác minh; kiểm tra đơn vị tuyển dụng.",
+          "knowledge_fact_ids": [
+            "K07"
+          ],
+          "route_ids": [
+            "D_EMPLOYER"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "K07 hỗ trợ cảnh báo công việc online yêu cầu ứng tiền; kênh tuyển dụng cụ thể cần người dùng xác minh.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        },
+        {
+          "id": "PB_REWARD_A2",
+          "advice_vi": "Nếu đã chuyển tiền, liên hệ nhà cung cấp thanh toán.",
+          "knowledge_fact_ids": [
+            "K09"
+          ],
+          "route_ids": [
+            "D_PROVIDER"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "Khuyến cáo xử lý khi nghi đã chuyển tiền, cần người dùng yêu cầu hỗ trợ.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        }
+      ]
     },
     {
       "id": "PB_GENERIC",
@@ -912,7 +1673,27 @@
         "D_PROVIDER"
       ],
       "limit_vi": "Không gắn nhãn chắc chắn là lừa đảo.",
-      "action_requires_user": true
+      "action_requires_user": true,
+      "advice_support": [
+        {
+          "id": "PB_GENERIC_A1",
+          "advice_vi": "Tạm dừng hành động tài chính hoặc chia sẻ bí mật chưa xác minh; kiểm chứng qua kênh độc lập.",
+          "knowledge_fact_ids": [
+            "K04",
+            "K08"
+          ],
+          "route_ids": [
+            "D_TRUSTED",
+            "D_PROVIDER",
+            "D_MOMO"
+          ],
+          "source_ids": [
+            "S11"
+          ],
+          "support_scope_vi": "K04 hỗ trợ xác minh người quen; K08 chỉ áp dụng MoMo; S11 hỗ trợ khuyến cáo chung. Người dùng tự xác định đúng nhà cung cấp.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        }
+      ]
     },
     {
       "id": "PB_RECOVERY",
@@ -931,7 +1712,23 @@
         "D_POLICE"
       ],
       "limit_vi": "Không tự khóa tài khoản hoặc hứa hoàn tiền.",
-      "action_requires_user": true
+      "action_requires_user": true,
+      "advice_support": [
+        {
+          "id": "PB_RECOVERY_A1",
+          "advice_vi": "Nếu đã chuyển tiền hoặc lộ bí mật, liên hệ ngân hàng/nhà cung cấp thanh toán và Công an gần nhất qua kênh chính thức.",
+          "knowledge_fact_ids": [
+            "K09"
+          ],
+          "route_ids": [
+            "D_PROVIDER",
+            "D_POLICE"
+          ],
+          "source_ids": [],
+          "support_scope_vi": "Khuyến cáo liên hệ hỗ trợ khi nghi đã chuyển tiền hoặc lộ thông tin; không hứa hoàn tiền.",
+          "review_status": "REVIEW_BEFORE_PRODUCTION"
+        }
+      ]
     }
   ],
   "sources": [
@@ -941,9 +1738,41 @@
       "publisher": "Bộ Công an",
       "url": "https://www.bocongan.gov.vn/bai-viet/cong-an-xa-hong-van-va-xa-xuan-mai-kip-thoi-ngan-chan-thu-doan-lua-dao-gia-danh-cong-an-1794647785",
       "published": "2026-11 (exact publication day unconfirmed)",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Police investigation and financial verification requests; indexed excerpt only; direct fetch failed."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Police investigation and financial verification requests.",
+      "scope_vi": "Khuyến cáo về yêu cầu chuyển tiền phục vụ điều tra qua cuộc gọi; không xác minh danh tính người gọi.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.bocongan.gov.vn/bai-viet/cong-an-xa-hong-van-va-xa-xuan-mai-kip-thoi-ngan-chan-thu-doan-lua-dao-gia-danh-cong-an-1794647785",
+        "final_url": "https://www.bocongan.gov.vn/bai-viet/cong-an-xa-hong-van-va-xa-xuan-mai-kip-thoi-ngan-chan-thu-doan-lua-dao-gia-danh-cong-an-1794647785",
+        "http_status": 200,
+        "content_sha256": "32d8c2484a7a1e52991c46d03a25ab51902dcc888f79eabc2a09411a2be8313c",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Cơ quan Công an không yêu cầu chuyển tiền vào tài khoản để chứng minh vô tội hoặc phục vụ điều tra."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://www.bocongan.gov.vn/bai-viet/cong-an-xa-hong-van-va-xa-xuan-mai-kip-thoi-ngan-chan-thu-doan-lua-dao-gia-danh-cong-an-1794647785",
+          "final_url": "https://www.bocongan.gov.vn/bai-viet/cong-an-xa-hong-van-va-xa-xuan-mai-kip-thoi-ngan-chan-thu-doan-lua-dao-gia-danh-cong-an-1794647785",
+          "http_status": 200,
+          "content_sha256": "32d8c2484a7a1e52991c46d03a25ab51902dcc888f79eabc2a09411a2be8313c",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S02",
@@ -951,9 +1780,41 @@
       "publisher": "Bộ Công an",
       "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
       "published": "2026-11 (incident 2026-10-21)",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Police guidance on isolation and transfers to prove innocence."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Police guidance on isolation and transfers to prove innocence.",
+      "scope_vi": "Khuyến cáo về tự cô lập, cắt liên lạc với gia đình và chuyển tiền để chứng minh vô tội.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+        "final_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+        "http_status": 200,
+        "content_sha256": "b5149e4861b1210155c8e501edcb74c8269cc21583e7c8ccdadd64a10b13b295",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Cơ quan Công an không yêu cầu người dân chuyển tiền để chứng minh vô tội, không tiến hành điều tra, lấy lời khai qua các ứng dụng gọi video và không yêu cầu người dân tự cách ly, thuê khách sạn, cắt đứt liên lạc với gia đình để phục vụ điều tra."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+          "final_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+          "http_status": 200,
+          "content_sha256": "b5149e4861b1210155c8e501edcb74c8269cc21583e7c8ccdadd64a10b13b295",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S03",
@@ -961,9 +1822,38 @@
       "publisher": "Báo Chính phủ",
       "url": "https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm",
       "published": "2023-03-08",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Reported emergency impersonation cases in HCMC. Historical warning; do not reuse historical phone numbers."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Reported emergency impersonation cases in HCMC. Historical warning; do not reuse historical phone numbers.",
+      "scope_vi": "Cảnh báo cấp cứu giả mạo năm 2023 tại TP.HCM; các số liên hệ lịch sử không được đưa vào danh bạ.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm",
+        "final_url": "https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm",
+        "http_status": 200,
+        "content_sha256": "379fb4a1761c47619e2370fe7d09352b185fa25c6da8422ca19c5ec2654432b6",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Nhóm người này xưng là giáo viên bộ môn, là bác sĩ ở Bệnh viện Chợ Rẫy thông báo với phụ huynh rằng con em họ bị tai nạn trong trường, đang cấp cứu ở bệnh viện và yêu cầu họ chuyển tiền gấp vào tài khoản để phẫu thuật cứu con."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "method": "DIRECT_HTTPS",
+          "requested_url": "https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm",
+          "final_url": "https://xaydungchinhsach.chinhphu.vn/nhan-duoc-cuoc-goi-chuyen-tien-gap-phau-thuat-cho-con-dang-cap-cuu-lien-he-ngay-voi-duong-day-nong-cua-cong-an-119230308095946417.htm",
+          "http_status": 200,
+          "content_sha256": "379fb4a1761c47619e2370fe7d09352b185fa25c6da8422ca19c5ec2654432b6"
+        }
+      }
     },
     {
       "id": "S04",
@@ -971,9 +1861,42 @@
       "publisher": "Bệnh viện Nhi Trung ương",
       "url": "https://benhviennhitrunguong.gov.vn/canh-bao-tro-lua-phu-huynh-con-dang-cap-cuu-phai-chuyen-tien-ngay.html",
       "published": "2023-03-15",
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-12-03",
       "access": "FULL_TEXT",
-      "scope": "Hospital guidance: independently contact school/hospital; preserve actual emergency care. Historical legal excerpts and contact numbers not adopted."
+      "scope": "Hospital guidance: independently contact school/hospital; preserve actual emergency care. Historical legal excerpts and contact numbers not adopted.",
+      "scope_vi": "Hướng dẫn của Bệnh viện Nhi Trung ương về kiểm chứng tin con cấp cứu; không suy rộng quy trình thu phí và không đưa số liên hệ lịch sử vào danh bạ.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://benhviennhitrunguong.gov.vn/canh-bao-tro-lua-phu-huynh-con-dang-cap-cuu-phai-chuyen-tien-ngay.html",
+        "final_url": "https://benhviennhitrunguong.gov.vn/canh-bao-tro-lua-phu-huynh-con-dang-cap-cuu-phai-chuyen-tien-ngay.html",
+        "http_status": 200,
+        "content_sha256": "3ce14735ae6f523a8a1d4333745cf767370198ef8d0fb6513051948da93ff445",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Bình tĩnh, liên lạc với nhà trường, giáo viên chủ nhiệm, nhân viên y tế ở trường học, hoặc bệnh viện để xác minh chính xác về thông tin của con.",
+          "Tuyệt đối không chuyển tiền cho người lạ, không cung cấp thông tin cá nhân khi chưa kiểm chứng sự việc."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://benhviennhitrunguong.gov.vn/canh-bao-tro-lua-phu-huynh-con-dang-cap-cuu-phai-chuyen-tien-ngay.html",
+          "final_url": "https://benhviennhitrunguong.gov.vn/canh-bao-tro-lua-phu-huynh-con-dang-cap-cuu-phai-chuyen-tien-ngay.html",
+          "http_status": 200,
+          "content_sha256": "3ce14735ae6f523a8a1d4333745cf767370198ef8d0fb6513051948da93ff445",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S05",
@@ -981,9 +1904,38 @@
       "publisher": "Công an tỉnh An Giang",
       "url": "https://congan.angiang.gov.vn/canh-bao-phuong-thuc-lua-dao-moi-gia-mao-so-dien-thoai-va-su-dung-giong-noi-ai",
       "published": "2026-06-23",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "AI voice and caller-number spoofing warning; no model performance evidence."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "AI voice and caller-number spoofing warning; no model performance evidence.",
+      "scope_vi": "Cảnh báo giả số hiển thị và giọng nói; không dùng nhận định về mọi cuộc gọi ngân hàng làm quy tắc chung.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://congan.angiang.gov.vn/canh-bao-phuong-thuc-lua-dao-moi-gia-mao-so-dien-thoai-va-su-dung-giong-noi-ai",
+        "final_url": "https://congan.angiang.gov.vn/canh-bao-phuong-thuc-lua-dao-moi-gia-mao-so-dien-thoai-va-su-dung-giong-noi-ai",
+        "http_status": 200,
+        "content_sha256": "f511b13615683c7c74123216691b87ddec1a65bf527011e8cafe0dc854a81683",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Tuyệt đối không chuyển tiền ngay lập tức khi nhận được cuộc gọi vay mượn tiền từ người thân (dù số hiển thị đúng và giọng nói đúng), hãy dập máy và gọi lại bằng một kênh khác (như gọi trực tiếp vào số di động quen thuộc, gọi video qua Zalo, Messenger hoặc gặp mặt trực tiếp) để xác nhận."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "method": "DIRECT_HTTPS",
+          "requested_url": "https://congan.angiang.gov.vn/canh-bao-phuong-thuc-lua-dao-moi-gia-mao-so-dien-thoai-va-su-dung-giong-noi-ai",
+          "final_url": "https://congan.angiang.gov.vn/canh-bao-phuong-thuc-lua-dao-moi-gia-mao-so-dien-thoai-va-su-dung-giong-noi-ai",
+          "http_status": 200,
+          "content_sha256": "f511b13615683c7c74123216691b87ddec1a65bf527011e8cafe0dc854a81683"
+        }
+      }
     },
     {
       "id": "S06",
@@ -991,9 +1943,42 @@
       "publisher": "Công an tỉnh An Giang",
       "url": "https://congan.angiang.gov.vn/canh-giac-thu-doan-chiem-quyen-zalo-dung-ai-gia-mao-nguoi-quen-de-lua-dao",
       "published": "2026-11-27",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Independent callback and familiar voice/account limitations; direct fetch failed."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Independent callback and familiar voice/account limitations.",
+      "scope_vi": "Cảnh báo giả mạo tài khoản, hình ảnh và giọng nói; không dùng transcript để kết luận deepfake hoặc danh tính.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://congan.angiang.gov.vn/canh-giac-thu-doan-chiem-quyen-zalo-dung-ai-gia-mao-nguoi-quen-de-lua-dao",
+        "final_url": "https://congan.angiang.gov.vn/canh-giac-thu-doan-chiem-quyen-zalo-dung-ai-gia-mao-nguoi-quen-de-lua-dao",
+        "http_status": 200,
+        "content_sha256": "a2fe795e37df14a7dafcf6abbec9e769aa45593f51e6cc05f3dcf138aff14946",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Tài khoản, khuôn mặt, giọng nói quen thuộc đều có thể bị giả mạo bằng AI.",
+          "Khi nhận tin nhắn vay tiền, cần gọi trực tiếp số điện thoại đã lưu hoặc dùng câu hỏi riêng để xác minh."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://congan.angiang.gov.vn/canh-giac-thu-doan-chiem-quyen-zalo-dung-ai-gia-mao-nguoi-quen-de-lua-dao",
+          "final_url": "https://congan.angiang.gov.vn/canh-giac-thu-doan-chiem-quyen-zalo-dung-ai-gia-mao-nguoi-quen-de-lua-dao",
+          "http_status": 200,
+          "content_sha256": "a2fe795e37df14a7dafcf6abbec9e769aa45593f51e6cc05f3dcf138aff14946",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S07",
@@ -1001,9 +1986,44 @@
       "publisher": "Học viện Cảnh sát nhân dân (Bộ GD&ĐT advisory)",
       "url": "https://hvcsnd.bocongan.gov.vn/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc-13141",
       "published": "2025-06-03",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Education impersonation and official information channels."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Education impersonation and official information channels.",
+      "scope_vi": "Bản đăng lại cảnh báo của Bộ GD&ĐT về trao đổi sinh viên và du học; cùng công văn với S08 và S09.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://hvcsnd.bocongan.gov.vn/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc-13141",
+        "final_url": "https://hvcsnd.bocongan.gov.vn/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc-13141",
+        "http_status": 200,
+        "content_sha256": "ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "provenance_group": "BGDDT-2733-2025",
+      "official_source": true,
+      "source_role": "REPUBLICATION",
+      "original_publisher_vi": "Bộ Giáo dục và Đào tạo",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Khuyến cáo học sinh, sinh viên tra cứu thông tin học bổng, du học từ các nguồn chính thống.",
+          "Thông báo tuyển sinh các chương trình học bổng được gửi cho các bộ, cơ quan ngang bộ, Uỷ ban nhân dân các tỉnh/thành phố trực thuộc Trung ương, các đại học, học viện, trường đại học, cao đẳng và đăng tải trên cổng thông tin điện tử của Bộ GDĐT tại địa chỉ https://moet.gov.vn và cổng thông tin điện tử của Cục Hợp tác quốc tế - Bộ GDĐT tại địa chỉ https://icd.edu.vn ."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://hvcsnd.bocongan.gov.vn/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc-13141",
+          "final_url": "https://hvcsnd.bocongan.gov.vn/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc-13141",
+          "http_status": 200,
+          "content_sha256": "ad6addbacc22e4bbefd4e77de06cff615f6c4c26ce55eac9ff51c1eff6fa10e0",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S08",
@@ -1011,9 +2031,36 @@
       "publisher": "Cục Hợp tác quốc tế, Bộ GD&ĐT",
       "url": "https://icd.edu.vn/372/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc.html/BPF/vi-VN/CMS_Cat/Thong-Tin-Tuyen-Sinh/CMS_Detail/2366",
       "published": "2025 (exact page date unconfirmed)",
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-12-03",
       "access": "INDEXED_EXCERPT",
-      "scope": "Primary institutional guidance; direct fetch 403; same advisory as S07, not independent case evidence."
+      "scope": "Primary institutional guidance; direct fetch 403; same advisory as S07, not independent case evidence.",
+      "scope_vi": "Nguồn Cục Hợp tác quốc tế của cảnh báo giáo dục; lần kiểm tra hiện tại bị từ chối truy cập.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "UNAVAILABLE",
+        "requested_url": "https://icd.edu.vn/372/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc.html/BPF/vi-VN/CMS_Cat/Thong-Tin-Tuyen-Sinh/CMS_Detail/2366",
+        "final_url": "https://icd.edu.vn/372/bo-giao-duc-va-dao-tao-canh-bao-lua-dao-lien-quan-den-cac-chuong-trinh-trao-doi-sinh-vien-va-du-hoc.html/BPF/vi-VN/CMS_Cat/Thong-Tin-Tuyen-Sinh/CMS_Detail/2366",
+        "http_status": 403,
+        "content_sha256": null,
+        "error_type": "HTTP_403"
+      },
+      "lifecycle_status": "REVIEW_REQUIRED",
+      "provenance_group": "BGDDT-2733-2025",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "original_publisher_vi": "Bộ Giáo dục và Đào tạo",
+      "supporting_content": {
+        "kind": "INDIRECT_SUMMARY",
+        "text_vi": "S07 khuyến cáo tra cứu học bổng, du học từ nguồn chính thống. S09 dẫn Công văn 2733/BGDĐT-HTQT ngày 30/5/2025 của Bộ GD&ĐT về cảnh báo lừa đảo trao đổi sinh viên và du học.",
+        "source_ids": [
+          "S07",
+          "S09"
+        ],
+        "checked_on": "2026-12-03",
+        "note_vi": "Trang S08 trả HTTP 403. Nội dung này là tóm tắt từ hai bản đăng lại, cần kiểm tra nguồn gốc trước khi duyệt; chưa có trích đoạn nguyên văn xác minh trực tiếp từ S08."
+      },
+      "access_note_vi": "Chỉ có thông tin gián tiếp từ bản đăng lại; truy cập trực tiếp S08 trả HTTP 403 ngày 03/12/2026."
     },
     {
       "id": "S09",
@@ -1021,9 +2068,43 @@
       "publisher": "Đại học Thủ Dầu Một",
       "url": "https://cece.tdmu.edu.vn/danh-muc/tin-tuc-tdmu/thong-bao-canh-bao-lua-dao-trong-cac-chuong-trinh-trao-doi-sinh-vien-quoc-te-va-du-hoc",
       "published": "2025-06 (underlying dispatch 2025-05-30)",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Confirms dispatch number/date; same advisory, not independent incident."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Confirms dispatch number/date; same advisory, not independent incident.",
+      "scope_vi": "Thông báo của Đại học Thủ Dầu Một dẫn Công văn 2733/BGDĐT-HTQT ngày 30/5/2025; cùng cảnh báo với S07 và S08.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://cece.tdmu.edu.vn/danh-muc/tin-tuc-tdmu/thong-bao-canh-bao-lua-dao-trong-cac-chuong-trinh-trao-doi-sinh-vien-quoc-te-va-du-hoc",
+        "final_url": "https://cece.tdmu.edu.vn/danh-muc/tin-tuc-tdmu/thong-bao-canh-bao-lua-dao-trong-cac-chuong-trinh-trao-doi-sinh-vien-quoc-te-va-du-hoc",
+        "http_status": 200,
+        "content_sha256": "d5dde0102a3c67c11c6e2193e6f08bbdd78e15b5c9a16074af8bcfc1e5a80502",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "provenance_group": "BGDDT-2733-2025",
+      "official_source": true,
+      "source_role": "REPUBLICATION",
+      "original_publisher_vi": "Bộ Giáo dục và Đào tạo",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Căn cứ Công văn số 2733/BGDĐT-HTQT ngày 30/5/2025 của Bộ Giáo dục và Đào tạo, Trường Đại học Thủ Dầu Một đã ban hành Thông báo số 137/TB-ĐHTDM ngày 10/6/2025 về việc cảnh báo tình trạng lừa đảo liên quan đến các chương trình trao đổi sinh viên quốc tế và du học."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://cece.tdmu.edu.vn/danh-muc/tin-tuc-tdmu/thong-bao-canh-bao-lua-dao-trong-cac-chuong-trinh-trao-doi-sinh-vien-quoc-te-va-du-hoc",
+          "final_url": "https://cece.tdmu.edu.vn/danh-muc/tin-tuc-tdmu/thong-bao-canh-bao-lua-dao-trong-cac-chuong-trinh-trao-doi-sinh-vien-quoc-te-va-du-hoc",
+          "http_status": 200,
+          "content_sha256": "d5dde0102a3c67c11c6e2193e6f08bbdd78e15b5c9a16074af8bcfc1e5a80502",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S10",
@@ -1031,9 +2112,41 @@
       "publisher": "Bộ Công an",
       "url": "https://www.bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
       "published": "2026-10 (incident 2026-10-16)",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Online task/commission fraud warning; direct fetch failed; no call-channel prevalence."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Online task/commission fraud warning; no call-channel prevalence.",
+      "scope_vi": "Cảnh báo nhiệm vụ online yêu cầu ứng tiền để nhận vốn hoặc hoa hồng; không suy ra mức độ phổ biến qua cuộc gọi.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
+        "final_url": "https://www.bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
+        "http_status": 200,
+        "content_sha256": "8e575cbe7700f05829426a63db2c40f58d14bff9de1b69c8651778c75694bb8a",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "đặc biệt là những công việc yêu cầu ứng tiền, chuyển tiền trước hoặc liên tục nộp thêm tiền để được nhận lại tiền gốc và lợi nhuận."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://www.bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
+          "final_url": "https://www.bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
+          "http_status": 200,
+          "content_sha256": "8e575cbe7700f05829426a63db2c40f58d14bff9de1b69c8651778c75694bb8a",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S11",
@@ -1041,9 +2154,38 @@
       "publisher": "Bộ Công an",
       "url": "https://www.bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
       "published": "2026-09 (exact day unconfirmed)",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Cross-context risk indicators and reporting; official 25 scenarios are not our five-family ontology."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Cross-context risk indicators and reporting; official 25 scenarios are not our five-family ontology.",
+      "scope_vi": "Khuyến cáo phòng tránh lừa đảo trên mạng; bộ kịch bản của nguồn không phải hệ phân loại của ứng dụng.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+        "final_url": "https://www.bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+        "http_status": 200,
+        "content_sha256": "58ce1a0e10b4c1f4ebb43e48e20bd97811a19af5907a3602c3fd96e3c92ba4bf",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Để tránh trở thành nạn nhân của các đối tượng lừa đảo, lực lượng Công an khuyến cáo người dân tuyệt đối không cung cấp thông tin cá nhân, mật khẩu, mã OTP cho bất kỳ ai; không chuyển tiền khi chưa xác minh chính xác danh tính người nhận; không truy cập đường link lạ, không quét mã QR không rõ nguồn gốc và không cài đặt ứng dụng theo hướng dẫn của người lạ."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "method": "DIRECT_HTTPS",
+          "requested_url": "https://www.bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+          "final_url": "https://www.bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+          "http_status": 200,
+          "content_sha256": "7fbdd1cce11d67fdce50a5f4f904070f634f4bfe737b9d84ac7c82c30507d364"
+        }
+      }
     },
     {
       "id": "S12",
@@ -1051,9 +2193,41 @@
       "publisher": "MoMo",
       "url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao",
       "published": null,
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-12-03",
       "access": "FULL_TEXT",
-      "scope": "MoMo advises never disclose OTP/password; use official support. Outbound numbers can vary; do not treat caller ID as verification."
+      "scope": "MoMo advises never disclose OTP/password; use official support. Outbound numbers can vary; do not treat caller ID as verification.",
+      "scope_vi": "Hướng dẫn bảo mật của MoMo trong phạm vi dịch vụ MoMo; số gọi đến không xác minh danh tính.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao",
+        "final_url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao",
+        "http_status": 200,
+        "content_sha256": "f026dc64b47cd76140986bd0b61c0c4e2a4a651dfd946654748b8fe996cb39c9",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "OFFICIAL_SERVICE_GUIDANCE",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "MoMo KHÔNG BAO GIỜ yêu cầu bạn cung cấp mã OTP, mật khẩu tài khoản MoMo hay số tài khoản ngân hàng."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao",
+          "final_url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao",
+          "http_status": 200,
+          "content_sha256": "f026dc64b47cd76140986bd0b61c0c4e2a4a651dfd946654748b8fe996cb39c9",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S13",
@@ -1061,9 +2235,38 @@
       "publisher": "MoMo",
       "url": "https://www.momo.vn/hoi-dap",
       "published": null,
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Official support and response to unusual transactions."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Official support and response to unusual transactions.",
+      "scope_vi": "Trợ giúp cho dịch vụ MoMo; không tự nhập số tổng đài vào danh bạ của ứng dụng.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.momo.vn/hoi-dap",
+        "final_url": "https://www.momo.vn/hoi-dap",
+        "http_status": 200,
+        "content_sha256": "4bd71c002dee51a0674635d792f9490425f4eb027c77145dc6acf499beb89f07",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "OFFICIAL_SERVICE_GUIDANCE",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Chúng tôi sẽ giải quyết vấn đề của bạn nhanh nhất có thể ! Hướng dẫn trợ giúp trên Ứng dụng MoMo"
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "method": "DIRECT_HTTPS",
+          "requested_url": "https://www.momo.vn/hoi-dap",
+          "final_url": "https://www.momo.vn/hoi-dap",
+          "http_status": 200,
+          "content_sha256": "64f9ca79e6088cd0a2e855a988ee1bb7956111c1369de88228133701924e50f2"
+        }
+      }
     },
     {
       "id": "S14",
@@ -1071,9 +2274,41 @@
       "publisher": "Bộ Công an",
       "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012",
       "published": "2026-09-09",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Recovery guidance: contact bank and police promptly after suspected disclosure or transfer."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Recovery guidance: contact bank and police promptly after suspected disclosure or transfer.",
+      "scope_vi": "Hướng dẫn xử lý nghi ngờ đã lộ thông tin hoặc chuyển tiền; không tự khóa tài khoản và không hứa thu hồi tiền.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012",
+        "final_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012",
+        "http_status": 200,
+        "content_sha256": "ebd7c086138568245dacf9b9e668d8011243ae2e3ed7ceb880626e019eedb6fb",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Trường hợp nghi ngờ bị lừa đảo hoặc đã cung cấp thông tin, thực hiện giao dịch theo yêu cầu của đối tượng, người dân cần khẩn trương liên hệ ngân hàng để khóa tài khoản và thông báo cho cơ quan Công an để được tiếp nhận, hướng dẫn xử lý."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012",
+          "final_url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012",
+          "http_status": 200,
+          "content_sha256": "ebd7c086138568245dacf9b9e668d8011243ae2e3ed7ceb880626e019eedb6fb",
+          "error_type": null
+        }
+      }
     },
     {
       "id": "S15",
@@ -1081,9 +2316,42 @@
       "publisher": "Bộ Công an",
       "url": "https://bocongan.gov.vn/bai-viet/catp-hai-phong-canh-bao-cac-thu-doan-lua-dao-bua-vay-hoc-sinh-tan-sinh-vien-mua-tuu-truong-1787629964",
       "published": "2026-08-25",
-      "checked_at": "2026-11-28",
-      "access": "INDEXED_EXCERPT",
-      "scope": "Education payments and unverified links; supports local context."
+      "checked_at": "2026-12-03",
+      "access": "FULL_TEXT",
+      "scope": "Education payments and unverified links; supports local context.",
+      "scope_vi": "Cảnh báo giả mạo nhà trường, phí và đường dẫn nhập học; không coi mọi chương trình hoặc khoản phí là gian lận.",
+      "retrieval_check": {
+        "checked_on": "2026-12-03",
+        "method": "DIRECT_HTTPS",
+        "status": "VERIFIED",
+        "requested_url": "https://bocongan.gov.vn/bai-viet/catp-hai-phong-canh-bao-cac-thu-doan-lua-dao-bua-vay-hoc-sinh-tan-sinh-vien-mua-tuu-truong-1787629964",
+        "final_url": "https://bocongan.gov.vn/bai-viet/catp-hai-phong-canh-bao-cac-thu-doan-lua-dao-bua-vay-hoc-sinh-tan-sinh-vien-mua-tuu-truong-1787629964",
+        "http_status": 200,
+        "content_sha256": "16ea20bd7d155e948fd6c0dd15baf4a96e11a45e1b88f50a7ed992dbbb1c3d26",
+        "error_type": null
+      },
+      "lifecycle_status": "ACTIVE",
+      "official_source": true,
+      "source_role": "INSTITUTIONAL_PUBLICATION",
+      "access_note_vi": "Nội dung trang đã được đọc qua HTTPS ngày 03/12/2026; dữ liệu chỉ lưu trích đoạn liên quan.",
+      "supporting_content": {
+        "kind": "VERBATIM_EXCERPT",
+        "excerpts_vi": [
+          "Không thực hiện bất kỳ giao dịch chuyển tiền hay đóng lệ phí nào theo hướng dẫn từ các cá nhân, tổ chức chưa được xác minh rõ ràng.",
+          "Gửi giấy báo trúng tuyển, thông báo cấp học bổng, du học... giả mạo (được làm giả tinh vi với đầy đủ logo, con dấu, chữ ký của trường)."
+        ],
+        "checked_on": "2026-12-03",
+        "provenance": {
+          "checked_on": "2026-12-03",
+          "method": "DIRECT_HTTPS",
+          "status": "VERIFIED",
+          "requested_url": "https://bocongan.gov.vn/bai-viet/catp-hai-phong-canh-bao-cac-thu-doan-lua-dao-bua-vay-hoc-sinh-tan-sinh-vien-mua-tuu-truong-1787629964",
+          "final_url": "https://bocongan.gov.vn/bai-viet/catp-hai-phong-canh-bao-cac-thu-doan-lua-dao-bua-vay-hoc-sinh-tan-sinh-vien-mua-tuu-truong-1787629964",
+          "http_status": 200,
+          "content_sha256": "16ea20bd7d155e948fd6c0dd15baf4a96e11a45e1b88f50a7ed992dbbb1c3d26",
+          "error_type": null
+        }
+      }
     }
   ],
   "usage_constraints": [
@@ -1094,5 +2362,13 @@
     "Do not treat caller-supplied URLs or contact details as trusted verification routes.",
     "No automatic external action; review and validate directory before production.",
     "No operational scam scripts, victim PII, raw recordings or calibrated probabilities."
-  ]
+  ],
+  "source_review": {
+    "version": "stage1-2026-12-03",
+    "method": "DIRECT_HTTPS_DOCUMENT_COMPARISON",
+    "publication_approval": "EXPLICIT_USER_CHAT_2026-12-03",
+    "verified_source_count": 14,
+    "source_count": 15,
+    "note_vi": "Đã đối chiếu nguồn; việc truy cập được tài liệu không thay thế duyệt phát hành. Các facts và routes vẫn chờ duyệt."
+  }
 }

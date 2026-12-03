@@ -5,6 +5,7 @@ import type {
   ValidatedFinding,
 } from "../ai-core/contracts.js";
 import type { CompiledKnowledgeBase } from "../ai-core/kb_compiler.js";
+import { presentKnowledge } from "./knowledge.js";
 
 const assertionLabels = {
   DIRECT: "direct",
@@ -77,7 +78,9 @@ function policy(
   d: PolicyDecision,
   observationIds: string[],
   issuedAt: string,
+  kb: CompiledKnowledgeBase,
   supersedesDecisionId?: string,
+  knowledge?: ReturnType<typeof presentKnowledge>,
 ) {
   return {
     id: d.decisionId,
@@ -92,6 +95,7 @@ function policy(
     policyVersion: d.policyVersion,
     issuedAt,
     supersedesDecisionId,
+    knowledge: knowledge ?? presentKnowledge(kb, d),
   };
 }
 
@@ -145,6 +149,7 @@ export class AnalysisProjection {
     kb: CompiledKnowledgeBase,
     publish: (change: AnalysisChange) => void,
     now: string,
+    knowledge?: ReturnType<typeof presentKnowledge>,
   ) {
     for (const f of findings) {
       const previous = this.observations.find((o) => o.id === f.findingId);
@@ -282,7 +287,9 @@ export class AnalysisProjection {
       decision,
       support.map((f) => f.findingId),
       now,
+      kb,
       this.policyDecisions.at(-1)?.id,
+      knowledge,
     );
     this.policyDecisions.push(projected);
     publish({ type: "policy.issued", decision: projected });

@@ -1,5 +1,30 @@
 # CallShield VN: review luồng hội thoại và hướng nâng cấp protection agent
 
+Current implementation update dated 2026-12-03. Protection orchestration now uses a typed LangGraph JavaScript workflow with separate extraction, validation, state reduction, deterministic policy and knowledge presentation nodes. The coordinator owns session state, deadlines, admission and cancellation, with revision and consent fences around graph transitions. Implementation details and focused regression commands are in the [backend workflow documentation](../../backend/README.md#protection-workflow).
+
+The review below records the earlier 2026-12-02 snapshot. Its framework inventory and proposed upgrade sequence refer to that snapshot.
+
+The enhanced MVP now includes bounded local curated investigation alongside fast protection. Typed graph nodes identify information gaps, choose the two read-only registry tools, retrieve eligible records and validate one source-grounded local synthesis. Investigation events, sources and actual tool traces reach the workspace and final report. The repository user approved all nine cards and nine routes on 2026-12-03; publication metadata now records that explicit approval. [Implementation and validation](../../backend/README.md#bounded-investigation)
+
+## Current main-workflow review after approval
+
+Reviewed against the MVP requirements in this document on 2026-12-03. The current main workflow meets the implementation scope after the data and evidence-context fixes below.
+
+| Requirement | Current implementation and verification |
+| --- | --- |
+| Sections 3–4, semantic extraction and deterministic risk | The typed fast graph reuses the adapter, validator, authoritative reducer and policy. Existing deadline, admission, revision and cancellation tests cover the normal run entry points. |
+| Sections 5–6, bounded investigation | The side graph selects useful curated knowledge/route lookups with one active physical job, two tool calls and one local grounded synthesis. Fast alerts are issued first. |
+| Sections 5 and 7, evidence context | A read-only timeline view captures policy hypotheses, current supporting references, negated/retracted references, unresolved information and unverified caller identity from the same authoritative state. These fields and completed investigation timing reach the outer panel. |
+| Sections 5 and 7, approved source data | All 9 cards and 9 routes have explicit user approval bound to their record versions. Quoted source checks, organization scope and confirming-source versions gate presentation. |
+| Section 9, MVP knowledge and investigation acceptance | The real backend-to-frontend contract test verifies the MoMo-specific channel lookup alongside critical warnings, rejects obsolete results and preserves current-call evidence separately from external knowledge. |
+| Section 9, later evaluation proof | Independent human-labelled dialogue accuracy and physical-audio warning latency require separately collected evaluation evidence. The current local regression results demonstrate implementation behavior. |
+
+Data preparation refreshed S07, S09 and S15 through successful public HTTPS reads. K05 uses the verified republications of the same education advisory while S08 retains its recorded HTTP 403. S15 supports K06's fee-verification statement and logo/seal warning; the scholarship-cost caveat remains the user's approved safety limitation. The Ministry portal is reachable. The ICD route retains its official reference URL and recorded HTTP 403, and publishes an approved self-lookup fallback.
+
+The timeline inspection is an internal read-only view used during input preparation. The two source-lookup tool handlers retain the two-call job limit. Local synthesis uses approved statements, quotations and scope limits. The current main-workflow focus uses the existing simulator and transport boundaries.
+
+[Validation handoff](../reviews/enhanced-protection-mvp-handoff.md)
+
 ## 1. Kết luận để ra quyết định
 
 **Snapshot:** working tree ngày 2026-12-02 trên HEAD `f2d6e2c`, branch `feat/agentic-protection-engine`; bao gồm các thay đổi ứng dụng chưa commit.

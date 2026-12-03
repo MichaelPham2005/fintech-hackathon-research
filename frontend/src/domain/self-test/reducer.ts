@@ -1,3 +1,4 @@
+import { isInvestigationCurrent } from './investigation';
 import type { SelfTestEvent, SelfTestState } from './events';
 import type { SelfTestRun } from './run';
 import {
@@ -31,7 +32,16 @@ function reconcile(run: SelfTestRun, at: string): SelfTestRun {
       ? { ...item, status: 'retracted' as const }
       : item,
   );
-  let next = { ...run, evidence };
+  let next = {
+    ...run, evidence,
+    investigations: run.protectionStoppedAt || run.status === 'stopped'
+      ? [] : run.investigations?.map((record) =>
+        ['complete', 'pending', 'running'].includes(record.status) && !isInvestigationCurrent(run, record)
+          ? { ...record, status: 'obsolete' as const, errorCode: 'OBSOLETE_INPUT' as const,
+              explanation: undefined, knowledge: { status: 'unavailable' as const,
+                kbVersion: record.knowledge.kbVersion, cards: [], sources: [], verificationRoutes: [], gaps: [] } }
+          : record),
+  };
   next = {
     ...next,
     observations: next.observations.map((item) =>
@@ -76,6 +86,8 @@ function entityKey(event: SelfTestEvent): string | undefined {
       return `evidence:${event.evidenceId}`;
     case 'observation.upserted':
       return `observation:${event.observation.id}`;
+    case 'investigation.updated':
+      return 'investigation:' + event.investigation.id;
     case 'stage.updated':
       return `stage:${event.stage.id}`;
     default:
@@ -121,6 +133,7 @@ export function selfTestReducer(
     (event.type.endsWith('.upserted') ||
       event.type === 'stage.updated' ||
       event.type === 'policy.issued' ||
+      event.type === 'investigation.updated' ||
       event.type.startsWith('service.'))
   )
     return state;
@@ -131,6 +144,7 @@ export function selfTestReducer(
     'evidence.retracted',
     'observation.upserted',
     'policy.issued',
+    'investigation.updated',
     'run.completed',
   ].includes(event.type);
   if (
@@ -164,6 +178,7 @@ export function selfTestReducer(
         event.run.evidence.length ||
         event.run.observations.length ||
         event.run.policyDecisions.length ||
+        event.run.investigations?.length ||
         event.run.degradation ||
         event.run.protectionStoppedAt ||
         event.run.userDecisions?.length ||
@@ -408,6 +423,14 @@ export function selfTestReducer(
           },
         ],
       };
+      break;
+    }
+    case 'investigation.updated': {
+      const record = event.investigation;
+      const previous = run.investigations?.find((item) => item.id === record.id);
+      if (previous && ['obsolete', 'cancelled', 'failed', 'skipped', 'unavailable'].includes(previous.status)) return state;
+      if (['complete', 'pending', 'running'].includes(record.status) && !isInvestigationCurrent(run, record)) return state;
+      run = { ...run, investigations: upsert(run.investigations ?? [], structuredClone(record)).slice(-12) };
       break;
     }
     case 'service.degraded':

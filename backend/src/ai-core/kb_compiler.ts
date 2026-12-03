@@ -42,6 +42,53 @@ export interface CompiledKnowledgeFact {
   sourceIds: string[];
   routeIds: string[];
   lifecycleStatus: 'ACTIVE' | 'REVIEW_REQUIRED' | 'STALE' | 'WITHDRAWN';
+  presentation?: CompiledKnowledgeReview;
+  organizationScope?: string[];
+}
+
+export interface CompiledKnowledgeReview {
+  version: string;
+  lifecycleStatus: 'ACTIVE' | 'REVIEW_REQUIRED' | 'STALE' | 'WITHDRAWN';
+  approved: boolean;
+  reviewedAt: string | null;
+  reviewedBy: string | null;
+  sourceSupport: 'SUPPORTED' | 'PARTIAL' | 'UNVERIFIED';
+  citations: { sourceId: string; sourceVersion: string; quoteVi: string }[];
+}
+
+export interface CompiledKnowledgeSource {
+  id: string;
+  titleVi: string;
+  publisher: string;
+  url: string;
+  scopeVi: string;
+  checkedAt: string | null;
+  version: string | null;
+  provenanceGroup?: string;
+  lifecycleStatus: 'ACTIVE' | 'REVIEW_REQUIRED' | 'STALE' | 'WITHDRAWN';
+  supportingQuotes?: string[];
+  validUntil?: string;
+}
+
+function compileKnowledgeReview(raw: any, fallbackVersion: string): CompiledKnowledgeReview {
+  const version = raw.version ?? fallbackVersion;
+  const review = raw.publication_review;
+  const lifecycleStatus = raw.lifecycle_status ?? 'REVIEW_REQUIRED';
+  const approved = raw.review_status !== 'REVIEW_BEFORE_PRODUCTION' && !raw.review_before_release &&
+    review?.status === 'APPROVED' && review.version === version &&
+    typeof review.reviewed_by === 'string' && !!review.reviewed_by.trim() &&
+    typeof review.reviewed_on === 'string' && Number.isFinite(Date.parse(review.reviewed_on));
+  return {
+    version, lifecycleStatus, approved,
+    reviewedAt: approved ? review.reviewed_on : null,
+    reviewedBy: approved ? review.reviewed_by : null,
+    sourceSupport: raw.documentary_review?.status ?? 'UNVERIFIED',
+    citations: (Array.isArray(raw.documentary_review?.supporting_quotes) ? raw.documentary_review.supporting_quotes : [])
+    .filter((citation: any) => citation && typeof citation.source_id === 'string' && typeof citation.source_version === 'string' && typeof citation.quote_vi === 'string')
+    .map((citation: any) => ({
+      sourceId: citation.source_id, sourceVersion: citation.source_version, quoteVi: citation.quote_vi,
+    })),
+  };
 }
 
 export interface CompiledVerificationRoute {
@@ -51,6 +98,15 @@ export interface CompiledVerificationRoute {
   url: string | null;
   limitVi: string;
   lifecycleStatus: 'ACTIVE' | 'REVIEW_REQUIRED';
+  sourceIds?: string[];
+  presentation?: CompiledKnowledgeReview;
+  linkVerified?: boolean;
+  organizationScope?: string[];
+  organizationVi?: string;
+  lookupInstructionsVi?: string;
+  freshnessStatus?: string;
+  checkedAt?: string;
+  confirmingSourceVersions?: Record<string, string>;
 }
 
 export interface CompiledPlaybook {
@@ -78,6 +134,7 @@ export interface CompiledKnowledgeBase {
   tactics: { id: string; labelVi: string; definitionVi: string; excludeVi: string; hintsVi: string[] }[];
   actions: { id: string; labelVi: string; definitionVi: string; excludeVi: string; hintsVi: string[] }[];
   facts: Map<string, CompiledKnowledgeFact>;
+  sources?: Map<string, CompiledKnowledgeSource>;
   routes: Map<string, CompiledVerificationRoute>;
   playbooks: Map<string, CompiledPlaybook>;
   compactTaxonomyPromptBlock: string;
@@ -151,7 +208,7 @@ export function loadAndCompileKnowledgeBase(
   });
 
   const facts = new Map<string, CompiledKnowledgeFact>();
-  for (const kf of raw.knowledge_facts as any[]) {
+  for (const kf of (raw.knowledge_facts ?? []) as any[]) {
     const scenarioIds = (kf.families as LegacyFamilyId[]).map((fam) => FAMILY_TO_SCENARIO_MAP[fam]);
     const needsReview = kf.review_status === 'REVIEW_BEFORE_PRODUCTION';
     facts.set(kf.id, {
@@ -162,11 +219,13 @@ export function loadAndCompileKnowledgeBase(
       sourceIds: kf.source_ids ?? [],
       routeIds: kf.route_ids ?? [],
       lifecycleStatus: mode === 'strict_release' && needsReview ? 'REVIEW_REQUIRED' : 'ACTIVE',
+      presentation: compileKnowledgeReview(kf, raw.version),
+      organizationScope: kf.organization_scope ?? [],
     });
   }
 
   const routes = new Map<string, CompiledVerificationRoute>();
-  for (const r of raw.verification_routes as any[]) {
+  for (const r of (raw.verification_routes ?? []) as any[]) {
     const needsReview = Boolean(r.review_before_release);
     routes.set(r.id, {
       id: r.id,
@@ -176,6 +235,38 @@ export function loadAndCompileKnowledgeBase(
       url: mode === 'strict_release' && needsReview ? null : r.url,
       limitVi: r.limit_vi,
       lifecycleStatus: mode === 'strict_release' && needsReview ? 'REVIEW_REQUIRED' : 'ACTIVE',
+      sourceIds: r.source_ids ?? [],
+      presentation: compileKnowledgeReview(r, raw.version),
+      organizationScope: r.organization_scope ?? [],
+      organizationVi: r.organization_vi,
+      lookupInstructionsVi: r.lookup_instructions_vi,
+      freshnessStatus: r.freshness_status,
+      checkedAt: r.retrieval_check?.checked_on ?? r.last_checked,
+      confirmingSourceVersions: r.documentary_review?.source_versions,
+      linkVerified: r.url === null || (r.retrieval_check?.status === 'VERIFIED' &&
+        r.retrieval_check.requested_url === r.url && r.retrieval_check.http_status === 200),
+    });
+  }
+
+  const sources = new Map<string, CompiledKnowledgeSource>();
+  for (const source of Array.isArray(raw.sources) ? raw.sources : []) {
+    if (!source || typeof source.id !== 'string') continue;
+    const check = source.retrieval_check;
+    const verified = check?.status === 'VERIFIED' && check.http_status === 200 &&
+      check.requested_url === source.url && /^[a-f0-9]{64}$/.test(check.content_sha256 ?? '');
+    sources.set(source.id, {
+      id: source.id, titleVi: source.title, publisher: source.publisher,
+      url: source.url, scopeVi: source.scope_vi ?? source.scope,
+      checkedAt: verified ? check.checked_on : null,
+      version: verified ? 'sha256:' + check.content_sha256 : null,
+      provenanceGroup: source.provenance_group,
+      supportingQuotes: source.supporting_content?.kind === 'VERBATIM_EXCERPT' &&
+        Array.isArray(source.supporting_content.excerpts_vi) &&
+        source.supporting_content.provenance?.content_sha256 === check?.content_sha256
+        ? source.supporting_content.excerpts_vi?.filter((quote: unknown) => typeof quote === 'string') ?? []
+        : [],
+      validUntil: source.valid_until,
+      lifecycleStatus: source.lifecycle_status ?? (verified ? 'ACTIVE' : 'REVIEW_REQUIRED'),
     });
   }
 
@@ -205,13 +296,14 @@ export function loadAndCompileKnowledgeBase(
 
   return {
     kbVersion: `${raw.version}-compiled-v2.1`,
-    compiledAt: '2026-11-29T00:00:00Z',
+    compiledAt: new Date().toISOString(),
     mode,
     scenarios,
     claims,
     tactics,
     actions,
     facts,
+    sources,
     routes,
     playbooks,
     compactTaxonomyPromptBlock: compactLines.join('\n'),

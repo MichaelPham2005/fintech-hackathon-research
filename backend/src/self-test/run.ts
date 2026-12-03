@@ -1,11 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { InferenceSpanInput } from "../ai-core/contracts.js";
+import type { InferenceSpanInput, PolicyDecision } from "../ai-core/contracts.js";
 import { StatefulHybridSessionCoordinator } from "../ai-core/deadline_scheduler.js";
-import type {
-  ScheduledDecisionMetrics,
-  SemanticExtractorAdapter,
-} from "../ai-core/interfaces.js";
+import type { SemanticExtractorAdapter } from "../ai-core/interfaces.js";
 import type { CompiledKnowledgeBase } from "../ai-core/kb_compiler.js";
+import type { ProtectionDecisionMetrics } from "../ai-core/protection_workflow.js";
 import { redactAndNormalizeVietnamese } from "../ai-core/validator.js";
 import {
   AnalysisProjection,
@@ -15,6 +13,10 @@ import {
 import { getScript, scriptVersion } from "./scripts.js";
 import { CONVERSATION_DURATION_MS } from "./conversation.js";
 import { LocalExtractionTraces } from "./traces.js";
+import { RunInvestigationCoordinator } from "./investigation.js";
+import { organizationContext } from "./knowledge.js";
+import type { InvestigationRecord, ReadOnlyInvestigationTool } from "../ai-core/investigation_workflow.js";
+import { inspectEvidenceTimeline } from "../ai-core/evidence_timeline.js";
 
 const stageLabels = {
   audio_ingestion: "Nhận âm thanh",
@@ -62,6 +64,7 @@ export type TurnCommand = {
   expectedPosition?: number;
 };
 type Lifecycle =
+  | { type: "investigation.updated"; investigation: InvestigationRecord }
   | { type: "run.started"; fixtureVersion: string }
   | { type: "run.completed" | "service.restored" }
   | { type: "run.snapshot"; run: ReturnType<SelfTestRunEngine["snapshot"]> }
@@ -83,6 +86,8 @@ type RunOptions = {
   knowledge: CompiledKnowledgeBase;
   modelId?: string;
   emit: (event: RunEvent) => void;
+  investigationTools?: readonly ReadOnlyInvestigationTool[];
+  investigationBudgetMs?: number;
 };
 const maxTurns = 64;
 const maxCommands = maxTurns * 2;
@@ -115,6 +120,7 @@ export class SelfTestRunEngine {
   private readonly extractionTraces = new LocalExtractionTraces();
   private readonly script: readonly string[];
   private readonly coordinator: StatefulHybridSessionCoordinator;
+  private readonly investigation: RunInvestigationCoordinator;
   private readonly analysis = new AnalysisProjection();
   private readonly commands = new Map<string, string>();
   private readonly stages: Stage[] = (
@@ -195,11 +201,13 @@ export class SelfTestRunEngine {
     clearInterval(this.continuousTimer);
     this.continuousTimer = undefined;
     this.continuousStopping = true;
+    this.investigation.close();
     const generation = this.generation;
     this.flushContinuous();
     await Promise.allSettled([...this.tasks]);
     this.continuousStopping = false;
     if (generation !== this.generation || !this.acceptsInput) return;
+    this.investigation.close();
     this.coordinator.revokeConsent();
     this.status = "completed";
     this.endedAt = new Date().toISOString();
@@ -373,6 +381,19 @@ export class SelfTestRunEngine {
       sourceMode: "self_test_script",
     });
     this.coordinator.grantConsent("PROTECTED_USER");
+    this.investigation = new RunInvestigationCoordinator({
+      kb: opts.knowledge, tools: opts.investigationTools, budgetMs: opts.investigationBudgetMs,
+      current: (request) => this.acceptsInput && this.coordinator.stateManager.protectionActive &&
+        (this.deadlineAt === undefined || Date.now() < this.deadlineAt) &&
+        request.record.input.consentEpoch === this.coordinator.stateManager.consentEpoch &&
+        request.record.input.stateVersion === this.coordinator.stateManager.stateVersion &&
+        request.record.input.kbVersion === this.opts.knowledge.kbVersion &&
+        request.record.input.transcriptWatermark === this.watermark &&
+        request.decision.decisionId === this.analysis.policyDecisions.at(-1)?.id &&
+        request.record.input.revisions.every((ref) =>
+          this.analysis.transcript.some((span) => span.id === ref.spanId && span.revision === ref.revision)),
+      publish: (investigation) => this.publish({ type: "investigation.updated", investigation }),
+    });
   }
 
   get stateVersion() {
@@ -459,6 +480,7 @@ export class SelfTestRunEngine {
       evidence,
       observations,
       policyDecisions,
+      investigations: this.investigation.snapshot(),
       stages: this.stages,
       userDecisions: this.userDecisions,
       degradation: this.limited,
@@ -479,6 +501,7 @@ export class SelfTestRunEngine {
 
   private publish(change: AnalysisChange | Lifecycle) {
     if (change.type === "transcript.upserted") {
+      this.investigation.invalidate();
       this.watermark++;
       if (change.utterance.speakerId === "PROTECTED_USER")
         this.protectedUserWatermark = this.watermark;
@@ -560,6 +583,7 @@ export class SelfTestRunEngine {
             throw new Error("Stop continuous run first");
           if (this.pending) throw new Error("Analysis in progress");
           if (!this.startedAt) throw new Error("Run has not started");
+          this.investigation.close();
           this.coordinator.revokeConsent();
           this.status = "completed";
           this.endedAt = new Date().toISOString();
@@ -682,7 +706,7 @@ export class SelfTestRunEngine {
     else this.analyze([span]);
   }
 
-  private apply(metrics: ScheduledDecisionMetrics) {
+  private apply(metrics: ProtectionDecisionMetrics) {
     const { decision } = metrics;
     if (
       !decision ||
@@ -701,6 +725,7 @@ export class SelfTestRunEngine {
       this.opts.knowledge,
       (change) => this.publish(change),
       new Date().toISOString(),
+      metrics.knowledge ?? undefined,
     );
     this.setStage("policy_evaluation", "complete");
     if (this.limited && !this.stages.some((s) => s.status === "degraded")) {
@@ -709,6 +734,51 @@ export class SelfTestRunEngine {
       this.degradationHistory.at(-1)!.restoredAt = new Date().toISOString();
       this.publish({ type: "service.restored" });
     }
+    this.investigate(decision);
+  }
+
+  private investigate(decision: PolicyDecision) {
+    const evidenceContext = inspectEvidenceTimeline(decision, this.coordinator.stateManager.findings, (id) => {
+      const span = this.analysis.transcript.find((item) => item.id === id);
+      return span ? { revision: span.revision!, text: span.text } : undefined;
+    });
+    const contextSpans = this.analysis.transcript.filter((span) => span.isFinal).slice(-4);
+    const revisions = new Map(decision.evidenceRefs.map((ref) =>
+      [ref.spanId, { spanId: ref.spanId, revision: ref.revision }]));
+    for (const span of contextSpans) revisions.set(span.id, { spanId: span.id, revision: span.revision! });
+    for (const ref of [...evidenceContext.supportingRefs, ...evidenceContext.opposingRefs]) {
+      const span = this.analysis.transcript.find((item) => item.id === ref.spanId);
+      if (span) revisions.set(span.id, { spanId: span.id, revision: span.revision! });
+    }
+    const context = organizationContext([
+      ...contextSpans.map((span) => span.text),
+      ...decision.evidenceRefs.map((ref) => ref.quote),
+    ]);
+    const usefulContext = decision.riskLevel !== "INFO" ||
+      decision.scenarioLabels.some((scenario) => scenario !== "UNKNOWN") ||
+      (context.organizationIds.length > 0 && this.coordinator.stateManager.findings.some((finding) =>
+        finding.status === "ACTIVE" && finding.kind === "CLAIM")) ||
+      this.coordinator.stateManager.findings.some((finding) =>
+        finding.status === "ACTIVE" && finding.kind === "ACTION" &&
+        finding.assertion === "DIRECT" && finding.actor === "REMOTE_PARTICIPANT" &&
+        ["TRANSFER", "DISCLOSE_SECRET", "DEPOSIT_OR_ADVANCE"].includes(finding.taxonomyId));
+    const record: InvestigationRecord = {
+      id: randomUUID(), decisionId: decision.decisionId, status: "pending",
+      context: evidenceContext,
+      reasonVi: "Đối chiếu hướng dẫn và kênh tự xác minh cho ngữ cảnh vừa được phân tích.",
+      input: {
+        consentEpoch: this.coordinator.stateManager.consentEpoch,
+        stateVersion: this.coordinator.stateManager.stateVersion, transcriptWatermark: this.watermark,
+        kbVersion: this.opts.knowledge.kbVersion, policyVersion: decision.policyVersion,
+        scenarioIds: decision.scenarioLabels, organizationIds: context.organizationIds,
+        revisions: [...revisions.values()],
+      },
+      informationGaps: [], toolCalls: [], synthesisCount: 0,
+      knowledge: { status: "unavailable", kbVersion: this.opts.knowledge.kbVersion,
+        cards: [], sources: [], verificationRoutes: [], gaps: [] },
+      startedAt: new Date().toISOString(),
+    };
+    this.investigation.submit({ record, decision, usefulContext });
   }
 
   private degrade(info = degradation) {
@@ -723,6 +793,7 @@ export class SelfTestRunEngine {
   /** Revocation removes all private content, including the report and command hashes. */
   stop() {
     if (this.status === "stopped") return;
+    this.investigation.close(true);
     this.generation++;
     clearInterval(this.continuousTimer);
     this.continuousTimer = undefined;

@@ -14,6 +14,66 @@ Event tickets are independent, single-use and valid for 30 seconds; issuing one 
 
 Continuous start is idempotent for the same interval/diagnostics configuration; conflicting options are rejected. Concurrent/repeated stops share one final flush and retain the same report. Capture stops immediately, while the UI waits for backend finalization; a one-second STT drain failure or timeout is logged and marked degraded rather than silently treated as complete recognition. Late activation/cleanup cannot reset a newer run's capture or clock. In manual mode, **Retry recording** resends the same in-memory PCM and command ID: transient STT failures may retry, but an accepted recording is never transcribed or appended twice. Failed IDs remain bound to the original PCM hash. PCM is wiped on acknowledgement, replacement, cancellation, navigation or loss of control; it is not persisted.
 
+## Protection workflow
+
+Protection batches run through LangGraph JavaScript 1.7.5. Typed Annotation channels carry the batch context, extraction response, validation report, reduction version, policy result and knowledge presentation through five nodes. The same coordinator serves Self-Test and the reusable AI session facade. [Workflow implementation](src/ai-core/protection_workflow.ts)
+
+```mermaid
+flowchart LR
+    A[Consent, revision and capacity admission] --> B[Deadline coordinator and coalesced batch]
+    B --> C[extract]
+    C --> D[validate]
+    D --> E[reduce_state]
+    E --> F[evaluate_policy]
+    F --> G[present_knowledge]
+    G --> H[Existing private event projection]
+```
+
+The coordinator owns the authorized spans, pending batch, active AbortController and AuthoritativeSessionStateManager. Graph channels are invocation-local and the graph compiles without a checkpointer. Consent epoch, reduction state version and the revisions of the input snapshot fence asynchronous transitions and final delivery. Unrelated new spans can coexist with a still-current result. [Coordinator](src/ai-core/deadline_scheduler.ts)
+
+The extract node calls the injected SemanticExtractorAdapter once when the original arrival-based budget permits. Queueing, graph dispatch and shared provider admission spend that budget. The existing abort signal reaches the adapter, and the request timer is cleared on settlement. An exhausted budget or failed response takes the existing safe degraded fallback through validation and reduction. The existing server admission wrapper retains its physical-provider permit until the provider settles.
+
+The validation node uses the current schema, quote, speaker and polarity checks. Reduction uses the existing revision/retraction, capacity and deduplication logic, rechecking the input snapshot immediately before mutation. Policy evaluation uses evaluateCommit with the reduction's consent epoch and state version. The original synchronous commit method continues to compose reduction and policy evaluation for existing callers. Immediate assessment in createAiSession continues to use previously validated findings. [Session state implementation](src/ai-core/state_reducer.ts)
+
+Knowledge presentation calls the existing deterministic formatter after policy evaluation. Its result passes to AnalysisProjection, preserving the event schemas, risk decisions, generic advice, source approval gates and UI stages. Caller simulation, STT, TTS and transport use their existing implementations. [Projection](src/self-test/projection.ts)
+
+Run the focused backend checks from backend/. They use injected providers and local fixtures.
+
+```sh
+npm run typecheck
+npm run build
+node --test test/protection-workflow.test.mjs test/run.test.mjs test/knowledge.test.mjs test/concurrency.test.mjs test/output.test.mjs test/traces.test.mjs
+```
+
+The workflow tests cover all five node transitions, synchronous commit parity, duplicate alert suppression, malformed/truncated responses, revision and consent changes between nodes, expired budgets, late providers and pending-batch cancellation. Existing engine, knowledge, admission and output tests exercise the normal runtime entry points.
+
+## Bounded investigation
+
+After issuing a fast decision, the run starts a separate typed LangGraph investigation job on the next event-loop turn. The graph identifies missing safety guidance and independent verification channels, chooses the matching server-allowlisted tools, retrieves curated records and validates a grounded result. Its inputs come from the actual observed transcript, validated findings and deterministic policy. [Investigation graph](src/ai-core/investigation_workflow.ts)
+
+```mermaid
+flowchart LR
+    A[Fast policy issued] --> B[Existing warning projection]
+    A --> C[identify_gaps]
+    C --> D[retrieve approved curated knowledge or routes]
+    D -->|Remaining useful tool, maximum two calls| D
+    D --> E[grounded_synthesis]
+    E --> F[validate_result]
+    F --> G[Private investigation event and outer panel]
+```
+
+Each run reserves one active physical investigation job and one latest pending request. A job permits two tool executions and one local grounded synthesis, with a default 1,500 ms budget. Duplicate decision/input/registry fingerprints share the existing work. New input invalidates prior explanations and replaces the pending request. A cancelled or timed-out tool retains the active slot until it settles, then the latest current request can run. Hang-up cancels investigation immediately while the fast path completes its existing final flush. Explicit stop or deletion purges private investigation records, including previously retained completed reports. History is bounded to twelve records. [Run coordinator](src/self-test/investigation.ts)
+
+The two tools, curated_knowledge and curated_routes, read the compiled registry in memory. They filter by policy-derived scenarios and observed organization context. MoMo guidance requires a MoMo reference in authorized conversation context. The local_grounded synthesis combines approved statements, scope limits and source quotations into structured explanation points and route references. Tool queries, selection reasons, result IDs, source URLs/versions, elapsed times and errors describe actual executions.
+
+Publication requires active, version-matching approval and documentary support. Citations must match the stored excerpt associated with the source checksum. Verification routes bind their confirming source versions and retain the distinction between official URLs and instructions for a user-selected contact. Source expiry, withdrawal, changed content, mismatched scope and obsolete input prevent publication. The backend checks results after retrieval, before delivery and on report reads. The frontend checks event ownership, ordering, input revisions and explanation-to-card bindings.
+
+Investigation results travel through investigation.updated events and the investigations snapshot field. The workspace and final report present sources and traces outside the phone. Investigation failures carry their own status and leave risk policy, current-call evidence and fast warning delivery under the existing protection workflow. Sources and approval gaps remain explicit in the knowledge panel.
+
+The repository user approved all nine cards and nine routes on 2026-12-03. Their publication metadata records that explicit approval and the source/scope/version gates continue to apply. The ICD route uses a self-lookup fallback while its official URL returns HTTP 403. Pending, stale and withdrawn branches use private test fixtures.
+
+Run the complete offline backend suite from backend/ with npm run build, npm run typecheck and node --test test/*.test.mjs. Run frontend build/type-checks and the focused investigation, knowledge, warning, evidence, reducer, client and report tests. The cross-package gate uses vitest.contract.config.ts after building the backend. [Validation handoff](../docs/reviews/enhanced-protection-mvp-handoff.md)
+
 ## Local startup
 
 Use Node 22.12+ (22.x) or 24.x. Put the Gemini Developer API key in the repository-root `.env`, using `.env.example` as a template. The example and Compose deployment select the tested `gemini-3.5-flash-lite` with Compact v2.1. The standalone Node entry point retains the existing 3.1 adapter default when `GEMINI_MODEL` is omitted. Environment variables already set in the shell take priority over env-file values. Actual analyses consume provider quota.
