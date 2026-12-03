@@ -140,7 +140,7 @@ it('shows connection loading rather than a protection interruption before first 
     screen.queryByText(copy.workspace.protection.degraded),
   ).not.toBeInTheDocument();
 });
-it('shows processing pipeline at top and keeps agent evidence collapsed until requested', async () => {
+it('shows processing pipeline at top and opens agent evidence by default with toggle support', async () => {
   const view = render(
     <SelfTestWorkspace
       initialRun={await seed()}
@@ -148,14 +148,14 @@ it('shows processing pipeline at top and keeps agent evidence collapsed until re
     />,
   );
   expect(view.container.querySelector('.ws-stage-rail')).toBeInTheDocument();
-  expect(
-    view.container.querySelector('#evidence-title'),
-  ).not.toBeInTheDocument();
-  await click(copy.workspace.agentDetails);
   expect(view.container.querySelector('#evidence-title')).toBeInTheDocument();
   expect(
     screen.getByRole('button', { name: copy.workspace.agentDetails }),
   ).toHaveAttribute('aria-expanded', 'true');
+  await click(copy.workspace.agentDetails);
+  expect(
+    screen.getByRole('button', { name: copy.workspace.agentDetails }),
+  ).toHaveAttribute('aria-expanded', 'false');
 });
 it('uses real microphone, speaker and server completion controls', async () => {
   mocks.runtime.phase = 'running';

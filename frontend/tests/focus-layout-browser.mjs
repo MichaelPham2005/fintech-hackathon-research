@@ -44,8 +44,8 @@ try {
     ).toBeVisible();
     await expect(
       page.getByRole('button', { name: 'Chi tiết agent' }),
-    ).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('.ws-stage-rail')).toHaveCount(0);
+    ).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.ws-stage-rail')).toBeVisible();
     if (name === 'desktop') {
       await expect(page.locator('.ws-phone-frame')).toBeInViewport({
         ratio: 1,
@@ -63,7 +63,9 @@ try {
       fullPage: true,
     });
     await page.getByRole('button', { name: 'Chi tiết agent' }).click();
-    await expect(page.locator('.ws-stage-rail')).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Chi tiết agent' }),
+    ).toHaveAttribute('aria-expanded', 'false');
     await page.screenshot({
       path: `${output}/${name}-details.png`,
       fullPage: true,

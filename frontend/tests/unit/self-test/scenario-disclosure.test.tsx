@@ -187,6 +187,10 @@ describe('disclosure and launch UI', () => {
     expect(screen.getByText(/Google Speech-to-Text/)).toHaveTextContent(
       'Gemini',
     );
+    expect(
+      screen.getByRole('heading', { name: 'Thông tin được sử dụng' }),
+    ).toBeVisible();
+    expect(document.querySelector('details.disclosure-extra')).toBeNull();
     await userEvent.click(screen.getByRole('checkbox'));
     await userEvent.click(
       screen.getByRole('button', { name: 'Bắt đầu chạy tình huống' }),

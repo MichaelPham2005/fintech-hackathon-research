@@ -212,7 +212,7 @@ function WorkspaceSession({
   );
   const [selectedId, setSelectedId] = useState<string>();
   const [selectionVersion, setSelectionVersion] = useState(0);
-  const [aiOpen, setAiOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(true);
   const [dismissedAlert, setDismissedAlert] = useState<string>();
   const [manualPolicy, setManualPolicy] = useState<string>();
   const alertOpen =

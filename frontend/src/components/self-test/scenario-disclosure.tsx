@@ -61,8 +61,13 @@ export function ScenarioDisclosure({
             </Alert>
           </LaunchRunButton>
         </Card>
-        <details className="disclosure-extra">
-          <summary>{vi.disclosure.dataTitle}</summary>
+        <Card
+          className="disclosure-extra"
+          aria-labelledby="disclosure-data-title"
+        >
+          <h2 id="disclosure-data-title" className="disclosure-extra-title">
+            {vi.disclosure.dataTitle}
+          </h2>
           <div className="disclosure-extra-content">
             <div className="disclosure-extra-facts">
               <ExecutionModeBadge mode={mode} />
@@ -94,7 +99,7 @@ export function ScenarioDisclosure({
             </div>
             <FixturePreview preview={preview} scenario={scenario} />
           </div>
-        </details>
+        </Card>
       </div>
     </div>
   );

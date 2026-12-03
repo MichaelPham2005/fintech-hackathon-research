@@ -213,7 +213,6 @@
 }
 .ws-evidence-pane > .ws-card:not(.ws-transcript) {
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: thin;
 }
 .ws-empty {
@@ -519,7 +518,6 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
   padding: 16px;
   scrollbar-width: thin;
 }
@@ -877,7 +875,6 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: none;
   padding: 0 2px 6px;
   overflow-wrap: anywhere;
