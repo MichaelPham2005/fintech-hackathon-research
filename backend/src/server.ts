@@ -81,6 +81,7 @@ type OwnedRun = {
   audioEnding?: boolean;
   continuousConfig?: string;
   continuousStop?: Promise<void>;
+  closingReceipt?: { turnId: string; audible: boolean; result: ReturnType<CallerSession['complete']> };
   upload?: AbortController;
   audioReceipts: Map<string, AudioReceipt>;
 };
@@ -520,11 +521,26 @@ export function createSelfTestServer(options: Options) {
         return;
       case 'caller-reply': {
         const cmd = await readJson(req, callerReplyRequest);
-        if (!current(run) || !run.engine.acceptsInput) throw new ApiError(401, 'unauthorized');
+        if (!current(run)) throw new ApiError(401, 'unauthorized');
+        if (cmd.type === 'complete' && run.closingReceipt?.turnId === cmd.turnId) {
+          if (cmd.audible !== run.closingReceipt.audible) throw new ApiError(409, 'caller_intent_conflict');
+          await stopContinuous(run);
+          json(res, 200, run.closingReceipt.result);
+          return;
+        }
+        if (!run.engine.acceptsInput) throw new ApiError(401, 'unauthorized');
         if (cmd.type === 'context') { json(res, 200, run.caller.context()); return; }
         if (cmd.type === 'play') { json(res, 200, run.caller.play(cmd.turnId)); return; }
         if (cmd.type === 'started') { json(res, 200, run.caller.started(cmd.turnId)); return; }
-        if (cmd.type === 'complete') { json(res, 200, run.caller.complete(cmd.turnId, cmd.audible)); return; }
+        if (cmd.type === 'complete') {
+          const result = run.caller.complete(cmd.turnId, cmd.audible);
+          if (result.endConversation) {
+            run.closingReceipt = { turnId: cmd.turnId, audible: cmd.audible, result };
+            await stopContinuous(run);
+          }
+          json(res, 200, result);
+          return;
+        }
         if (cmd.type === 'cancel') { run.caller.cancel(cmd.turnId); json(res, 200, { accepted: true }); return; }
         const controller = new AbortController();
         const abortOnClose = () => { if (!res.writableEnded) controller.abort(); };

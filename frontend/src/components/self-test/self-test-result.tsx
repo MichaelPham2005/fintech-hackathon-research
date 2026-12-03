@@ -54,6 +54,10 @@ import {
   EvidencePanel,
 } from './workspace/transcript-timeline';
 import { vi } from '@/i18n/vi';
+import {
+  ActionGuidance,
+  CrossChannelRoadmap,
+} from './workspace/action-guidance';
 import './workspace/workspace.css';
 
 export function CapabilityReport({
@@ -175,6 +179,8 @@ export function CapabilityReport({
       )}
       <KnowledgePanel policy={supportedDecision} />
       <InvestigationPanel run={run} />
+      <ActionGuidance run={run} />
+      <CrossChannelRoadmap />
       {(degradation.length > 0 || selectDegradedStages(run).length > 0) && (
         <section className="ws-card result-degraded">
           <h2 className="ws-card-title">

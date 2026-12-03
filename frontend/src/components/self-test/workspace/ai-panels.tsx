@@ -27,6 +27,8 @@ import { AssertionBadge } from './evidence-quote-card';
 import { VerificationGuidance } from './phone-report';
 import { KnowledgePanel } from './knowledge-panel';
 import { InvestigationPanel } from './investigation-panel';
+import { ActionGuidance } from './action-guidance';
+import { selectObservationTone } from '@/domain/self-test/action-guidance';
 
 export function ProcessingStageRail({ run }: { run: SelfTestRun }) {
   return (
@@ -89,23 +91,13 @@ export function ObservationCard({
   const evidence = run.evidence.filter((item) =>
     observation.evidenceIds.includes(item.id),
   );
-  const isNegated = evidence.some((e) => e.assertionType === 'negated');
-  const obsTone = isNegated
-    ? 'safe'
-    : /transfer|otp|coerc|threat|secrecy|app|remote|password|pin/i.test(
-          observation.code,
-        )
-      ? 'critical'
-      : supported
-        ? 'caution'
-        : 'neutral';
-  const obsBadge = isNegated
-    ? vi.workspace.assertions.negated
-    : obsTone === 'critical'
-      ? 'Nguy cơ cao'
-      : obsTone === 'caution'
-        ? 'Cần kiểm chứng'
-        : vi.workspace.entityStatus[observation.status];
+  const obsTone = selectObservationTone(run, observation);
+  const obsBadge =
+    obsTone === 'safe'
+      ? vi.workspace.assertions.negated
+      : obsTone === 'neutral'
+        ? vi.workspace.entityStatus[observation.status]
+        : vi.actionGuidance.riskLabels[obsTone];
   return (
     <article
       className="ws-observation"
@@ -124,11 +116,7 @@ export function ObservationCard({
         <span
           className="ws-risk-pill"
           data-level={
-            obsTone === 'critical'
-              ? 'critical'
-              : obsTone === 'caution'
-                ? 'caution'
-                : 'info'
+            obsTone === 'neutral' || obsTone === 'safe' ? 'info' : obsTone
           }
         >
           {obsBadge}
@@ -188,22 +176,17 @@ export function RiskAlertCard({
   const latest = selectLatestPolicy(run);
   const tacticLabels = policy
     ? [
-        ...new Set([
-          ...policy.reasonCodes
-            .map(
-              (code) =>
-                run.observations.find((item) => item.code === code)?.labelVi,
+        ...new Set(
+          run.observations
+            .filter(
+              (observation) =>
+                policy.observationIds.includes(observation.id) &&
+                ['caution', 'warning', 'critical'].includes(
+                  selectObservationTone(run, observation),
+                ),
             )
-            .filter((label): label is string => Boolean(label)),
-          ...run.observations
-            .filter((o) =>
-              run.evidence.some(
-                (e) =>
-                  o.evidenceIds.includes(e.id) && e.assertionType !== 'negated',
-              ),
-            )
-            .map((o) => o.labelVi),
-        ]),
+            .map((observation) => observation.labelVi),
+        ),
       ]
     : [];
   const reasonText =
@@ -265,6 +248,7 @@ export function RiskAlertCard({
           <p>{policy.actionVi}</p>
         </div>
       )}
+      <ActionGuidance run={run} compact={compact || concise} />
       {onEvidence && policy && (
         <Button
           variant="outline"

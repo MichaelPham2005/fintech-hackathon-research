@@ -48,7 +48,8 @@ function setup(overrides = {}, gates = {}) {
     caller: {
       async generateReply(params) {
         state.callerCalls++;
-        return overrides.caller ? overrides.caller(params) : "Xin chào";
+        const line = overrides.caller ? await overrides.caller(params) : "Xin chào";
+        return typeof line === 'string' ? { text: line, endConversation: false } : line;
       },
     },
     tts: async (...args) => {
@@ -85,6 +86,24 @@ test("identical in-flight and completed intents share one caller/TTS operation a
   assert.equal(ctx.state.callerCalls, 1);
   assert.equal(ctx.state.ttsCalls, 1);
   assert.equal(ctx.session.play(a.turnId).state, "observed");
+  ctx.session.stop();
+});
+
+test('a closing request only ends after audible completed playback and blocks subsequent generation', async () => {
+  const ctx = setup({ caller: () => ({ text: 'Tôi kết thúc cuộc gọi.', endConversation: true }) });
+  const first = await ctx.session.generate(intent(), signal());
+  assert.equal(first.endConversation, true);
+  ctx.session.play(first.turnId);
+  ctx.session.started(first.turnId);
+  assert.equal(ctx.session.complete(first.turnId, false).endConversation, false);
+  const second = await ctx.session.generate(intent(), signal());
+  ctx.session.play(second.turnId);
+  ctx.session.started(second.turnId);
+  const result = ctx.session.complete(second.turnId, true);
+  assert.equal(result.endConversation, true);
+  assert.deepEqual(ctx.session.complete(second.turnId, true), result);
+  await assert.rejects(ctx.session.generate(intent(1), signal()), { code: 'caller_finished' });
+  assert.equal(ctx.state.observed.length, 1);
   ctx.session.stop();
 });
 

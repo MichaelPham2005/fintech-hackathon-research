@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { ConcurrencyGate } from "../concurrency.js";
 import type { GoogleTts } from "../tts.js";
 import type { CallerAgent } from "./caller-agent.js";
-import type { CallerReply } from "./conversation.js";
+import { MAX_CALLER_TURNS, type CallerReply } from "./conversation.js";
 import type { SelfTestRunEngine } from "./run.js";
 import { getScript } from "./scripts.js";
 
@@ -31,6 +31,7 @@ type Operation = {
   playedAt?: number;
   audioStartMs?: number;
   audible?: boolean;
+  completion?: { state: CallerReply['state']; endConversation: boolean; transcriptWatermark: number; protectedUserWatermark: number; pendingTranscript: boolean };
   releasePlayback?: () => void;
 };
 type Options = {
@@ -48,6 +49,7 @@ export class CallerSession {
   private readonly turns = new Map<string, Operation>();
   private readonly lifetime = new AbortController();
   private active?: Operation;
+  private ended = false;
 
   constructor(private readonly options: Options) {}
 
@@ -78,6 +80,7 @@ export class CallerSession {
 
   async generate(intent: Intent, signal: AbortSignal): Promise<CallerReply> {
     this.assertActive();
+    if (this.ended) throw new CallerOperationError(409, 'caller_finished');
     signal.throwIfAborted();
     const fingerprint = JSON.stringify([
       intent.transcriptWatermark,
@@ -172,6 +175,7 @@ export class CallerSession {
     try {
       const { engine, caller, tts, callerGate, ttsGate } = this.options;
       let text: string;
+      let endConversation = false;
       let audio: { audioBase64: string; mimeType: string } | undefined;
       if (intent.scriptIndex !== undefined) {
         text = getScript(engine.scenario)[intent.scriptIndex];
@@ -180,7 +184,9 @@ export class CallerSession {
       } else {
         if (!caller || !tts)
           throw new CallerOperationError(503, "caller_agent_unavailable");
-        text = await this.provider(
+        const turnNumber = engine.remoteTurnCount() + 1;
+        if (turnNumber > MAX_CALLER_TURNS) throw new CallerOperationError(409, 'caller_finished');
+        const line = await this.provider(
           callerGate,
           "caller_capacity_unavailable",
           signal,
@@ -188,10 +194,12 @@ export class CallerSession {
             caller.generateReply({
               scenarioId: engine.scenario,
               history: engine.conversationHistory(),
-              turnNumber: engine.remoteTurnCount() + 1,
+              turnNumber,
               signal,
             }),
         );
+        text = line.text;
+        endConversation = line.endConversation || turnNumber === MAX_CALLER_TURNS;
         this.assertWatermark(intent.transcriptWatermark);
         audio = await this.provider(
           ttsGate,
@@ -217,6 +225,7 @@ export class CallerSession {
         transcriptWatermark: intent.transcriptWatermark,
         state: intent.autoPlay ? "ready" : "generated",
         text,
+        endConversation,
         ...audio,
       };
       this.turns.set(operation.reply.turnId, operation);
@@ -263,7 +272,7 @@ export class CallerSession {
     if (operation.audible !== undefined) {
       if (operation.audible !== audible)
         throw new CallerOperationError(409, "caller_intent_conflict");
-      return { state: reply.state, ...this.options.engine.callerContext() };
+      return structuredClone(operation.completion!);
     }
     if (reply.state !== "playing")
       throw new CallerOperationError(409, "caller_not_playing");
@@ -278,8 +287,10 @@ export class CallerSession {
       reply.state = "observed";
     }
     operation.audible = audible;
+    this.ended = audible && reply.endConversation === true;
+    operation.completion = { state: reply.state, endConversation: this.ended, ...this.options.engine.callerContext() };
     this.release(operation);
-    return { state: reply.state, ...this.options.engine.callerContext() };
+    return structuredClone(operation.completion);
   }
 
   cancel(turnId: string) {

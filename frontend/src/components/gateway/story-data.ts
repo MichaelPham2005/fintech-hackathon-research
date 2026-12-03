@@ -115,7 +115,7 @@ export const defenseStages = [
     players: 'Pixel Scam Detection chưa hỗ trợ VN (kiểm tra 02/12/2026)',
     strength:
       'Phân tích ý định tiếng Việt, trích dẫn nguyên văn và mở kênh tự xác minh ngay lúc bị gây áp lực.',
-    gap: 'Chỉ chạy trong môi trường gọi được hỗ trợ, có đồng thuận.',
+    gap: 'Chỉ phân tích cuộc gọi được hỗ trợ, có đồng thuận. Không đọc Zalo, SMS hoặc ứng dụng ngân hàng khi người gọi yêu cầu chuyển sang đó.',
     highlight: true,
   },
   {
@@ -261,6 +261,7 @@ export const roadmapMilestones = [
     title: 'Controlled Pilot có đồng thuận',
     items: [
       'Thử nghiệm người dùng trên kịch bản tổng hợp',
+      'Nghiên cứu kiểm tra tin nhắn do người dùng chủ động chia sẻ',
       'Đo độ hiểu cảnh báo & tỷ lệ tự xác minh',
       'Đo phân bố độ trễ p95 & báo động giả thực tế',
     ],
@@ -273,7 +274,7 @@ export const roadmapMilestones = [
     statusLabel: 'Dự kiến',
     title: 'Thí điểm đối tác B2B2C',
     items: [
-      'Hoàn thiện gọi 2 thiết bị & SDK sự kiện rủi ro',
+      'Hoàn thiện gọi 2 thiết bị; nghiên cứu sự kiện rủi ro có thời hạn và đồng thuận',
       'Thí điểm với nền tảng có quyền thoại hợp lệ',
       'Kiểm chứng mức sẵn sàng trả phí (WTP)',
     ],
@@ -286,7 +287,7 @@ export const roadmapMilestones = [
     statusLabel: 'Mở rộng',
     title: 'Mở rộng hệ sinh thái FinTech',
     items: [
-      'Điểm dừng xác minh trước khi mở ví / ngân hàng',
+      'Đề xuất điểm dừng xác minh trước giao dịch; phụ thuộc quyền tích hợp của đối tác',
       'Tối ưu chi phí STT/LLM theo lưu lượng thực',
       'Mở rộng kho kịch bản & kênh xác minh tự động',
     ],

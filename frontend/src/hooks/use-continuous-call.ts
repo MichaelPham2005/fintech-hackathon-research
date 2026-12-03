@@ -46,6 +46,7 @@ type Session = {
   audible?: boolean;
   userSpoke?: boolean;
   completingTurn?: boolean;
+  closing?: boolean;
   protectedUserWatermark?: number;
   stopping?: boolean;
   stopTask?: Promise<boolean>;
@@ -290,7 +291,7 @@ export function useContinuousCall({
       setPhase('starting');
       const valid = () => session.current === current && !current.cancelled;
       const failed = () => {
-        if (valid()) void stop(true);
+        if (valid() && !current.closing) void stop(true);
       };
       void (async () => {
         try {
@@ -471,6 +472,10 @@ export function useContinuousCall({
                       context.protectedUserWatermark;
                     current.userSpoke = false;
                   }
+                  if (!latest.current.connected) {
+                    current.pendingCaller = () => playCaller(index);
+                    return;
+                  }
                   const reply = await current.client.callerReply(
                     current.callerIntent.id,
                     current.controller.signal,
@@ -492,6 +497,12 @@ export function useContinuousCall({
                   if (!valid()) return;
                   if (!['ready', 'playing'].includes(authorization.state))
                     throw new RunCallerError('caller_cancelled');
+                  // Event recovery can start while context/generation/authorization is awaiting I/O.
+                  // Keep the same intent and replay authorization, but do not start new audio yet.
+                  if (!latest.current.connected) {
+                    current.pendingCaller = () => playCaller(index);
+                    return;
+                  }
                   let url: string;
                   if (index !== undefined) {
                     url = clips[index].url;
@@ -520,12 +531,21 @@ export function useContinuousCall({
                     audio.onended = null;
                     current.completingTurn = true;
                     const audibleAtEnd = current.audible === true;
+                    const closing =
+                      reply.endConversation === true && audibleAtEnd;
+                    current.closing = closing;
+                    current.stopping = closing;
+                    if (closing) {
+                      current.captureController.abort();
+                      current.mic?.stop();
+                      current.mic = undefined;
+                    }
                     current.userSpoke = false;
                     current.detector?.reset();
-                    current.waitingForUser = true;
+                    current.waitingForUser = !closing;
                     current.userFinishedSpeaking = undefined;
                     current.callerAdvanceReady = false;
-                    setPhase('waiting-user');
+                    setPhase(closing ? 'stopping' : 'waiting-user');
                     current.nextTurn = () => {
                       if (!valid() || !current.waitingForUser) return;
                       current.userFinishedSpeaking = true;
@@ -542,25 +562,48 @@ export function useContinuousCall({
                     const completePlayback = () => {
                       current.simulatorFailed = false;
                       setSimulatorError(null);
-                      current.advance = current.client
-                        .callerPlayback(
-                          reply.turnId,
-                          'complete',
-                          current.controller.signal,
-                          audibleAtEnd,
-                        )
-                        .then(() => {
+                      current.advance = (async () => {
+                        for (let attempt = 0; ; attempt++) {
+                          try {
+                            return await current.client.callerPlayback(
+                              reply.turnId,
+                              'complete',
+                              current.controller.signal,
+                              audibleAtEnd,
+                            );
+                          } catch (error) {
+                            if (
+                              !closing ||
+                              !valid() ||
+                              attempt >= 2 ||
+                              (error instanceof RunCallerError &&
+                                error.code !== 'transport_unavailable')
+                            )
+                              throw error;
+                            // The terminal snapshot can arrive before the response. Retry the
+                            // same receipt without asking the now-inaccessible call to restart.
+                            await waitMs(STALE_TRANSCRIPT_RETRY_DELAY_MS);
+                            if (!valid()) throw error;
+                          }
+                        }
+                      })()
+                        .then(async () => {
                           if (!valid()) return false;
                           current.callerIntent = undefined;
                           current.callerTurnId = undefined;
                           current.completingTurn = false;
+                          if (closing) return stop();
                           current.callerAdvanceReady = true;
                           setPhase('waiting-user');
                           if (current.userFinishedSpeaking)
                             current.nextTurn?.();
                           return true;
                         })
-                        .catch((error: unknown) => {
+                        .catch(async (error: unknown) => {
+                          if (closing) {
+                            if (valid()) await stop(true);
+                            return false;
+                          }
                           simulatorFailed(error);
                           return false;
                         });

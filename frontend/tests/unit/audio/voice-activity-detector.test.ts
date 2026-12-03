@@ -17,7 +17,8 @@ describe('VoiceActivityDetector', () => {
     detector.process(frame(0.08));
     expect(onChange).toHaveBeenLastCalledWith(true);
 
-    for (let i = 0; i < 29; i++) detector.process(frame(0));
+    // Current detector closes a turn after 600ms (15 x 40ms PCM frames).
+    for (let i = 0; i < 14; i++) detector.process(frame(0));
     expect(onChange).toHaveBeenCalledTimes(1);
     detector.process(frame(0));
     expect(onChange).toHaveBeenLastCalledWith(false);

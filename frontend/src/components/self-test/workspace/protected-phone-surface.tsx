@@ -40,6 +40,7 @@ import { TurnCue } from './turn-cue';
 import './phone-zero-scroll.css';
 import type { ContinuousCallPhase } from '@/hooks/use-continuous-call';
 import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
+import { ActionGuidance } from './action-guidance';
 
 function phoneClock() {
   return new Intl.DateTimeFormat('vi-VN', {
@@ -368,6 +369,7 @@ export function ProtectedPhoneSurface({
               {minimizedPolicyId !== policy.id && (
                 <>
                   <p>{policy.actionVi ?? policy.summaryVi}</p>
+                  <ActionGuidance run={run} compact />
                   <Button variant="outline" onClick={onWarning}>
                     {vi.warning.open}
                   </Button>

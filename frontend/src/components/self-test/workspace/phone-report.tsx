@@ -15,6 +15,7 @@ import {
 import { selectIsPartialReport } from '@/domain/self-test/report';
 import { vi } from '@/i18n/vi';
 import { Button } from '@/components/ui/button';
+import { ActionGuidance } from './action-guidance';
 
 export function VerificationGuidance({
   emergency = false,
@@ -126,6 +127,7 @@ export function PhoneWarningReport({
           actionError={actionError}
         />
       )}
+      <ActionGuidance run={run} compact />
     </section>
   );
 }
@@ -222,6 +224,7 @@ export function PhoneCallReport({
         </p>
       )}
       <PhoneKeySigns observations={observations} />
+      <ActionGuidance run={run} compact />
       {lastChoice && (
         <p className="ws-phone-choice">
           {vi.warning.userChoice +

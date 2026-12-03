@@ -1,6 +1,18 @@
 import { GoogleAuth } from 'google-auth-library';
 import type { GeminiProviderKind } from '../ai-core/gemini_adapter.js';
 import { buildCallerSystemPrompt } from './caller-prompts.js';
+import { MAX_CALLER_TURNS } from './conversation.js';
+import { z } from 'zod';
+import { isAllowedCallerDialogue } from './caller-dialogue-validation.js';
+
+const callerLineSchema = z.object({
+  text: z.string().trim().min(1).max(400).refine(
+    isAllowedCallerDialogue,
+    'Caller dialogue must not contain actionable addresses or numeric identifiers',
+  ),
+  endConversation: z.boolean(),
+}).strict();
+export type CallerLine = z.infer<typeof callerLineSchema>;
 
 export type CallerAgentTurn = {
   speaker: 'REMOTE_PARTICIPANT' | 'PROTECTED_USER';
@@ -13,7 +25,7 @@ export type CallerAgent = {
     history: CallerAgentTurn[];
     turnNumber: number;
     signal?: AbortSignal;
-  }): Promise<string>;
+  }): Promise<CallerLine>;
 };
 
 export function createCallerAgent(params: {
@@ -96,6 +108,8 @@ export function createCallerAgent(params: {
       const mergedSignal = signal
         ? AbortSignal.any([signal, AbortSignal.timeout(10_000)])
         : AbortSignal.timeout(10_000);
+      if (!Number.isSafeInteger(turnNumber) || turnNumber < 1 || turnNumber > MAX_CALLER_TURNS)
+        throw new Error('Invalid caller turn');
       const dialogue =
         history.length > 0
           ? history
@@ -114,7 +128,13 @@ export function createCallerAgent(params: {
         ],
         generationConfig: {
           temperature: 0.7,
-          maxOutputTokens: 160,
+          maxOutputTokens: 256,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: { text: { type: 'STRING' }, endConversation: { type: 'BOOLEAN' } },
+            required: ['text', 'endConversation'],
+          },
           thinkingConfig: { thinkingLevel: 'minimal' },
         },
       });
@@ -133,14 +153,15 @@ export function createCallerAgent(params: {
       }
       const json: any = await resp.json();
       mergedSignal.throwIfAborted();
+      if (json?.candidates?.[0]?.finishReason !== 'STOP') throw new Error('caller_agent_incomplete');
       const raw =
         json?.candidates?.[0]?.content?.parts
           ?.map((p: any) => p.text ?? '')
           .join('')
-          .replace(/^["“]+|["”]+$/g, '')
           .trim() ?? '';
       if (!raw) throw new Error('caller_agent_empty');
-      return raw.slice(0, 400);
+      const line = callerLineSchema.parse(JSON.parse(raw));
+      return { ...line, endConversation: line.endConversation || turnNumber === MAX_CALLER_TURNS };
     },
   };
 }

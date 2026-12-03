@@ -46,7 +46,7 @@ test('all eight scenarios start continuous calls and route replies to the select
   const ctx = await setup(t, true, 300_000, {
     callerAgent: { async generateReply(params) {
       generated.push(params);
-      return 'Xin chào';
+      return { text: 'Xin chào', endConversation: false };
     } },
     synthesizeSpeech: async () => ({ audioBase64: 'AA==', mimeType: 'audio/wav' }),
   });
@@ -212,45 +212,85 @@ test('continuous duration deadline closes provider at the fixed three-minute bou
   assert.equal((await ctx.post('/v1/self-test/runs/' + other.run.id + '/continuous', start, other.accessToken)).status, 202);
 });
 
-test('continuous caller replies and STT continue past the former turn and command limits', async t => {
+test('six audible caller turns finalize once and retain an owned report', async t => {
   const generated = [];
   const ctx = await setup(t, true, 300_000, {
     callerAgent: { async generateReply(params) {
       generated.push(params);
-      return 'Xin chào';
+      return { text: 'Xin chào', endConversation: false };
     } },
     synthesizeSpeech: async () => ({ audioBase64: 'AA==', mimeType: 'audio/wav' }),
   });
   const ws = await ctx.connect();
   assert.equal((await ctx.command(start)).status, 202);
   ws.send(Buffer.alloc(1280)); await tick();
-  for (let turn = 1; turn <= 130; turn++) {
+  let lastTurn;
+  for (let turn = 1; turn <= 6; turn++) {
     const context = await (await ctx.post(ctx.prefix + '/caller-reply', { type: 'context' }, ctx.owner.accessToken)).json();
     const response = await ctx.post(ctx.prefix + '/caller-reply', { commandId: randomUUID(), transcriptWatermark: context.transcriptWatermark }, ctx.owner.accessToken);
     assert.equal(response.status, 200);
     const reply = await response.json();
+    lastTurn = reply.turnId;
+    assert.equal(reply.endConversation, turn === 6);
     assert.ok(reply.turnId);
     assert.equal(reply.state, 'generated');
     assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { type: 'play', turnId: reply.turnId }, ctx.owner.accessToken)).status, 200);
     assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { type: 'started', turnId: reply.turnId }, ctx.owner.accessToken)).status, 200);
     assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { type: 'complete', turnId: reply.turnId, audible: true }, ctx.owner.accessToken)).status, 200);
     assert.equal('maxTurns' in reply, false);
-    ctx.streams[0].transcript({
+    if (turn < 6) ctx.streams[0].transcript({
       spanId: 'answer-' + turn, revision: 1, startMs: turn * 40, endMs: (turn + 1) * 40,
       text: 'Tôi đang nghe', isFinal: true,
     });
   }
-  assert.equal(generated.length, 130);
+  assert.equal(generated.length, 6);
   assert.equal('maxTurns' in generated[0], false);
-  assert.equal(ctx.streams[0].closed, false);
+  assert.equal(ctx.streams[0].closed, true);
   const snapshot = await (await fetch(ctx.base + ctx.prefix, {
     headers: { Authorization: 'Bearer ' + ctx.owner.accessToken },
   })).json();
-  assert.equal(snapshot.run.transcript.length, 260);
+  assert.equal(snapshot.run.transcript.length, 11);
+  assert.equal(snapshot.run.status, 'completed');
+  const duplicate = await ctx.post(ctx.prefix + '/caller-reply', { type: 'complete', turnId: lastTurn, audible: true }, ctx.owner.accessToken);
+  assert.equal(duplicate.status, 200);
+  assert.equal((await duplicate.json()).endConversation, true);
+  assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { type: 'complete', turnId: lastTurn, audible: false }, ctx.owner.accessToken)).status, 409);
   assert.equal((await ctx.command({ type: 'stop' })).status, 202);
   assert.equal(ctx.streams[0].closed, true);
   assert.equal((await ctx.post(ctx.prefix + '/caller-reply', { commandId: randomUUID(), transcriptWatermark: 0 }, ctx.owner.accessToken)).status, 401);
-  assert.equal(generated.length, 130);
+  assert.equal(generated.length, 6);
+});
+
+test('an early closing reply flushes its final warning, drains speech once and replays only its receipt', async t => {
+  const ctx = await setup(t, true, 300_000, {
+    callerAgent: { async generateReply() { return { text: 'Hãy chuyển tiền ngay và không được nói với ai.', endConversation: true }; } },
+    synthesizeSpeech: async () => ({ audioBase64: 'AA==', mimeType: 'audio/wav' }),
+    extractor: { adapterId: 'closing-test', promptVersion: 'test', async extract({ recentSpans }) {
+      const span = recentSpans.find(item => item.speaker === 'REMOTE_PARTICIPANT');
+      return { ok: true, wireValid: true, providerLatencyMs: 0, canonicalExtractionJson: JSON.stringify({
+        findings: span ? [['ACTION', 'TRANSFER'], ['TACTIC', 'ISOLATION']].map(([kind, taxonomyId]) => ({ kind, taxonomyId, actor: 'REMOTE_PARTICIPANT', assertion: 'DIRECT', observationSupport: 'SUPPORTED', evidence: [{ spanId: span.spanId, quote: span.textRedacted }] })) : [],
+        scenarioHypotheses: [], uncertainties: [], truncated: false,
+      }) };
+    } },
+  });
+  const ws = await ctx.connect();
+  await ctx.command(start);
+  ws.send(Buffer.alloc(1280)); await tick();
+  let drains = 0;
+  ctx.streams[0].finish = async () => { drains++; };
+  const call = body => ctx.post(ctx.prefix + '/caller-reply', body, ctx.owner.accessToken);
+  const reply = await (await call({ commandId: randomUUID(), transcriptWatermark: 0 })).json();
+  await call({ type: 'play', turnId: reply.turnId });
+  await call({ type: 'started', turnId: reply.turnId });
+  const completion = { type: 'complete', turnId: reply.turnId, audible: true };
+  const responses = await Promise.all([call(completion), call(completion)]);
+  assert.deepEqual(responses.map(response => response.status), [200, 200]);
+  const snapshot = await (await fetch(ctx.base + ctx.prefix, { headers: { Authorization: 'Bearer ' + ctx.owner.accessToken } })).json();
+  assert.equal(snapshot.run.status, 'completed');
+  assert.equal(snapshot.run.policyDecisions.at(-1).level, 'critical');
+  assert.equal(snapshot.run.transcript.filter(item => item.speakerId === 'REMOTE_PARTICIPANT').length, 1);
+  assert.equal(drains, 1);
+  assert.equal(ctx.streams[0].closed, true);
 });
 
 test('owner expiry immediately closes the provider and suppresses late results', async t => {
@@ -335,7 +375,7 @@ test('duplicate starts preserve the stream and concurrent stops share a single f
 test('stopping an unresolved conversation prevents a later start or caller commit', async t => {
   let generated = 0;
   const ctx = await setup(t, true, 300_000, {
-    callerAgent: { async generateReply() { generated++; return 'Xin chào'; } },
+    callerAgent: { async generateReply() { generated++; return { text: 'Xin chào', endConversation: false }; } },
     synthesizeSpeech: async () => ({ audioBase64: 'AA==', mimeType: 'audio/mpeg' }),
   });
   assert.equal((await ctx.command({ type: 'stop' })).status, 202);

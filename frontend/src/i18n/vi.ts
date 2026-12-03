@@ -1,6 +1,48 @@
-import { CONVERSATION_DURATION_MS } from '@/domain/self-test/conversation';
+import {
+  CONVERSATION_DURATION_MS,
+  MAX_CALLER_TURNS,
+} from '@/domain/self-test/conversation';
 
 export const vi = {
+  actionGuidance: {
+    title: 'Yêu cầu thao tác ngoài cuộc gọi',
+    riskLabels: {
+      critical: 'Nguy cơ nghiêm trọng',
+      warning: 'Cảnh báo',
+      caution: 'Cần thận trọng',
+    },
+    actions: {
+      OPEN_LINK: 'Người gọi yêu cầu mở đường link.',
+      INSTALL_APP: 'Người gọi yêu cầu cài ứng dụng.',
+      SHARE_SCREEN: 'Người gọi yêu cầu chia sẻ màn hình.',
+      TRANSFER: 'Người gọi yêu cầu chuyển tiền hoặc thanh toán.',
+      DEPOSIT_OR_ADVANCE: 'Người gọi yêu cầu đặt cọc hoặc ứng tiền.',
+    },
+    boundary:
+      'CallShield chỉ phân tích nội dung cuộc gọi được hỗ trợ; không đọc Zalo, SMS hoặc ứng dụng ngân hàng và không biết bạn đã thực hiện thao tác hay chưa. Hãy làm theo hướng dẫn tự xác minh của cảnh báo trước khi tiếp tục.',
+    shortBoundary:
+      'Chỉ phân tích cuộc gọi; không đọc Zalo, SMS hay ứng dụng ngân hàng.',
+    roadmap: {
+      title: 'Hướng mở rộng bảo vệ ngoài cuộc gọi',
+      badge: 'Lộ trình mở rộng · Chưa có trong MVP',
+      steps: [
+        {
+          title: 'Hiện tại: phân tích cuộc gọi được hỗ trợ',
+          body: 'Cảnh báo dựa trên lời thoại đã quan sát và trích dẫn bằng chứng. Không theo dõi thao tác trong ứng dụng khác.',
+        },
+        {
+          title: 'Dự kiến: kiểm tra nội dung bạn chủ động chia sẻ',
+          body: 'Bạn tự chọn và gửi tin nhắn hoặc hướng dẫn đáng ngờ để phân tích riêng; không đọc tin nhắn nền hay xác nhận một đường link an toàn.',
+        },
+        {
+          title: 'Có điều kiện: điểm dừng xác minh trước giao dịch',
+          body: 'Nghiên cứu chuyển sự kiện rủi ro có thời hạn, với đồng thuận, tới đối tác. Đối tác tự quyết định nhắc xác minh; CallShield không tự chặn giao dịch.',
+        },
+      ],
+      disclaimer:
+        'CallShield chưa tích hợp ví hoặc ngân hàng. Khả năng mở rộng phụ thuộc đánh giá người dùng, quyền tích hợp và thỏa thuận đối tác.',
+    },
+  },
   knowledge: {
     gaps: 'Nội dung cần đối chiếu thêm',
     gapStatus: {
@@ -598,7 +640,7 @@ export const vi = {
       'Đang kết nối lại. Micro đã tắt; chờ kết nối rồi bắt đầu lại cuộc gọi.',
     ready: 'Sẵn sàng. Bắt đầu cuộc gọi để mở micro.',
     startTest: 'Bắt đầu kiểm tra',
-    interactiveAgentMode: 'AI đối thoại tự do',
+    interactiveAgentMode: 'AI đối thoại tương tác',
     fixedScriptMode: 'Kịch bản mẫu',
     callerModeLabel: 'Chế độ người gọi',
     liveTestTitle: 'Kiểm tra cuộc gọi trực tiếp',
@@ -642,7 +684,7 @@ export const vi = {
       'Kiểm thử liên tục chưa hoàn tất. Kiểm tra quyền micro, kết nối và dịch vụ streaming STT.',
     continuousInterval: 'Chu kỳ phân tích',
     continuousSeconds: ' giây',
-    continuousNotice: `Dùng tai nghe để giọng người gọi không lọt vào micro. Micro truyền liên tục tối đa ${CONVERSATION_DURATION_MS / 60000} phút. Sau mỗi câu, hãy trả lời; lời thoại kế tiếp phát khi bạn ngừng nói. Có thể bấm “Tôi đã nói xong” để chuyển lượt thủ công.`,
+    continuousNotice: `Dùng tai nghe để giọng người gọi không lọt vào micro. Micro truyền liên tục tối đa ${CONVERSATION_DURATION_MS / 60000} phút. Người gọi AI kết thúc sớm khi cuộc trao đổi đã xong, hoặc sau tối đa ${MAX_CALLER_TURNS} lượt người gọi. Sau mỗi câu, hãy trả lời; lời thoại kế tiếp phát khi bạn ngừng nói. Có thể bấm “Tôi đã nói xong” để chuyển lượt thủ công.`,
     diagnosticsConsent:
       'Tôi đồng ý lưu chẩn đoán chi tiết trong phiên: đầu vào model, phản hồi thô, validation, state và policy. Nội dung có thể chứa lời nói của tôi; chỉ dùng dữ liệu hư cấu.',
     diagnosticDetails: 'Chẩn đoán chi tiết của lần gọi',
