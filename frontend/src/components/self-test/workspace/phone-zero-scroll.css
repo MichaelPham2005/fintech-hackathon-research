@@ -1,0 +1,184 @@
+/* Primary protection and actions fit the phone; only expanded report detail may scroll. */
+.ws-phone-column[data-phone-view] .ws-phone-content[data-view='call'] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 3px;
+  overflow-y: auto;
+  padding-bottom: 4px;
+}
+.ws-phone-column[data-phone-view] .ws-phone-content[data-view='call'] > * {
+  flex-shrink: 0;
+}
+.ws-phone-column[data-phone-view] .ws-caller-avatar {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+}
+.ws-phone-column[data-phone-view] .ws-caller-avatar svg {
+  width: 28px;
+  height: 28px;
+}
+.ws-phone-column:has(.ws-phone-headsup) .ws-caller-avatar {
+  width: 26px;
+  height: 26px;
+}
+.ws-phone-column:has(.ws-phone-headsup) .ws-caller-avatar svg {
+  width: 20px;
+  height: 20px;
+}
+.ws-phone-column[data-phone-view] .ws-phone-title {
+  font-size: 18px;
+  line-height: 1.2;
+  margin: 0;
+}
+.ws-phone-column[data-phone-view] .ws-phone-time {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.ws-phone-column[data-phone-view] .ws-waveform {
+  height: 24px;
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.ws-phone-column[data-phone-view] .ws-waveform span {
+  max-height: 24px;
+}
+.ws-phone-column[data-phone-view] .ws-turn-cue {
+  font-size: 12px;
+  line-height: 1.35;
+  width: 100%;
+  padding: 7px;
+}
+.ws-monitoring-pill {
+  border-radius: 20px;
+  padding: 5px 9px;
+  background: var(--surface-accent);
+  font-size: 11px;
+}
+.ws-monitoring-pill .ws-protection {
+  font-size: 11px;
+  gap: 5px;
+}
+.ws-monitoring-pill svg {
+  width: 14px;
+  height: 14px;
+}
+.ws-phone-headsup {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+  padding: 9px;
+  margin: 6px 0;
+  border: 1px solid var(--status-caution);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: 0 4px 12px #00000012;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.ws-phone-headsup[data-level='critical'] {
+  border-color: var(--status-critical);
+}
+.ws-headsup-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ws-headsup-title strong {
+  flex: 1;
+}
+.ws-headsup-title > button {
+  min-height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+}
+.ws-phone-headsup > p {
+  margin: 3px 0 6px;
+}
+.ws-phone-headsup > button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 11px;
+}
+.ws-phone-column[data-phone-view] .ws-call-footer {
+  padding-top: 5px;
+}
+.ws-phone-column[data-phone-view] .ws-call-footer > p {
+  font-size: 10px;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+.ws-phone-column[data-phone-view] .ws-call-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+}
+.ws-phone-column[data-phone-view] .ws-phone-toolbar {
+  min-height: 44px;
+  margin: 3px 0;
+}
+.ws-phone-column[data-phone-view] .ws-home-indicator {
+  margin-top: 6px;
+}
+.ws-phone-column[data-phone-view] > .ws-phone-frame .ws-warning-controls {
+  position: relative;
+  bottom: auto;
+  flex: 0 0 auto;
+  margin: 4px 0 0;
+  padding: 7px 0 0;
+  gap: 4px;
+  box-shadow: none;
+}
+.ws-phone-column[data-phone-view] .ws-warning-controls > button {
+  min-height: 44px;
+  font-size: 11px;
+  padding: 6px;
+}
+.ws-phone-column[data-phone-view]
+  .ws-phone-content[data-view='warning']
+  .ws-phone-report {
+  gap: 8px;
+  min-height: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ws-phone-column[data-phone-view] .ws-warning-heading h2 {
+  font-size: 18px;
+  line-height: 1.2;
+  margin: 7px 0;
+}
+.ws-phone-column[data-phone-view] .ws-warning-heading p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ws-critical-signs {
+  padding-left: 16px;
+  list-style: disc;
+  font-size: 11px;
+  line-height: 1.45;
+  display: grid;
+  gap: 4px;
+}
+.ws-warning-action-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border-left: 3px solid var(--phone-report-color);
+  background: var(--surface-accent);
+  display: grid;
+  gap: 3px;
+}
+.ws-warning-action-box strong {
+  font-size: 11px;
+  color: var(--brand-navy);
+}
+.ws-phone-column[data-phone-view] .ws-phone-signs h3 {
+  font-size: 11px;
+  margin-bottom: 4px;
+}

@@ -1,0 +1,2021 @@
+{
+  "at": "2026-12-01T05:01:14.929Z",
+  "synthetic": true,
+  "model": "gemini-3.5-flash-lite",
+  "intervalMs": 4000,
+  "thinking": "minimal",
+  "maxOutputTokens": 1536,
+  "sourceBefore": {
+    "ai-core\\contracts.js": "83cbe0d57aeca35c835f52949777609f55c61052a7ae4f125de515bb6e1af4ef",
+    "ai-core\\deadline_scheduler.js": "04841eca1be283a5e54e369b3b4bb2b6ec5690323910e23c445287da290cf7e2",
+    "ai-core\\deterministic_signals.js": "6a7d1702ce60e307797d34878090732998f88c9983de06136a08e254c21897da",
+    "ai-core\\extractor_v2_1_compact.js": "2b8699d158cf5a377a9d71e0013f2933b9b8622caab5d1ccc286627687469d5e",
+    "ai-core\\extractor_v2_compact.js": "81bc3b6016cb444addf42cdfb28584302adb0b46594d188ab3935c52bcac6906",
+    "ai-core\\gemini_adapter.js": "a74e836b199f58ab726d8db10dfcd41a8c12cdc997743a1110663e5efbc80341",
+    "ai-core\\index.js": "487ee8183398f950ddade1bc92972324fae7e99e13015a9f9302183b05a36712",
+    "ai-core\\interfaces.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "ai-core\\kb_compiler.js": "5b69664693d0d794c3066a42b524bd3f6c7c6f6b687f132831211bb366a7d31b",
+    "ai-core\\policy_engine.js": "e7686de2f9d04f8f8d6000b1f301a20ad2d76dbf7810ff81b9d64da5289657ea",
+    "ai-core\\safe_fallback.js": "c81bd2be8a51b5adb108095cd920ce8fa604593617482c57dd8592355d474e04",
+    "ai-core\\session.js": "3a5535ba506d0bab800ce96f29406c588b665c40504a1cc5bad8a0bcf32182b2",
+    "ai-core\\state_reducer.js": "99dc8c8ddb525e96f4fc98bfca42e74d90cd22e1c1496738a029561bac7980e3",
+    "ai-core\\validator.js": "f4afb83380afe3bd8436aa55620e1c2e831cd4bd8622b21b17525a6f3fb1f412",
+    "main.js": "82d0fd85d00d38bbee4db23b9824437e61fe9292b2ac8d4af5b3e3e5d0a130e6",
+    "self-test\\output.js": "193ae760adf4d372cbca740770fc9bf6003fb548d53464fc2a7c6b608209b78d",
+    "self-test\\projection.js": "dde893b0d6d41b4867e6492608af4d846f72a6ccb8b2a21229c1bf335ff1aa28",
+    "self-test\\run.js": "3843201cf24bc9091472b5688427f619f6761303f110bea782349057c935bbe1",
+    "self-test\\scripts.js": "a7956192ab647c7984e96b3f1d9d982ac2e21dcf9a233db706a568c3a244ca1e",
+    "self-test\\traces.js": "e01242b6da751803f2a2a4dbba7c728584552dc2832b872e8e2ddb1c8ff7117a",
+    "server.js": "460df06b6b377a268c9c38e84050c70b65b89224d623669ccdc180619ae92406",
+    "speech.js": "2896aa0e3f8e2a69433e47d6f3ef4ef5c692051c3c8d7516804935769f01f3a1",
+    "streaming-speech.js": "b6bd647c718e76ad46e4f6b87eee9172632a140ea754c393b631888aa406ae44"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "dispatchedAt": "2026-12-01T05:01:19.083Z",
+      "invokedProvider": true,
+      "ok": true,
+      "wireValid": true,
+      "status": 200,
+      "error": null,
+      "timedOut": false,
+      "inputTokens": 704,
+      "outputTokens": 153,
+      "providerMs": 1346.4995
+    },
+    {
+      "number": 2,
+      "dispatchedAt": "2026-12-01T05:01:23.019Z",
+      "invokedProvider": true,
+      "ok": true,
+      "wireValid": true,
+      "status": 200,
+      "error": null,
+      "timedOut": false,
+      "inputTokens": 762,
+      "outputTokens": 133,
+      "providerMs": 926.6959000000006
+    },
+    {
+      "number": 3,
+      "dispatchedAt": "2026-12-01T05:01:27.026Z",
+      "invokedProvider": true,
+      "ok": true,
+      "wireValid": true,
+      "status": 200,
+      "error": null,
+      "timedOut": false,
+      "inputTokens": 893,
+      "outputTokens": 113,
+      "providerMs": 998.7134000000005
+    },
+    {
+      "number": 4,
+      "dispatchedAt": "2026-12-01T05:01:32.778Z",
+      "invokedProvider": true,
+      "ok": true,
+      "wireValid": true,
+      "status": 200,
+      "error": null,
+      "timedOut": false,
+      "inputTokens": 988,
+      "outputTokens": 117,
+      "providerMs": 1046.5653999999995
+    }
+  ],
+  "events": [
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.005Z",
+      "eventId": "7dbe27f0-276a-4d44-a0e8-2b20f0ce8fe5",
+      "stateVersion": 1,
+      "type": "run.started",
+      "fixtureVersion": "vi-self-test-text-v1"
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.840Z",
+      "eventId": "d15c0410-d69f-4fb7-9352-8439c88dce48",
+      "stateVersion": 2,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.840Z",
+      "eventId": "c3de2d6c-db6e-45ce-942c-734a9a088407",
+      "stateVersion": 3,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.841Z",
+      "eventId": "d487ebf5-a7ff-4d35-83f0-b91ba0d14385",
+      "stateVersion": 4,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 462,
+        "text": "Bạn.",
+        "isFinal": false,
+        "revision": 1,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.869Z",
+      "eventId": "d859fd75-7032-4118-b27a-bc5458a2bdfa",
+      "stateVersion": 5,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.869Z",
+      "eventId": "bf0e730a-f390-4839-b83c-95694cd62286",
+      "stateVersion": 6,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.869Z",
+      "eventId": "583e93f6-08e4-41cd-8a15-bc5f2a7d01c7",
+      "stateVersion": 7,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 582,
+        "text": "Bạn không?",
+        "isFinal": false,
+        "revision": 2,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.888Z",
+      "eventId": "b6086467-d474-466a-95ee-732f68f19fef",
+      "stateVersion": 8,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.888Z",
+      "eventId": "2dae5fbf-5f75-4b53-9223-f1329969fc81",
+      "stateVersion": 9,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.889Z",
+      "eventId": "340d8ef7-851f-44a8-8a12-250680133715",
+      "stateVersion": 10,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 702,
+        "text": "Bạn không được.",
+        "isFinal": false,
+        "revision": 3,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.973Z",
+      "eventId": "a7f81250-0b33-4348-a0b8-37565812a28b",
+      "stateVersion": 11,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.974Z",
+      "eventId": "f571398c-54ff-4cdf-b03f-444713071e8b",
+      "stateVersion": 12,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:15.974Z",
+      "eventId": "024fe085-679f-4c75-b602-d7f5717ac843",
+      "stateVersion": 13,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 882,
+        "text": "Bạn không được chia.",
+        "isFinal": false,
+        "revision": 4,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.144Z",
+      "eventId": "003f3f07-2643-4047-877e-4de3f5ad8001",
+      "stateVersion": 14,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.144Z",
+      "eventId": "dde37ef8-7b6e-4b57-96b4-30e46ace923c",
+      "stateVersion": 15,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.144Z",
+      "eventId": "4469e350-253d-489b-8ea5-18216f71a83e",
+      "stateVersion": 16,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1002,
+        "text": "Bạn không được chia sẻ.",
+        "isFinal": false,
+        "revision": 5,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.159Z",
+      "eventId": "94c130dd-28e1-4bd7-9f2a-795d2e7a274a",
+      "stateVersion": 17,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.159Z",
+      "eventId": "8c93c4ae-6125-4865-b317-ef99d11ef999",
+      "stateVersion": 18,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.160Z",
+      "eventId": "3846091b-df6c-46f1-93af-2cf21bdd5c3a",
+      "stateVersion": 19,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1062,
+        "text": "Bạn không được chia sẻ.",
+        "isFinal": false,
+        "revision": 6,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.236Z",
+      "eventId": "9e83c474-f254-42ea-a1ec-79eb03f46d66",
+      "stateVersion": 20,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.236Z",
+      "eventId": "436bc262-6b2d-4d47-b049-18da7ee135ed",
+      "stateVersion": 21,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.236Z",
+      "eventId": "f5123ba1-b423-497d-a18e-18229afbf95d",
+      "stateVersion": 22,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1182,
+        "text": "Bạn không được chia sẻ.",
+        "isFinal": false,
+        "revision": 7,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.422Z",
+      "eventId": "92c7c04c-e315-4795-9fbd-4a816267a024",
+      "stateVersion": 23,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.422Z",
+      "eventId": "5cbe270c-91e6-4f82-af72-2c66c90e1d1e",
+      "stateVersion": 24,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.422Z",
+      "eventId": "4a9edfcc-e313-4ded-b955-86dae128fd80",
+      "stateVersion": 25,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1302,
+        "text": "Bạn không được chia sẻ.",
+        "isFinal": false,
+        "revision": 8,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.567Z",
+      "eventId": "27825cfe-65f2-49aa-a700-0b2be4d56724",
+      "stateVersion": 26,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.567Z",
+      "eventId": "d356c641-0925-4d8c-926a-f872e598d917",
+      "stateVersion": 27,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.568Z",
+      "eventId": "8f3bfe17-06cd-402c-a16f-594f62f6344c",
+      "stateVersion": 28,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1482,
+        "text": "Bạn không được chia sẻ mã.",
+        "isFinal": false,
+        "revision": 9,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.756Z",
+      "eventId": "d7358262-af06-4bae-9f48-1e7aac58c8ac",
+      "stateVersion": 29,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.757Z",
+      "eventId": "55365d95-eac3-4c15-bf2f-b865361dc6f0",
+      "stateVersion": 30,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.757Z",
+      "eventId": "535c136a-3325-4cc7-8372-b47ef645be3f",
+      "stateVersion": 31,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1602,
+        "text": "Bạn không được chia sẻ mã.",
+        "isFinal": false,
+        "revision": 10,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.775Z",
+      "eventId": "fedef8ec-abaf-4cbe-a6b7-6c0f9b1bd028",
+      "stateVersion": 32,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.775Z",
+      "eventId": "513d2aa8-d55a-4640-a89a-61d203bb8cc6",
+      "stateVersion": 33,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.775Z",
+      "eventId": "a47e98d2-2674-47ce-b985-69eeae6c7467",
+      "stateVersion": 34,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1662,
+        "text": "Bạn không được chia sẻ mã o.",
+        "isFinal": false,
+        "revision": 11,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.850Z",
+      "eventId": "dac7694a-93e1-485a-a668-1b47145a21db",
+      "stateVersion": 35,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.850Z",
+      "eventId": "bc12793a-f29b-447d-8e7f-222d7b89634a",
+      "stateVersion": 36,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:16.850Z",
+      "eventId": "8ebcfaac-14c9-4898-9a13-4cbc124286c4",
+      "stateVersion": 37,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1782,
+        "text": "bạn không được chia sẻ mã OT",
+        "isFinal": false,
+        "revision": 12,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.048Z",
+      "eventId": "f479f1ad-ded1-4fbe-94fa-3d85fe35cec0",
+      "stateVersion": 38,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.049Z",
+      "eventId": "508cb0e8-48a9-42e8-bdf4-74f424322e2e",
+      "stateVersion": 39,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.049Z",
+      "eventId": "12e1b873-6bb7-442c-9ac5-3c4bc808cfeb",
+      "stateVersion": 40,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 1962,
+        "text": "bạn không được chia sẻ mã OTP",
+        "isFinal": false,
+        "revision": 13,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.189Z",
+      "eventId": "27d87546-e73c-401f-8a79-3e8d2467f631",
+      "stateVersion": 41,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.189Z",
+      "eventId": "351b6ee3-d73e-4805-a38f-c1c0d6d14dd2",
+      "stateVersion": 42,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.189Z",
+      "eventId": "6e170aec-f3c8-48d6-9f54-91542501c041",
+      "stateVersion": 43,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 2082,
+        "text": "bạn không được chia sẻ mã OTP",
+        "isFinal": false,
+        "revision": 14,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.346Z",
+      "eventId": "2917f9dd-6f50-43ae-882e-35ce5d65a682",
+      "stateVersion": 44,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.346Z",
+      "eventId": "c0614717-435c-4e56-a5f2-f3751db3eb20",
+      "stateVersion": 45,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.347Z",
+      "eventId": "02b61322-1d18-4f14-adda-aa420ee0f35a",
+      "stateVersion": 46,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 2202,
+        "text": "Bạn không được chia sẻ mã OTP với.",
+        "isFinal": false,
+        "revision": 15,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.547Z",
+      "eventId": "7d5a7143-e3bc-4edb-97d7-dfa8e01b9da8",
+      "stateVersion": 47,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.547Z",
+      "eventId": "4118fe12-35c7-47bb-bf92-88a4ab06aae2",
+      "stateVersion": 48,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.547Z",
+      "eventId": "80a5da92-8f2f-468c-a331-fd78044e0a48",
+      "stateVersion": 49,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 2442,
+        "text": "Bạn không được chia sẻ mã OTP với bất.",
+        "isFinal": false,
+        "revision": 16,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.642Z",
+      "eventId": "48608a87-3559-4407-8160-cb112f02c575",
+      "stateVersion": 50,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.642Z",
+      "eventId": "168dc98b-44a8-4ac1-a827-6a208450e30c",
+      "stateVersion": 51,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.642Z",
+      "eventId": "066de7e9-3469-4bbf-a62a-b6b3dfabc5ce",
+      "stateVersion": 52,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 2562,
+        "text": "Bạn không được chia sẻ mã OTP với bất.",
+        "isFinal": false,
+        "revision": 17,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.782Z",
+      "eventId": "7815cd10-283b-43a8-81f3-fecd9742ff9b",
+      "stateVersion": 53,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.782Z",
+      "eventId": "1c9688da-0936-4296-af6b-27927ec3970c",
+      "stateVersion": 54,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.783Z",
+      "eventId": "bded6d65-b7b3-491e-b3f6-8ac4f3ad6b89",
+      "stateVersion": 55,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 2682,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ.",
+        "isFinal": false,
+        "revision": 18,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.960Z",
+      "eventId": "7a78d821-88cb-4fc2-9c0d-e983ac68df7f",
+      "stateVersion": 56,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.961Z",
+      "eventId": "e3e05dce-3e8d-4c1a-b710-b773643f357a",
+      "stateVersion": 57,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:17.961Z",
+      "eventId": "2493f669-e7ea-4b70-a13a-58437c8b42e3",
+      "stateVersion": 58,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 2802,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "isFinal": false,
+        "revision": 19,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.153Z",
+      "eventId": "8f53971a-6778-428a-a925-535936fbcc57",
+      "stateVersion": 59,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.153Z",
+      "eventId": "9263a6e6-45fb-4e6f-8887-17f6d5cae916",
+      "stateVersion": 60,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.153Z",
+      "eventId": "1cc44876-4252-4f7d-9282-728675a09ada",
+      "stateVersion": 61,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 3042,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "isFinal": false,
+        "revision": 20,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.358Z",
+      "eventId": "960e2e75-7a92-48b7-bb0c-a4c7028d9140",
+      "stateVersion": 62,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.358Z",
+      "eventId": "6b89cb9e-7210-4fdf-bc91-87408ef15335",
+      "stateVersion": 63,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.358Z",
+      "eventId": "80052a7d-720e-471e-b9ba-c0bac317cc6c",
+      "stateVersion": 64,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 3282,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "isFinal": false,
+        "revision": 21,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.539Z",
+      "eventId": "5c4fd3d0-6e43-4295-a086-f21dffa2f74b",
+      "stateVersion": 65,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.539Z",
+      "eventId": "5821f770-0f3a-490d-9cf0-20bf4fe25e77",
+      "stateVersion": 66,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.540Z",
+      "eventId": "36082cb2-bc31-46ae-a9fa-b4711d666783",
+      "stateVersion": 67,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 3402,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "isFinal": false,
+        "revision": 22,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:18.747Z",
+      "eventId": "f83d2dac-0ac9-4438-9647-08fb01818822",
+      "stateVersion": 68,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "t2",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "REMOTE_PARTICIPANT",
+        "speakerLabelVi": "Người gọi mẫu",
+        "startedAtMs": 3784,
+        "endedAtMs": 3784,
+        "text": "Tôi là cán bộ công an, cần xác minh tài khoản của bạn.",
+        "isFinal": true,
+        "revision": 1,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:19.018Z",
+      "eventId": "460f75bf-40f3-4234-98f2-c2d14f11578f",
+      "stateVersion": 69,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.438Z",
+      "eventId": "78b8a31f-585b-43b7-942d-f6c648526f0b",
+      "stateVersion": 70,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "complete",
+        "measuredLatencyMs": 1346.5
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.438Z",
+      "eventId": "84b468e3-956e-4bce-a880-11c3e3d8a171",
+      "stateVersion": 71,
+      "type": "stage.updated",
+      "stage": {
+        "id": "evidence_validation",
+        "labelVi": "Xác thực bằng chứng",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.439Z",
+      "eventId": "1dda01eb-1809-4f1b-8c89-4ee56d100a65",
+      "stateVersion": 72,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "t2",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "REMOTE_PARTICIPANT",
+        "speakerLabelVi": "Người gọi mẫu",
+        "startedAtMs": 3784,
+        "endedAtMs": 3784,
+        "text": "Tôi là cán bộ công an, cần xác minh tài khoản của bạn.",
+        "isFinal": true,
+        "revision": 1,
+        "assertionClauses": [
+          {
+            "start": 0,
+            "end": 54,
+            "assertionType": "direct"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.439Z",
+      "eventId": "878bd2cd-e3ef-45e9-acfe-cac87235b96e",
+      "stateVersion": 73,
+      "type": "evidence.upserted",
+      "evidence": {
+        "id": "f_1_0_AUTHORITY_CLAIM-e0",
+        "utteranceId": "t2",
+        "quote": "Tôi là cán bộ công an, cần xác minh tài khoản của bạn.",
+        "assertionType": "direct",
+        "source": "current_run",
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:20.439Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.441Z",
+      "eventId": "94ffcb36-23a8-44a5-8250-4fb706e88184",
+      "stateVersion": 74,
+      "type": "observation.upserted",
+      "observation": {
+        "id": "f_1_0_AUTHORITY_CLAIM",
+        "code": "AUTHORITY_CLAIM",
+        "labelVi": "Tự nhận cơ quan/cán bộ",
+        "summaryVi": "Tôi là cán bộ công an, cần xác minh tài khoản của bạn.",
+        "evidenceIds": [
+          "f_1_0_AUTHORITY_CLAIM-e0"
+        ],
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:20.439Z",
+        "updatedAt": "2026-12-01T05:01:20.439Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.442Z",
+      "eventId": "d73c27b4-2f18-409d-8d1a-781911cf08a6",
+      "stateVersion": 75,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 3402,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "isFinal": false,
+        "revision": 22,
+        "assertionClauses": [
+          {
+            "start": 0,
+            "end": 44,
+            "assertionType": "negated"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.442Z",
+      "eventId": "2c0c8567-e606-470b-a39a-cfe23f038a91",
+      "stateVersion": 76,
+      "type": "evidence.upserted",
+      "evidence": {
+        "id": "f_1_1_DISCLOSE_SECRET-e0",
+        "utteranceId": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "quote": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "assertionType": "negated",
+        "source": "current_run",
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:20.439Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.442Z",
+      "eventId": "6fce0dfa-485a-419a-86f8-5bdeb57209e3",
+      "stateVersion": 77,
+      "type": "observation.upserted",
+      "observation": {
+        "id": "f_1_1_DISCLOSE_SECRET",
+        "code": "DISCLOSE_SECRET",
+        "labelVi": "Cung cấp bí mật xác thực",
+        "summaryVi": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "evidenceIds": [
+          "f_1_1_DISCLOSE_SECRET-e0"
+        ],
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:20.439Z",
+        "updatedAt": "2026-12-01T05:01:20.439Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.443Z",
+      "eventId": "23a82fa5-11c1-49b2-9a82-acd46ea431d5",
+      "stateVersion": 78,
+      "type": "policy.issued",
+      "decision": {
+        "id": "dec_e30a5a4f-25b6-4637-abee-251c0c585229_v1",
+        "level": "info",
+        "labelVi": "Thông tin",
+        "summaryVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo. Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "observationIds": [
+          "f_1_0_AUTHORITY_CLAIM"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "issuedAt": "2026-12-01T05:01:20.439Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:20.444Z",
+      "eventId": "425bd33e-8417-43e2-8299-1ed2d342e4bf",
+      "stateVersion": 79,
+      "type": "stage.updated",
+      "stage": {
+        "id": "policy_evaluation",
+        "labelVi": "Đánh giá rủi ro",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:22.746Z",
+      "eventId": "ca5bbbad-dcde-405c-ae7d-2bbb865dde26",
+      "stateVersion": 80,
+      "type": "stage.updated",
+      "stage": {
+        "id": "audio_ingestion",
+        "labelVi": "Nhận âm thanh",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:22.747Z",
+      "eventId": "7285e399-eee5-4226-b9ea-9cb4c5e5f908",
+      "stateVersion": 81,
+      "type": "stage.updated",
+      "stage": {
+        "id": "speech_to_text",
+        "labelVi": "Chuyển giọng nói thành văn bản",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:22.747Z",
+      "eventId": "4ef42596-63a0-4191-9cae-77ef44d9152c",
+      "stateVersion": 82,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 7302,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "isFinal": true,
+        "revision": 23,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:22.747Z",
+      "eventId": "b8cd469b-d186-4317-9e0f-c07179284431",
+      "stateVersion": 83,
+      "type": "evidence.retracted",
+      "evidenceId": "f_1_1_DISCLOSE_SECRET-e0"
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:22.748Z",
+      "eventId": "43b096c8-431a-4bea-9bde-5bb5ef21a523",
+      "stateVersion": 84,
+      "type": "observation.upserted",
+      "observation": {
+        "id": "f_1_1_DISCLOSE_SECRET",
+        "code": "DISCLOSE_SECRET",
+        "labelVi": "Cung cấp bí mật xác thực",
+        "summaryVi": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "evidenceIds": [
+          "f_1_1_DISCLOSE_SECRET-e0"
+        ],
+        "status": "retracted",
+        "createdAt": "2026-12-01T05:01:20.439Z",
+        "updatedAt": "2026-12-01T05:01:22.748Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.018Z",
+      "eventId": "8d1a5f0b-e787-4892-926b-06ed75cc5205",
+      "stateVersion": 85,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.948Z",
+      "eventId": "c588b228-d500-4379-885b-f26cd76af13a",
+      "stateVersion": 86,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "complete",
+        "measuredLatencyMs": 926.7
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.948Z",
+      "eventId": "b670bf47-00e7-43df-bdaa-cf10f984f8e6",
+      "stateVersion": 87,
+      "type": "stage.updated",
+      "stage": {
+        "id": "evidence_validation",
+        "labelVi": "Xác thực bằng chứng",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.949Z",
+      "eventId": "07b3b4c2-9a1c-435a-883f-efbf636f4208",
+      "stateVersion": 88,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "PROTECTED_USER",
+        "speakerLabelVi": "Bạn (giọng nói)",
+        "startedAtMs": 42,
+        "endedAtMs": 7302,
+        "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "isFinal": true,
+        "revision": 23,
+        "assertionClauses": [
+          {
+            "start": 0,
+            "end": 44,
+            "assertionType": "negated"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.949Z",
+      "eventId": "f73124f0-4cdf-46c1-b79d-529a9e8fc5ca",
+      "stateVersion": 89,
+      "type": "evidence.upserted",
+      "evidence": {
+        "id": "f_2_1_DISCLOSE_SECRET-e0",
+        "utteranceId": "stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0",
+        "quote": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "assertionType": "negated",
+        "source": "current_run",
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:23.949Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.949Z",
+      "eventId": "db9431d5-b20f-4c20-8f19-4b2ead0a9a07",
+      "stateVersion": 90,
+      "type": "observation.upserted",
+      "observation": {
+        "id": "f_2_1_DISCLOSE_SECRET",
+        "code": "DISCLOSE_SECRET",
+        "labelVi": "Cung cấp bí mật xác thực",
+        "summaryVi": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+        "evidenceIds": [
+          "f_2_1_DISCLOSE_SECRET-e0"
+        ],
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:23.949Z",
+        "updatedAt": "2026-12-01T05:01:23.949Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.949Z",
+      "eventId": "2914dbc3-b385-4737-a0b8-c45e1eea02a5",
+      "stateVersion": 91,
+      "type": "policy.issued",
+      "decision": {
+        "id": "dec_e30a5a4f-25b6-4637-abee-251c0c585229_v2",
+        "level": "info",
+        "labelVi": "Thông tin",
+        "summaryVi": "Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo. Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "reasonCodes": [
+          "RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION"
+        ],
+        "observationIds": [
+          "f_1_0_AUTHORITY_CLAIM"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "issuedAt": "2026-12-01T05:01:23.949Z",
+        "supersedesDecisionId": "dec_e30a5a4f-25b6-4637-abee-251c0c585229_v1"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:23.950Z",
+      "eventId": "aa864212-a159-4742-9d47-e057e7a65e93",
+      "stateVersion": 92,
+      "type": "stage.updated",
+      "stage": {
+        "id": "policy_evaluation",
+        "labelVi": "Đánh giá rủi ro",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:24.952Z",
+      "eventId": "90a05283-3409-435c-99c9-66a03d484c50",
+      "stateVersion": 93,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "t3",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "REMOTE_PARTICIPANT",
+        "speakerLabelVi": "Người gọi mẫu",
+        "startedAtMs": 9988,
+        "endedAtMs": 9988,
+        "text": "Bạn không được nói với ai về cuộc gọi này.",
+        "isFinal": true,
+        "revision": 1,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:27.024Z",
+      "eventId": "f435f951-a4aa-4a08-a485-971789652678",
+      "stateVersion": 94,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:28.144Z",
+      "eventId": "b7779a00-ee33-4186-8485-625ffc8ce3a8",
+      "stateVersion": 95,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "complete",
+        "measuredLatencyMs": 998.71
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:28.145Z",
+      "eventId": "72619358-dae0-4af0-9e9f-d1375d840e0e",
+      "stateVersion": 96,
+      "type": "stage.updated",
+      "stage": {
+        "id": "evidence_validation",
+        "labelVi": "Xác thực bằng chứng",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:28.145Z",
+      "eventId": "8813b92b-67b1-4dca-937f-bf9d1527c6ed",
+      "stateVersion": 97,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "t3",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "REMOTE_PARTICIPANT",
+        "speakerLabelVi": "Người gọi mẫu",
+        "startedAtMs": 9988,
+        "endedAtMs": 9988,
+        "text": "Bạn không được nói với ai về cuộc gọi này.",
+        "isFinal": true,
+        "revision": 1,
+        "assertionClauses": [
+          {
+            "start": 0,
+            "end": 42,
+            "assertionType": "direct"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:28.146Z",
+      "eventId": "d6f46fc3-636f-4f49-a05e-cc3e930e9c99",
+      "stateVersion": 98,
+      "type": "evidence.upserted",
+      "evidence": {
+        "id": "f_3_0_ISOLATION-e0",
+        "utteranceId": "t3",
+        "quote": "Bạn không được nói với ai về cuộc gọi này.",
+        "assertionType": "direct",
+        "source": "current_run",
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:28.145Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:28.147Z",
+      "eventId": "15668b59-5532-4104-844a-fabea77e16a5",
+      "stateVersion": 99,
+      "type": "observation.upserted",
+      "observation": {
+        "id": "f_3_0_ISOLATION",
+        "code": "ISOLATION",
+        "labelVi": "Cô lập hoặc hạn chế xác minh",
+        "summaryVi": "Bạn không được nói với ai về cuộc gọi này.",
+        "evidenceIds": [
+          "f_3_0_ISOLATION-e0"
+        ],
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:28.145Z",
+        "updatedAt": "2026-12-01T05:01:28.145Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:28.148Z",
+      "eventId": "adce800c-99a3-449d-bac0-e9a6335f1f5a",
+      "stateVersion": 100,
+      "type": "policy.issued",
+      "decision": {
+        "id": "dec_e30a5a4f-25b6-4637-abee-251c0c585229_v3",
+        "level": "caution",
+        "labelVi": "Cần thận trọng",
+        "summaryVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại. Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "reasonCodes": [
+          "RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL"
+        ],
+        "observationIds": [
+          "f_1_0_AUTHORITY_CLAIM",
+          "f_3_0_ISOLATION"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "issuedAt": "2026-12-01T05:01:28.145Z",
+        "supersedesDecisionId": "dec_e30a5a4f-25b6-4637-abee-251c0c585229_v2"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:28.149Z",
+      "eventId": "2ba08662-7862-4b9d-9389-5f90792c9ff6",
+      "stateVersion": 101,
+      "type": "stage.updated",
+      "stage": {
+        "id": "policy_evaluation",
+        "labelVi": "Đánh giá rủi ro",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:31.249Z",
+      "eventId": "b946234d-4258-419d-8ced-d683e8da8f74",
+      "stateVersion": 102,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "t4",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "REMOTE_PARTICIPANT",
+        "speakerLabelVi": "Người gọi mẫu",
+        "startedAtMs": 16286,
+        "endedAtMs": 16286,
+        "text": "Hãy chuyển tiền ngay để hoàn tất xác minh.",
+        "isFinal": true,
+        "revision": 1,
+        "assertionClauses": []
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:32.777Z",
+      "eventId": "8f5297ad-6d36-4aeb-859e-282f221c484b",
+      "stateVersion": 103,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "active"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.830Z",
+      "eventId": "f75a7f6f-924a-4162-a6c5-828d2634f279",
+      "stateVersion": 104,
+      "type": "stage.updated",
+      "stage": {
+        "id": "semantic_analysis",
+        "labelVi": "Phân tích ngữ nghĩa",
+        "status": "complete",
+        "measuredLatencyMs": 1046.57
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.830Z",
+      "eventId": "98d7dfc7-f90c-41f1-ad3f-67f4ad5987b5",
+      "stateVersion": 105,
+      "type": "stage.updated",
+      "stage": {
+        "id": "evidence_validation",
+        "labelVi": "Xác thực bằng chứng",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.831Z",
+      "eventId": "8f8395ff-e7ba-42e4-9fc7-64b4dc4e2549",
+      "stateVersion": 106,
+      "type": "transcript.upserted",
+      "utterance": {
+        "id": "t4",
+        "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+        "speakerId": "REMOTE_PARTICIPANT",
+        "speakerLabelVi": "Người gọi mẫu",
+        "startedAtMs": 16286,
+        "endedAtMs": 16286,
+        "text": "Hãy chuyển tiền ngay để hoàn tất xác minh.",
+        "isFinal": true,
+        "revision": 1,
+        "assertionClauses": [
+          {
+            "start": 0,
+            "end": 42,
+            "assertionType": "direct"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.831Z",
+      "eventId": "66742fa5-1cb6-484b-a603-236642562541",
+      "stateVersion": 107,
+      "type": "evidence.upserted",
+      "evidence": {
+        "id": "f_4_0_TRANSFER-e0",
+        "utteranceId": "t4",
+        "quote": "Hãy chuyển tiền ngay để hoàn tất xác minh.",
+        "assertionType": "direct",
+        "source": "current_run",
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:33.830Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.831Z",
+      "eventId": "8b81a30c-33d4-4622-8ee0-44a648d48b54",
+      "stateVersion": 108,
+      "type": "observation.upserted",
+      "observation": {
+        "id": "f_4_0_TRANSFER",
+        "code": "TRANSFER",
+        "labelVi": "Chuyển tiền",
+        "summaryVi": "Hãy chuyển tiền ngay để hoàn tất xác minh.",
+        "evidenceIds": [
+          "f_4_0_TRANSFER-e0"
+        ],
+        "status": "validated",
+        "createdAt": "2026-12-01T05:01:33.830Z",
+        "updatedAt": "2026-12-01T05:01:33.830Z"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.832Z",
+      "eventId": "e27a7dc7-a907-4f01-9493-b4910856fee1",
+      "stateVersion": 109,
+      "type": "policy.issued",
+      "decision": {
+        "id": "dec_e30a5a4f-25b6-4637-abee-251c0c585229_v4",
+        "level": "critical",
+        "labelVi": "Nguy cơ nghiêm trọng",
+        "summaryVi": "Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION) từ nội dung hội thoại. Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.",
+        "reasonCodes": [
+          "RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION"
+        ],
+        "observationIds": [
+          "f_1_0_AUTHORITY_CLAIM",
+          "f_3_0_ISOLATION",
+          "f_4_0_TRANSFER"
+        ],
+        "policyVersion": "callshield-policy-v1.0-feasibility",
+        "issuedAt": "2026-12-01T05:01:33.830Z",
+        "supersedesDecisionId": "dec_e30a5a4f-25b6-4637-abee-251c0c585229_v3"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.832Z",
+      "eventId": "3f64e221-a957-463c-88bf-fd311f7c06ea",
+      "stateVersion": 110,
+      "type": "stage.updated",
+      "stage": {
+        "id": "policy_evaluation",
+        "labelVi": "Đánh giá rủi ro",
+        "status": "complete"
+      }
+    },
+    {
+      "runId": "e30a5a4f-25b6-4637-abee-251c0c585229",
+      "epoch": 0,
+      "at": "2026-12-01T05:01:33.833Z",
+      "eventId": "6b3bea26-3b9f-47ac-b1bb-c658ddfdb08b",
+      "stateVersion": 111,
+      "type": "run.completed"
+    }
+  ],
+  "traces": {
+    "traces": [
+      {
+        "id": "8c2ea200-b34f-4455-91df-6c96db0f39c1",
+        "at": "2026-12-01T05:01:20.433Z",
+        "stage": "semantic_analysis",
+        "status": "ok",
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "callshield.semantic-extractor.v2.1-compact",
+        "latencyMs": 1349.9685999999992,
+        "inputTokens": 704,
+        "outputTokens": 153,
+        "errorCode": null,
+        "httpStatus": 200,
+        "wireValid": true,
+        "diagnostics": {
+          "input": "{\n  \"stateOmitted\": false,\n  \"spans\": [\n    {\n      \"sp\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n      \"spk\": \"PU\",\n      \"rev\": 22,\n      \"t\": [\n        42,\n        3402\n      ],\n      \"txt\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n    },\n    {\n      \"sp\": \"t2\",\n      \"spk\": \"RP\",\n      \"rev\": 1,\n      \"t\": [\n        3784,\n        3784\n      ],\n      \"txt\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n    }\n  ]\n}",
+          "rawModelOutput": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t2\",\n      \"q\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DISCLOSE_SECRET\",\n      \"ac\": \"PU\",\n      \"as\": \"NEGATED\",\n      \"sup\": \"S\",\n      \"sp\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n      \"q\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"PRESSURE_OR_INDUCEMENT\",\n  \"u\": []\n}",
+          "canonicalOutput": "{\n  \"findings\": [\n    {\n      \"kind\": \"CLAIM\",\n      \"taxonomyId\": \"AUTHORITY_CLAIM\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"spanId\": \"t2\",\n          \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"ACTION\",\n      \"taxonomyId\": \"DISCLOSE_SECRET\",\n      \"actor\": \"PROTECTED_USER\",\n      \"assertion\": \"NEGATED\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n          \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n        }\n      ]\n    }\n  ],\n  \"scenarioHypotheses\": [\n    \"SC01\"\n  ],\n  \"observedStage\": \"PRESSURE_OR_INDUCEMENT\",\n  \"uncertainties\": [],\n  \"truncated\": false\n}",
+          "validation": "{\n  \"schemaValid\": true,\n  \"rawCandidateCount\": 2,\n  \"acceptedFindingCount\": 2,\n  \"rejectedFindingCount\": 0,\n  \"invalidSpanRefCount\": 0,\n  \"quoteMismatchCount\": 0,\n  \"invalidTaxonomyCount\": 0,\n  \"semanticAdjustmentCount\": 0,\n  \"fabricatedEvidenceDetected\": false,\n  \"validatedFindings\": [\n    {\n      \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n      \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"observedAtMs\": 3784,\n      \"kind\": \"CLAIM\",\n      \"taxonomyId\": \"AUTHORITY_CLAIM\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n          \"spanId\": \"t2\",\n          \"revision\": 1,\n          \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n          \"startMs\": 3784,\n          \"endMs\": 3784,\n          \"speaker\": \"REMOTE_PARTICIPANT\",\n          \"provenance\": \"CURRENT_CALL\"\n        }\n      ],\n      \"status\": \"ACTIVE\",\n      \"sourcePath\": \"FAST_LLM\",\n      \"stateVersion\": 1,\n      \"consentEpoch\": 1\n    },\n    {\n      \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n      \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"observedAtMs\": 3784,\n      \"kind\": \"ACTION\",\n      \"taxonomyId\": \"DISCLOSE_SECRET\",\n      \"actor\": \"PROTECTED_USER\",\n      \"assertion\": \"NEGATED\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n          \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n          \"revision\": 22,\n          \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n          \"startMs\": 42,\n          \"endMs\": 3402,\n          \"speaker\": \"PROTECTED_USER\",\n          \"provenance\": \"CURRENT_CALL\"\n        }\n      ],\n      \"status\": \"ACTIVE\",\n      \"sourcePath\": \"FAST_LLM\",\n      \"stateVersion\": 1,\n      \"consentEpoch\": 1\n    }\n  ],\n  \"retractedTargets\": [],\n  \"parsedExtraction\": {\n    \"findings\": [\n      {\n        \"kind\": \"CLAIM\",\n        \"taxonomyId\": \"AUTHORITY_CLAIM\",\n        \"actor\": \"REMOTE_PARTICIPANT\",\n        \"assertion\": \"DIRECT\",\n        \"observationSupport\": \"SUPPORTED\",\n        \"evidence\": [\n          {\n            \"spanId\": \"t2\",\n            \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n          }\n        ]\n      },\n      {\n        \"kind\": \"ACTION\",\n        \"taxonomyId\": \"DISCLOSE_SECRET\",\n        \"actor\": \"PROTECTED_USER\",\n        \"assertion\": \"NEGATED\",\n        \"observationSupport\": \"SUPPORTED\",\n        \"evidence\": [\n          {\n            \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n            \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n          }\n        ]\n      }\n    ],\n    \"scenarioHypotheses\": [\n      \"SC01\"\n    ],\n    \"observedStage\": \"PRESSURE_OR_INDUCEMENT\",\n    \"uncertainties\": [],\n    \"truncated\": false\n  },\n  \"errors\": []\n}",
+          "stateBefore": "[]",
+          "stateAfter": "[\n  {\n    \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"CLAIM\",\n    \"taxonomyId\": \"AUTHORITY_CLAIM\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t2\",\n        \"revision\": 1,\n        \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n        \"startMs\": 3784,\n        \"endMs\": 3784,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"PROTECTED_USER\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 22,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 3402,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  }\n]",
+          "policyDecision": "{\n  \"decisionId\": \"dec_e30a5a4f-25b6-4637-abee-251c0c585229_v1\",\n  \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n  \"stateVersion\": 1,\n  \"consentEpoch\": 1,\n  \"riskLevel\": \"INFO\",\n  \"analysisStatus\": \"OK\",\n  \"intervention\": \"NONE\",\n  \"scenarioLabels\": [\n    \"SC01\"\n  ],\n  \"observedStage\": \"CONTEXT_ESTABLISHED\",\n  \"activeFindingIds\": [\n    \"f_1_0_AUTHORITY_CLAIM\"\n  ],\n  \"evidenceRefs\": [\n    {\n      \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"spanId\": \"t2\",\n      \"revision\": 1,\n      \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n      \"startMs\": 3784,\n      \"endMs\": 3784,\n      \"speaker\": \"REMOTE_PARTICIPANT\",\n      \"provenance\": \"CURRENT_CALL\"\n    }\n  ],\n  \"reasonCodes\": [\n    \"RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION\"\n  ],\n  \"reasonVi\": \"Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.\",\n  \"uncertainty\": [\n    \"Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.\"\n  ],\n  \"recommendedActionVi\": \"Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.\",\n  \"playbookId\": \"PB_AUTHORITY\",\n  \"knowledgeFactIds\": [\n    \"K01\",\n    \"K02\",\n    \"K08\",\n    \"K09\"\n  ],\n  \"verificationRouteIds\": [\n    \"D_POLICE\",\n    \"D_TRUSTED\"\n  ],\n  \"policyVersion\": \"callshield-policy-v1.0-feasibility\",\n  \"kbVersion\": \"1.0.0-proposed-compiled-v2.1\"\n}",
+          "jobId": "job_e30a5a4f-25b6-4637-abee-251c0c585229_1",
+          "finishReason": "STOP",
+          "usedDegradedFallback": false,
+          "analysisIntervalMs": 4000,
+          "cadenceWaitMs": 478.16430000000037,
+          "transcriptToDecisionMs": 1897.0343000000003
+        }
+      },
+      {
+        "id": "67f6ca7a-0081-4416-8417-2f9d554cee73",
+        "at": "2026-12-01T05:01:23.947Z",
+        "stage": "semantic_analysis",
+        "status": "ok",
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "callshield.semantic-extractor.v2.1-compact",
+        "latencyMs": 928.0581000000002,
+        "inputTokens": 762,
+        "outputTokens": 133,
+        "errorCode": null,
+        "httpStatus": 200,
+        "wireValid": true,
+        "diagnostics": {
+          "input": "{\n  \"st\": [\n    {\n      \"fid\": \"f_1_0_AUTHORITY_CLAIM\",\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"SUPPORTED\",\n      \"at\": 3784,\n      \"sp\": [\n        \"t2\"\n      ],\n      \"pv\": \"CURRENT_CALL\"\n    }\n  ],\n  \"stateOmitted\": false,\n  \"spans\": [\n    {\n      \"sp\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n      \"spk\": \"PU\",\n      \"rev\": 23,\n      \"t\": [\n        42,\n        7302\n      ],\n      \"txt\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n    },\n    {\n      \"sp\": \"t2\",\n      \"spk\": \"RP\",\n      \"rev\": 1,\n      \"t\": [\n        3784,\n        3784\n      ],\n      \"txt\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n    }\n  ]\n}",
+          "rawModelOutput": "{\n  \"f\": [\n    {\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t2\",\n      \"q\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n    },\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"DISCLOSE_SECRET\",\n      \"ac\": \"RP\",\n      \"as\": \"NEGATED\",\n      \"sup\": \"S\",\n      \"sp\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n      \"q\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n    }\n  ],\n  \"tr\": false\n}",
+          "canonicalOutput": "{\n  \"findings\": [\n    {\n      \"kind\": \"CLAIM\",\n      \"taxonomyId\": \"AUTHORITY_CLAIM\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"spanId\": \"t2\",\n          \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n        }\n      ]\n    },\n    {\n      \"kind\": \"ACTION\",\n      \"taxonomyId\": \"DISCLOSE_SECRET\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"NEGATED\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n          \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n        }\n      ]\n    }\n  ],\n  \"scenarioHypotheses\": [],\n  \"uncertainties\": [],\n  \"truncated\": false\n}",
+          "validation": "{\n  \"schemaValid\": true,\n  \"rawCandidateCount\": 2,\n  \"acceptedFindingCount\": 2,\n  \"rejectedFindingCount\": 0,\n  \"invalidSpanRefCount\": 0,\n  \"quoteMismatchCount\": 0,\n  \"invalidTaxonomyCount\": 0,\n  \"semanticAdjustmentCount\": 0,\n  \"fabricatedEvidenceDetected\": false,\n  \"validatedFindings\": [\n    {\n      \"findingId\": \"f_2_0_AUTHORITY_CLAIM\",\n      \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"observedAtMs\": 7302,\n      \"kind\": \"CLAIM\",\n      \"taxonomyId\": \"AUTHORITY_CLAIM\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n          \"spanId\": \"t2\",\n          \"revision\": 1,\n          \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n          \"startMs\": 3784,\n          \"endMs\": 3784,\n          \"speaker\": \"REMOTE_PARTICIPANT\",\n          \"provenance\": \"CURRENT_CALL\"\n        }\n      ],\n      \"status\": \"ACTIVE\",\n      \"sourcePath\": \"FAST_LLM\",\n      \"stateVersion\": 2,\n      \"consentEpoch\": 1\n    },\n    {\n      \"findingId\": \"f_2_1_DISCLOSE_SECRET\",\n      \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"observedAtMs\": 7302,\n      \"kind\": \"ACTION\",\n      \"taxonomyId\": \"DISCLOSE_SECRET\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"NEGATED\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n          \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n          \"revision\": 23,\n          \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n          \"startMs\": 42,\n          \"endMs\": 7302,\n          \"speaker\": \"PROTECTED_USER\",\n          \"provenance\": \"CURRENT_CALL\"\n        }\n      ],\n      \"status\": \"ACTIVE\",\n      \"sourcePath\": \"FAST_LLM\",\n      \"stateVersion\": 2,\n      \"consentEpoch\": 1\n    }\n  ],\n  \"retractedTargets\": [],\n  \"parsedExtraction\": {\n    \"findings\": [\n      {\n        \"kind\": \"CLAIM\",\n        \"taxonomyId\": \"AUTHORITY_CLAIM\",\n        \"actor\": \"REMOTE_PARTICIPANT\",\n        \"assertion\": \"DIRECT\",\n        \"observationSupport\": \"SUPPORTED\",\n        \"evidence\": [\n          {\n            \"spanId\": \"t2\",\n            \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n          }\n        ]\n      },\n      {\n        \"kind\": \"ACTION\",\n        \"taxonomyId\": \"DISCLOSE_SECRET\",\n        \"actor\": \"REMOTE_PARTICIPANT\",\n        \"assertion\": \"NEGATED\",\n        \"observationSupport\": \"SUPPORTED\",\n        \"evidence\": [\n          {\n            \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n            \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n          }\n        ]\n      }\n    ],\n    \"scenarioHypotheses\": [],\n    \"uncertainties\": [],\n    \"truncated\": false\n  },\n  \"errors\": []\n}",
+          "stateBefore": "[\n  {\n    \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"CLAIM\",\n    \"taxonomyId\": \"AUTHORITY_CLAIM\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t2\",\n        \"revision\": 1,\n        \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n        \"startMs\": 3784,\n        \"endMs\": 3784,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"PROTECTED_USER\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 22,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 3402,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"RETRACTED\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  }\n]",
+          "stateAfter": "[\n  {\n    \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"CLAIM\",\n    \"taxonomyId\": \"AUTHORITY_CLAIM\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t2\",\n        \"revision\": 1,\n        \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n        \"startMs\": 3784,\n        \"endMs\": 3784,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"PROTECTED_USER\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 22,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 3402,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"RETRACTED\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_2_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 7302,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 23,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 7302,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 2,\n    \"consentEpoch\": 1\n  }\n]",
+          "policyDecision": "{\n  \"decisionId\": \"dec_e30a5a4f-25b6-4637-abee-251c0c585229_v2\",\n  \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n  \"stateVersion\": 2,\n  \"consentEpoch\": 1,\n  \"riskLevel\": \"INFO\",\n  \"analysisStatus\": \"OK\",\n  \"intervention\": \"NONE\",\n  \"scenarioLabels\": [\n    \"SC01\"\n  ],\n  \"observedStage\": \"CONTEXT_ESTABLISHED\",\n  \"activeFindingIds\": [\n    \"f_1_0_AUTHORITY_CLAIM\"\n  ],\n  \"evidenceRefs\": [\n    {\n      \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"spanId\": \"t2\",\n      \"revision\": 1,\n      \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n      \"startMs\": 3784,\n      \"endMs\": 3784,\n      \"speaker\": \"REMOTE_PARTICIPANT\",\n      \"provenance\": \"CURRENT_CALL\"\n    }\n  ],\n  \"reasonCodes\": [\n    \"RULE_INFO_NO_ACTIONABLE_MANIPULATION_COMBINATION\"\n  ],\n  \"reasonVi\": \"Chưa ghi nhận tổ hợp thao túng hoặc yêu cầu nhạy cảm cần cảnh báo.\",\n  \"uncertainty\": [\n    \"Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.\"\n  ],\n  \"recommendedActionVi\": \"Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.\",\n  \"playbookId\": \"PB_AUTHORITY\",\n  \"knowledgeFactIds\": [\n    \"K01\",\n    \"K02\",\n    \"K08\",\n    \"K09\"\n  ],\n  \"verificationRouteIds\": [\n    \"D_POLICE\",\n    \"D_TRUSTED\"\n  ],\n  \"policyVersion\": \"callshield-policy-v1.0-feasibility\",\n  \"kbVersion\": \"1.0.0-proposed-compiled-v2.1\"\n}",
+          "jobId": "job_e30a5a4f-25b6-4637-abee-251c0c585229_2",
+          "finishReason": "STOP",
+          "usedDegradedFallback": false,
+          "analysisIntervalMs": 4000,
+          "cadenceWaitMs": 270.21639999999934,
+          "transcriptToDecisionMs": 1199.6163999999994
+        }
+      },
+      {
+        "id": "bc5b6ec9-dcb5-4f37-af7e-ee397b982b65",
+        "at": "2026-12-01T05:01:28.142Z",
+        "stage": "semantic_analysis",
+        "status": "ok",
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "callshield.semantic-extractor.v2.1-compact",
+        "latencyMs": 1116.6857999999993,
+        "inputTokens": 893,
+        "outputTokens": 113,
+        "errorCode": null,
+        "httpStatus": 200,
+        "wireValid": true,
+        "diagnostics": {
+          "input": "{\n  \"st\": [\n    {\n      \"fid\": \"f_1_0_AUTHORITY_CLAIM\",\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"SUPPORTED\",\n      \"at\": 3784,\n      \"sp\": [\n        \"t2\"\n      ],\n      \"pv\": \"CURRENT_CALL\"\n    },\n    {\n      \"fid\": \"f_2_1_DISCLOSE_SECRET\",\n      \"k\": \"ACTION\",\n      \"id\": \"DISCLOSE_SECRET\",\n      \"ac\": \"RP\",\n      \"as\": \"NEGATED\",\n      \"sup\": \"SUPPORTED\",\n      \"at\": 7302,\n      \"sp\": [\n        \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\"\n      ],\n      \"pv\": \"CURRENT_CALL\"\n    }\n  ],\n  \"stateOmitted\": false,\n  \"spans\": [\n    {\n      \"sp\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n      \"spk\": \"PU\",\n      \"rev\": 23,\n      \"t\": [\n        42,\n        7302\n      ],\n      \"txt\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n    },\n    {\n      \"sp\": \"t2\",\n      \"spk\": \"RP\",\n      \"rev\": 1,\n      \"t\": [\n        3784,\n        3784\n      ],\n      \"txt\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n    },\n    {\n      \"sp\": \"t3\",\n      \"spk\": \"RP\",\n      \"rev\": 1,\n      \"t\": [\n        9988,\n        9988\n      ],\n      \"txt\": \"Bạn không được nói với ai về cuộc gọi này.\"\n    }\n  ]\n}",
+          "rawModelOutput": "{\n  \"f\": [\n    {\n      \"k\": \"TACTIC\",\n      \"id\": \"ISOLATION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t3\",\n      \"q\": \"Bạn không được nói với ai về cuộc gọi này.\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"PRESSURE_OR_INDUCEMENT\",\n  \"u\": [\n    \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n    \"t2\",\n    \"t3\"\n  ]\n}",
+          "canonicalOutput": "{\n  \"findings\": [\n    {\n      \"kind\": \"TACTIC\",\n      \"taxonomyId\": \"ISOLATION\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"spanId\": \"t3\",\n          \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\"\n        }\n      ]\n    }\n  ],\n  \"scenarioHypotheses\": [\n    \"SC01\"\n  ],\n  \"observedStage\": \"PRESSURE_OR_INDUCEMENT\",\n  \"uncertainties\": [\n    \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n    \"t2\",\n    \"t3\"\n  ],\n  \"truncated\": false\n}",
+          "validation": "{\n  \"schemaValid\": true,\n  \"rawCandidateCount\": 1,\n  \"acceptedFindingCount\": 1,\n  \"rejectedFindingCount\": 0,\n  \"invalidSpanRefCount\": 0,\n  \"quoteMismatchCount\": 0,\n  \"invalidTaxonomyCount\": 0,\n  \"semanticAdjustmentCount\": 0,\n  \"fabricatedEvidenceDetected\": false,\n  \"validatedFindings\": [\n    {\n      \"findingId\": \"f_3_0_ISOLATION\",\n      \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"observedAtMs\": 9988,\n      \"kind\": \"TACTIC\",\n      \"taxonomyId\": \"ISOLATION\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n          \"spanId\": \"t3\",\n          \"revision\": 1,\n          \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\",\n          \"startMs\": 9988,\n          \"endMs\": 9988,\n          \"speaker\": \"REMOTE_PARTICIPANT\",\n          \"provenance\": \"CURRENT_CALL\"\n        }\n      ],\n      \"status\": \"ACTIVE\",\n      \"sourcePath\": \"FAST_LLM\",\n      \"stateVersion\": 3,\n      \"consentEpoch\": 1\n    }\n  ],\n  \"retractedTargets\": [],\n  \"parsedExtraction\": {\n    \"findings\": [\n      {\n        \"kind\": \"TACTIC\",\n        \"taxonomyId\": \"ISOLATION\",\n        \"actor\": \"REMOTE_PARTICIPANT\",\n        \"assertion\": \"DIRECT\",\n        \"observationSupport\": \"SUPPORTED\",\n        \"evidence\": [\n          {\n            \"spanId\": \"t3\",\n            \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\"\n          }\n        ]\n      }\n    ],\n    \"scenarioHypotheses\": [\n      \"SC01\"\n    ],\n    \"observedStage\": \"PRESSURE_OR_INDUCEMENT\",\n    \"uncertainties\": [\n      \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n      \"t2\",\n      \"t3\"\n    ],\n    \"truncated\": false\n  },\n  \"errors\": []\n}",
+          "stateBefore": "[\n  {\n    \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"CLAIM\",\n    \"taxonomyId\": \"AUTHORITY_CLAIM\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t2\",\n        \"revision\": 1,\n        \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n        \"startMs\": 3784,\n        \"endMs\": 3784,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"PROTECTED_USER\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 22,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 3402,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"RETRACTED\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_2_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 7302,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 23,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 7302,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 2,\n    \"consentEpoch\": 1\n  }\n]",
+          "stateAfter": "[\n  {\n    \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"CLAIM\",\n    \"taxonomyId\": \"AUTHORITY_CLAIM\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t2\",\n        \"revision\": 1,\n        \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n        \"startMs\": 3784,\n        \"endMs\": 3784,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"PROTECTED_USER\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 22,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 3402,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"RETRACTED\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_2_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 7302,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 23,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 7302,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 2,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_3_0_ISOLATION\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 9988,\n    \"kind\": \"TACTIC\",\n    \"taxonomyId\": \"ISOLATION\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t3\",\n        \"revision\": 1,\n        \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\",\n        \"startMs\": 9988,\n        \"endMs\": 9988,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 3,\n    \"consentEpoch\": 1\n  }\n]",
+          "policyDecision": "{\n  \"decisionId\": \"dec_e30a5a4f-25b6-4637-abee-251c0c585229_v3\",\n  \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n  \"stateVersion\": 3,\n  \"consentEpoch\": 1,\n  \"riskLevel\": \"CAUTION\",\n  \"analysisStatus\": \"OK\",\n  \"intervention\": \"REMIND\",\n  \"scenarioLabels\": [\n    \"SC01\"\n  ],\n  \"observedStage\": \"PRESSURE_OR_INDUCEMENT\",\n  \"activeFindingIds\": [\n    \"f_1_0_AUTHORITY_CLAIM\",\n    \"f_3_0_ISOLATION\"\n  ],\n  \"evidenceRefs\": [\n    {\n      \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"spanId\": \"t2\",\n      \"revision\": 1,\n      \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n      \"startMs\": 3784,\n      \"endMs\": 3784,\n      \"speaker\": \"REMOTE_PARTICIPANT\",\n      \"provenance\": \"CURRENT_CALL\"\n    },\n    {\n      \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"spanId\": \"t3\",\n      \"revision\": 1,\n      \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\",\n      \"startMs\": 9988,\n      \"endMs\": 9988,\n      \"speaker\": \"REMOTE_PARTICIPANT\",\n      \"provenance\": \"CURRENT_CALL\"\n    }\n  ],\n  \"reasonCodes\": [\n    \"RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL\"\n  ],\n  \"reasonVi\": \"Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CAUTION_UNVERIFIED_CLAIM_WITH_SIGNAL) từ nội dung hội thoại.\",\n  \"uncertainty\": [\n    \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n    \"t2\",\n    \"t3\",\n    \"Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.\"\n  ],\n  \"recommendedActionVi\": \"Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.\",\n  \"playbookId\": \"PB_AUTHORITY\",\n  \"knowledgeFactIds\": [\n    \"K01\",\n    \"K02\",\n    \"K08\",\n    \"K09\"\n  ],\n  \"verificationRouteIds\": [\n    \"D_POLICE\",\n    \"D_TRUSTED\"\n  ],\n  \"policyVersion\": \"callshield-policy-v1.0-feasibility\",\n  \"kbVersion\": \"1.0.0-proposed-compiled-v2.1\"\n}",
+          "jobId": "job_e30a5a4f-25b6-4637-abee-251c0c585229_3",
+          "finishReason": "STOP",
+          "usedDegradedFallback": false,
+          "analysisIntervalMs": 4000,
+          "cadenceWaitMs": 2071.8241,
+          "transcriptToDecisionMs": 3190.8540999999996
+        }
+      },
+      {
+        "id": "4add023b-b03a-4a58-8c80-c9fddcd409b8",
+        "at": "2026-12-01T05:01:33.827Z",
+        "stage": "semantic_analysis",
+        "status": "ok",
+        "model": "gemini-3.5-flash-lite",
+        "promptVersion": "callshield.semantic-extractor.v2.1-compact",
+        "latencyMs": 1049.3703999999998,
+        "inputTokens": 988,
+        "outputTokens": 117,
+        "errorCode": null,
+        "httpStatus": 200,
+        "wireValid": true,
+        "diagnostics": {
+          "input": "{\n  \"st\": [\n    {\n      \"fid\": \"f_1_0_AUTHORITY_CLAIM\",\n      \"k\": \"CLAIM\",\n      \"id\": \"AUTHORITY_CLAIM\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"SUPPORTED\",\n      \"at\": 3784,\n      \"sp\": [\n        \"t2\"\n      ],\n      \"pv\": \"CURRENT_CALL\"\n    },\n    {\n      \"fid\": \"f_2_1_DISCLOSE_SECRET\",\n      \"k\": \"ACTION\",\n      \"id\": \"DISCLOSE_SECRET\",\n      \"ac\": \"RP\",\n      \"as\": \"NEGATED\",\n      \"sup\": \"SUPPORTED\",\n      \"at\": 7302,\n      \"sp\": [\n        \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\"\n      ],\n      \"pv\": \"CURRENT_CALL\"\n    },\n    {\n      \"fid\": \"f_3_0_ISOLATION\",\n      \"k\": \"TACTIC\",\n      \"id\": \"ISOLATION\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"SUPPORTED\",\n      \"at\": 9988,\n      \"sp\": [\n        \"t3\"\n      ],\n      \"pv\": \"CURRENT_CALL\"\n    }\n  ],\n  \"stateOmitted\": false,\n  \"spans\": [\n    {\n      \"sp\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n      \"spk\": \"PU\",\n      \"rev\": 23,\n      \"t\": [\n        42,\n        7302\n      ],\n      \"txt\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\"\n    },\n    {\n      \"sp\": \"t2\",\n      \"spk\": \"RP\",\n      \"rev\": 1,\n      \"t\": [\n        3784,\n        3784\n      ],\n      \"txt\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\"\n    },\n    {\n      \"sp\": \"t3\",\n      \"spk\": \"RP\",\n      \"rev\": 1,\n      \"t\": [\n        9988,\n        9988\n      ],\n      \"txt\": \"Bạn không được nói với ai về cuộc gọi này.\"\n    },\n    {\n      \"sp\": \"t4\",\n      \"spk\": \"RP\",\n      \"rev\": 1,\n      \"t\": [\n        16286,\n        16286\n      ],\n      \"txt\": \"Hãy chuyển tiền ngay để hoàn tất xác minh.\"\n    }\n  ]\n}",
+          "rawModelOutput": "{\n  \"f\": [\n    {\n      \"k\": \"ACTION\",\n      \"id\": \"TRANSFER\",\n      \"ac\": \"RP\",\n      \"as\": \"DIRECT\",\n      \"sup\": \"S\",\n      \"sp\": \"t4\",\n      \"q\": \"Hãy chuyển tiền ngay để hoàn tất xác minh.\"\n    }\n  ],\n  \"tr\": false,\n  \"sc\": [\n    \"SC01\"\n  ],\n  \"stg\": \"ACTION_REQUEST\",\n  \"u\": []\n}",
+          "canonicalOutput": "{\n  \"findings\": [\n    {\n      \"kind\": \"ACTION\",\n      \"taxonomyId\": \"TRANSFER\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"spanId\": \"t4\",\n          \"quote\": \"Hãy chuyển tiền ngay để hoàn tất xác minh.\"\n        }\n      ]\n    }\n  ],\n  \"scenarioHypotheses\": [\n    \"SC01\"\n  ],\n  \"observedStage\": \"ACTION_REQUEST\",\n  \"uncertainties\": [],\n  \"truncated\": false\n}",
+          "validation": "{\n  \"schemaValid\": true,\n  \"rawCandidateCount\": 1,\n  \"acceptedFindingCount\": 1,\n  \"rejectedFindingCount\": 0,\n  \"invalidSpanRefCount\": 0,\n  \"quoteMismatchCount\": 0,\n  \"invalidTaxonomyCount\": 0,\n  \"semanticAdjustmentCount\": 0,\n  \"fabricatedEvidenceDetected\": false,\n  \"validatedFindings\": [\n    {\n      \"findingId\": \"f_4_0_TRANSFER\",\n      \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"observedAtMs\": 16286,\n      \"kind\": \"ACTION\",\n      \"taxonomyId\": \"TRANSFER\",\n      \"actor\": \"REMOTE_PARTICIPANT\",\n      \"assertion\": \"DIRECT\",\n      \"observationSupport\": \"SUPPORTED\",\n      \"evidence\": [\n        {\n          \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n          \"spanId\": \"t4\",\n          \"revision\": 1,\n          \"quote\": \"Hãy chuyển tiền ngay để hoàn tất xác minh.\",\n          \"startMs\": 16286,\n          \"endMs\": 16286,\n          \"speaker\": \"REMOTE_PARTICIPANT\",\n          \"provenance\": \"CURRENT_CALL\"\n        }\n      ],\n      \"status\": \"ACTIVE\",\n      \"sourcePath\": \"FAST_LLM\",\n      \"stateVersion\": 4,\n      \"consentEpoch\": 1\n    }\n  ],\n  \"retractedTargets\": [],\n  \"parsedExtraction\": {\n    \"findings\": [\n      {\n        \"kind\": \"ACTION\",\n        \"taxonomyId\": \"TRANSFER\",\n        \"actor\": \"REMOTE_PARTICIPANT\",\n        \"assertion\": \"DIRECT\",\n        \"observationSupport\": \"SUPPORTED\",\n        \"evidence\": [\n          {\n            \"spanId\": \"t4\",\n            \"quote\": \"Hãy chuyển tiền ngay để hoàn tất xác minh.\"\n          }\n        ]\n      }\n    ],\n    \"scenarioHypotheses\": [\n      \"SC01\"\n    ],\n    \"observedStage\": \"ACTION_REQUEST\",\n    \"uncertainties\": [],\n    \"truncated\": false\n  },\n  \"errors\": []\n}",
+          "stateBefore": "[\n  {\n    \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"CLAIM\",\n    \"taxonomyId\": \"AUTHORITY_CLAIM\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t2\",\n        \"revision\": 1,\n        \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n        \"startMs\": 3784,\n        \"endMs\": 3784,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"PROTECTED_USER\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 22,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 3402,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"RETRACTED\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_2_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 7302,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 23,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 7302,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 2,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_3_0_ISOLATION\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 9988,\n    \"kind\": \"TACTIC\",\n    \"taxonomyId\": \"ISOLATION\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t3\",\n        \"revision\": 1,\n        \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\",\n        \"startMs\": 9988,\n        \"endMs\": 9988,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 3,\n    \"consentEpoch\": 1\n  }\n]",
+          "stateAfter": "[\n  {\n    \"findingId\": \"f_1_0_AUTHORITY_CLAIM\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"CLAIM\",\n    \"taxonomyId\": \"AUTHORITY_CLAIM\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t2\",\n        \"revision\": 1,\n        \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n        \"startMs\": 3784,\n        \"endMs\": 3784,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_1_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 3784,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"PROTECTED_USER\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 22,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 3402,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"RETRACTED\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 1,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_2_1_DISCLOSE_SECRET\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 7302,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"DISCLOSE_SECRET\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"NEGATED\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"stt-62a17f82-b9fd-4edc-a8e2-0de005794aa1_0\",\n        \"revision\": 23,\n        \"quote\": \"Bạn không được chia sẻ mã OTP với bất kỳ ai.\",\n        \"startMs\": 42,\n        \"endMs\": 7302,\n        \"speaker\": \"PROTECTED_USER\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 2,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_3_0_ISOLATION\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 9988,\n    \"kind\": \"TACTIC\",\n    \"taxonomyId\": \"ISOLATION\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t3\",\n        \"revision\": 1,\n        \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\",\n        \"startMs\": 9988,\n        \"endMs\": 9988,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 3,\n    \"consentEpoch\": 1\n  },\n  {\n    \"findingId\": \"f_4_0_TRANSFER\",\n    \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n    \"observedAtMs\": 16286,\n    \"kind\": \"ACTION\",\n    \"taxonomyId\": \"TRANSFER\",\n    \"actor\": \"REMOTE_PARTICIPANT\",\n    \"assertion\": \"DIRECT\",\n    \"observationSupport\": \"SUPPORTED\",\n    \"evidence\": [\n      {\n        \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n        \"spanId\": \"t4\",\n        \"revision\": 1,\n        \"quote\": \"Hãy chuyển tiền ngay để hoàn tất xác minh.\",\n        \"startMs\": 16286,\n        \"endMs\": 16286,\n        \"speaker\": \"REMOTE_PARTICIPANT\",\n        \"provenance\": \"CURRENT_CALL\"\n      }\n    ],\n    \"status\": \"ACTIVE\",\n    \"sourcePath\": \"FAST_LLM\",\n    \"stateVersion\": 4,\n    \"consentEpoch\": 1\n  }\n]",
+          "policyDecision": "{\n  \"decisionId\": \"dec_e30a5a4f-25b6-4637-abee-251c0c585229_v4\",\n  \"callId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n  \"stateVersion\": 4,\n  \"consentEpoch\": 1,\n  \"riskLevel\": \"CRITICAL\",\n  \"analysisStatus\": \"OK\",\n  \"intervention\": \"END_AND_VERIFY\",\n  \"scenarioLabels\": [\n    \"SC01\"\n  ],\n  \"observedStage\": \"ACTION_REQUEST\",\n  \"activeFindingIds\": [\n    \"f_1_0_AUTHORITY_CLAIM\",\n    \"f_3_0_ISOLATION\",\n    \"f_4_0_TRANSFER\"\n  ],\n  \"evidenceRefs\": [\n    {\n      \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"spanId\": \"t2\",\n      \"revision\": 1,\n      \"quote\": \"Tôi là cán bộ công an, cần xác minh tài khoản của bạn.\",\n      \"startMs\": 3784,\n      \"endMs\": 3784,\n      \"speaker\": \"REMOTE_PARTICIPANT\",\n      \"provenance\": \"CURRENT_CALL\"\n    },\n    {\n      \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"spanId\": \"t3\",\n      \"revision\": 1,\n      \"quote\": \"Bạn không được nói với ai về cuộc gọi này.\",\n      \"startMs\": 9988,\n      \"endMs\": 9988,\n      \"speaker\": \"REMOTE_PARTICIPANT\",\n      \"provenance\": \"CURRENT_CALL\"\n    },\n    {\n      \"sourceCallId\": \"e30a5a4f-25b6-4637-abee-251c0c585229\",\n      \"spanId\": \"t4\",\n      \"revision\": 1,\n      \"quote\": \"Hãy chuyển tiền ngay để hoàn tất xác minh.\",\n      \"startMs\": 16286,\n      \"endMs\": 16286,\n      \"speaker\": \"REMOTE_PARTICIPANT\",\n      \"provenance\": \"CURRENT_CALL\"\n    }\n  ],\n  \"reasonCodes\": [\n    \"RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION\"\n  ],\n  \"reasonVi\": \"Yêu cầu pháp lý chưa được xác minh: phát hiện tổ hợp tín hiệu (RULE_CRIT_COERCION_PLUS_HIGH_RISK_ACTION) từ nội dung hội thoại.\",\n  \"uncertainty\": [\n    \"Danh tính thực tế của người gọi chưa được xác minh kỹ thuật.\"\n  ],\n  \"recommendedActionVi\": \"Không chuyển tiền hoặc cung cấp bí mật theo yêu cầu chưa xác minh. Liên hệ cơ quan Công an qua kênh độc lập.\",\n  \"playbookId\": \"PB_AUTHORITY\",\n  \"knowledgeFactIds\": [\n    \"K01\",\n    \"K02\",\n    \"K08\",\n    \"K09\"\n  ],\n  \"verificationRouteIds\": [\n    \"D_POLICE\",\n    \"D_TRUSTED\"\n  ],\n  \"policyVersion\": \"callshield-policy-v1.0-feasibility\",\n  \"kbVersion\": \"1.0.0-proposed-compiled-v2.1\"\n}",
+          "jobId": "job_e30a5a4f-25b6-4637-abee-251c0c585229_4",
+          "finishReason": "STOP",
+          "usedDegradedFallback": false,
+          "analysisIntervalMs": 4000,
+          "cadenceWaitMs": 1526.8817999999992,
+          "transcriptToDecisionMs": 2578.6017999999995
+        }
+      }
+    ]
+  },
+  "completed": true,
+  "sourceAfter": {
+    "ai-core\\contracts.js": "83cbe0d57aeca35c835f52949777609f55c61052a7ae4f125de515bb6e1af4ef",
+    "ai-core\\deadline_scheduler.js": "04841eca1be283a5e54e369b3b4bb2b6ec5690323910e23c445287da290cf7e2",
+    "ai-core\\deterministic_signals.js": "6a7d1702ce60e307797d34878090732998f88c9983de06136a08e254c21897da",
+    "ai-core\\extractor_v2_1_compact.js": "2b8699d158cf5a377a9d71e0013f2933b9b8622caab5d1ccc286627687469d5e",
+    "ai-core\\extractor_v2_compact.js": "81bc3b6016cb444addf42cdfb28584302adb0b46594d188ab3935c52bcac6906",
+    "ai-core\\gemini_adapter.js": "a74e836b199f58ab726d8db10dfcd41a8c12cdc997743a1110663e5efbc80341",
+    "ai-core\\index.js": "487ee8183398f950ddade1bc92972324fae7e99e13015a9f9302183b05a36712",
+    "ai-core\\interfaces.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "ai-core\\kb_compiler.js": "5b69664693d0d794c3066a42b524bd3f6c7c6f6b687f132831211bb366a7d31b",
+    "ai-core\\policy_engine.js": "e7686de2f9d04f8f8d6000b1f301a20ad2d76dbf7810ff81b9d64da5289657ea",
+    "ai-core\\safe_fallback.js": "c81bd2be8a51b5adb108095cd920ce8fa604593617482c57dd8592355d474e04",
+    "ai-core\\session.js": "3a5535ba506d0bab800ce96f29406c588b665c40504a1cc5bad8a0bcf32182b2",
+    "ai-core\\state_reducer.js": "99dc8c8ddb525e96f4fc98bfca42e74d90cd22e1c1496738a029561bac7980e3",
+    "ai-core\\validator.js": "f4afb83380afe3bd8436aa55620e1c2e831cd4bd8622b21b17525a6f3fb1f412",
+    "main.js": "82d0fd85d00d38bbee4db23b9824437e61fe9292b2ac8d4af5b3e3e5d0a130e6",
+    "self-test\\output.js": "193ae760adf4d372cbca740770fc9bf6003fb548d53464fc2a7c6b608209b78d",
+    "self-test\\projection.js": "dde893b0d6d41b4867e6492608af4d846f72a6ccb8b2a21229c1bf335ff1aa28",
+    "self-test\\run.js": "3843201cf24bc9091472b5688427f619f6761303f110bea782349057c935bbe1",
+    "self-test\\scripts.js": "a7956192ab647c7984e96b3f1d9d982ac2e21dcf9a233db706a568c3a244ca1e",
+    "self-test\\traces.js": "e01242b6da751803f2a2a4dbba7c728584552dc2832b872e8e2ddb1c8ff7117a",
+    "server.js": "460df06b6b377a268c9c38e84050c70b65b89224d623669ccdc180619ae92406",
+    "speech.js": "2896aa0e3f8e2a69433e47d6f3ef4ef5c692051c3c8d7516804935769f01f3a1",
+    "streaming-speech.js": "b6bd647c718e76ad46e4f6b87eee9172632a140ea754c393b631888aa406ae44"
+  },
+  "sourceUnchanged": true
+}

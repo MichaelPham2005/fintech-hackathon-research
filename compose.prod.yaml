@@ -1,0 +1,52 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    restart: unless-stopped
+    environment:
+      GEMINI_PROVIDER: ${GEMINI_PROVIDER:-gemini}
+      GEMINI_FALLBACK_PROVIDER: ${GEMINI_FALLBACK_PROVIDER:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_VERTEX_LOCATION: ${GEMINI_VERTEX_LOCATION:-global}
+      GEMINI_VERTEX_MODEL: ${GEMINI_VERTEX_MODEL:-}
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set FRONTEND_ORIGIN}
+      PORT: 4000
+      GOOGLE_APPLICATION_CREDENTIALS: /var/run/callshield/adc.json
+    volumes:
+      - type: bind
+        source: ./secrets/google-stt.json
+        target: /var/run/callshield/adc.json
+        read_only: true
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL}
+        NEXT_PUBLIC_WS_BASE_URL: ${NEXT_PUBLIC_WS_BASE_URL:?Set NEXT_PUBLIC_WS_BASE_URL}
+    restart: unless-stopped
+    environment:
+      CALLSHIELD_INTERNAL_API_URL: http://backend:4000
+    depends_on:
+      - backend
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+volumes:
+  caddy_data:
+  caddy_config:

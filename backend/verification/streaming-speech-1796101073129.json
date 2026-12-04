@@ -1,0 +1,248 @@
+{
+  "at": "2026-12-01T04:57:53.115Z",
+  "provider": "Google Speech v2",
+  "model": "long",
+  "location": "global",
+  "language": "vi-VN",
+  "synthetic": true,
+  "frameMs": 40,
+  "sampleRate": 16000,
+  "attemptedStreams": 1,
+  "sentAudioMs": 5160,
+  "failure": false,
+  "elapsedMs": 5235,
+  "spans": [
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 1,
+      "startMs": 0,
+      "endMs": 420,
+      "text": "Bạn.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 893
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 2,
+      "startMs": 0,
+      "endMs": 540,
+      "text": "Bạn không?",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 917
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 3,
+      "startMs": 0,
+      "endMs": 660,
+      "text": "Bạn không được.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 937
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 4,
+      "startMs": 0,
+      "endMs": 840,
+      "text": "Bạn không được chia.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 972
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 5,
+      "startMs": 0,
+      "endMs": 960,
+      "text": "Bạn không được chia sẻ.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1140
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 6,
+      "startMs": 0,
+      "endMs": 1020,
+      "text": "Bạn không được chia sẻ.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1158
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 7,
+      "startMs": 0,
+      "endMs": 1140,
+      "text": "Bạn không được chia sẻ.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1210
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 8,
+      "startMs": 0,
+      "endMs": 1260,
+      "text": "Bạn không được chia sẻ.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1408
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 9,
+      "startMs": 0,
+      "endMs": 1440,
+      "text": "Bạn không được chia sẻ mã.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1552
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 10,
+      "startMs": 0,
+      "endMs": 1560,
+      "text": "Bạn không được chia sẻ mã.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1748
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 11,
+      "startMs": 0,
+      "endMs": 1620,
+      "text": "Bạn không được chia sẻ mã o.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1768
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 12,
+      "startMs": 0,
+      "endMs": 1740,
+      "text": "bạn không được chia sẻ mã OT",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 1840
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 13,
+      "startMs": 0,
+      "endMs": 1920,
+      "text": "bạn không được chia sẻ mã OTP",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 2035
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 14,
+      "startMs": 0,
+      "endMs": 2040,
+      "text": "bạn không được chia sẻ mã OTP",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 2162
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 15,
+      "startMs": 0,
+      "endMs": 2160,
+      "text": "Bạn không được chia sẻ mã OTP với.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 2336
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 16,
+      "startMs": 0,
+      "endMs": 2400,
+      "text": "Bạn không được chia sẻ mã OTP với bất.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 2538
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 17,
+      "startMs": 0,
+      "endMs": 2520,
+      "text": "Bạn không được chia sẻ mã OTP với bất.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 2630
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 18,
+      "startMs": 0,
+      "endMs": 2640,
+      "text": "Bạn không được chia sẻ mã OTP với bất kỳ.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 2763
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 19,
+      "startMs": 0,
+      "endMs": 2760,
+      "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 2944
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 20,
+      "startMs": 0,
+      "endMs": 3000,
+      "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 3132
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 21,
+      "startMs": 0,
+      "endMs": 3240,
+      "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+      "isFinal": false,
+      "stability": 0.009999999776482582,
+      "receivedAfterMs": 3336
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 22,
+      "startMs": 0,
+      "endMs": 3360,
+      "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+      "isFinal": false,
+      "stability": 0.8999999761581421,
+      "receivedAfterMs": 3531
+    },
+    {
+      "spanId": "5dca1598-9171-4c36-bf8b-277db277d201_0",
+      "revision": 23,
+      "startMs": 0,
+      "endMs": 5100,
+      "text": "Bạn không được chia sẻ mã OTP với bất kỳ ai.",
+      "isFinal": true,
+      "receivedAfterMs": 5227
+    }
+  ],
+  "sourceSha256": "b6bd647c718e76ad46e4f6b87eee9172632a140ea754c393b631888aa406ae44",
+  "sourceUnchanged": true,
+  "fixtureSha256": "25a88d539140072756598e06f8491f07845d42cafaa314e26315ddc3863f8f9a"
+}

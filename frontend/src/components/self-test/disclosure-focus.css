@@ -1,0 +1,95 @@
+/* Keep consent/launch and scenario data side-by-side and visible on desktop. */
+.disclosure-focus .disclosure-header {
+  margin-bottom: 18px;
+}
+.disclosure-focus-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+.disclosure-focus .disclosure-summary {
+  padding: 24px;
+}
+.disclosure-scenario-title {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brand-navy);
+}
+.disclosure-scenario-summary {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.disclosure-focus .disclosure-intro {
+  margin: 10px 0 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.disclosure-focus .disclosure-consent {
+  margin-top: 0;
+  padding: 16px;
+}
+.disclosure-focus .disclosure-warning {
+  margin-block: 12px;
+  padding: 12px 14px;
+}
+.disclosure-focus .disclosure-warning h2 {
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+.disclosure-focus .disclosure-warning [data-slot] {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.disclosure-focus .disclosure-actions {
+  padding-top: 12px;
+}
+.disclosure-extra {
+  padding: 24px;
+  min-width: 0;
+  box-shadow: var(--shadow-elevated);
+}
+.disclosure-extra-title {
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brand-navy);
+  margin-bottom: 14px;
+}
+.disclosure-extra-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.disclosure-extra-facts {
+  min-width: 0;
+}
+.disclosure-focus .disclosure-extra .disclosure-facts > div {
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+}
+.disclosure-focus .disclosure-extra .disclosure-preview .ws-phone-frame {
+  max-width: 300px;
+}
+.disclosure-focus .disclosure-extra .disclosure-preview .ws-phone-screen {
+  min-height: auto;
+}
+@media (max-width: 959px) {
+  .disclosure-focus-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .disclosure-focus .disclosure-summary,
+  .disclosure-extra {
+    padding: 18px;
+  }
+  .disclosure-focus .disclosure-consent {
+    gap: 10px;
+    padding: 14px;
+  }
+}

@@ -1,0 +1,9 @@
+# These deployment copies are compared byte for byte, including on Windows.
+backend/assets/04_vietnam_scam_knowledge_base.json text eol=lf
+frontend/docs/04_vietnam_scam_knowledge_base.json text eol=lf
+# The output synchronizer also compares its canonical/generated text exactly.
+frontend/src/infrastructure/self-test/event-validation.ts text eol=lf
+frontend/src/domain/self-test/conversation.ts text eol=lf
+backend/src/self-test/output.ts text eol=lf
+backend/src/self-test/conversation.ts text eol=lf
+backend/assets/iana-tlds.txt text eol=lf
