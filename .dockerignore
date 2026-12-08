@@ -9,8 +9,6 @@ backend/verification
 frontend/.next
 frontend/.cache
 frontend/tests
-frontend/docs
-frontend/poc
 frontend/*.tsbuildinfo
 feasibility-tests
 docs

@@ -10,7 +10,7 @@ test('the deployable backend can load its reviewed registry without a frontend c
   assert.equal(kb.mode, 'strict_release');
 });
 
-const original = new URL('../../frontend/docs/04_vietnam_scam_knowledge_base.json', import.meta.url);
+const original = new URL('../../docs/04_vietnam_scam_knowledge_base.json', import.meta.url);
 test('the packaged registry matches the canonical documentation asset byte for byte', {
   skip: !existsSync(original),
 }, async () => {

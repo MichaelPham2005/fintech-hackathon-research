@@ -4,11 +4,11 @@ Public Product Gateway, Self-Test Scenario Lab and frontend foundation built wit
 
 ## Canonical documentation
 
-- [Frontend source of truth](docs/05_frontend.md): the user confirmed this path instead of the originally expected `frontend-sot.md`.
-- [Pre-implementation audit](docs/frontend-audit.md).
-- [Foundation implementation record](docs/frontend-foundation.md).
-- [Scenario Lab contract and state decisions](docs/scenario-lab.md).
-- [Scenario Disclosure and run launch](docs/scenario-disclosure.md).
+- [Frontend source of truth](../docs/frontend/05_frontend.md): the user confirmed this path instead of the originally expected `frontend-sot.md`.
+- [Pre-implementation audit](../docs/frontend/frontend-audit.md).
+- [Foundation implementation record](../docs/frontend/frontend-foundation.md).
+- [Scenario Lab contract and state decisions](../docs/frontend/scenario-lab.md).
+- [Scenario Disclosure and run launch](../docs/frontend/scenario-disclosure.md).
 
 Write documentation in English. The existing scam taxonomy document is excluded from this translation at the user's request. Elsewhere, Vietnamese is retained only for product names, exact UI copy, transcript examples and language-specific test data. The application UI remains Vietnamese.
 

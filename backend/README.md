@@ -1,6 +1,6 @@
 # Run the CallShield Self-Test
 
-The judge-facing application flow is `/self-test` and its Self-Test workspace. `/engine-test` is an internal diagnostic page for microphone, actual transcripts, model findings and local call traces; it is not required in the main application flow. See [the engine test guide](ENGINE_TEST.md).
+The judge-facing application flow is `/self-test` and its Self-Test workspace. `/engine-test` is an internal diagnostic page for microphone, actual transcripts, model findings and local call traces; it is not required in the main application flow. See [the engine test guide](../docs/backend/ENGINE_TEST.md).
 
 All eight `/self-test` scenarios support an interactive Gemini caller voiced by Google TTS. Open `/self-test/police-impersonation` for a fictional escalation or `/self-test/otp-negation` for a safety reminder. Give consent, then select **Bắt đầu kiểm tra**. The microphone streams to Google STT. Gemini receives newly available transcript evidence on the shared four-second cadence. The same browser receives findings, supporting quotes and policy decisions over a private WebSocket.
 
